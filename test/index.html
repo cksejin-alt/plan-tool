@@ -820,7 +820,7 @@
   <div class="nav"><button id="prev">◀</button><button id="full">전체 화면</button><button id="next">▶</button></div></div>
 <div class="pbox" id="pdfBox"><div class="pwin">
   <div class="phd"><b>📄 PDF로 제안서 만들기</b><button onclick="pdfBox(false)">✕</button></div>
-  <div class="psafe">🔒 PDF는 이 브라우저 안에서만 읽어요. 어디로도 보내지 않고, 새로 고침하면 사라져요. 고객 이름은 PDF에서 읽지 않아요.<br>📊 도구를 더 좋게 만들려고 어떤 버튼을 몇 번 눌렀는지만 익명으로 세요. 고객 정보·금액·PDF 내용은 보내지 않아요.</div>
+  <div class="psafe">🔒 PDF는 이 브라우저 안에서만 읽어요. 어디로도 보내지 않아요. 만든 제안서는 이어서 쓸 수 있게 이 기기에만 7일 동안 저장돼요. 고객 이름은 PDF에서 읽지 않아요.<br>📊 도구를 더 좋게 만들려고 어떤 버튼을 몇 번 눌렀는지만 익명으로 세요. 고객 정보·금액·PDF 내용은 보내지 않아요.</div>
   <div class="pf3"><div><label for="pName">고객 이름 (호칭)</label><input id="pName" autocomplete="off"></div><div><label for="pAge">나이</label><input id="pAge" type="number" min="1" max="110"></div><div><label for="pSex">성별</label><select id="pSex"><option>남</option><option>여</option></select></div></div>
   <div class="pd2">
     <div class="pdz" id="pAna"><b>① 보장분석 PDF</b>끌어다 놓거나 눌러서 고르세요<input type="file" accept="application/pdf" hidden><div class="pst" id="pAnaS"></div></div>
@@ -2868,6 +2868,85 @@ document.getElementById("lCopy").onclick = async function(){ lSay(await copyText
 document.getElementById("lCopyMsg").onclick = async function(){ lSay(await copyText(lFull()) ? "✅ 글과 링크를 복사했어요. 카톡에 붙여 넣으세요." : "복사가 안 됐어요. 다시 눌러 주세요.", false); };
 document.getElementById("lOpen").onclick = function(){ window.open(LINK, "_blank", "noopener"); };
 document.getElementById("lShare").onclick = function(){ navigator.share({ title: "보장 제안", text: document.getElementById("lMsg").value.trim(), url: LINK }).catch(function(){}); };
+// ---------- 이어서 쓰기 (캡틴 2026-11-29 "뒤로 가도 이어서 쓸 수 있게") ----------
+// 만든 제안서(DATA)와 읽은 PDF 결과(PDF_IN)를 이 기기의 브라우저 저장소에만 7일 동안 둔다. 서버로는 보내지 않는다.
+// 다시 열면 PDF 창 맨 위에 [이어서 쓰기] [지우고 새로 시작]이 나온다. 판마다(한국어·중국어…) 따로 기억한다.
+var RS_KEY = "planResume:" + location.pathname, RS_DAYS = 7, RS_OFF = false;
+var RS_T = {
+  ko: { t: "📝 쓰던 제안서가 있어요", go: "이어서 쓰기", del: "지우고 새로 시작", now: "📝 이 기기에 저장 중", clr: "지우기", who: function(n){ return n ? n + " 고객님" : "이름 없음"; }, note: "이 기기에만 " + RS_DAYS + "일 동안 저장돼요. 함께 쓰는 PC라면 다 쓴 뒤 지워 주세요.", gone: "저장된 제안서를 지웠어요." },
+  zh: { t: "📝 有未完成的建议书", go: "继续编辑", del: "删除并重新开始", now: "📝 正在保存到本设备", clr: "删除", who: function(n){ return n || "未填姓名"; }, note: "只保存在本设备" + RS_DAYS + "天。如果是共用电脑，用完后请删除。", gone: "已删除保存的建议书。" },
+  vi: { t: "📝 Có bản đề xuất đang làm dở", go: "Tiếp tục", del: "Xóa và làm mới", now: "📝 Đang lưu trên thiết bị này", clr: "Xóa", who: function(n){ return n || "Chưa có tên"; }, note: "Chỉ lưu trên thiết bị này trong " + RS_DAYS + " ngày. Nếu dùng máy tính chung, hãy xóa sau khi dùng xong.", gone: "Đã xóa bản đề xuất đã lưu." },
+  ru: { t: "📝 Есть незаконченное предложение", go: "Продолжить", del: "Удалить и начать заново", now: "📝 Сохраняется на этом устройстве", clr: "Удалить", who: function(n){ return n || "Без имени"; }, note: "Хранится только на этом устройстве " + RS_DAYS + " дней. На общем компьютере удалите после работы.", gone: "Сохранённое предложение удалено." }
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+function rsRead(){
+  try { var s = JSON.parse(localStorage.getItem(RS_KEY) || "null"); if (!s || !s.data) return null;
+    if (Date.now() - s.t > RS_DAYS * 864e5) { localStorage.removeItem(RS_KEY); return null; } return s; } catch (e) { return null; }
+}
+function rsSave(){
+  if (CUST || RS_OFF || !DATA || !DATA.fromPdf) return;
+  var s = { v: 1, t: Date.now(), data: DATA, view: typeof VIEW === "string" ? VIEW : "sum",
+    f: { name: document.getElementById("pName").value, age: document.getElementById("pAge").value, sex: document.getElementById("pSex").value } };
+  try { var pj = JSON.stringify(PDF_IN); if (pj.length < 1500000) s.pdf = JSON.parse(pj); } catch (e) {}
+  try { localStorage.setItem(RS_KEY, JSON.stringify(s)); } catch (e) { try { delete s.pdf; localStorage.setItem(RS_KEY, JSON.stringify(s)); } catch (e2) {} }
+  RS_PENDING = null; // 새로 만든 제안서가 예전 것을 대신한다
+  rsCard();
+}
+var rsTimer = 0;
+function rsLater(){ clearTimeout(rsTimer); rsTimer = setTimeout(rsSave, 400); }
+function rsWhen(t){ var d = new Date(t), z = function(n){ return (n < 10 ? "0" : "") + n; }; return (d.getMonth() + 1) + "/" + d.getDate() + " " + z(d.getHours()) + ":" + z(d.getMinutes()); }
+// pending: 아직 이어 쓰기 전(버튼 두 개) / 그 밖: 지금 쓰는 제안서가 저장되고 있다는 한 줄 + [지우기]
+var RS_PENDING = null;
+function rsCard(){
+  if (CUST) return;
+  var box = document.getElementById("pResume");
+  if (!box) { var safe = document.querySelectorAll("#pdfBox .psafe")[0]; if (!safe) return; box = document.createElement("div"); box.id = "pResume"; box.className = "presume"; safe.insertAdjacentElement("afterend", box); }
+  var s = RS_PENDING || rsRead();
+  if (!s) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  var who = RS_T.who(s.data.customer), when = rsWhen(s.t);
+  if (RS_PENDING) {
+    box.innerHTML = '<b></b><span></span><div class="rsb"><button type="button" class="pri" id="rsGo"></button><button type="button" id="rsDel"></button></div><small></small>';
+    box.children[0].textContent = RS_T.t; box.children[1].textContent = who + " · " + when; box.querySelector("#rsGo").textContent = RS_T.go; box.querySelector("#rsDel").textContent = RS_T.del; box.children[3].textContent = RS_T.note;
+    box.querySelector("#rsGo").onclick = rsRestore;
+    box.querySelector("#rsDel").onclick = rsClear;
+  } else {
+    box.innerHTML = '<div class="rsl"><span></span><button type="button" id="rsClr"></button></div>';
+    box.querySelector("span").textContent = RS_T.now + " · " + who + " · " + when; box.querySelector("#rsClr").textContent = RS_T.clr;
+    box.querySelector("#rsClr").onclick = rsClear;
+  }
+}
+function rsClear(){ try { localStorage.removeItem(RS_KEY); } catch (e) {} RS_PENDING = null; RS_OFF = true; rsCard(); var b = document.getElementById("pResume"); if (b) { b.hidden = false; b.innerHTML = '<div class="rsl"><span></span></div>'; b.querySelector("span").textContent = "✅ " + RS_T.gone; } }
+function rsRestore(){
+  var s = RS_PENDING; RS_PENDING = null; if (!s) return;
+  if (s.pdf) { PDF_IN = s.pdf; if (!PDF_IN.props) PDF_IN.props = []; }
+  if (s.f) { document.getElementById("pName").value = s.f.name || ""; document.getElementById("pAge").value = s.f.age || ""; if (s.f.sex) document.getElementById("pSex").value = s.f.sex; }
+  try { pdfStatus(); } catch (e) {}
+  if (s.data.fromPdf && !s.data.cutOk && s.pdf && (PDF_IN.ana || PDF_IN.prop)) {
+    // '정리하는 보험' 확인 전이면 그 단계 화면을 다시 띄우고, 고친 숫자는 저장된 값으로 되돌린다
+    pdfBuild(false); DATA = s.data; renderAll(); buildForm(); cutGate(); pdfBox(true);
+  } else {
+    DATA = s.data; renderAll(); buildForm(); cutGate(); pdfBox(false);
+    try { setView(s.view === "pt" ? "pt" : "sum"); } catch (e) {} window.scrollTo(0, 0);
+  }
+  rsSave();
+}
+(function(){
+  if (CUST) return;
+  var ra = renderAll; renderAll = function(){ var r = ra.apply(this, arguments); RS_OFF = false; rsLater(); return r; };
+  addEventListener("pagehide", rsSave);
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") rsSave(); });
+  RS_PENDING = rsRead();
+  var st = document.createElement("style");
+  st.textContent = ".presume{background:#FFF7E6;border:1px solid #F5D9A8;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;color:#3B2A10}"
+    + ".presume b{display:block;font-size:15px;margin-bottom:2px}.presume small{display:block;margin-top:8px;font-size:13px;color:#5C4214}"
+    + ".presume .rsb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}"
+    + ".presume .rsb button{border:0;border-radius:999px;padding:11px 8px;font:700 14px Pretendard,sans-serif;cursor:pointer;background:#fff;color:#3B2A10;border:1px solid #E5C68F}"
+    + ".presume .rsb button.pri{background:var(--red);color:#fff;border-color:var(--red)}"
+    + ".presume .rsl{display:flex;align-items:center;justify-content:space-between;gap:10px}"
+    + ".presume .rsl button{border:1px solid #E5C68F;background:#fff;border-radius:999px;padding:6px 12px;font:700 12.5px Pretendard,sans-serif;cursor:pointer;color:#3B2A10;white-space:nowrap}";
+  document.head.appendChild(st);
+  rsCard();
+})();
 if (CUST) (async function(){
   try { DATA = /^#c=/.test(location.hash) ? await unpackData(location.hash.slice(3)) : await openShort(SHORT_ID, location.hash.slice(1)); renderCust(); window.scrollTo(0, 0); }
   catch (e) { document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>제안서를 열지 못했어요</h2><p>' + (e && e.message === "gone" ? '링크 보관 기간(90일)이 지났어요. 담당 컨설턴트에게 새 링크를 요청해 주세요.' : '링크가 중간에 잘렸거나 휴대폰 브라우저가 오래됐을 수 있어요. 받은 링크 전체를 다시 눌러 보시거나, 담당 컨설턴트에게 연락해 주세요.') + '</p></div></div>'; }
