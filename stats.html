@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>보장 컨설팅 사용 통계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--ink:#111827;--sub:#6B7280;--line:#E5E7EB;--bg:#F6F7F9;--red:#E11D2E;--blue:#2563EB;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,system-ui,sans-serif}
+  .w{max-width:960px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:0 0 16px;font-size:13.5px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .bar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13.5px Pretendard,sans-serif;cursor:pointer;color:var(--ink)}
+  .bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .hero{background:var(--ink);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:10px}
+  .hero span{display:block;color:#C9CDD4;font-size:13px;font-weight:600}
+  .hero b{display:block;font-size:30px;letter-spacing:-.02em;margin-top:2px} .hero em{font-style:normal;color:#FFD84D;font-size:40px}
+  .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  .k{background:var(--card);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+  .k span{display:block;color:var(--sub);font-size:12.5px;font-weight:600;line-height:1.3}
+  .k b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:2px}
+  .k small{color:var(--sub);font-size:12px;line-height:1.3;display:block}
+  tr.t3 td:first-child{font-weight:700} tr.t3 .gb{background:var(--red)} td .rk{display:inline-block;width:20px;color:var(--sub);font-weight:700}
+  .card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line);margin-bottom:14px}
+  .card h2{font-size:16px;margin:0 0 10px}
+  .leg{display:flex;gap:14px;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+  .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  svg{display:block;width:100%;height:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:middle}
+  td.n{text-align:right;font-weight:700;white-space:nowrap;width:64px}
+  td.g{width:38%}
+  .gb{height:8px;border-radius:4px;background:var(--blue)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#9A3412;background:#FFF1E6;border-radius:6px;padding:1px 6px;margin-right:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .msg{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+  .foot{color:#4B5563;font-size:13.5px;margin-top:8px}
+  .note{font-size:13px;color:var(--sub);margin:0 0 6px}
+  @media (max-width:640px){ .two{grid-template-columns:1fr} td.g{width:28%} .k b{font-size:20px} }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>보장 컨설팅 사용 통계</h1>
+  <p class="lead">제안서 도구를 몇 번 열었고 어떤 버튼을 눌렀는지 익명 숫자만 모았어요. 고객 이름·금액·PDF 내용은 모으지 않아요.</p>
+  <div class="bar" id="days">
+    <button data-d="1">오늘</button><button data-d="7" class="on">7일</button><button data-d="30">30일</button><button data-d="90">90일</button>
+  </div>
+  <div id="msg"></div>
+  <div class="hero"><span id="kR">기간</span><b>총 <em id="kV">–</em>번 열렸어요</b></div>
+  <div class="kpi">
+    <div class="k"><span>설계사가 연 횟수</span><b id="kA">–</b><small>제안서 도구 화면</small></div>
+    <div class="k"><span>고객이 연 횟수</span><b id="kC">–</b><small>고객이 받은 링크 화면</small></div>
+    <div class="k"><span>휴대폰으로 연 횟수</span><b id="kM">–</b><small id="kMs"></small></div>
+  </div>
+  <div class="card"><h2>날짜별로 연 횟수</h2><p class="note" id="cNote"></p><div class="leg"><span><i style="background:var(--ink)"></i>설계사</span><span><i style="background:var(--red)"></i>고객</span></div><div id="chart"></div></div>
+  <div class="two">
+    <div class="card"><h2>설계사가 많이 누른 것</h2><table id="tA"></table></div>
+    <div class="card"><h2>고객이 많이 누른 것</h2><table id="tC"></table></div>
+  </div>
+  <div class="card"><h2>어느 판에서 열었나</h2><table id="tV"></table></div>
+  <p class="foot">화면을 한 번 열고 닫을 때마다 1번으로 세요. 켜 둔 채로 있는 화면은 아직 안 셌을 수 있어요.</p>
+  <p class="foot">기록은 120일 뒤 저절로 지워져요.</p>
+</div>
+<script>
+var API = location.hostname === "localhost" ? "http://localhost:8768/stats" : "https://go.bojang-plan.workers.dev/stats", SEQ = 0, LAST = null;
+var VER = { ko: "한국어판(기본)", test: "새 기능 시험판", zh: "중국어판", vi: "베트남어판", ru: "러시아어판", local: "내 컴퓨터(시험)" };
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function n(v){ return (+v || 0).toLocaleString("ko-KR"); }
+function rows(list, empty){
+  if (!list.length) return '<tr><td style="color:var(--sub)">' + empty + '</td></tr>';
+  var max = list[0][1] || 1;
+  return list.map(function(x, i){ return '<tr' + (i < 3 ? ' class="t3"' : '') + '><td><span class="rk">' + (i + 1) + '</span>' + x[0] + '</td><td class="g"><div class="gb" style="width:' + Math.max(3, Math.round(x[1] / max * 100)) + '%"></div></td><td class="n">' + n(x[1]) + '번</td></tr>'; }).join("");
+}
+function chart(d, from, to){
+  var days = [], t = new Date(from + "T00:00:00Z"), end = new Date(to + "T00:00:00Z");
+  while (t <= end && days.length < 130) { days.push(t.toISOString().slice(0, 10)); t = new Date(t.getTime() + 86400e3); }
+  var W = Math.max(300, $("chart").clientWidth || 600), H = W < 500 ? 160 : 220, P = 30, bw = (W - P - 6) / Math.max(days.length, 1), max = 1;
+  days.forEach(function(k){ var v = d[k] || {}; max = Math.max(max, (v["설계사"] || 0) + (v["고객"] || 0)); });
+  var s = '<svg viewBox="0 0 ' + W + ' ' + (H + 24) + '" role="img" aria-label="날짜별로 연 횟수">';
+  (max >= 2 ? [0, Math.round(max / 2), max] : [0, max]).forEach(function(v){ var y = H - v / max * (H - 10); s += '<line x1="' + P + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#E5E7EB"/><text x="' + (P - 6) + '" y="' + (y + 4) + '" font-size="13" text-anchor="end" fill="#6B7280">' + v + '</text>'; });
+  days.forEach(function(k, i){
+    var v = d[k] || {}, a = v["설계사"] || 0, c = v["고객"] || 0, x = P + 3 + i * bw, w = Math.max(2, bw * .7);
+    var ha = a / max * (H - 10), hc = c / max * (H - 10);
+    s += '<rect x="' + x + '" y="' + (H - ha) + '" width="' + w + '" height="' + ha + '" rx="2" fill="#111827"><title>' + k + ' 설계사 ' + a + '</title></rect>';
+    s += '<rect x="' + x + '" y="' + (H - ha - hc) + '" width="' + w + '" height="' + hc + '" rx="2" fill="#E11D2E"><title>' + k + ' 고객 ' + c + '</title></rect>';
+    var step = Math.ceil(days.length / (W < 500 ? 5 : 8));
+    if (i % step === 0 || i === days.length - 1) s += '<text x="' + (x + w / 2) + '" y="' + (H + 18) + '" font-size="13" text-anchor="middle" fill="#6B7280">' + k.slice(5).replace("-", ".") + '</text>';
+  });
+  return s + '</svg>';
+}
+function show(j){
+  $("kV").textContent = n(j.visits); $("kR").textContent = j.from ? j.from.slice(5).replace("-", ".") + " ~ " + j.to.slice(5).replace("-", ".") : "";
+  $("kA").textContent = n((j.byWho || {})["설계사"]); $("kC").textContent = n((j.byWho || {})["고객"]);
+  $("kM").textContent = n(j.mobile); $("kMs").textContent = j.visits ? n(j.visits) + "번 중 " + n(j.mobile) + "번 (" + Math.round(j.mobile / j.visits * 100) + "%)" : "아직 없음";
+  var act = Object.keys(j.byDay || {}).length; $("cNote").textContent = act === 1 && j.visits ? "이 기간에는 하루만 열렸어요." : "";
+  $("chart").innerHTML = chart(j.byDay || {}, j.from, j.to);
+  var top = j.top || [];
+  $("tA").innerHTML = rows(top.filter(function(x){ return !/^고객/.test(x[0]); }).slice(0, 20).map(function(x){ return [esc(x[0]), x[1]]; }), "아직 기록이 없어요");
+  $("tC").innerHTML = rows(top.filter(function(x){ return /^고객/.test(x[0]); }).slice(0, 15).map(function(x){ return [esc(x[0].replace(/^고객:\s*/, "")), x[1]]; }), "아직 기록이 없어요");
+  $("tV").innerHTML = rows(Object.keys(j.byVer || {}).map(function(k){ return [esc(VER[k] || k), j.byVer[k]]; }).sort(function(a, b){ return b[1] - a[1]; }), "아직 기록이 없어요");
+  if (!j.visits) $("msg").innerHTML = '<div class="msg">이 기간에는 아직 기록이 없어요. 도구를 열고 버튼을 누른 뒤 화면을 닫으면 숫자가 생겨요.</div>';
+}
+function demo(){
+  var by = {}, d = new Date(); for (var i = 6; i >= 0; i--) { var k = new Date(d.getTime() + 9 * 3600e3 - i * 86400e3).toISOString().slice(0, 10); by[k] = { 설계사: 3 + i % 4, 고객: i % 3 }; }
+  var ks = Object.keys(by);
+  return { from: ks[0], to: ks[ks.length - 1], visits: 34, mobile: 15, byWho: { 설계사: 27, 고객: 7 }, byVer: { ko: 30, zh: 2, ru: 2 }, byDay: by,
+    top: [["도구 열기", 27], ["PDF·사진으로 만들기", 22], ["보장분석 PDF 넣음", 19], ["설계서 PDF 넣음", 18], ["제안서 만들기", 17], ["제안서 만들기 완료", 16], ["PT형 보기", 12], ["고객 링크 창 열기", 9], ["링크 만들기", 8], ["짧은 링크 만들기 완료", 8], ["고객 링크 열기", 7], ["글+링크 복사", 6], ["인쇄·PDF 저장", 4], ["고객:전화 걸기", 2], ["고객:카톡 상담", 1]] };
+}
+function load(days){
+  $("msg").innerHTML = "";
+  [].forEach.call(document.querySelectorAll("#days button"), function(b){ b.classList.toggle("on", +b.dataset.d === days); });
+  if (/[?&]demo=1/.test(location.search)) { show(demo()); $("msg").innerHTML = '<div class="msg">예시 숫자예요(시험용 화면). 실제 숫자는 주소에서 ?demo=1을 빼고 여세요.</div>'; return; }
+  var my = ++SEQ;
+  fetch(API + "?days=" + days, { cache: "no-store" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ if (my === SEQ) { LAST = j; show(j); } })
+    .catch(function(){ if (my !== SEQ) return; show({ from: "", to: "", visits: 0, mobile: 0, byWho: {}, byVer: {}, byDay: {}, top: [] }); $("kR").textContent = ""; $("msg").innerHTML = '<div class="msg">통계 서버에 연결하지 못했어요. 짧은 링크 서버에 새 코드를 붙여 넣었는지 확인해 주세요.</div>'; });
+}
+$("days").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) load(+b.dataset.d); });
+load(7);
+</script>
+</body>
+</html>
