@@ -1312,6 +1312,80 @@ var SURG_MORE = [
   { id: "head_bleed", k: "상해", t: "머리 다쳐 뇌출혈 수술", ex: "낙상·교통사고 뒤 머리를 여는 수술(개두술)", jong: 5, nf: 18 }
 ];
 
+// 암 고액 사례 (캡틴 2026-11-29 '암사례를 고액사례로만, 남녀 1~5위 암'): 순위 2023 국가암등록통계(복지부 2026-01-20) p.2. 근거: 02_자료/회사자료/261129_암1to5위_근거.md
+var JOURNEYS_TOP = [
+  { id: "prostate", grp: "암", rankM: 1, rankF: null, sex: "남", icon: "⚛️", title: "전립선암 → 중입자 치료", case: "전립선암(남성) · 상급종합병원 · 첫해", short: "전립선암 중입자",
+    steps: [
+      { ic: "🧲", t: "전립선 MRI · 조직검사 · CT로 진단", d: "암을 처음 찾고 퍼진 정도를 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { mri: 1, biopsy: 1, ct: 1 } }] },
+      { ic: "⚛️", t: "중입자 방사선치료 (비급여)", d: "수술 없이 암만 골라 쏘아요", pays: [{ i: "항암중입자방사선치료비" }, { i: C14, k: { rad: 1 } }, { i: C17, k: { rad: 1 } }, { i: "항암방사선약물치료비" }] } ],
+    notes: ["가입 1년 뒤에 치료를 크게 받는 경우를 가정한 고액 예시예요. 전립선암은 중입자 치료를 받을 때 보험금이 가장 커요. 중입자 한 번에 중입자치료비·기본형 방사선·비급여Ⅱ 방사선·항암방사선약물치료비가 함께 나와요.",
+            "로봇수술을 받으면 통합치료비에서 수술 금액이 나와요. 다만 전립선암은 '특정암'이라 로봇수술 금액이 작고(1억 가입 기준 200만), 다빈치 [암(특정암제외)] 담보는 나오지 않아요. 다빈치(특정암) 담보가 따로 있으면 그 담보에서 나와요.",
+            "전립선암은 암진단비에서 '소액암'이라 가입 1년 안엔 50%예요. 호르몬 치료제는 통합치료비의 항암약물·표적항암 금액에 들어가지 않아요.",
+            "중입자치료비와 항암방사선약물치료비는 최초 1회만 나와요. 치료 방법은 사람마다 다르고, 실제 보험금은 약관과 심사에 따라 정해져요."] },
+  { id: "lung", grp: "암", rankM: 2, rankF: 4, sex: null, icon: "🫁", title: "폐암 → 중입자 치료 → 비급여 면역·표적항암", case: "진행성 폐암 · 상급종합병원 · 첫해", short: "폐암 중입자+면역·표적항암",
+    steps: [
+      { ic: "📷", t: "PET-CT · 흉부 CT · 기관지내시경으로 진단", d: "암을 찾고 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { pet: 1, ct: 1, endo: 1 } }] },
+      { ic: "⚛️", t: "중입자 방사선치료 (비급여)", d: "암만 골라 쏘는 최신 방사선", pays: [{ i: "항암중입자방사선치료비" }, { i: C14, k: { rad: 1 } }, { i: C17, k: { rad: 1 } }, { i: "항암방사선약물치료비" }] },
+      { ic: "🧬", t: "유전자 검사(NGS) → 면역항암제 + 표적항암제 (비급여)", d: "허가 범위 안에서 두 가지 약을 함께 써요", pays: [{ i: C14, k: { ngs: 1, chemo: 1, tgt: 1, imm: 1 } }, { i: C17, k: { chemo: 1, tgt: 1, imm: 1 } }, { i: "항암약물치료비" }, { i: "표적항암약물허가치료비 (비급여)", why: "약물 종류 2종" }] },
+      { ic: "🌿", t: "통증 줄이는 치료 (급여)", d: "암 통증을 덜어 줘요", pays: [{ i: C14, k: { pain: 1 } }] } ],
+    notes: ["가입 1년 뒤에 치료를 크게 받는 경우를 가정한 고액 예시예요. 중입자 한 번에 중입자치료비·기본형 방사선·비급여Ⅱ 방사선·항암방사선약물치료비가 함께 나와요. 폐암은 국내에서 중입자 치료를 받을 수 있는 암이에요.",
+            "면역항암제(면역관문억제제)는 약관에서 표적항암제에도 들어가요. 그래서 비급여로 쓰면 기본형과 비급여Ⅱ에서 항암약물·표적·면역 금액이 함께 나와요.",
+            "표적항암 2종·3종 담보는 한 해에 쓴 표적항암제 종류가 2가지 이상일 때 나와요. 이 예시는 면역관문억제제와 항체 표적항암제를 함께 쓴 경우예요. 1가지만 쓰면 나오지 않아요.",
+            "통합치료비는 한 해에 가입금액까지만 나와요. 치료 순서와 약은 사람마다 다르고, 실제 보험금은 약관과 심사에 따라 정해져요."] },
+  { id: "stomach", grp: "암", rankM: 3, rankF: 5, sex: null, icon: "🥣", title: "위암 → 비급여 면역항암 → 다빈치 로봇 위 절제", case: "진행성 위암 · 상급종합병원 · 첫해", short: "위암 면역항암+로봇수술",
+    steps: [
+      { ic: "🔎", t: "위내시경 · CT · PET-CT로 진단", d: "암을 찾고 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { endo: 1, ct: 1, pet: 1 } }] },
+      { ic: "💉", t: "유전자 검사(NGS) → 항암약물 + 면역항암제 (비급여)", d: "먼저 약으로 암을 줄여요", pays: [{ i: C14, k: { ngs: 1, chemo: 1, tgt: 1, imm: 1 } }, { i: C17, k: { chemo: 1, tgt: 1, imm: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] },
+      { ic: "🤖", t: "다빈치 로봇 위 절제 · 입원 7일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1, dv: 1 } }, { i: C17, k: { surg: 1, dv: 1 } }, { i: "다빈치 로봇 암수술비" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 7 }] },
+      { ic: "🌿", t: "통증 줄이는 치료 (급여)", d: "암 통증을 덜어 줘요", pays: [{ i: C14, k: { pain: 1 } }] } ],
+    notes: ["가입 1년 뒤에 치료를 크게 받는 경우를 가정한 고액 예시예요. 면역항암제(면역관문억제제)는 약관에서 표적항암제에도 들어가서, 비급여로 쓰면 기본형과 비급여Ⅱ에서 항암약물·표적·면역 금액이 함께 나와요.",
+            "로봇수술을 하면 통합치료비에서 수술 금액과 로봇수술 금액이 함께 나오고, 다빈치 로봇 암수술비도 더해져요. 위암은 '특정암'(갑상선암·전립선암)이 아니에요.",
+            "표적항암 2종·3종 담보는 한 해에 쓴 표적항암제 종류가 2가지 이상일 때만 나와 이 예시(1가지)엔 넣지 않았어요. 다빈치 로봇 암수술비·항암약물치료비·항암방사선약물치료비는 최초 1회만 나와요.",
+            "통합치료비는 한 해에 가입금액까지만 나와요. 치료 순서와 약은 사람마다 다르고, 실제 보험금은 약관과 심사에 따라 정해져요."] },
+  { id: "colon", grp: "암", rankM: 4, rankF: 3, sex: null, icon: "🎗️", title: "대장암 → 항암방사선 → 다빈치 로봇 절제 → 비급여 표적항암", case: "진행성 대장암(직장) · 상급종합병원 · 첫해", short: "대장암 로봇수술+표적항암",
+    steps: [
+      { ic: "🔎", t: "대장내시경 · CT · MRI · PET-CT로 진단", d: "암을 찾고 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { endo: 1, ct: 1, mri: 1, pet: 1 } }] },
+      { ic: "⚡", t: "수술 전 항암약물 + 세기조절방사선 (급여)", d: "수술 전에 암을 줄여요", pays: [{ i: C14, k: { chemo: 1, rad: 1, imrt: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] },
+      { ic: "🤖", t: "다빈치 로봇 대장 절제 · 입원 8일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1, dv: 1 } }, { i: C17, k: { surg: 1, dv: 1 } }, { i: "다빈치 로봇 암수술비" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 8 }] },
+      { ic: "🧬", t: "유전자 검사(NGS) → 표적항암제 2가지 (비급여)", d: "유전자 변이에 맞는 먹는 약과 주사 약을 함께 써요", pays: [{ i: C14, k: { ngs: 1, tgt: 1 } }, { i: C17, k: { chemo: 1, tgt: 1 } }, { i: "표적항암약물허가치료비 (비급여)", why: "약물 종류 2종" }] },
+      { ic: "🌿", t: "통증 줄이는 치료 (급여)", d: "암 통증을 덜어 줘요", pays: [{ i: C14, k: { pain: 1 } }] } ],
+    notes: ["가입 1년 뒤에 치료를 크게 받는 경우를 가정한 고액 예시예요. 로봇수술을 하면 통합치료비에서 수술 금액과 로봇수술 금액이 함께 나오고, 다빈치 로봇 암수술비도 더해져요.",
+            "급여로 받은 항암약물과 방사선은 기본형 통합치료비에서만 나와요. 비급여Ⅱ는 비급여 치료(이 예시에선 로봇수술과 표적항암제)에서 나와요.",
+            "표적항암 2종·3종 담보는 한 해에 쓴 표적항암제 종류가 2가지 이상일 때 나와요. 이 예시는 먹는 표적항암제(소분자)와 주사 표적항암제(항체)를 함께 쓴 경우예요. 1가지만 쓰면 나오지 않아요.",
+            "항암약물은 여러 번 받아도 통합치료비에서는 한 해에 한 번만 계산돼요. 치료 순서와 약은 사람마다 다르고, 실제 보험금은 약관과 심사에 따라 정해져요."] },
+  { id: "liver", grp: "암", rankM: 5, rankF: null, sex: null, icon: "🫘", title: "간암 → 간 절제 수술 → 중입자 → 비급여 면역·표적항암", case: "간암 · 상급종합병원 · 첫해", short: "간암 수술+중입자+면역항암",
+    steps: [
+      { ic: "🧲", t: "복부 CT · 간 MRI로 진단", d: "암의 크기와 위치를 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { ct: 1, mri: 1 } }] },
+      { ic: "🔪", t: "간 절제 수술 · 입원 10일", d: "배를 열고 암이 있는 간 일부를 잘라 내요 (급여)", pays: [{ i: C14, k: { surg: 1 } }, { i: "질병 5종 수술비", why: "배를 여는 암 근치수술" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 10 }] },
+      { ic: "⚛️", t: "중입자 방사선치료 (비급여)", d: "다시 생긴 암에 정밀하게 쏘아요", pays: [{ i: "항암중입자방사선치료비" }, { i: C14, k: { rad: 1 } }, { i: C17, k: { rad: 1 } }, { i: "항암방사선약물치료비" }] },
+      { ic: "💉", t: "면역항암제 + 표적항암제 (비급여)", d: "허가 범위 안에서 두 가지 약을 함께 써요", pays: [{ i: C14, k: { chemo: 1, tgt: 1, imm: 1 } }, { i: C17, k: { chemo: 1, tgt: 1, imm: 1 } }, { i: "항암약물치료비" }, { i: "표적항암약물허가치료비 (비급여)", why: "약물 종류 2종" }] },
+      { ic: "🌿", t: "통증 줄이는 치료 (급여)", d: "암 통증을 덜어 줘요", pays: [{ i: C14, k: { pain: 1 } }] } ],
+    notes: ["가입 1년 뒤에 치료를 크게 받는 경우를 가정한 고액 예시예요. 급여로 받은 간 절제 수술은 기본형 통합치료비에서만 나오고, 비급여Ⅱ는 비급여 치료(이 예시에선 중입자와 면역·표적항암제)에서 나와요.",
+            "중입자 한 번에 중입자치료비·기본형 방사선·비급여Ⅱ 방사선·항암방사선약물치료비가 함께 나와요. 간암은 국내에서 중입자 치료를 받을 수 있는 암이에요.",
+            "표적항암 2종·3종 담보는 한 해에 쓴 표적항암제 종류가 2가지 이상일 때 나와요. 이 예시는 면역관문억제제와 항체 표적항암제를 함께 쓴 경우예요. 1가지만 쓰면 나오지 않아요.",
+            "통합치료비는 한 해에 가입금액까지만 나와요. 간암은 통합암 담보에서 '특정소화기암'에 들어가요. 실제 보험금은 약관과 심사에 따라 정해져요."] },
+  { id: "breast", grp: "암", rankM: null, rankF: 1, sex: "여", icon: "🎀", title: "유방암 → 선항암(면역) → 로봇 절제 → 양성자", case: "유방암(여성) · 상급종합병원 · 첫해", short: "유방암 로봇수술+양성자",
+    steps: [
+      { ic: "🧲", t: "유방 MRI · 조직검사 · PET-CT로 진단", d: "암을 처음 찾고 퍼진 정도를 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { mri: 1, biopsy: 1, pet: 1 } }] },
+      { ic: "💉", t: "수술 전 항암약물 + 면역항암제 (비급여)", d: "수술 전에 종양을 줄여요", pays: [{ i: C14, k: { chemo: 1, tgt: 1, imm: 1 } }, { i: C17, k: { chemo: 1, tgt: 1, imm: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] },
+      { ic: "🤖", t: "다빈치 로봇 유방 절제 · 입원 7일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1, dv: 1 } }, { i: C17, k: { surg: 1, dv: 1 } }, { i: "다빈치 로봇 암수술비" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 7 }] },
+      { ic: "👣", t: "팔 부종 · 어깨 재활치료 20회 (급여)", d: "수술 뒤 팔과 어깨 기능을 되찾아요", pays: [{ i: C14, k: { rehab: 20 } }] },
+      { ic: "⚡", t: "양성자 방사선치료 (비급여)", d: "정밀 방사선", pays: [{ i: C14, k: { rad: 1, pro: 1 } }, { i: C17, k: { rad: 1, pro: 1 } }] } ],
+    notes: ["가입 1년 뒤에 치료를 크게 받는 경우를 가정한 고액 예시예요. 치료가 많으면 통합치료비가 한 해 한도(가입금액)까지 꽉 차요. 한도를 넘는 부분은 그해엔 나오지 않아요.",
+            "면역항암제(면역관문억제제)는 약관에서 표적항암제에도 들어가서, 비급여로 쓰면 기본형과 비급여Ⅱ에서 항암약물·표적·면역 금액이 함께 나와요. 호르몬 치료제는 들어가지 않아요.",
+            "유방암은 '특정암'이 아니라 다빈치 [암(특정암제외)] 담보가 나와요. 유방 복원(재건)술은 통합치료비 항목이 아니에요.",
+            "유방암은 암진단비에서 '소액암'이라 가입 1년 안엔 50%예요. 재활치료는 하루 1번, 한 해 20번까지 계산돼요. 실제 보험금은 약관과 심사에 따라 정해져요."] },
+  { id: "thyroid", grp: "암", rankM: null, rankF: 2, sex: null, icon: "🦋", title: "갑상선암 → 갑상선 전절제 수술 → 방사성 요오드 → 비급여 표적항암", case: "진행성 갑상선암 · 상급종합병원 · 첫해", short: "갑상선암 수술+표적항암",
+    steps: [
+      { ic: "🔎", t: "초음파 · 조직검사 · 목 CT로 진단", d: "혹의 크기와 림프절을 봐요", pays: [{ i: "유사암 진단비" }, { i: C14, k: { biopsy: 1, ct: 1 } }] },
+      { ic: "🔪", t: "갑상선 전절제 + 림프절 절제 수술 · 입원 5일", d: "목을 열고 갑상선과 주변 림프절을 떼어 내요 (급여)", pays: [{ i: "질병 5종 수술비", why: "목을 여는 암 근치수술" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 5 }] },
+      { ic: "💊", t: "방사성 요오드 치료 → 듣지 않아 표적항암제 (비급여)", d: "급여 기준 밖 허가 범위 투여", pays: [{ i: C14, k: { tgt: 1 } }, { i: C17, k: { tgt: 1 } }] } ],
+    notes: ["갑상선암 가운데 드물게 치료를 크게 받는 경우를 가정한 고액 예시예요. 갑상선암은 대부분 수술(필요하면 방사성 요오드 치료)로 끝나고, 그때는 유사암 진단비와 수술 관련 금액 정도만 나와요.",
+            "갑상선암은 '유사암'이라 일반암 진단비가 아니라 유사암 진단비가 나와요(가입 1년 안엔 50%). 통증 치료 금액도 갑상선암엔 나오지 않아요.",
+            "암 통합치료비에서 갑상선암 수술·항암방사선·항암약물은 작은 금액으로 따로 정해져 있어요(1억 가입 기준 각 200만). 가입금액마다 달라 이 예시 합계에는 넣지 않았어요. 항암약물치료비·항암방사선약물치료비도 갑상선암은 20%라 합계에서 뺐어요.",
+            "비급여 표적항암제는 갑상선암도 다른 암과 같은 금액이 기본형과 비급여Ⅱ에서 나와요. 로봇수술을 하면 갑상선암은 '특정암'이라 다빈치(특정암) 담보가 따로 있어야 해요. 실제 보험금은 약관과 심사에 따라 정해져요."] }
+];
+
 // 공개 통계 (원문 확인). 나이·성별에 맞춰 '왜 필요할까요?' 카드에 나옴
 var STATS = {
   cancerLife: { "남": "44.6%", "여": "38.2%" },  // 평생 암 발생 확률
@@ -3132,16 +3206,22 @@ function rsRestore(){
 var JS_ID = { "🫁": "lung", "🎗️": "colon", "🎀": "breast", "🌸": "cervix", "🧠": "stroke", "🫀": "heart" };
 var SX_ID = ["liver", "stent", "brainop", "thyroid", "tonsil", "cataract", "wrist", "ankle", "spine", "ligament", "cast"];
 var JS_DEF = ["lung", "colon", "breast", "cervix", "stroke", "heart"];
-var JOURNEYS_MORE = window.JOURNEYS_MORE || [], SURG_MORE = window.SURG_MORE || [];
+var JOURNEYS_MORE = window.JOURNEYS_MORE || [], SURG_MORE = window.SURG_MORE || [], JOURNEYS_TOP = window.JOURNEYS_TOP || [];
+// 암 사례는 고액 사례만 (캡틴 2026-11-29): 2023 국가암등록통계 남녀 1~5위 암. 없으면 예전 암 사례로.
+function jsCancer(){ if (!JOURNEYS_TOP.length) return JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"], JOURNEYS_MORE.filter(function(j){ return j.grp === "암"; }));
+  var rk = (DATA && DATA.sex === "여") ? "rankF" : "rankM", ot = rk === "rankF" ? "rankM" : "rankF";
+  return JOURNEYS_TOP.slice().sort(function(a, b){ return ((a[rk] || 9) - (b[rk] || 9)) || ((a[ot] || 9) - (b[ot] || 9)); }); }
 JOURNEYS_CANCER["남"].forEach(function(j){ j.id = j.id || JS_ID[j.icon]; j.grp = "암"; });
 JOURNEYS_CANCER["여"].forEach(function(j){ j.id = j.id || JS_ID[j.icon]; j.grp = "암"; j.sex = "여"; });
 JOURNEYS_BASE.forEach(function(j){ j.id = j.id || JS_ID[j.icon]; j.grp = "뇌·심장"; });
 SURG_EX.forEach(function(e, i){ e.id = e.id || SX_ID[i]; });
-function jsAll(){ var c = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"]); return c.concat(JOURNEYS_MORE.filter(function(j){ return j.grp === "암"; }), JOURNEYS_BASE, JOURNEYS_MORE.filter(function(j){ return j.grp !== "암"; })); }
+function jsAll(){ return jsCancer().concat(JOURNEYS_BASE, JOURNEYS_MORE.filter(function(j){ return j.grp !== "암"; })); }
 function sxAll(){ var a = SURG_EX.concat(SURG_MORE); return a.filter(function(e){ return e.k !== "상해"; }).concat(a.filter(function(e){ return e.k === "상해"; })); }
-function jsSel(){ var d = DATA || {}; if (Array.isArray(d.jsSel)) return d.jsSel; var off = Array.isArray(d.jsOff) ? d.jsOff : (d.sex === "여" ? [] : ["breast", "cervix"]); return JS_DEF.filter(function(id){ return off.indexOf(id) < 0; }); }
+function jsDef(){ var d = DATA || {}; if (!JOURNEYS_TOP.length) { var off = Array.isArray(d.jsOff) ? d.jsOff : (d.sex === "여" ? [] : ["breast", "cervix"]); return JS_DEF.filter(function(id){ return off.indexOf(id) < 0; }); }
+  var rk = d.sex === "여" ? "rankF" : "rankM"; return JOURNEYS_TOP.filter(function(j){ return j[rk]; }).map(function(j){ return j.id; }).concat(["stroke", "heart"]); }
+function jsSel(){ var d = DATA || {}; return Array.isArray(d.jsSel) ? d.jsSel : jsDef(); }
 function sxSel(){ var d = DATA || {}; return Array.isArray(d.sxSel) ? d.sxSel : SX_ID; }
-function jsList(){ var s = jsSel(), l = jsAll().filter(function(j){ return s.indexOf(j.id) >= 0; }); return l.length ? l : jsAll().filter(function(j){ return JS_DEF.indexOf(j.id) >= 0; }); }
+function jsList(){ var s = jsSel(), l = jsAll().filter(function(j){ return s.indexOf(j.id) >= 0; }); if (l.length) return l; var df = jsDef(); return jsAll().filter(function(j){ return df.indexOf(j.id) >= 0; }); }
 function sxList(){ var s = sxSel(), l = sxAll().filter(function(e){ return s.indexOf(e.id) >= 0; }); return l.length ? l : SURG_EX; }
 function jsIsBase(j){ return j.grp === "뇌·심장" || JOURNEYS_BASE.indexOf(j) >= 0; }
 var JP_T = {
@@ -3150,6 +3230,14 @@ var JP_T = {
   vi: { btn: "🩺 Chọn ví dụ chi trả", h: "🩺 Chọn ví dụ chi trả để hiển thị", cancer: "Ví dụ điều trị ung thư", base: "Ví dụ điều trị não · tim", sd: "Ví dụ phẫu thuật (bệnh)", si: "Ví dụ phẫu thuật (tai nạn)", find: "Tìm kiếm", note: "Mặc định chỉ bật các ví dụ cơ bản (khách nam không có ung thư vú · cổ tử cung). Ví dụ đã chọn áp dụng cho bản tóm tắt · PT · in · liên kết gửi khách. Chọn càng nhiều, bản đề xuất càng dài.", min: "Hãy giữ ít nhất 1 ví dụ điều trị và 1 ví dụ phẫu thuật.", reset: "Mặc định", ok: "Xong", tagF: "Ví dụ nữ", tagM: "Ví dụ nam", none: "Không tìm thấy." },
   ru: { btn: "🩺 Выбрать примеры выплат", h: "🩺 Какие примеры выплат показать", cancer: "Лечение рака", base: "Лечение мозга · сердца", sd: "Операции (болезнь)", si: "Операции (травма)", find: "Поиск", note: "По умолчанию включены только базовые примеры (мужчинам без рака груди и шейки матки). Выбор действует в кратком виде, PT, печати и ссылке для клиента. Чем больше выбрано, тем длиннее предложение.", min: "Оставьте хотя бы 1 пример лечения и 1 пример операции.", reset: "По умолчанию", ok: "Готово", tagF: "Пример для женщин", tagM: "Пример для мужчин", none: "Ничего не найдено." }
 }[(document.documentElement.lang || "ko").slice(0, 2)] || null;
+// 암 1~5위 묶음 글자 (JOURNEYS_TOP이 있을 때)
+var JP_X = {
+  ko: { cM: "남성 암 1~5위", cF: "여성 암 1~5위", rkf: "{n}위", src: "순위 출처: 2023 국가암등록통계 (보건복지부·국립암센터, 2026년 1월 발표) · 새로 암 진단받은 사람 수 기준", cnt: "{a}개 켬 · 전체 {b}개", note: "암은 2023 국가암등록통계 남녀 1~5위 암의 고액 치료 사례예요. 처음엔 고객 성별의 1~5위 암과 뇌·심장 사례가 켜져 있어요. 고른 사례는 요약형·PT형·인쇄·고객 링크에 똑같이 나와요. 많이 고르면 제안서가 길어져요." },
+  zh: { cM: "男性癌症前5位", cF: "女性癌症前5位", rkf: "第{n}位", src: "排名来源：2023年韩国国家癌症登记统计（保健福祉部·国立癌症中心，2026年1月发布）· 按新发病人数", cnt: "已开 {a} · 共 {b}", note: "癌症示例为2023年韩国国家癌症登记统计中男女前5位癌症的高额治疗示例。默认开启客户性别对应的前5位癌症和脑·心脏示例。所选示例会同样用于摘要版·PT版·打印·客户链接。选得越多，建议书越长。" },
+  vi: { cM: "5 ung thư hàng đầu ở nam", cF: "5 ung thư hàng đầu ở nữ", rkf: "Hạng {n}", src: "Nguồn xếp hạng: Thống kê đăng ký ung thư quốc gia Hàn Quốc 2023 (Bộ Y tế – Phúc lợi, Trung tâm Ung thư Quốc gia, công bố 1/2026) · theo số ca mới", cnt: "Bật {a} / {b}", note: "Ví dụ ung thư là các ca điều trị chi phí cao của 5 loại ung thư hàng đầu ở nam và nữ (Thống kê đăng ký ung thư quốc gia Hàn Quốc 2023). Mặc định bật 5 loại theo giới tính của khách và các ví dụ não · tim. Ví dụ đã chọn áp dụng cho bản tóm tắt · PT · in · liên kết gửi khách. Chọn càng nhiều, bản đề xuất càng dài." },
+  ru: { cM: "Топ-5 видов рака у мужчин", cF: "Топ-5 видов рака у женщин", rkf: "{n}-е место", src: "Источник рейтинга: Национальная статистика рака Кореи 2023 (Минздрав, Национальный онкоцентр, январь 2026) · по числу новых случаев", cnt: "Вкл. {a} из {b}", note: "Примеры по раку — дорогостоящие курсы лечения для 5 самых частых видов рака у мужчин и женщин (Национальная статистика рака Кореи, 2023). По умолчанию включены 5 видов по полу клиента и примеры по мозгу и сердцу. Выбор действует в кратком виде, PT, печати и ссылке для клиента. Чем больше выбрано, тем длиннее предложение." }
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[jpk];
 (function(){
   if (CUST || !JP_T) return;
   var anchor = document.getElementById("bList"); if (!anchor) return;
@@ -3160,7 +3248,7 @@ var JP_T = {
   document.body.appendChild(box);
   box.querySelector(".phd b").textContent = JP_T.h; box.querySelector(".psafe").textContent = JP_T.note;
   box.querySelector("#jsFind").placeholder = JP_T.find;
-  [JP_T.cancer, JP_T.base, JP_T.sd, JP_T.si].forEach(function(n){ var t = document.createElement("button"); t.type = "button"; t.textContent = n; t.onclick = function(){ var l = document.getElementById("jsList"), g = l.querySelector('.jg[data-g="' + n + '"]'); if (g) l.scrollTop = g.offsetTop; }; box.querySelector("#jsTabs").appendChild(t); });
+  (JOURNEYS_TOP.length ? [JP_T.cM, JP_T.cF, JP_T.base, JP_T.sd, JP_T.si] : [JP_T.cancer, JP_T.base, JP_T.sd, JP_T.si]).forEach(function(n){ var t = document.createElement("button"); t.type = "button"; t.textContent = n; t.onclick = function(){ var l = document.getElementById("jsList"), g = l.querySelector('.jg[data-g="' + n + '"]'); if (g) l.scrollTop = g.offsetTop; }; box.querySelector("#jsTabs").appendChild(t); });
   box.querySelector("#jsReset").textContent = JP_T.reset; box.querySelector("#jsOk").textContent = JP_T.ok;
   var st = document.createElement("style");
   st.textContent = "#jsBox .pwin{max-height:92vh;display:flex;flex-direction:column}#jsBox .pwin>*{flex:none}#jsBox #jsList{flex:1 1 auto;overflow:auto;min-height:140px;margin:0 -4px;padding:0 4px}#jsFind{width:100%;padding:10px 12px;border:1px solid #D1D5DB;border-radius:10px;font:500 14px Pretendard,sans-serif;margin-bottom:4px}"
@@ -3168,24 +3256,27 @@ var JP_T = {
     + "#jsList label{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:14px;font-weight:600}"
     + "#jsList label.on{border-color:var(--red);background:#FFF5F5}#jsList input{width:18px;height:18px;accent-color:var(--red);flex:none}#jsList small{display:block;font-weight:500;color:var(--sub);font-size:12px}"
     + "#jsList label:not(.on) span{color:#4B5563;font-weight:500}#jsList label:not(.on) small{color:#9CA3AF}#jsList em.jt{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:3px 9px;white-space:nowrap}"
-    + "#jsList .jnone{font-size:13px;color:var(--sub);padding:12px 0}#jsMsg:empty{display:none}@media print{#bJs{display:none!important}}";
+    + "#jsList .jsrc{font-size:11.5px;color:var(--sub);margin:-2px 0 8px;line-height:1.45}#jsList b.jrk{display:inline-block;min-width:34px;color:var(--red);font-weight:800}#jsList .jnone{font-size:13px;color:var(--sub);padding:12px 0}#jsMsg:empty{display:none}@media print{#bJs{display:none!important}}";
   document.head.appendChild(st);
   function close(){ box.classList.remove("open"); }
+  function jcnt(a, b){ return JP_T.cnt ? JP_T.cnt.replace("{a}", a).replace("{b}", b) : a + " / " + b; }
   function tag(j){ var s = DATA.sex === "여" ? "여" : "남"; return j.sex && j.sex !== s ? '<em class="jt">' + esc(j.sex === "여" ? JP_T.tagF : JP_T.tagM) + '</em>' : ''; }
   function row(kind, id, on, title, sub, tg){ return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-' + kind + '="' + esc(id) + '"' + (on ? " checked" : "") + '><span>' + title + '<small>' + esc(sub) + '</small></span>' + tg + '</label>'; }
   function draw(){
     var q = (document.getElementById("jsFind").value || "").trim().toLowerCase(), js = jsSel(), sx = sxSel(), h = "", hit = 0;
     var match = function(s){ return !q || s.toLowerCase().indexOf(q) >= 0; };
     var all = jsAll();
-    [[JP_T.cancer, all.filter(function(j){ return !jsIsBase(j); })], [JP_T.base, all.filter(jsIsBase)]].forEach(function(g){
+    var byRank = function(rk){ return JOURNEYS_TOP.filter(function(j){ return j[rk]; }).sort(function(a, b){ return a[rk] - b[rk]; }); };
+    var jg = JOURNEYS_TOP.length ? (DATA.sex === "여" ? [[JP_T.cF, byRank("rankF"), "rankF"], [JP_T.cM, byRank("rankM"), "rankM"]] : [[JP_T.cM, byRank("rankM"), "rankM"], [JP_T.cF, byRank("rankF"), "rankF"]]) : [[JP_T.cancer, all.filter(function(j){ return !jsIsBase(j); })]];
+    jg.concat([[JP_T.base, all.filter(jsIsBase)]]).forEach(function(g){
       var list = g[1].filter(function(j){ return match(j.title + " " + (j.short || "") + " " + (j.case || "")); }); if (!list.length) return;
-      h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + g[1].filter(function(j){ return js.indexOf(j.id) >= 0; }).length + ' / ' + g[1].length + '</em></div>';
-      list.forEach(function(j){ hit++; h += row("js", j.id, js.indexOf(j.id) >= 0, j.icon + ' ' + esc(j.short || j.title), j.case || "", tag(j)); });
+      h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + jcnt(g[1].filter(function(j){ return js.indexOf(j.id) >= 0; }).length, g[1].length) + '</em></div>' + (g[2] && JP_T.src ? '<div class="jsrc">' + esc(JP_T.src) + '</div>' : '');
+      list.forEach(function(j){ hit++; h += row("js", j.id, js.indexOf(j.id) >= 0, (g[2] && j[g[2]] ? '<b class="jrk">' + esc(JP_T.rkf.replace("{n}", j[g[2]])) + '</b> ' : '') + j.icon + ' ' + esc(j.short || j.title), j.case || "", tag(j)); });
     });
     var sa = sxAll();
     [[JP_T.sd, sa.filter(function(e){ return e.k !== "상해"; })], [JP_T.si, sa.filter(function(e){ return e.k === "상해"; })]].forEach(function(g){
       var list = g[1].filter(function(e){ return match(e.t + " " + (e.ex || "")); }); if (!list.length) return;
-      h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + g[1].filter(function(e){ return sx.indexOf(e.id) >= 0; }).length + ' / ' + g[1].length + '</em></div>';
+      h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + jcnt(g[1].filter(function(e){ return sx.indexOf(e.id) >= 0; }).length, g[1].length) + '</em></div>';
       list.forEach(function(e){ hit++; h += row("sx", e.id, sx.indexOf(e.id) >= 0, '🔪 ' + esc(e.t), (e.ex || "") + (e.jong ? " · " + e.jong + "종" : ""), e.sex ? tag(e) : ""); });
     });
     document.getElementById("jsList").innerHTML = hit ? h : '<div class="jnone">' + esc(JP_T.none) + '</div>';
