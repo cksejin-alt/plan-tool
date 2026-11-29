@@ -283,6 +283,12 @@
   .lk .one{width:100%;margin-top:12px} .lk button:disabled{opacity:.4;cursor:default}
   .lk .msg{margin-top:8px;font-size:12.5px;min-height:18px;color:#14532D}
   .lk .len{font-size:11.5px;color:var(--sub);margin-top:4px}
+  /* 고객 언어 고르기 (캡틴 2026-11-29): 설계사 화면은 한국어 그대로, 고객 화면·카톡 글만 고른 언어로 */
+  .lk .lgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .lk .lgh small{font-size:11.5px;color:var(--sub)}
+  .lk .lg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#F1F1EF;border-radius:12px;padding:4px}
+  .lk .lg button{border:0;border-radius:9px;padding:10px 2px;background:none;font:700 14px Pretendard,sans-serif;color:#374151;cursor:pointer;min-height:42px}
+  .lk .lg button.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 
   /* ===== 고객이 받는 화면 — 수파노바 Clean Structural · 흰 바탕 · 휴대폰 먼저 ===== */
   html.cust body{background:#FBFBFC} html.cust .bar,html.cust .view,html.cust .panel,html.cust .pbox{display:none!important}
@@ -714,12 +720,15 @@
   <div class="phd"><b>🔗 고객에게 보낼 링크 만들기</b><button onclick="linkBox(false)">✕</button></div>
   <div class="psafe">🔒 제안 내용은 링크 안에 들어가요. 서버 어디에도 저장하지 않아요. 링크를 가진 사람은 누구나 볼 수 있으니 그 고객에게만 보내 주세요.</div>
   <label class="t" for="lAgent">컨설턴트 이름</label><input type="text" id="lAgent" autocomplete="off">
+  <div class="lgh"><label class="t" id="lLangT">고객 언어</label><small>고객 화면·카톡 글이 이 언어로 나가요</small></div>
+  <div class="lg" id="lLang" role="radiogroup" aria-labelledby="lLangT"><button type="button" id="lgko" data-l="ko" role="radio" lang="ko">한국어</button><button type="button" id="lgzh" data-l="zh" role="radio" lang="zh">中文</button><button type="button" id="lgru" data-l="ru" role="radio" lang="ru">Русский</button><button type="button" id="lgvi" data-l="vi" role="radio" lang="vi">Tiếng Việt</button></div>
   <label class="t" for="lPhone">고객이 전화할 번호 (내 휴대폰)</label><input type="tel" id="lPhone" placeholder="010-0000-0000" autocomplete="off">
   <label class="t" for="lKakao">내 카톡 주소 (선택 · 오픈프로필, 1:1 오픈채팅, 카카오톡 채널 주소)</label><input type="url" id="lKakao" placeholder="https://open.kakao.com/o/..." autocomplete="off">
   <label class="ck"><input type="checkbox" id="lName" checked> 고객 이름·나이를 링크에 넣기 (빼면 '고객님'으로 나와요)</label>
   <button class="one" id="lMake">링크 만들기</button>
   <div id="lOut" hidden>
     <label class="t" for="lMsg">카톡으로 보낼 글 (고쳐서 쓰세요)</label><textarea id="lMsg"></textarea>
+    <div class="len" id="lMean" hidden></div>
     <div class="len" id="lLen"></div>
     <div class="row"><button class="pri" id="lCopyMsg">글+링크 복사</button><button id="lCopy">링크만 복사</button></div>
     <div class="row"><button id="lOpen">고객 화면 미리 보기</button><button id="lShare">📤 공유하기 (카톡·문자 고르기)</button></div>
@@ -757,7 +766,7 @@ if (CUST) document.documentElement.classList.add("cust");
 // 사용 통계 (캡틴 2026-11-29 "사람들이 쓰는지, 어떤 버튼을 누르는지"): 화면 한 번 열 때마다 '어떤 버튼을 몇 번 눌렀는지' 묶음 1건만
 // 짧은 링크 서버(/e)로 보낸다. 고객 이름·나이·금액·담보·PDF 내용·설계사 이름은 보내지 않는다. 버튼 이름도 숫자는 지우고 보낸다.
 var STAT = { ev: {}, ver: (location.pathname.match(/\/plan-tool\/(test|zh|vi|ru)\//) || [])[1] || (/github\.io$/.test(location.hostname) ? "ko" : "local") };
-var STAT_NAME = { bPdf: "PDF·사진으로 만들기", bSum: "요약형 보기", bPt: "PT형 보기", bEdit: "숫자 고치기", bList: "담보 목록 켜고 끄기", bPrint: "인쇄·PDF 저장", bLink: "고객 링크 창 열기", lMake: "링크 만들기", lCopyMsg: "글+링크 복사", lCopy: "링크만 복사", lOpen: "고객 화면 미리 보기", lShare: "공유하기", prev: "PT 이전 장", next: "PT 다음 장", full: "PT 전체 화면", pGo: "제안서 만들기", cOk: "정리 보험 반영", cAdd: "담보 삭제 추가", cGuide: "해지·삭제 안내 복사", shotClr: "사진 모두 지우기" };
+var STAT_NAME = { bPdf: "PDF·사진으로 만들기", bSum: "요약형 보기", bPt: "PT형 보기", bEdit: "숫자 고치기", bList: "담보 목록 켜고 끄기", bPrint: "인쇄·PDF 저장", bLink: "고객 링크 창 열기", lMake: "링크 만들기", lCopyMsg: "글+링크 복사", lCopy: "링크만 복사", lOpen: "고객 화면 미리 보기", lShare: "공유하기", prev: "PT 이전 장", next: "PT 다음 장", full: "PT 전체 화면", pGo: "제안서 만들기", cOk: "정리 보험 반영", cAdd: "담보 삭제 추가", cGuide: "해지·삭제 안내 복사", shotClr: "사진 모두 지우기", lgko: "고객 언어: 한국어", lgzh: "고객 언어: 중국어", lgru: "고객 언어: 러시아어", lgvi: "고객 언어: 베트남어" };
 function track(k){ k = String(k || "").replace(/[0-9]/g, "").replace(/\s+/g, " ").trim().slice(0, 40); if (!k) return; if (DATA && DATA.customer && k.indexOf(DATA.customer) >= 0) return; STAT.ev[k] = (STAT.ev[k] || 0) + 1; }
 function statFlush(){
   if (!SHORT_BASE || !Object.keys(STAT.ev).length) return;
@@ -2750,9 +2759,9 @@ document.getElementById("lMake").onclick = async function(){
   var d = slimData(document.getElementById("lName").checked); d.phone = ph; d.agent = ag; if (kk) d.kakao = kk;
   var packed = await packData(d), shortOk = false;
   if (SHORT_BASE) { lSay("짧은 링크 만드는 중…"); try { LINK = await shortLink(packed, ag); shortOk = true; } catch (e) { lSay("짧은 링크 서버에 연결하지 못해 긴 링크로 만들었어요.", true); } }
-  if (!shortOk) LINK = location.href.split(/[?#]/)[0] + "#c=" + packed;
-  var who = d.customer ? d.customer + " 고객님" : "고객님";
-  document.getElementById("lMsg").value = who + ", 안녕하세요. " + (ag ? ag + " 컨설턴트예요. " : "") + "말씀드린 보장 제안을 휴대폰으로 보기 쉽게 정리했어요. 아래 링크를 눌러 보시고, 궁금한 점은 편하게 전화 주세요.";
+  if (!shortOk) LINK = lBase() + "#c=" + packed;
+  document.getElementById("lMsg").value = lGreet(LLANG, d.customer, ag);
+  var mean = document.getElementById("lMean"); mean.hidden = LLANG === "ko"; mean.textContent = LLANG === "ko" ? "" : "한국어 뜻: " + lGreet("ko", d.customer, ag);
   document.getElementById("lLen").textContent = "링크 길이 " + LINK.length.toLocaleString("ko-KR") + "자" + (LINK.length > 8000 ? " · 길어서 문자(SMS)로는 잘릴 수 있어요. 카톡으로 보내 주세요." : "");
   document.getElementById("lOut").hidden = false; if (shortOk || !SHORT_BASE) lSay("✅ 링크를 만들었어요. 미리 보기로 확인한 뒤 보내 주세요." + (shortOk ? " (90일 뒤 저절로 꺼져요)" : ""));
 };
@@ -2764,8 +2773,31 @@ async function shortLink(packed, agent){
   var all = new Uint8Array(iv.length + ct.length); all.set(iv); all.set(ct, iv.length);
   var r = await fetch(SHORT_BASE + "/s" + (agent ? "?a=" + encodeURIComponent(agent) : ""), { method: "POST", headers: { "Content-Type": "text/plain" }, body: b64u(all) });
   if (!r.ok) throw new Error("save " + r.status);
-  return SHORT_BASE + "/" + (await r.json()).id + "#" + b64u(key);
+  var id = (await r.json()).id;
+  // 한국어: 짧은 링크 서버 주소(카톡 미리보기 카드가 나옴). 다른 언어: 서버의 이동 주소가 한국어판이라 그 언어판 주소에 ?s=아이디를 붙인다 (각 언어판과 같은 방식)
+  return (LLANG === "ko" ? SHORT_BASE + "/" + id : lBase() + "?s=" + id) + "#" + b64u(key);
 }
+// ---------- 고객 언어 (캡틴 2026-11-29) ----------
+// 설계사는 한국어 화면 그대로 쓰고, 고객이 받는 화면·카톡 글만 고른 언어로 나간다.
+// 고객 화면은 이미 만들어 둔 언어판(/plan-tool/zh/ · /ru/ · /vi/)이 열고, 담는 내용(링크 안 자료)은 한국어판과 같다.
+var LLANG = "ko";
+try { LLANG = localStorage.getItem("planCustLang") || "ko"; } catch (e) {}
+if (!/^(ko|zh|ru|vi)$/.test(LLANG)) LLANG = "ko";
+function lBase(){ var b = location.href.split(/[?#]/)[0]; return LLANG === "ko" ? b : new URL(LLANG + "/", b).href; }
+function lGreet(lang, name, ag){
+  if (lang === "zh") return (name || "尊敬的客户") + "，您好。" + (ag ? "我是" + ag + "顾问。" : "") + "已把之前说明的保障建议整理成方便在手机上查看的样子。请点击下方链接查看，有疑问请随时给我打电话。";
+  if (lang === "vi") return (name || "Quý khách") + ", xin chào. " + (ag ? "Tôi là tư vấn viên " + ag + ". " : "") + "Tôi đã sắp xếp đề xuất bảo hiểm đã giải thích trước đây thành dạng dễ xem trên điện thoại. Xin bấm vào liên kết bên dưới để xem, có thắc mắc cứ gọi cho tôi bất cứ lúc nào.";
+  if (lang === "ru") return "Здравствуйте" + (name ? ", " + name : "") + "! " + (ag ? "Это " + ag + ", ваш страховой консультант. " : "") + "Я оформил(а) страховое предложение, о котором мы говорили, так, чтобы его было удобно смотреть на телефоне. Откройте ссылку ниже, а если будут вопросы — звоните в любое время.";
+  return (name ? name + " 고객님" : "고객님") + ", 안녕하세요. " + (ag ? ag + " 컨설턴트예요. " : "") + "말씀드린 보장 제안을 휴대폰으로 보기 쉽게 정리했어요. 아래 링크를 눌러 보시고, 궁금한 점은 편하게 전화 주세요.";
+}
+function lLangShow(){ document.querySelectorAll("#lLang button").forEach(function(b){ var on = b.getAttribute("data-l") === LLANG; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); }); }
+document.querySelectorAll("#lLang button").forEach(function(b){ b.onclick = function(){
+  var l = b.getAttribute("data-l"); if (l === LLANG) return;
+  LLANG = l; try { localStorage.setItem("planCustLang", l); } catch (e) {} lLangShow();
+  // 이미 만든 링크는 이전 언어 주소라 다시 만들게 한다
+  if (!document.getElementById("lOut").hidden) { document.getElementById("lOut").hidden = true; LINK = ""; lSay("언어를 바꿨어요. [링크 만들기]를 다시 눌러 주세요.", false); }
+}; });
+lLangShow();
 async function openShort(id, keyTxt){
   var r = await fetch(SHORT_BASE + "/d/" + id, { cache: "no-store" });
   if (!r.ok) throw new Error(r.status === 404 ? "gone" : "net");
