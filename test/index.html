@@ -1495,7 +1495,7 @@ function compute(){
     var why = p.why || (ks.length > 1 ? ks.map(function(k){ return UL[k] + ' ' + tb[k].toLocaleString("ko-KR"); }).join(' + ') : p.k[ks[0]] > 1 ? UL[ks[0]] + ' ' + mn(tb[ks[0]]) + ' × ' + p.k[ks[0]] + '회' : UL[ks[0]]);
     return { now: cur ? a : 0, aft: a, ok: true, hp: hp, label: it.n + ' · ' + why, isNew: cur === 0 };
   }
-  var JL = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"], JOURNEYS_BASE); // 캡틴 지시: 암 4가지(폐·대장·유방·자궁) 모두
+  var JL = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"], JOURNEYS_BASE); JL = JL.filter(jsOn); if (!JL.length) JL = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"], JOURNEYS_BASE); // 보상 예시 고르기 (캡틴 2026-11-29) // 캡틴 지시: 암 4가지(폐·대장·유방·자궁) 모두
   var js = JL.map(function(j){
     var used = {}, steps = j.steps.map(function(s){
       var rows = s.pays.map(function(p){ var r = payOf(p); if (p.k && r.ok) used[p.i] = (used[p.i] || 0) + r.aft; return r; }).filter(function(r){ return !r.skip; });
@@ -2946,6 +2946,57 @@ function rsRestore(){
     + ".presume .rsl button{border:1px solid #E5C68F;background:#fff;border-radius:999px;padding:6px 12px;font:700 12.5px Pretendard,sans-serif;cursor:pointer;color:#3B2A10;white-space:nowrap}";
   document.head.appendChild(st);
   rsCard();
+})();
+// ---------- 보상 예시 고르기 (캡틴 2026-11-29 "남자 고객에겐 유방암 같은 여자 사례를 빼고 싶다") ----------
+// 고른 결과는 DATA.jsOff(끈 예시 목록)에 담겨 요약형·PT형·인쇄·고객 링크에 똑같이 적용된다.
+// 아직 고르지 않았으면 성별로 정한다: 남성 = 유방암·자궁경부암 끔, 여성 = 모두 켬.
+var JS_ID = { "🫁": "lung", "🎗️": "colon", "🎀": "breast", "🌸": "cervix", "🧠": "stroke", "🫀": "heart" };
+function jsOffList(){ var d = DATA || {}; return Array.isArray(d.jsOff) ? d.jsOff : (d.sex === "여" ? [] : ["breast", "cervix"]); }
+function jsOn(j){ return jsOffList().indexOf(JS_ID[j.icon]) < 0; }
+var JP_T = {
+  ko: { btn: "🩺 보상 예시 고르기", h: "🩺 보여 줄 보상 예시 고르기", cancer: "암", base: "뇌·심장", note: "처음엔 성별로 정해져요. 남성 고객은 유방암·자궁암 예시가 꺼진 채로 시작해요. 고른 예시는 요약형·PT형·인쇄·고객 링크에 똑같이 나와요.", min: "예시는 1개 이상 남겨 주세요.", reset: "성별 기본값으로", ok: "확인", tag: "남성 고객이라 꺼짐" },
+  zh: { btn: "🩺 选择理赔示例", h: "🩺 选择要展示的理赔示例", cancer: "癌症", base: "脑·心脏", note: "默认按性别设定：男性客户默认不显示乳腺癌·宫颈癌示例。所选示例会同样用于摘要版·PT版·打印·客户链接。", min: "请至少保留1个示例。", reset: "恢复性别默认", ok: "确定", tag: "男性客户默认关闭" },
+  vi: { btn: "🩺 Chọn ví dụ chi trả", h: "🩺 Chọn ví dụ chi trả để hiển thị", cancer: "Ung thư", base: "Não · Tim", note: "Mặc định theo giới tính: khách nam sẽ ẩn ví dụ ung thư vú · cổ tử cung. Ví dụ đã chọn áp dụng cho bản tóm tắt · PT · in · liên kết gửi khách.", min: "Hãy giữ lại ít nhất 1 ví dụ.", reset: "Mặc định theo giới tính", ok: "Xong", tag: "Khách nam: đã tắt" },
+  ru: { btn: "🩺 Выбрать примеры выплат", h: "🩺 Какие примеры выплат показать", cancer: "Рак", base: "Мозг · сердце", note: "По умолчанию — по полу: мужчинам примеры рака груди и шейки матки скрыты. Выбор действует в кратком виде, PT, печати и ссылке для клиента.", min: "Оставьте хотя бы 1 пример.", reset: "По полу (по умолчанию)", ok: "Готово", tag: "Скрыто: клиент-мужчина" }
+}[(document.documentElement.lang || "ko").slice(0, 2)] || null;
+(function(){
+  if (CUST || !JP_T) return;
+  var anchor = document.getElementById("bList"); if (!anchor) return;
+  var b = document.createElement("button"); b.id = "bJs"; b.type = "button"; b.textContent = JP_T.btn; b.title = JP_T.h;
+  anchor.insertAdjacentElement("afterend", b);
+  var box = document.createElement("div"); box.className = "pbox"; box.id = "jsBox";
+  box.innerHTML = '<div class="pwin lk jsw"><div class="phd"><b></b><button type="button" class="jx">✕</button></div><div class="psafe"></div><div id="jsList"></div><div class="msg" id="jsMsg" role="status"></div><div class="row"><button type="button" id="jsReset"></button><button type="button" class="pri" id="jsOk"></button></div></div>';
+  document.body.appendChild(box);
+  box.querySelector(".phd b").textContent = JP_T.h; box.querySelector(".psafe").textContent = JP_T.note;
+  box.querySelector("#jsReset").textContent = JP_T.reset; box.querySelector("#jsOk").textContent = JP_T.ok;
+  var st = document.createElement("style");
+  st.textContent = "#jsList .jg{font-size:12px;font-weight:700;color:var(--sub);margin:12px 0 6px}"
+    + "#jsList label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:14px;font-weight:600}"
+    + "#jsList label.on{border-color:var(--red);background:#FFF5F5}#jsList input{width:18px;height:18px;accent-color:var(--red)}#jsList small{display:block;font-weight:500;color:var(--sub);font-size:12px}"
+    + "#jsList label:not(.on) span{color:#9CA3AF}#jsList label:not(.on) small{color:#B0B5BD}#jsList em.jt{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:3px 9px;white-space:nowrap}" + "#jsMsg:empty{display:none}@media print{#bJs{display:none!important}}";
+  document.head.appendChild(st);
+  function close(){ box.classList.remove("open"); }
+  function draw(){
+    var off = jsOffList(), h = "";
+    [[JP_T.cancer, JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"])], [JP_T.base, JOURNEYS_BASE]].forEach(function(g){
+      h += '<div class="jg">' + esc(g[0]) + '</div>';
+      g[1].forEach(function(j){ var id = JS_ID[j.icon], on = off.indexOf(id) < 0;
+        h += '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-js="' + id + '"' + (on ? " checked" : "") + '><span>' + j.icon + ' ' + esc(j.short || j.title) + '<small>' + esc(j.case || "") + '</small></span>' + (!on && DATA.sex !== "여" && (id === "breast" || id === "cervix") ? '<em class="jt">' + esc(JP_T.tag) + '</em>' : '') + '</label>'; });
+    });
+    document.getElementById("jsList").innerHTML = h; document.getElementById("jsMsg").textContent = "";
+  }
+  document.getElementById("jsList").onchange = function(e){
+    var cb = e.target; if (!cb.dataset.js) return;
+    var all = [].map.call(document.querySelectorAll("#jsList input"), function(x){ return x; });
+    if (!all.some(function(x){ return x.checked; })) { cb.checked = true; document.getElementById("jsMsg").textContent = JP_T.min; return; }
+    DATA.jsOff = all.filter(function(x){ return !x.checked; }).map(function(x){ return x.dataset.js; });
+    draw();
+    renderAll();
+  };
+  document.getElementById("jsReset").onclick = function(){ delete DATA.jsOff; draw(); renderAll(); };
+  document.getElementById("jsOk").onclick = close; box.querySelector(".jx").onclick = close;
+  box.onclick = function(e){ if (e.target === box) close(); };
+  b.onclick = function(){ draw(); box.classList.add("open"); };
 })();
 if (CUST) (async function(){
   try { DATA = /^#c=/.test(location.hash) ? await unpackData(location.hash.slice(3)) : await openShort(SHORT_ID, location.hash.slice(1)); renderCust(); window.scrollTo(0, 0); }
