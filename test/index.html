@@ -1745,20 +1745,24 @@ function compute(){
     var tb = utFor(p.i, it);
     if (!tb) return { now: 0, aft: 0, ok: false, label: it.n + ' (약관 지급표에 없는 가입금액 · 다시 확인)' };
     var ks = Object.keys(p.k), a = ks.reduce(function(s, k){ return s + tb[k] * p.k[k]; }, 0);
+    // 현재 보험분은 '현재 가입금액'의 지급표로 계산한다 (2026-11-29 한도 검증에서 고침)
+    var tbN = !cur ? null : cur === ((+it.now || 0) + (+it.add || 0)) ? tb : (UT[p.i] && UT[p.i][cur]) || null;
+    var aN = tbN ? ks.reduce(function(s, k){ return s + (tbN[k] || 0) * p.k[k]; }, 0) : 0;
     var why = p.why || (ks.length > 1 ? ks.map(function(k){ return UL[k] + ' ' + tb[k].toLocaleString("ko-KR"); }).join(' + ') : p.k[ks[0]] > 1 ? UL[ks[0]] + ' ' + mn(tb[ks[0]]) + ' × ' + p.k[ks[0]] + '회' : UL[ks[0]]);
-    return { now: cur ? a : 0, aft: a, ok: true, hp: hp, label: it.n + ' · ' + why, isNew: cur === 0 };
+    return { now: aN, aft: a, ok: true, hp: hp, label: it.n + ' · ' + why, isNew: cur === 0 };
   }
   var JL = jsList(); // 보상 예시 고르기 (캡틴 2026-11-29): 고른 치료 사례만
   var js = JL.map(function(j){
-    var used = {}, steps = j.steps.map(function(s){
-      var rows = s.pays.map(function(p){ var r = payOf(p); if (p.k && r.ok) used[p.i] = (used[p.i] || 0) + r.aft; return r; }).filter(function(r){ return !r.skip; });
+    var used = {}, usedN = {}, lastAt = {}, steps = j.steps.map(function(s){
+      var rows = s.pays.map(function(p){ var r = payOf(p); if (p.k && r.ok) { used[p.i] = (used[p.i] || 0) + r.aft; usedN[p.i] = (usedN[p.i] || 0) + r.now; lastAt[p.i] = s; } return r; }).filter(function(r){ return !r.skip; });
       return { s: s, rows: rows };
     }).filter(function(st){ return st.rows.length; });
     // 통합치료비 한 해 한도: 넘친 만큼 마지막 단계에서 뺀다
     Object.keys(used).forEach(function(nm){
       var it = byName[nm]; if (!it || !it.cap) return;
-      var lim = (+it.now || 0) + (+it.add || 0), over = used[nm] - lim;
-      if (over > 0) steps[steps.length - 1].rows.push({ now: 0, aft: -over, ok: true, hp: !!it.hosp, isNew: true, cap: true, label: it.n + ' · 한 해 한도 ' + won(lim) + ' 적용' });
+      var lim = (+it.now || 0) + (+it.add || 0), over = Math.max(0, used[nm] - lim), overN = Math.max(0, (usedN[nm] || 0) - (+it.now || 0));
+      var at = steps.filter(function(st){ return st.s === lastAt[nm]; })[0] || steps[steps.length - 1]; // 그 담보를 마지막으로 쓴 단계에 붙인다
+      if (over > 0 || overN > 0) at.rows.push({ now: -overN, aft: -over, ok: true, hp: !!it.hosp, isNew: true, cap: true, label: it.n + ' · 한 해 한도 ' + won(lim) + ' 적용' });
     });
     var n = 0, a = 0, hpv = 0;
     steps.forEach(function(st){ var sa = 0; st.rows.forEach(function(r){ n += r.now; a += r.aft; sa += r.aft; if (r.hp) hpv += r.aft; }); st.sum = sa; });
