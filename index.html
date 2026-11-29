@@ -2,6 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+// 카카오톡 안 인터넷 창으로 열리면 휴대폰 기본 인터넷 창(크롬·사파리 등)으로 다시 연다 (캡틴 2026-11-29)
+// 처음 한 번만 자동으로 넘기고, 안 넘어가도 이 화면은 그대로 보이며 위에 '인터넷 창으로 열기' 띠를 띄운다.
+(function(){
+  if (!/KAKAOTALK/i.test(navigator.userAgent)) return;
+  var go = function(){ location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href); };
+  var first = true; try { first = !sessionStorage.getItem("kakaoExt"); sessionStorage.setItem("kakaoExt", "1"); } catch (e) {}
+  if (first) go();
+  var T = { ko: ["카카오톡 안에서 보고 있어요. 인터넷 창으로 열면 더 매끄러워요.", "인터넷 창으로 열기", "닫기"],
+    zh: ["您正在KakaoTalk内查看。用手机浏览器打开会更流畅。", "用浏览器打开", "关闭"],
+    vi: ["Bạn đang xem trong KakaoTalk. Mở bằng trình duyệt sẽ mượt hơn.", "Mở bằng trình duyệt", "Đóng"],
+    ru: ["Вы смотрите внутри KakaoTalk. В браузере будет удобнее.", "Открыть в браузере", "Закрыть"] };
+  var t = T[(document.documentElement.lang || "ko").slice(0, 2)] || T.ko;
+  function bar(){
+    if (document.getElementById("kakaoBar")) return;
+    var b = document.createElement("div"); b.id = "kakaoBar";
+    b.setAttribute("style", "position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#FEE500;color:#191919;font:600 13px/1.4 Pretendard,system-ui,sans-serif");
+    b.innerHTML = '<span style="flex:1;min-width:0"></span><button type="button" style="border:0;border-radius:999px;padding:9px 12px;background:#191919;color:#fff;font:700 13px Pretendard,system-ui,sans-serif;white-space:nowrap;cursor:pointer"></button><button type="button" style="border:0;background:none;font-size:18px;padding:4px 6px;color:#191919;cursor:pointer">✕</button>';
+    b.children[0].textContent = t[0]; b.children[1].textContent = t[1]; b.children[2].setAttribute("aria-label", t[2]);
+    b.children[1].onclick = go; b.children[2].onclick = function(){ b.remove(); };
+    document.body.insertBefore(b, document.body.firstChild);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>보장 제안서</title>
 <meta name="description" content="가입하신 보험을 하나하나 분석했어요. 지금 보장과 꼭 필요한 보장을 한눈에 확인해 보세요.">
