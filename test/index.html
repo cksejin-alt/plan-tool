@@ -3204,6 +3204,59 @@ function rsRestore(){
   document.head.appendChild(st);
   rsCard();
 })();
+// ---------- 화면 언어 바꾸기 (캡틴 2026-11-30 "한국어판에 언어 선택 버튼", 1안) ----------
+// 맨 위 버튼줄에 한국어·中文·Tiếng Việt·Русский 버튼. 누르면 그 언어판으로 넘어가고, 쓰던 제안서는 그 판의 '이어서 쓰기' 저장소에 옮겨 바로 이어진다.
+// 옮기는 곳은 이 기기의 브라우저 저장소뿐이다(서버로 보내지 않음).
+(function(){
+  if (CUST) return;
+  var bar = document.querySelector(".bar"); if (!bar) return;
+  var LG = [["ko", "한국어"], ["zh", "中文"], ["vi", "Tiếng Việt"], ["ru", "Русский"]];
+  var cur = (document.documentElement.lang || "ko").slice(0, 2);
+  var m = location.pathname.match(/^(.*\/)(zh|vi|ru|test)(\/(index\.html)?)?$/);
+  var root = m ? m[1] : location.pathname.replace(/[^\/]*$/, "");
+  function mk(pre){
+  var box = document.createElement("div"); box.className = "vlang"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "화면 언어 · Language");
+  LG.forEach(function(x){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; b.lang = x[0]; b.id = pre + x[0];
+    if (x[0] === cur && !(m && m[2] === "test")) { b.className = "on"; b.setAttribute("aria-pressed", "true"); }
+    b.onclick = function(){
+      if (b.className === "on") return;
+      var to = root + (x[0] === "ko" ? "" : x[0] + "/");
+      try {
+        rsSave();
+        var s = localStorage.getItem(RS_KEY);
+        if (s && DATA && DATA.fromPdf) {
+          localStorage.setItem("planResume:" + to, s);
+          localStorage.setItem("planCarry", JSON.stringify({ to: to, t: Date.now() }));
+        }
+      } catch (e) {}
+      location.href = to;
+    };
+    box.appendChild(b);
+  });
+  return box;
+  }
+  bar.insertBefore(mk("vl"), bar.firstChild);
+  // 사이트는 처음에 PDF 창이 화면을 덮으므로 그 창 맨 위에도 하나 둔다
+  var pw = document.querySelector("#pdfBox .pwin .phd");
+  if (pw) { var row = document.createElement("div"); row.className = "vlrow"; row.appendChild(mk("vp")); pw.insertAdjacentElement("afterend", row); }
+  var st = document.createElement("style");
+  st.textContent = ".vlang{display:inline-flex;gap:2px;padding:2px;border:1px solid #D9D9D9;border-radius:999px;background:#fff;margin-right:6px;vertical-align:middle}"
+    + ".vlang button{border:0!important;background:transparent!important;color:#444!important;border-radius:999px!important;padding:6px 10px!important;font:700 13px Pretendard,sans-serif!important;cursor:pointer;margin:0!important;box-shadow:none!important}"
+    + ".vlang button.on{background:#1A1A1A!important;color:#fff!important}"
+    + ".vlrow{display:flex;justify-content:flex-end;margin:0 0 10px}.vlrow .vlang{margin:0;flex-wrap:wrap}"
+    + "@media print{.vlang,.vlrow{display:none}}";
+  document.head.appendChild(st);
+  // 다른 판에서 넘어왔으면 묻지 않고 바로 이어 쓴다 (1분 안에 넘어온 경우만)
+  try {
+    var c = JSON.parse(localStorage.getItem("planCarry") || "null");
+    if (c) {
+      localStorage.removeItem("planCarry");
+      // 아래쪽 코드(보상 예시 등)가 다 읽힌 뒤에 이어 쓴다
+      if (Date.now() - c.t < 60000 && location.pathname.replace(/index\.html$/, "") === c.to) setTimeout(function(){ if (RS_PENDING) rsRestore(); }, 0);
+    }
+  } catch (e) {}
+})();
 // ---------- 보상 예시 고르기 (캡틴 2026-11-29 "남자 고객에겐 유방암 같은 여자 사례를 빼고 싶다", "보상 예시를 많이 늘려 직접 고르게") ----------
 // 치료 사례(암·뇌·심장)와 수술 사례를 고른다. 고른 결과(DATA.jsSel·DATA.sxSel)는 요약형·PT형·인쇄·고객 링크에 똑같이 적용된다.
 // 아직 고르지 않았으면: 치료 사례는 기본 6가지(남성은 유방암·자궁암 뺌), 수술 사례는 기본 11가지. 새로 늘린 사례는 꺼진 채로 시작한다.
