@@ -1081,6 +1081,185 @@ var SURG_EX = [
   { k: "상해", t: "골절 · 수술 없이 깁스", ex: "손목에 금이 감", jong: 0, frac: 1, nf: 6 }
 ];
 
+// 늘린 보상 사례 (캡틴 2026-11-29 '보상 예시 많이 늘려 직접 고르게'): 2610 약관 별표38·130대 분류표·별표22·33 등으로 확인. 근거: 02_자료/회사자료/261129_보상사례_근거.md
+var JOURNEYS_MORE = [
+  // ───────── 암 ─────────
+  { id: "stomach_esd", grp: "암", sex: null, icon: "🥣", title: "조기 위암 → 내시경으로 떼어 내기(ESD)", case: "조기 위암 · 상급종합병원 · 첫해", short: "조기 위암 내시경 절제",
+    steps: [
+      { ic: "🔎", t: "위내시경 · 복부 CT로 진단", d: "암을 처음 찾고 퍼진 정도를 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { endo: 1, ct: 1 } }] },
+      { ic: "🩹", t: "내시경 점막하 박리술(ESD) · 입원 3일", d: "배를 열지 않고 내시경으로 암을 떼어 내요 (급여)", pays: [{ i: C14, k: { surg: 1 }, why: "수술(내시경 절제 포함)" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] } ],
+    notes: ["내시경으로 암을 떼어 내는 시술도 암 수술로 보아 기본형 통합치료비의 수술 금액이 나와요(MeAI 위암 예시 기준). 건강보험이 되는 급여 치료라 비급여Ⅱ는 나오지 않아요.",
+            "같은 해에 내시경을 또 받아도 내시경 검사 금액은 연 1회예요. 내시경 조직검사는 약관의 조직검사 목록에 없어 넣지 않았어요.",
+            "조직검사 결과가 암(C16)이 아니라 제자리암으로 나오면 유사암으로 분류돼 진단비와 수술 금액이 달라져요. 위암은 통합암 담보에서 '특정소화기암'에 들어가요."] },
+  { id: "stomach_robot", grp: "암", sex: null, icon: "🤖", title: "위암 → 다빈치 로봇 위 절제 → 항암약물", case: "위암 · 상급종합병원 · 첫해", short: "위암 로봇수술+항암",
+    steps: [
+      { ic: "🔎", t: "위내시경 · CT · PET-CT로 진단", d: "암을 찾고 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { endo: 1, ct: 1, pet: 1 } }] },
+      { ic: "🤖", t: "다빈치 로봇 위 절제 · 입원 7일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1, dv: 1 } }, { i: C17, k: { surg: 1, dv: 1 } }, { i: "다빈치 로봇 암수술비" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 7 }] },
+      { ic: "💉", t: "수술 후 항암약물치료 (급여)", d: "재발을 막기 위한 항암", pays: [{ i: C14, k: { chemo: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] } ],
+    notes: ["로봇수술을 하면 통합치료비에서 수술 금액과 로봇수술 금액이 함께 나오고, 다빈치 로봇 암수술비도 더해져요. 위암은 '특정암'(갑상선암·전립선암)이 아니라 다빈치 [암(특정암제외)] 담보로 나와요.",
+            "급여 항암약물은 기본형 통합치료비에서만 나오고 비급여Ⅱ에서는 나오지 않아요. 항암약물은 여러 번 맞아도 한 해에 한 번만 계산돼요.",
+            "다빈치 로봇 암수술비·항암약물치료비·항암방사선약물치료비는 최초 1회만 나오는 담보예요."] },
+  { id: "liver", grp: "암", sex: null, icon: "🫘", title: "간암 → 간 절제 수술 → 중입자 치료", case: "간암 · 상급종합병원 · 첫해", short: "간암 수술+중입자",
+    steps: [
+      { ic: "🧲", t: "복부 CT · 간 MRI로 진단", d: "암의 크기와 위치를 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { ct: 1, mri: 1 } }] },
+      { ic: "🔪", t: "간 절제 수술 · 입원 10일", d: "암이 있는 간 일부를 잘라 내요 (급여)", pays: [{ i: C14, k: { surg: 1 } }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 10 }] },
+      { ic: "⚛️", t: "중입자 방사선치료 (비급여)", d: "남았거나 다시 생긴 암에 정밀하게 쏘아요", pays: [{ i: "항암중입자방사선치료비" }, { i: C14, k: { rad: 1 } }, { i: C17, k: { rad: 1 } }, { i: "항암방사선약물치료비" }] } ],
+    notes: ["급여로 받은 간 절제 수술은 기본형 통합치료비에서만 나오고, 비급여Ⅱ는 비급여 치료(이 예시에선 중입자)에서 나와요.",
+            "중입자 한 번에 중입자치료비·기본형 방사선·비급여Ⅱ 방사선·항암방사선약물치료비가 함께 나와요. 국내 중입자 치료는 전립선암·간암·췌장암·폐암에서 받을 수 있어요(캡틴 확인).",
+            "간암은 통합암 담보에서 '특정소화기암'에 들어가요. 중입자치료비와 항암방사선약물치료비는 최초 1회만 나와요."] },
+  { id: "pancreas", grp: "암", sex: null, icon: "🎗️", title: "췌장암 → 항암약물 → 중입자 치료 → 통증 시술", case: "췌장암 · 상급종합병원 · 첫해", short: "췌장암 항암+중입자",
+    steps: [
+      { ic: "📷", t: "복부 CT · PET-CT로 진단", d: "암이 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { ct: 1, pet: 1 } }] },
+      { ic: "💉", t: "항암약물치료 (급여)", d: "먼저 항암으로 암을 줄여요", pays: [{ i: C14, k: { chemo: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] },
+      { ic: "⚛️", t: "중입자 방사선치료 (비급여)", d: "암만 골라 쏘는 최신 방사선", pays: [{ i: "항암중입자방사선치료비" }, { i: C14, k: { rad: 1 } }, { i: C17, k: { rad: 1 } }] },
+      { ic: "🌿", t: "통증 줄이는 신경차단 시술 (급여)", d: "암 통증을 덜어 줘요", pays: [{ i: C14, k: { pain: 1 } }] } ],
+    notes: ["급여 항암약물은 기본형 통합치료비에서만, 비급여 중입자는 중입자치료비·기본형 방사선·비급여Ⅱ 방사선에서 함께 나와요.",
+            "항암방사선약물치료비는 처음 받은 항암(약물이든 방사선이든) 한 번만 나와 항암약물 단계에만 넣었어요.",
+            "췌장암은 통합암 담보에서 '4대고액암'에 들어가요. 통증 시술은 급여 신경차단·파괴 치료나 마약성 진통제를 한 해 30일 이상 처방받은 경우에 해당해요."] },
+  { id: "thyroid", grp: "암", sex: null, icon: "🦋", title: "갑상선암 → 갑상선 절제 수술", case: "갑상선암 · 상급종합병원 · 첫해", short: "갑상선암 수술",
+    steps: [
+      { ic: "🔎", t: "초음파 · 목 CT로 진단", d: "혹의 크기와 림프절을 봐요", pays: [{ i: "유사암 진단비" }, { i: C14, k: { ct: 1 } }] },
+      { ic: "🔪", t: "갑상선 절제 수술 · 입원 4일", d: "갑상선을 일부 또는 전부 떼어 내요", pays: [{ i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 4 }] } ],
+    notes: ["갑상선암은 '유사암'이라 일반암 진단비가 아니라 유사암 진단비가 나와요. 가입 1년 안에 진단되면 50%예요.",
+            "암 통합치료비에서도 갑상선암 수술은 '유사암 수술' 금액으로 작게 나와요(기본형 4,000만 가입 기준 100만, 1억 가입 기준 200만). 가입금액마다 달라 이 예시 합계에는 넣지 않았어요.",
+            "갑상선암은 '특정암'이라 로봇수술을 해도 다빈치 [암(특정암제외)] 담보는 나오지 않아요. 다빈치(특정암) 담보가 따로 있어야 하고, 통합치료비의 로봇수술 금액도 특정암 금액으로 작아요."] },
+  { id: "prostate_ion", grp: "암", sex: "남", icon: "⚛️", title: "전립선암 → 중입자 치료", case: "전립선암(남성) · 상급종합병원 · 첫해", short: "전립선암 중입자",
+    steps: [
+      { ic: "🧲", t: "전립선 MRI · 조직검사로 진단", d: "암을 처음 찾아요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { mri: 1, biopsy: 1 } }] },
+      { ic: "⚛️", t: "중입자 방사선치료 (비급여)", d: "수술 없이 암만 골라 쏘아요", pays: [{ i: "항암중입자방사선치료비" }, { i: C14, k: { rad: 1 } }, { i: C17, k: { rad: 1 } }, { i: "항암방사선약물치료비" }] } ],
+    notes: ["중입자 한 번에 중입자치료비·기본형 방사선·비급여Ⅱ 방사선·항암방사선약물치료비가 함께 나와요. 국내 중입자 치료는 전립선암·간암·췌장암·폐암에서 받을 수 있어요(캡틴 확인).",
+            "전립선암은 암진단비에서 '소액암'이라 가입 1년 안엔 50%, 1년 뒤엔 100%예요.",
+            "호르몬 치료제는 표적항암제에 들어가지 않아 표적항암 담보는 넣지 않았어요."] },
+  { id: "prostate_robot", grp: "암", sex: "남", icon: "🤖", title: "전립선암 → 로봇 전립선 절제 수술", case: "전립선암(남성) · 상급종합병원 · 첫해", short: "전립선암 로봇수술",
+    steps: [
+      { ic: "🧲", t: "전립선 MRI · 조직검사로 진단", d: "암을 처음 찾아요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { mri: 1, biopsy: 1 } }] },
+      { ic: "🤖", t: "로봇 전립선 절제 · 입원 7일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1 } }, { i: C17, k: { surg: 1 } }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 7 }] } ],
+    notes: ["전립선암은 '특정암'이라 다빈치 [암(특정암제외)] 담보는 나오지 않아요. 다빈치(특정암) 담보가 따로 있으면 그 담보에서 나와요.",
+            "통합치료비의 로봇수술 금액도 특정암은 작아요(기본형 4,000만 가입 기준 100만, 비급여Ⅱ 1억 가입 기준 200만). 가입금액마다 달라 이 예시 합계에는 수술 금액만 넣었어요.",
+            "전립선암은 암진단비에서 '소액암'이라 가입 1년 안엔 50%, 1년 뒤엔 100%예요."] },
+  { id: "kidney", grp: "암", sex: null, icon: "🤖", title: "신장암 → 다빈치 로봇 신장 부분절제", case: "신장암 · 상급종합병원 · 첫해", short: "신장암 로봇수술",
+    steps: [
+      { ic: "📷", t: "복부 CT로 진단", d: "혹의 크기와 위치를 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { ct: 1 } }] },
+      { ic: "🤖", t: "다빈치 로봇 신장 부분절제 · 입원 6일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1, dv: 1 } }, { i: C17, k: { surg: 1, dv: 1 } }, { i: "다빈치 로봇 암수술비" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 6 }] } ],
+    notes: ["신장암은 '특정암'(갑상선암·전립선암)이 아니라 다빈치 [암(특정암제외)] 담보와 통합치료비의 로봇수술 금액이 함께 나와요.",
+            "로봇수술이 비급여라 기본형과 비급여Ⅱ 양쪽에서 수술·로봇수술 금액이 나와요. 급여로 수술하면 비급여Ⅱ는 나오지 않아요.",
+            "다빈치 로봇 암수술비는 최초 1회만 나오고, 가입 후 180일 안 25%·1년 안 50%예요."] },
+  { id: "ovary", grp: "암", sex: "여", icon: "🌷", title: "난소암 → 수술 → 항암약물 → 비급여 표적항암", case: "난소암(여성) · 상급종합병원 · 첫해", short: "난소암 수술+표적항암",
+    steps: [
+      { ic: "📷", t: "복부 CT · PET-CT로 진단", d: "암이 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { ct: 1, pet: 1 } }] },
+      { ic: "🔪", t: "난소·자궁 절제 수술 · 입원 10일", d: "암이 있는 부위를 떼어 내요 (급여)", pays: [{ i: C14, k: { surg: 1 } }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 10 }] },
+      { ic: "🧬", t: "항암약물치료(급여) · 유전자 검사(NGS)", d: "항암을 하며 나에게 맞는 약을 찾아요", pays: [{ i: C14, k: { chemo: 1, ngs: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] },
+      { ic: "💉", t: "표적항암제 (비급여)", d: "급여 기준 밖 허가 범위 투여", pays: [{ i: C14, k: { tgt: 1 } }, { i: C17, k: { chemo: 1, tgt: 1 } }] } ],
+    notes: ["급여 수술·급여 항암은 기본형 통합치료비에서만 나오고, 비급여 표적항암제는 기본형과 비급여Ⅱ에서 함께 나와요(MeAI 기준).",
+            "표적항암 2종·3종 담보는 약물 종류가 2가지 이상인 해에만 나와 이 예시(1가지)엔 넣지 않았어요. 유전자 검사(NGS)는 승인된 기관에서 급여로 받은 경우에 해당해요.",
+            "난소암은 '소액암'이 아니라서 보장이 시작된 뒤(가입 90일 뒤)에는 진단비가 줄지 않아요."] },
+  { id: "endometrium", grp: "암", sex: "여", icon: "🌺", title: "자궁내막암 → 다빈치 로봇 자궁 절제 → 세기조절방사선", case: "자궁내막암(여성) · 상급종합병원 · 첫해", short: "자궁내막암 로봇수술",
+    steps: [
+      { ic: "🧲", t: "자궁내막 조직검사 · MRI로 진단", d: "암을 처음 찾아요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { biopsy: 1, mri: 1 } }] },
+      { ic: "🤖", t: "다빈치 로봇 자궁 절제 · 입원 5일", d: "비급여 로봇수술, 2·3인실", pays: [{ i: C14, k: { surg: 1, dv: 1 } }, { i: C17, k: { surg: 1, dv: 1 } }, { i: "다빈치 로봇 암수술비" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 5 }] },
+      { ic: "⚡", t: "세기조절방사선치료 (IMRT)", d: "재발을 막기 위한 정밀 방사선 (급여)", pays: [{ i: C14, k: { rad: 1, imrt: 1 } }, { i: "항암방사선약물치료비" }] } ],
+    notes: ["자궁내막암(자궁체부암)은 '특정암'이 아니라 다빈치 [암(특정암제외)] 담보와 통합치료비의 로봇수술 금액이 함께 나와요.",
+            "급여 방사선은 비급여Ⅱ에서 나오지 않아요(MeAI 기준).",
+            "자궁체부암은 암진단비에서 '소액암'이라 가입 1년 안엔 50%, 1년 뒤엔 100%예요."] },
+  { id: "lymphoma", grp: "암", sex: null, icon: "🩸", title: "림프종(혈액암) → 항암약물치료 → 방사선치료", case: "림프종 · 상급종합병원 · 첫해", short: "림프종 항암+방사선",
+    steps: [
+      { ic: "📷", t: "PET-CT · 골수검사로 진단", d: "암이 어디까지 퍼졌는지 봐요", pays: [{ i: "일반암 진단비" }, { i: C14, k: { pet: 1, biopsy: 1 } }] },
+      { ic: "💉", t: "항암약물치료 (급여)", d: "주사 항암을 여러 차례 맞아요", pays: [{ i: C14, k: { chemo: 1 } }, { i: "항암방사선약물치료비" }, { i: "항암약물치료비" }] },
+      { ic: "⚡", t: "방사선치료 (급여)", d: "남은 부위에 방사선을 쏘아요", pays: [{ i: C14, k: { rad: 1 } }] } ],
+    notes: ["항암약물은 여러 번 맞아도 통합치료비에서는 한 해에 한 번만 계산돼요. 다음 해에 또 받으면 다시 나와요.",
+            "급여 치료만 받은 예시라 비급여Ⅱ와 비급여 표적·면역항암 금액은 나오지 않아요. 비급여 신약을 쓰면 그 금액이 더해져요.",
+            "림프종·백혈병은 일반암이고, 통합암 담보에서는 '10대특정암'에 들어가요. 조직검사 금액은 약관 목록에 있는 검사(이 예시는 골수검사)를 급여로 받은 경우예요."] },
+  // ───────── 뇌·심장 ─────────
+  { id: "ich", grp: "뇌·심장", sex: null, icon: "🧠", title: "뇌출혈 → 머리 여는 수술 → 중환자실 → 재활", case: "뇌출혈 · 권역심뇌혈관센터 · 첫해", short: "뇌출혈 개두술",
+    steps: [
+      { ic: "🧲", t: "뇌 CT · MRI로 진단", d: "터진 혈관을 찾아요", pays: [{ i: "뇌혈관질환 진단비" }, { i: "뇌졸중 진단비" }, { i: R274, k: { ct: 1, mri: 1 } }, { i: R275, k: { ct: 1, mri: 1 } }] },
+      { ic: "🔪", t: "머리를 여는 수술(개두술)", d: "고인 피를 빼고 터진 곳을 막아요", pays: [{ i: R274, k: { surg: 1 } }, { i: R275, k: { surg: 1 } }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }] },
+      { ic: "🚑", t: "중환자실 치료", d: "집중 치료", pays: [{ i: R274, k: { icu: 1 } }, { i: R275, k: { icu: 1 } }] },
+      { ic: "👣", t: "재활치료", d: "입원 20일(2·3인실) + 외래 10일", pays: [{ i: R274, k: { rehab: 15 } }, { i: R275, k: { rehab: 15 } }, { i: "상급종합 2-3인실 입원일당", days: 20 }] } ],
+    notes: ["뇌출혈은 뇌졸중이면서 뇌혈관질환이라 두 진단비가 함께 나와요. 순환계(주요손상및질환)는 뇌출혈엔 나오지 않아요.",
+            "상급종합병원·권역심뇌혈관질환센터에서 치료하면 순환계 통합치료비 두 개가 똑같이 나와요. 일반 종합병원이면 하나만 나와요.",
+            "재활은 입원·외래를 합쳐 한 해 15회까지예요. 특정혈전치료비는 혈전용해와 혈전제거술을 둘 다 받을 때만 나와 이 예시엔 넣지 않았어요."] },
+  { id: "aneurysm", grp: "뇌·심장", sex: null, icon: "🧠", title: "터지지 않은 뇌동맥류 → 코일 시술", case: "뇌동맥류(비파열) · 상급종합병원 · 첫해", short: "뇌동맥류 코일 시술",
+    steps: [
+      { ic: "🧲", t: "뇌 MRI · CT로 진단", d: "부풀어 오른 혈관을 찾아요", pays: [{ i: "뇌혈관질환 진단비" }, { i: R274, k: { ct: 1, mri: 1 } }, { i: R275, k: { ct: 1, mri: 1 } }] },
+      { ic: "🩹", t: "코일 색전술 · 입원 4일", d: "가는 관을 넣어 부푼 곳을 코일로 채워요", pays: [{ i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 4 }] } ],
+    notes: ["관을 넣는 이 시술이 순환계 통합치료비의 '수술'로 인정되는지는 아직 확인 중이라 그 금액은 넣지 않았어요(확인되면 더 나와요).", "터지지 않은 뇌동맥류는 뇌졸중 진단비 대상이 아니고, 범위가 넓은 뇌혈관질환 진단비에서 나와요.",
+            "스텐트처럼 관을 넣는 시술도 '수술'로 봐요(MeAI 안내). 코일 시술도 같은 기준으로 넣었고, 실제 지급은 심사 기준을 따라요.",
+            "상급종합병원·권역심뇌혈관질환센터가 아니면 순환계 통합치료비는 하나만 나와요."] },
+  { id: "angina", grp: "뇌·심장", sex: null, icon: "🫀", title: "협심증 → 스텐트 시술", case: "협심증 · 상급종합병원 · 첫해", short: "협심증 스텐트",
+    steps: [
+      { ic: "🩺", t: "심장 혈관 CT로 진단", d: "좁아진 심장 혈관을 찾아요", pays: [{ i: "허혈성심장질환 진단비" }, { i: R274, k: { ct: 1 } }, { i: R275, k: { ct: 1 } }] },
+      { ic: "🩹", t: "스텐트 시술 · 입원 3일", d: "관을 넣어 혈관을 넓혀요", pays: [{ i: R274, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: R275, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] } ],
+    notes: ["협심증은 급성심근경색 진단비 대상이 아니고, 범위가 넓은 허혈성심장질환 진단비에서 나와요.",
+            "스텐트처럼 관을 넣는 시술도 '수술'로 봐요(MeAI 안내). 특정혈전치료비는 혈전용해와 제거술을 둘 다 받을 때만 나와 이 예시엔 넣지 않았어요.",
+            "허혈성심장질환 진단비는 가입 90일 안 10%, 1년 안 50%, 그 뒤 100%예요."] },
+  { id: "afib", grp: "뇌·심장", sex: null, icon: "💓", title: "심방세동(부정맥) → 전극도자 절제술", case: "심방세동 · 상급종합병원 · 첫해", short: "심방세동 시술",
+    steps: [
+      { ic: "🩺", t: "심장 CT로 시술 준비", d: "심장 모양을 미리 살펴요", pays: [{ i: R274, k: { ct: 1 } }, { i: R275, k: { ct: 1 } }] },
+      { ic: "🩹", t: "전극도자 절제술 · 입원 3일", d: "가는 관을 넣어 잘못된 전기 신호가 나오는 곳을 없애요", pays: [{ i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] } ],
+    notes: ["관을 넣는 이 시술이 순환계 통합치료비의 '수술'로 인정되는지는 아직 확인 중이라 그 금액은 넣지 않았어요(확인되면 더 나와요).", "심방세동 같은 부정맥은 뇌혈관·허혈성심장질환 진단비 대상이 아니에요. 특정순환계질환 통합치료비(52개 질병코드)가 이 빈자리를 맡아요.",
+            "스텐트처럼 관을 넣는 시술도 '수술'로 봐요(MeAI 안내). 전극도자 절제술도 같은 기준으로 넣었고, 실제 지급은 심사 기준을 따라요.",
+            "약만 먹는 치료는 통합치료비의 수술·중환자실 항목에 해당하지 않아요."] },
+  { id: "aorta", grp: "뇌·심장", sex: null, icon: "🫀", title: "대동맥류·대동맥박리 → 인조혈관 수술 → 중환자실", case: "대동맥류 · 상급종합병원 · 첫해", short: "대동맥 수술",
+    steps: [
+      { ic: "📷", t: "가슴·배 CT로 진단", d: "부풀거나 찢어진 대동맥을 찾아요", pays: [{ i: R274, k: { ct: 1 } }, { i: R275, k: { ct: 1 } }] },
+      { ic: "🔪", t: "인조혈관으로 바꾸는 수술 · 입원 14일", d: "가슴이나 배를 열고 하는 큰 수술", pays: [{ i: R274, k: { surg: 1 } }, { i: R275, k: { surg: 1 } }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 14 }] },
+      { ic: "🚑", t: "중환자실 치료", d: "수술 뒤 집중 치료", pays: [{ i: R274, k: { icu: 1 } }, { i: R275, k: { icu: 1 } }] } ],
+    notes: ["대동맥류·대동맥박리는 뇌혈관·허혈성심장질환 진단비 대상이 아니에요. 특정순환계질환 통합치료비(52개 질병코드)에 들어 있어 수술·중환자실 금액이 나와요.",
+            "상급종합병원·권역심뇌혈관질환센터에서 치료하면 순환계 통합치료비 두 개가 똑같이 나와요. 일반 종합병원이면 하나만 나와요.",
+            "가입 1년 안에는 순환계 통합치료비의 항목 금액과 한 해 한도가 모두 절반이에요."] },
+  { id: "hf", grp: "뇌·심장", sex: null, icon: "🫀", title: "심부전 → 중환자실 치료 → 심장 재활", case: "심부전 · 상급종합병원 · 첫해", short: "심부전 중환자실",
+    steps: [
+      { ic: "🚑", t: "숨이 차서 응급실 → 중환자실 치료", d: "집중 치료", pays: [{ i: R274, k: { icu: 1 } }, { i: R275, k: { icu: 1 } }] },
+      { ic: "👣", t: "입원 10일(2·3인실) · 심장 재활치료", d: "퇴원 전후로 재활을 받아요", pays: [{ i: R274, k: { rehab: 10 } }, { i: R275, k: { rehab: 10 } }, { i: "상급종합 2-3인실 입원일당", days: 10 }] } ],
+    notes: ["심부전은 뇌혈관·허혈성심장질환 진단비 대상이 아니에요. 특정순환계질환 통합치료비(52개 질병코드)가 치료비를 맡아요.",
+            "인공호흡기(12시간 초과)·지속적 투석(CRRT)·부분체외순환 치료를 급여로 받으면 항목별 금액이 따로 더 나와요. 이 예시 합계에는 넣지 않았어요.",
+            "재활은 급여 재활치료를 받은 날만, 입원·외래를 합쳐 한 해 15회까지예요."] }
+];
+
+var SURG_MORE = [
+  // ── 질병: 척추·관절 ──
+  { id: "disc_open", k: "질병", t: "허리·목 디스크 수술(절개)", ex: "피부를 절개해 튀어나온 디스크를 떼어 냄", jong: 3, op: "관혈" },
+  { id: "disc_endo", k: "질병", t: "디스크 내시경 수술", ex: "작은 구멍으로 내시경을 넣어 하는 수술", jong: 2, op: "비관혈" },
+  { id: "stenosis", k: "질병", t: "척추관 협착증 수술", ex: "좁아진 신경 통로를 넓히는 절개 수술", jong: 3, c130: "다빈도61대", op: "관혈" },
+  { id: "knee_scope", k: "질병", t: "무릎 연골 관절경 수술", ex: "닳아서 찢어진 연골판을 관절경으로 다듬음", jong: 2, c130: "관절염·생식기", op: "비관혈" },
+  { id: "joint_replace", k: "질병", t: "무릎·고관절 인공관절 수술", ex: "퇴행성 관절염으로 관절을 바꿈", jong: 2, c130: "관절염·생식기", op: "관혈" },
+  { id: "rotator", k: "질병", t: "어깨 회전근개 관절경 수술", ex: "닳아서 끊어진 어깨 힘줄을 관절경으로 꿰맴", jong: 2, c130: "특정다빈도29대", op: "비관혈" },
+  // ── 질병: 소화기·항문 ──
+  { id: "gallbladder", k: "질병", t: "담낭 절제 수술(담석)", ex: "담석으로 쓸개를 떼어 냄(복강경)", jong: 2, c130: "다빈도61대" },
+  { id: "appendix", k: "질병", t: "맹장(충수) 절제 수술", ex: "충수염으로 맹장을 떼어 냄", jong: 2 },
+  { id: "hernia", k: "질병", t: "탈장 수술", ex: "사타구니·배꼽 탈장을 막는 수술", jong: 1, c130: "다빈도61대" },
+  { id: "hemorrhoid", k: "질병", t: "치핵(치질) 수술", ex: "치핵을 뿌리째 없애는 수술", jong: 1, c130: "치핵" },
+  { id: "colon_polyp", k: "질병", t: "대장 용종 내시경 절제", ex: "대장내시경 중 용종을 떼어 냄", jong: 1, ex56: 1, op: "비관혈" },
+  { id: "stomach_polyp", k: "질병", t: "위 용종·선종 내시경 절제", ex: "위내시경으로 양성 혹을 떼어 냄", jong: 2, c130: "다빈도61대", op: "비관혈" },
+  // ── 질병: 여성·유방·비뇨 ──
+  { id: "myoma", k: "질병", t: "자궁근종 수술", ex: "복강경·개복으로 근종이나 자궁을 떼어 냄", jong: 2, c130: "다빈도61대" },
+  { id: "ovary_cyst", k: "질병", t: "난소 낭종(물혹) 수술", ex: "복강경·개복으로 물혹을 떼어 냄", jong: 2, c130: "관절염·생식기" },
+  { id: "cervix_cone", k: "질병", t: "자궁경부 원추절제술", ex: "자궁경부 이형성증으로 입구 일부를 도려냄", jong: 1, c130: "관절염·생식기" },
+  { id: "breast_benign", k: "질병", t: "유방 양성 혹 제거(맘모톰 등)", ex: "유방 섬유선종 같은 양성 혹을 떼어 냄", jong: 1, c130: "특정다빈도29대" },
+  { id: "bph", k: "질병", t: "전립선 비대증 내시경 수술", ex: "요도로 내시경을 넣어 커진 전립선을 깎아 냄", jong: 1, c130: "관절염·생식기", op: "비관혈" },
+  // ── 질병: 코·눈·혈관 ──
+  { id: "sinus", k: "질병", t: "축농증 수술", ex: "만성 부비동염을 뿌리째 고치는 수술", jong: 1, c130: "다빈도61대" },
+  { id: "varicose", k: "질병", t: "하지정맥류 수술", ex: "다리 정맥류를 뿌리째 없애는 수술(치료 목적)", jong: 1 },
+  { id: "glaucoma", k: "질병", t: "녹내장 수술", ex: "눈을 절개해 안압을 낮추는 수술(특정31대)", jong: 3, c130: "특정31대", op: "관혈" },
+  { id: "retina", k: "질병", t: "망막박리 수술", ex: "떨어진 망막을 다시 붙임", jong: 2, c130: "다빈도61대" },
+  // ── 질병: 암 수술 (수술비 담보만. 암 진단비·통합치료비는 치료 예시에서 따로) ──
+  { id: "thyroid_ca", k: "질병", t: "갑상선암 수술", ex: "절개해 암을 완전히 떼어 내는 수술(근치)", jong: 5, op: "관혈" },
+  { id: "cancer_radical", k: "질병", t: "위암·대장암 등 암 절제 수술", ex: "암을 완전히 떼어 내는 수술(근치, 내시경 제외)", jong: 5 },
+  { id: "cancer_endo", k: "질병", t: "조기 위암·대장암 내시경 절제", ex: "내시경으로 암을 떼어 냄", jong: 3, op: "비관혈" },
+  // ── 질병: 심장·뇌혈관·대동맥 ──
+  { id: "afib_ablation", k: "질병", t: "부정맥(심방세동) 전극도자 절제술", ex: "혈관으로 관을 넣어 하는 심장 시술(카테터)", jong: 3, c130: "심장질환", d5: 1, op: "비관혈" },
+  { id: "cabg", k: "질병", t: "관상동맥 우회 수술", ex: "가슴을 열고 심장 혈관을 새로 이어 줌", jong: 5, c130: "심장질환", isch: 1, d5: 1, op: "관혈" },
+  { id: "aneurysm_coil", k: "질병", t: "뇌동맥류 코일 시술", ex: "혈관으로 관을 넣어 부푼 곳을 채움(카테터)", jong: 3, c130: "뇌혈관질환", d5: 1, op: "비관혈" },
+  { id: "aorta_open", k: "질병", t: "대동맥류 인조혈관 수술", ex: "가슴이나 배를 열고 대동맥을 바꿈(특정31대)", jong: 5, c130: "특정31대", op: "관혈" },
+  // ── 상해 ──
+  { id: "clavicle_fx", k: "상해", t: "쇄골·어깨·위팔 골절 수술", ex: "넘어지거나 자전거 사고로 부러짐", jong: 2, frac: 1, nf: 24 },
+  { id: "femur_fx", k: "상해", t: "고관절(넙다리뼈) 골절 수술", ex: "어르신 낙상으로 흔한 골절", jong: 2, frac: 1, nf: 30 },
+  { id: "finger_fx", k: "상해", t: "손가락·발가락 골절 수술", ex: "문에 끼이거나 물건에 찧어 부러짐", jong: 1, frac: 1, nf: 7 },
+  { id: "meniscus_inj", k: "상해", t: "무릎 연골판 관절경 수술", ex: "운동하다 다쳐 찢어진 연골판을 관절경으로 수술", jong: 2 },
+  { id: "head_bleed", k: "상해", t: "머리 다쳐 뇌출혈 수술", ex: "낙상·교통사고 뒤 머리를 여는 수술(개두술)", jong: 5, nf: 18 }
+];
+
 // 공개 통계 (원문 확인). 나이·성별에 맞춰 '왜 필요할까요?' 카드에 나옴
 var STATS = {
   cancerLife: { "남": "44.6%", "여": "38.2%" },  // 평생 암 발생 확률
@@ -1443,7 +1622,7 @@ function compute(){
     var why = p.why || (ks.length > 1 ? ks.map(function(k){ return UL[k] + ' ' + tb[k].toLocaleString("ko-KR"); }).join(' + ') : p.k[ks[0]] > 1 ? UL[ks[0]] + ' ' + mn(tb[ks[0]]) + ' × ' + p.k[ks[0]] + '회' : UL[ks[0]]);
     return { now: cur ? a : 0, aft: a, ok: true, hp: hp, label: it.n + ' · ' + why, isNew: cur === 0 };
   }
-  var JL = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"], JOURNEYS_BASE); JL = JL.filter(jsOn); if (!JL.length) JL = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"], JOURNEYS_BASE); // 보상 예시 고르기 (캡틴 2026-11-29) // 캡틴 지시: 암 4가지(폐·대장·유방·자궁) 모두
+  var JL = jsList(); // 보상 예시 고르기 (캡틴 2026-11-29): 고른 치료 사례만
   var js = JL.map(function(j){
     var used = {}, steps = j.steps.map(function(s){
       var rows = s.pays.map(function(p){ var r = payOf(p); if (p.k && r.ok) used[p.i] = (used[p.i] || 0) + r.aft; return r; }).filter(function(r){ return !r.skip; });
@@ -1531,7 +1710,7 @@ function surgRows(){
     });
     return out.filter(Boolean);
   };
-  return SURG_EX.map(function(e){
+  return sxList().map(function(e){
     var parts = e.k === "질병"
       ? [[e.jong + "종 수술비", tv("질병 " + e.jong + "종 수술비"), tn("질병 " + e.jong + "종 수술비")], ["130대(" + e.c130 + ")", has130 ? (DATA.surg130 || SURG130)[e.c130] || 0 : 0, 0], ["질병수술비", tv("질병 수술비") - (e.ex56 ? +(M.byName["질병 수술비"] || {}).ex56 || 0 : 0), tn("질병 수술비")], ["🏥 상급종합 수술비", tv("상급종합병원 질병수술비"), tn("상급종합병원 질병수술비"), 1]]
       : (e.jong ? [[e.jong + "종 수술비", tv("상해 " + e.jong + "종 수술비"), tn("상해 " + e.jong + "종 수술비")], ["상해수술비", tv("상해 수술비"), tn("상해 수술비")], ["🏥 상급종합 수술비", tv("상급종합병원 상해수술비"), tn("상급종합병원 상해수술비"), 1]] : [])
@@ -1743,7 +1922,7 @@ function renderPt(){
   var sSurg = ('<div class="slide">' + kick('수술비') + '<h2>수술 한 번에 <em>이만큼</em> 받아요</h2><p class="sub">그 수술에 나오는 수술비 특약(1~5종·130대·질병수술비·상급종합/종합병원·5대질환·뇌혈관/심장 수술비 등, 심장·뇌혈관은 순환계 통합치료비 수술 금액까지)을 모두 더한 금액</p>' + surgTable(true, "질병") + src('종(1~5종)은 약관 수술분류표 기준이에요. 실제 수술의 종은 수술마다 달라요 · 가입 1년 이후 · 한 해 수술이 2번 이상이면 가장 높은 종 기준으로 plus 수술비가 연 1회 더 나와요(첫 수술엔 안 나와요)') + '</div>');
   var sInj = ('<div class="slide">' + kick('상해·골절') + '<h2>다치면 <em>이만큼</em> 받아요</h2><p class="sub">자주 있는 상해 수술 · 골절 진단비 · 신골절치료비를 모두 더한 금액</p>' + surgTable(true, "상해") + src('종(1~5종)은 약관 수술분류표 기준(팔·다리뼈 관혈수술 2종, 인대·힘줄 1종, 척추·골반 3종) · 골절 진단비·신골절치료비는 1사고당 · 신골절치료비 %는 약관 지급률표(수술한 골절/그 외) · 실제 지급은 약관 기준') + '</div>');
   // 5. 장 순서(캡틴 2026-11-22): 표지 → 암 치료 예시 → 뇌·심장(통계·범위·치료 예시) → 수술비·상해 → 간병인 → 마무리 → 제안 담보 하나씩 보기(맨 끝)
-  var jsC = M.js.filter(function(x){ return JOURNEYS_BASE.indexOf(x.j) < 0; }), jsB = M.js.filter(function(x){ return JOURNEYS_BASE.indexOf(x.j) >= 0; });
+  var jsC = M.js.filter(function(x){ return !jsIsBase(x.j); }), jsB = M.js.filter(function(x){ return jsIsBase(x.j); });
   var jSlides = function(arr, label){
     for (var i = 0; i < arr.length; i += 2) {
       var body = jblock(arr[i]) + (arr[i + 1] ? jblock(arr[i + 1]) : '');
@@ -2913,17 +3092,29 @@ function rsRestore(){
   document.head.appendChild(st);
   rsCard();
 })();
-// ---------- 보상 예시 고르기 (캡틴 2026-11-29 "남자 고객에겐 유방암 같은 여자 사례를 빼고 싶다") ----------
-// 고른 결과는 DATA.jsOff(끈 예시 목록)에 담겨 요약형·PT형·인쇄·고객 링크에 똑같이 적용된다.
-// 아직 고르지 않았으면 성별로 정한다: 남성 = 유방암·자궁경부암 끔, 여성 = 모두 켬.
+// ---------- 보상 예시 고르기 (캡틴 2026-11-29 "남자 고객에겐 유방암 같은 여자 사례를 빼고 싶다", "보상 예시를 많이 늘려 직접 고르게") ----------
+// 치료 사례(암·뇌·심장)와 수술 사례를 고른다. 고른 결과(DATA.jsSel·DATA.sxSel)는 요약형·PT형·인쇄·고객 링크에 똑같이 적용된다.
+// 아직 고르지 않았으면: 치료 사례는 기본 6가지(남성은 유방암·자궁암 뺌), 수술 사례는 기본 11가지. 새로 늘린 사례는 꺼진 채로 시작한다.
 var JS_ID = { "🫁": "lung", "🎗️": "colon", "🎀": "breast", "🌸": "cervix", "🧠": "stroke", "🫀": "heart" };
-function jsOffList(){ var d = DATA || {}; return Array.isArray(d.jsOff) ? d.jsOff : (d.sex === "여" ? [] : ["breast", "cervix"]); }
-function jsOn(j){ return jsOffList().indexOf(JS_ID[j.icon]) < 0; }
+var SX_ID = ["liver", "stent", "brainop", "thyroid", "tonsil", "cataract", "wrist", "ankle", "spine", "ligament", "cast"];
+var JS_DEF = ["lung", "colon", "breast", "cervix", "stroke", "heart"];
+var JOURNEYS_MORE = window.JOURNEYS_MORE || [], SURG_MORE = window.SURG_MORE || [];
+JOURNEYS_CANCER["남"].forEach(function(j){ j.id = j.id || JS_ID[j.icon]; j.grp = "암"; });
+JOURNEYS_CANCER["여"].forEach(function(j){ j.id = j.id || JS_ID[j.icon]; j.grp = "암"; j.sex = "여"; });
+JOURNEYS_BASE.forEach(function(j){ j.id = j.id || JS_ID[j.icon]; j.grp = "뇌·심장"; });
+SURG_EX.forEach(function(e, i){ e.id = e.id || SX_ID[i]; });
+function jsAll(){ var c = JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"]); return c.concat(JOURNEYS_MORE.filter(function(j){ return j.grp === "암"; }), JOURNEYS_BASE, JOURNEYS_MORE.filter(function(j){ return j.grp !== "암"; })); }
+function sxAll(){ var a = SURG_EX.concat(SURG_MORE); return a.filter(function(e){ return e.k !== "상해"; }).concat(a.filter(function(e){ return e.k === "상해"; })); }
+function jsSel(){ var d = DATA || {}; if (Array.isArray(d.jsSel)) return d.jsSel; var off = Array.isArray(d.jsOff) ? d.jsOff : (d.sex === "여" ? [] : ["breast", "cervix"]); return JS_DEF.filter(function(id){ return off.indexOf(id) < 0; }); }
+function sxSel(){ var d = DATA || {}; return Array.isArray(d.sxSel) ? d.sxSel : SX_ID; }
+function jsList(){ var s = jsSel(), l = jsAll().filter(function(j){ return s.indexOf(j.id) >= 0; }); return l.length ? l : jsAll().filter(function(j){ return JS_DEF.indexOf(j.id) >= 0; }); }
+function sxList(){ var s = sxSel(), l = sxAll().filter(function(e){ return s.indexOf(e.id) >= 0; }); return l.length ? l : SURG_EX; }
+function jsIsBase(j){ return j.grp === "뇌·심장" || JOURNEYS_BASE.indexOf(j) >= 0; }
 var JP_T = {
-  ko: { btn: "🩺 보상 예시 고르기", h: "🩺 보여 줄 보상 예시 고르기", cancer: "암", base: "뇌·심장", note: "처음엔 성별로 정해져요. 남성 고객은 유방암·자궁암 예시가 꺼진 채로 시작해요. 고른 예시는 요약형·PT형·인쇄·고객 링크에 똑같이 나와요.", min: "예시는 1개 이상 남겨 주세요.", reset: "성별 기본값으로", ok: "확인", tag: "남성 고객이라 꺼짐" },
-  zh: { btn: "🩺 选择理赔示例", h: "🩺 选择要展示的理赔示例", cancer: "癌症", base: "脑·心脏", note: "默认按性别设定：男性客户默认不显示乳腺癌·宫颈癌示例。所选示例会同样用于摘要版·PT版·打印·客户链接。", min: "请至少保留1个示例。", reset: "恢复性别默认", ok: "确定", tag: "男性客户默认关闭" },
-  vi: { btn: "🩺 Chọn ví dụ chi trả", h: "🩺 Chọn ví dụ chi trả để hiển thị", cancer: "Ung thư", base: "Não · Tim", note: "Mặc định theo giới tính: khách nam sẽ ẩn ví dụ ung thư vú · cổ tử cung. Ví dụ đã chọn áp dụng cho bản tóm tắt · PT · in · liên kết gửi khách.", min: "Hãy giữ lại ít nhất 1 ví dụ.", reset: "Mặc định theo giới tính", ok: "Xong", tag: "Khách nam: đã tắt" },
-  ru: { btn: "🩺 Выбрать примеры выплат", h: "🩺 Какие примеры выплат показать", cancer: "Рак", base: "Мозг · сердце", note: "По умолчанию — по полу: мужчинам примеры рака груди и шейки матки скрыты. Выбор действует в кратком виде, PT, печати и ссылке для клиента.", min: "Оставьте хотя бы 1 пример.", reset: "По полу (по умолчанию)", ok: "Готово", tag: "Скрыто: клиент-мужчина" }
+  ko: { btn: "🩺 보상 예시 고르기", h: "🩺 보여 줄 보상 예시 고르기", cancer: "암 치료 사례", base: "뇌·심장 치료 사례", sd: "수술 사례 (병)", si: "수술 사례 (다침)", find: "찾기 (예: 위암, 디스크, 무릎)", note: "처음엔 기본 사례만 켜져 있어요(남성 고객은 유방암·자궁암 뺌). 고른 사례는 요약형·PT형·인쇄·고객 링크에 똑같이 나와요. 많이 고르면 제안서가 길어져요.", min: "치료 사례와 수술 사례는 각각 1개 이상 남겨 주세요.", reset: "기본값으로", ok: "확인", tagF: "여성 사례", tagM: "남성 사례", none: "찾는 사례가 없어요." },
+  zh: { btn: "🩺 选择理赔示例", h: "🩺 选择要展示的理赔示例", cancer: "癌症治疗示例", base: "脑·心脏治疗示例", sd: "手术示例（疾病）", si: "手术示例（意外）", find: "搜索", note: "默认只开启基本示例（男性客户不含乳腺癌·宫颈癌）。所选示例会同样用于摘要版·PT版·打印·客户链接。选得越多，建议书越长。", min: "治疗示例和手术示例请各保留至少1个。", reset: "恢复默认", ok: "确定", tagF: "女性示例", tagM: "男性示例", none: "没有找到。" },
+  vi: { btn: "🩺 Chọn ví dụ chi trả", h: "🩺 Chọn ví dụ chi trả để hiển thị", cancer: "Ví dụ điều trị ung thư", base: "Ví dụ điều trị não · tim", sd: "Ví dụ phẫu thuật (bệnh)", si: "Ví dụ phẫu thuật (tai nạn)", find: "Tìm kiếm", note: "Mặc định chỉ bật các ví dụ cơ bản (khách nam không có ung thư vú · cổ tử cung). Ví dụ đã chọn áp dụng cho bản tóm tắt · PT · in · liên kết gửi khách. Chọn càng nhiều, bản đề xuất càng dài.", min: "Hãy giữ ít nhất 1 ví dụ điều trị và 1 ví dụ phẫu thuật.", reset: "Mặc định", ok: "Xong", tagF: "Ví dụ nữ", tagM: "Ví dụ nam", none: "Không tìm thấy." },
+  ru: { btn: "🩺 Выбрать примеры выплат", h: "🩺 Какие примеры выплат показать", cancer: "Лечение рака", base: "Лечение мозга · сердца", sd: "Операции (болезнь)", si: "Операции (травма)", find: "Поиск", note: "По умолчанию включены только базовые примеры (мужчинам без рака груди и шейки матки). Выбор действует в кратком виде, PT, печати и ссылке для клиента. Чем больше выбрано, тем длиннее предложение.", min: "Оставьте хотя бы 1 пример лечения и 1 пример операции.", reset: "По умолчанию", ok: "Готово", tagF: "Пример для женщин", tagM: "Пример для мужчин", none: "Ничего не найдено." }
 }[(document.documentElement.lang || "ko").slice(0, 2)] || null;
 (function(){
   if (CUST || !JP_T) return;
@@ -2931,38 +3122,56 @@ var JP_T = {
   var b = document.createElement("button"); b.id = "bJs"; b.type = "button"; b.textContent = JP_T.btn; b.title = JP_T.h;
   anchor.insertAdjacentElement("afterend", b);
   var box = document.createElement("div"); box.className = "pbox"; box.id = "jsBox";
-  box.innerHTML = '<div class="pwin lk jsw"><div class="phd"><b></b><button type="button" class="jx">✕</button></div><div class="psafe"></div><div id="jsList"></div><div class="msg" id="jsMsg" role="status"></div><div class="row"><button type="button" id="jsReset"></button><button type="button" class="pri" id="jsOk"></button></div></div>';
+  box.innerHTML = '<div class="pwin lk jsw"><div class="phd"><b></b><button type="button" class="jx">✕</button></div><div class="psafe"></div><input type="search" id="jsFind" autocomplete="off"><div id="jsTabs"></div><div id="jsList"></div><div class="msg" id="jsMsg" role="status"></div><div class="row"><button type="button" id="jsReset"></button><button type="button" class="pri" id="jsOk"></button></div></div>';
   document.body.appendChild(box);
   box.querySelector(".phd b").textContent = JP_T.h; box.querySelector(".psafe").textContent = JP_T.note;
+  box.querySelector("#jsFind").placeholder = JP_T.find;
+  [JP_T.cancer, JP_T.base, JP_T.sd, JP_T.si].forEach(function(n){ var t = document.createElement("button"); t.type = "button"; t.textContent = n; t.onclick = function(){ var l = document.getElementById("jsList"), g = l.querySelector('.jg[data-g="' + n + '"]'); if (g) l.scrollTop = g.offsetTop; }; box.querySelector("#jsTabs").appendChild(t); });
   box.querySelector("#jsReset").textContent = JP_T.reset; box.querySelector("#jsOk").textContent = JP_T.ok;
   var st = document.createElement("style");
-  st.textContent = "#jsList .jg{font-size:12px;font-weight:700;color:var(--sub);margin:12px 0 6px}"
-    + "#jsList label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:14px;font-weight:600}"
-    + "#jsList label.on{border-color:var(--red);background:#FFF5F5}#jsList input{width:18px;height:18px;accent-color:var(--red)}#jsList small{display:block;font-weight:500;color:var(--sub);font-size:12px}"
-    + "#jsList label:not(.on) span{color:#9CA3AF}#jsList label:not(.on) small{color:#B0B5BD}#jsList em.jt{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:3px 9px;white-space:nowrap}" + "#jsMsg:empty{display:none}@media print{#bJs{display:none!important}}";
+  st.textContent = "#jsBox .pwin{max-height:92vh;display:flex;flex-direction:column}#jsBox .pwin>*{flex:none}#jsBox #jsList{flex:1 1 auto;overflow:auto;min-height:140px;margin:0 -4px;padding:0 4px}#jsFind{width:100%;padding:10px 12px;border:1px solid #D1D5DB;border-radius:10px;font:500 14px Pretendard,sans-serif;margin-bottom:4px}"
+    + "#jsList .jg{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink);margin:14px 0 6px;position:sticky;top:-1px;background:#fff;padding:4px 0;z-index:1}#jsList .jg em{font-style:normal;color:var(--red);font-size:13.5px}#jsTabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}#jsTabs button{border:1px solid #E5E7EB;background:#fff;border-radius:999px;padding:6px 11px;font:700 12.5px Pretendard,sans-serif;cursor:pointer;color:var(--ink)}#jsTabs button:hover{border-color:var(--red);color:var(--red)}#jsList{position:relative}"
+    + "#jsList label{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:14px;font-weight:600}"
+    + "#jsList label.on{border-color:var(--red);background:#FFF5F5}#jsList input{width:18px;height:18px;accent-color:var(--red);flex:none}#jsList small{display:block;font-weight:500;color:var(--sub);font-size:12px}"
+    + "#jsList label:not(.on) span{color:#4B5563;font-weight:500}#jsList label:not(.on) small{color:#9CA3AF}#jsList em.jt{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:3px 9px;white-space:nowrap}"
+    + "#jsList .jnone{font-size:13px;color:var(--sub);padding:12px 0}#jsMsg:empty{display:none}@media print{#bJs{display:none!important}}";
   document.head.appendChild(st);
   function close(){ box.classList.remove("open"); }
+  function tag(j){ var s = DATA.sex === "여" ? "여" : "남"; return j.sex && j.sex !== s ? '<em class="jt">' + esc(j.sex === "여" ? JP_T.tagF : JP_T.tagM) + '</em>' : ''; }
+  function row(kind, id, on, title, sub, tg){ return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-' + kind + '="' + esc(id) + '"' + (on ? " checked" : "") + '><span>' + title + '<small>' + esc(sub) + '</small></span>' + tg + '</label>'; }
   function draw(){
-    var off = jsOffList(), h = "";
-    [[JP_T.cancer, JOURNEYS_CANCER["남"].concat(JOURNEYS_CANCER["여"])], [JP_T.base, JOURNEYS_BASE]].forEach(function(g){
-      h += '<div class="jg">' + esc(g[0]) + '</div>';
-      g[1].forEach(function(j){ var id = JS_ID[j.icon], on = off.indexOf(id) < 0;
-        h += '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-js="' + id + '"' + (on ? " checked" : "") + '><span>' + j.icon + ' ' + esc(j.short || j.title) + '<small>' + esc(j.case || "") + '</small></span>' + (!on && DATA.sex !== "여" && (id === "breast" || id === "cervix") ? '<em class="jt">' + esc(JP_T.tag) + '</em>' : '') + '</label>'; });
+    var q = (document.getElementById("jsFind").value || "").trim().toLowerCase(), js = jsSel(), sx = sxSel(), h = "", hit = 0;
+    var match = function(s){ return !q || s.toLowerCase().indexOf(q) >= 0; };
+    var all = jsAll();
+    [[JP_T.cancer, all.filter(function(j){ return !jsIsBase(j); })], [JP_T.base, all.filter(jsIsBase)]].forEach(function(g){
+      var list = g[1].filter(function(j){ return match(j.title + " " + (j.short || "") + " " + (j.case || "")); }); if (!list.length) return;
+      h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + g[1].filter(function(j){ return js.indexOf(j.id) >= 0; }).length + ' / ' + g[1].length + '</em></div>';
+      list.forEach(function(j){ hit++; h += row("js", j.id, js.indexOf(j.id) >= 0, j.icon + ' ' + esc(j.short || j.title), j.case || "", tag(j)); });
     });
-    document.getElementById("jsList").innerHTML = h; document.getElementById("jsMsg").textContent = "";
+    var sa = sxAll();
+    [[JP_T.sd, sa.filter(function(e){ return e.k !== "상해"; })], [JP_T.si, sa.filter(function(e){ return e.k === "상해"; })]].forEach(function(g){
+      var list = g[1].filter(function(e){ return match(e.t + " " + (e.ex || "")); }); if (!list.length) return;
+      h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + g[1].filter(function(e){ return sx.indexOf(e.id) >= 0; }).length + ' / ' + g[1].length + '</em></div>';
+      list.forEach(function(e){ hit++; h += row("sx", e.id, sx.indexOf(e.id) >= 0, '🔪 ' + esc(e.t), (e.ex || "") + (e.jong ? " · " + e.jong + "종" : ""), e.sex ? tag(e) : ""); });
+    });
+    document.getElementById("jsList").innerHTML = hit ? h : '<div class="jnone">' + esc(JP_T.none) + '</div>';
   }
+  document.getElementById("jsFind").oninput = draw;
   document.getElementById("jsList").onchange = function(e){
-    var cb = e.target; if (!cb.dataset.js) return;
-    var all = [].map.call(document.querySelectorAll("#jsList input"), function(x){ return x; });
-    if (!all.some(function(x){ return x.checked; })) { cb.checked = true; document.getElementById("jsMsg").textContent = JP_T.min; return; }
-    DATA.jsOff = all.filter(function(x){ return !x.checked; }).map(function(x){ return x.dataset.js; });
-    draw();
-    renderAll();
+    var cb = e.target, kind = cb.dataset.js ? "js" : cb.dataset.sx ? "sx" : ""; if (!kind) return;
+    var cur = (kind === "js" ? jsSel() : sxSel()).slice(), id = cb.dataset[kind], at = cur.indexOf(id);
+    if (cb.checked && at < 0) cur.push(id); if (!cb.checked && at >= 0) cur.splice(at, 1);
+    var valid = (kind === "js" ? jsAll() : sxAll()).map(function(x){ return x.id; });
+    cur = cur.filter(function(x){ return valid.indexOf(x) >= 0; });
+    if (!cur.length) { cb.checked = true; document.getElementById("jsMsg").textContent = JP_T.min; return; }
+    if (kind === "js") { DATA.jsSel = cur; delete DATA.jsOff; } else DATA.sxSel = cur;
+    document.getElementById("jsMsg").textContent = "";
+    renderAll(); draw();
   };
-  document.getElementById("jsReset").onclick = function(){ delete DATA.jsOff; draw(); renderAll(); };
+  document.getElementById("jsReset").onclick = function(){ delete DATA.jsSel; delete DATA.jsOff; delete DATA.sxSel; document.getElementById("jsFind").value = ""; document.getElementById("jsMsg").textContent = ""; draw(); renderAll(); };
   document.getElementById("jsOk").onclick = close; box.querySelector(".jx").onclick = close;
   box.onclick = function(e){ if (e.target === box) close(); };
-  b.onclick = function(){ draw(); box.classList.add("open"); };
+  b.onclick = function(){ document.getElementById("jsFind").value = ""; draw(); box.classList.add("open"); };
 })();
 if (CUST) (async function(){
   try { DATA = /^#c=/.test(location.hash) ? await unpackData(location.hash.slice(3)) : await openShort(SHORT_ID, location.hash.slice(1)); renderCust(); window.scrollTo(0, 0); }
