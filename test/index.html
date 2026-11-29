@@ -795,7 +795,7 @@
   <div class="nav"><button id="prev">◀</button><button id="full">전체 화면</button><button id="next">▶</button></div></div>
 <div class="pbox" id="pdfBox"><div class="pwin">
   <div class="phd"><b>📄 PDF로 제안서 만들기</b><button onclick="pdfBox(false)">✕</button></div>
-  <div class="psafe">🔒 PDF는 이 브라우저 안에서만 읽어요. 어디로도 보내지 않고, 새로 고침하면 사라져요. 고객 이름은 PDF에서 읽지 않아요.</div>
+  <div class="psafe">🔒 PDF는 이 브라우저 안에서만 읽어요. 어디로도 보내지 않고, 새로 고침하면 사라져요. 고객 이름은 PDF에서 읽지 않아요.<br>📊 도구를 더 좋게 만들려고 어떤 버튼을 몇 번 눌렀는지만 익명으로 세요. 고객 정보·금액·PDF 내용은 보내지 않아요.</div>
   <div class="pf3"><div><label for="pName">고객 이름 (호칭)</label><input id="pName" autocomplete="off"></div><div><label for="pAge">나이</label><input id="pAge" type="number" min="1" max="110"></div><div><label for="pSex">성별</label><select id="pSex"><option>남</option><option>여</option></select></div></div>
   <div class="pd2">
     <div class="pdz" id="pAna"><b>① 보장분석 PDF</b>끌어다 놓거나 눌러서 고르세요<input type="file" accept="application/pdf" hidden><div class="pst" id="pAnaS"></div></div>
@@ -815,6 +815,35 @@ var SHORT_BASE = "https://go.bojang-plan.workers.dev";
 var SHORT_ID = (location.search.match(/[?&]s=([A-Za-z0-9]{5,12})/) || [])[1] || "";
 var CUST = /^#c=/.test(location.hash) || !!(SHORT_ID && location.hash.length > 1);
 if (CUST) document.documentElement.classList.add("cust");
+// 사용 통계 (캡틴 2026-11-29 "사람들이 쓰는지, 어떤 버튼을 누르는지"): 화면 한 번 열 때마다 '어떤 버튼을 몇 번 눌렀는지' 묶음 1건만
+// 짧은 링크 서버(/e)로 보낸다. 고객 이름·나이·금액·담보·PDF 내용·설계사 이름은 보내지 않는다. 버튼 이름도 숫자는 지우고 보낸다.
+var STAT = { ev: {}, ver: (location.pathname.match(/\/plan-tool\/(test|zh|vi|ru)\//) || [])[1] || (/github\.io$/.test(location.hostname) ? "ko" : "local") };
+var STAT_NAME = { bPdf: "PDF·사진으로 만들기", bSum: "요약형 보기", bPt: "PT형 보기", bEdit: "숫자 고치기", bList: "담보 목록 켜고 끄기", bPrint: "인쇄·PDF 저장", bLink: "고객 링크 창 열기", lMake: "링크 만들기", lCopyMsg: "글+링크 복사", lCopy: "링크만 복사", lOpen: "고객 화면 미리 보기", lShare: "공유하기", prev: "PT 이전 장", next: "PT 다음 장", full: "PT 전체 화면", pGo: "제안서 만들기", cOk: "정리 보험 반영", cAdd: "담보 삭제 추가", cGuide: "해지·삭제 안내 복사", shotClr: "사진 모두 지우기" };
+function track(k){ k = String(k || "").replace(/[0-9]/g, "").replace(/\s+/g, " ").trim().slice(0, 40); if (!k) return; if (DATA && DATA.customer && k.indexOf(DATA.customer) >= 0) return; STAT.ev[k] = (STAT.ev[k] || 0) + 1; }
+function statFlush(){
+  if (!SHORT_BASE || !Object.keys(STAT.ev).length) return;
+  var body = JSON.stringify({ v: STAT.ver, who: CUST ? "고객" : "설계사", mobile: matchMedia("(max-width:768px)").matches, ev: STAT.ev });
+  try { navigator.sendBeacon(SHORT_BASE + "/e", body); } catch (e) {}
+  STAT.ev = {};
+}
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") statFlush(); });
+addEventListener("pagehide", statFlush);
+addEventListener("beforeprint", function(){ track("인쇄 창 열림"); });
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("button,a[href],[role=button]"); if (!b) return;
+  var h = b.getAttribute("href") || "", k = STAT_NAME[b.id];
+  if (!k && /^tel:/.test(h)) k = "전화 걸기"; else if (!k && /kakao/.test(h)) k = "카톡 상담"; else if (!k && /^sms:/.test(h)) k = "문자 보내기";
+  if (!k) k = (b.getAttribute("title") || b.textContent || "").slice(0, 24);
+  track((CUST ? "고객:" : "") + k);
+}, true);
+track(CUST ? "고객 링크 열기" : "도구 열기");
+// 결과가 난 순간도 센다(버튼을 눌렀어도 실패할 수 있어서)
+pdfTake = (function(f){ return async function(kind, file){ track(kind === "ana" ? "보장분석 PDF 넣음" : "설계서 PDF 넣음"); return f.apply(this, arguments); }; })(pdfTake);
+pdfBuild = (function(f){ return function(keep){ var r = f.apply(this, arguments); if (keep !== true) track("제안서 만들기 완료"); return r; }; })(pdfBuild);
+shortLink = (function(f){ return async function(){ var r = await f.apply(this, arguments); track("짧은 링크 만들기 완료"); return r; }; })(shortLink);
+addEventListener("DOMContentLoaded", function(){ // 사진 읽기는 뒤쪽 다른 script에 있어서 다 읽힌 뒤에 감싼다
+  if (typeof shotAdd === "function") shotAdd = (function(f){ return function(files){ if (files && files.length) track("보장분석 캡처 사진 넣음"); return f.apply(this, arguments); }; })(shotAdd);
+});
 // 가상 고객 예시 데이터 (금액 단위: 만원). 실제 고객 정보는 이 파일에 저장하지 말고, 화면에서만 고쳐 인쇄하세요.
 var DATA = {
   customer: "",
