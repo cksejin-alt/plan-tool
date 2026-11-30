@@ -1566,7 +1566,7 @@ function compute(){
   }
   var JL = jsList(); // 보상 예시 고르기 (캡틴 2026-11-29): 고른 치료 사례만
   var js = JL.map(function(j){
-    var used = {}, usedN = {}, lastAt = {}, steps = j.steps.map(function(s){
+    var used = {}, usedN = {}, lastAt = {}, steps = jsAug(j).map(function(s){
       var rows = s.pays.map(function(p){ var r = payOf(p); if (p.k && r.ok) { used[p.i] = (used[p.i] || 0) + r.aft; usedN[p.i] = (usedN[p.i] || 0) + r.now; lastAt[p.i] = s; } return r; }).filter(function(r){ return !r.skip; });
       return { s: s, rows: rows };
     }).filter(function(st){ return st.rows.length; });
@@ -2113,6 +2113,119 @@ function buildForm(){
     else if (t.dataset.f) DATA.groups[t.dataset.g].items[t.dataset.i][t.dataset.f] = +t.value || 0;
     renderAll(); };
 }
+// ---------- 암 치료비 담보 더 읽기 (캡틴 2026-11-30, 약관 2610 6종 학습) ----------
+// 26종 항암방사선및약물치료비(전이포함)(유사암제외): 26줄(13가지 암 × 약물·방사선)을 다 보이지 않고 '항암약물'·'항암방사선' 두 줄로 묶는다(캡틴 지시).
+// 암 주요치료비·상급종합병원,국립암센터 암 주요치료비·비급여 암 주요치료비(연간1회한, 10년간)도 읽어 담보 설명과 치료 예시에 넣는다.
+// 약관 근거: The건강한 5.10.5 보장보험2610 약관 30조(221쪽)·89조·98조(439쪽)·116조(579쪽). 통합간편·내Mom 등 다른 상품도 같은 조문.
+var K26D = "26종 항암약물치료비", K26R = "26종 항암방사선치료비", KMJ = "암 주요치료비", KHMJ = "상급종합·국립암센터 암 주요치료비",
+    KTMJ = "갑상선암·기타피부암 주요치료비", KNMJ = "비급여 암 주요치료비";
+var MJ_L = {
+  ko: {
+    t: {},
+    why: { d: "이 암 종류 항암약물 최초 1회", r: "이 암 종류 항암방사선 최초 1회", y: "올해 1회", nb: "비급여 치료 올해 1회" },
+    x: { inc: "체증형: 해가 갈수록 금액이 늘어요(약관 표 확인) · ", hosp: "상급종합병원·국립암센터 치료만 · ", hosp2: "상급종합병원 치료만 · " }
+  },
+  zh: {
+    t: { "26종 항암약물치료비": "26种抗癌药物治疗金", "26종 항암방사선치료비": "26种抗癌放疗金", "암 주요치료비": "癌症主要治疗金", "상급종합·국립암센터 암 주요치료비": "上级综合医院·国立癌症中心 癌症主要治疗金", "갑상선암·기타피부암 주요치료비": "甲状腺癌·其他皮肤癌主要治疗金", "비급여 암 주요치료비": "非医保癌症主要治疗金" },
+    why: { d: "该癌种抗癌药物 首次1次", r: "该癌种抗癌放疗 首次1次", y: "今年1次", nb: "非医保治疗 今年1次" },
+    x: { inc: "递增型：金额逐年增加（请查看条款表）· ", hosp: "仅限上级综合医院·国立癌症中心治疗 · ", hosp2: "仅限上级综合医院治疗 · " }
+  },
+  vi: {
+    t: { "26종 항암약물치료비": "Tiền điều trị thuốc chống ung thư 26 loại", "26종 항암방사선치료비": "Tiền xạ trị chống ung thư 26 loại", "암 주요치료비": "Tiền điều trị chính ung thư", "상급종합·국립암센터 암 주요치료비": "Tiền điều trị chính ung thư (BV tuyến trên · Trung tâm Ung thư Quốc gia)", "갑상선암·기타피부암 주요치료비": "Tiền điều trị chính ung thư tuyến giáp · ung thư da khác", "비급여 암 주요치료비": "Tiền điều trị chính ung thư (ngoài bảo hiểm y tế)" },
+    why: { d: "thuốc chống ung thư loại ung thư này · lần đầu", r: "xạ trị loại ung thư này · lần đầu", y: "1 lần trong năm", nb: "điều trị ngoài BHYT · 1 lần trong năm" },
+    x: { inc: "Loại tăng dần: số tiền tăng theo năm (xem bảng điều khoản) · ", hosp: "Chỉ điều trị tại BV tuyến trên · Trung tâm Ung thư Quốc gia · ", hosp2: "Chỉ điều trị tại BV tuyến trên · " }
+  },
+  ru: {
+    t: { "26종 항암약물치료비": "Выплата за лекарственную терапию рака (26 видов)", "26종 항암방사선치료비": "Выплата за лучевую терапию рака (26 видов)", "암 주요치료비": "Выплата за основное лечение рака", "상급종합·국립암센터 암 주요치료비": "Выплата за основное лечение рака (больница высшего уровня · Национальный онкоцентр)", "갑상선암·기타피부암 주요치료비": "Выплата за основное лечение рака щитовидной железы и прочих раков кожи", "비급여 암 주요치료비": "Выплата за основное лечение рака (вне госстраховки)" },
+    why: { d: "лекарственная терапия этого вида рака · впервые", r: "лучевая терапия этого вида рака · впервые", y: "1 раз в году", nb: "лечение вне госстраховки · 1 раз в году" },
+    x: { inc: "Возрастающий тип: сумма растёт с годами (см. таблицу условий) · ", hosp: "Только лечение в больнице высшего уровня · Национальном онкоцентре · ", hosp2: "Только лечение в больнице высшего уровня · " }
+  }
+};
+var MJ_LANG = /^(zh|vi|ru)/.test(document.documentElement.lang || "") ? document.documentElement.lang.slice(0, 2) : "ko";
+(function(){
+  var T = {
+    ko: {},
+    zh: {}, vi: {}, ru: {}
+  };
+  T.ko[K26D] = { when: "암(유사암 제외)으로 항암약물치료를 받으면 암 종류별로 최초 1회 가입금액 — 다른 종류의 암이나 다른 부위로 옮긴 암(전이암)이면 또 나와요", note: "암 종류 13가지(위·식도, 대장 등 소화기, 간담췌, 폐, 유방·전립선, 생식기, 혈액암 등) · 계약 후 90일이 지나야 보장" };
+  T.ko[K26R] = { when: "암(유사암 제외)으로 항암방사선치료를 받으면 암 종류별로 최초 1회 가입금액 — 다른 종류의 암이나 다른 부위로 옮긴 암(전이암)이면 또 나와요", note: "암 종류 13가지 · 중입자·양성자 같은 방사선도 항암방사선치료예요 · 계약 후 90일이 지나야 보장" };
+  T.ko[KMJ] = { when: "암(유사암 제외) 진단 후 10년 동안, 암 수술·항암방사선·항암약물치료를 받은 해마다 연 1회 가입금액", note: "한 해에 치료를 여러 번 받아도 1번 · 갑상선암·기타피부암은 따로 정한 금액 · 계약 후 90일이 지나야 보장" };
+  T.ko[KHMJ] = { when: "상급종합병원이나 국립암센터에서 암(유사암 제외) 수술·항암방사선·항암약물치료를 받은 해마다 연 1회, 진단 후 10년 동안 가입금액", note: "그 밖의 병원 치료엔 안 나와요 · 한 해 여러 번이어도 1번 · 계약 후 90일이 지나야 보장" };
+  T.ko[KTMJ] = { when: "갑상선암·기타피부암 진단 후 10년 동안, 수술·항암방사선·항암약물치료를 받은 해마다 연 1회 가입금액", note: "한 해에 치료를 여러 번 받아도 1번" };
+  T.ko[KNMJ] = { when: "암 진단 후 10년 동안, 건강보험이 안 되는 비급여(전액본인부담 포함) 암 수술·항암방사선·항암약물치료를 받은 해마다 연 1회 가입금액", note: "급여 치료만 받은 해엔 안 나와요 · 갑상선암·기타피부암도 포함 · 암(유사암 제외)은 계약 후 90일이 지나야 보장" };
+  T.zh[K26D] = { when: "因癌症（类似癌除外）接受抗癌药物治疗时，按癌种各首次1次给付保额 — 不同癌种或转移癌可再次给付", note: "癌种13类（胃·食道、大肠等消化器官、肝胆胰、肺、乳腺·前列腺、生殖器官、血液癌等）· 合同生效90天后开始保障" };
+  T.zh[K26R] = { when: "因癌症（类似癌除外）接受抗癌放疗时，按癌种各首次1次给付保额 — 不同癌种或转移癌可再次给付", note: "癌种13类 · 重离子·质子等放疗也属于抗癌放疗 · 合同生效90天后开始保障" };
+  T.zh[KMJ] = { when: "癌症（类似癌除外）确诊后10年内，每年接受癌症手术·抗癌放疗·抗癌药物治疗时，每年1次给付保额", note: "一年内多次治疗也只给付1次 · 甲状腺癌·其他皮肤癌另定金额 · 合同生效90天后开始保障" };
+  T.zh[KHMJ] = { when: "在上级综合医院或国立癌症中心接受癌症（类似癌除外）手术·抗癌放疗·抗癌药物治疗的年份，确诊后10年内每年1次给付保额", note: "其他医院的治疗不给付 · 一年多次也只1次 · 合同生效90天后开始保障" };
+  T.zh[KTMJ] = { when: "甲状腺癌·其他皮肤癌确诊后10年内，每年接受手术·抗癌放疗·抗癌药物治疗时，每年1次给付保额", note: "一年内多次治疗也只给付1次" };
+  T.zh[KNMJ] = { when: "癌症确诊后10年内，每年接受非医保（含全额自付）癌症手术·抗癌放疗·抗癌药物治疗时，每年1次给付保额", note: "只接受医保治疗的年份不给付 · 包括甲状腺癌·其他皮肤癌 · 癌症（类似癌除外）合同生效90天后开始保障" };
+  T.vi[K26D] = { when: "Khi điều trị thuốc chống ung thư do ung thư (trừ ung thư nhẹ), trả số tiền tham gia 1 lần đầu cho mỗi loại ung thư — loại ung thư khác hoặc ung thư di căn sẽ được trả thêm", note: "13 loại ung thư (dạ dày·thực quản, đại tràng và tiêu hóa, gan mật tụy, phổi, vú·tiền liệt tuyến, sinh dục, ung thư máu…) · bảo hiểm sau 90 ngày từ ngày hợp đồng" };
+  T.vi[K26R] = { when: "Khi xạ trị chống ung thư do ung thư (trừ ung thư nhẹ), trả số tiền tham gia 1 lần đầu cho mỗi loại ung thư — loại ung thư khác hoặc ung thư di căn sẽ được trả thêm", note: "13 loại ung thư · xạ trị ion nặng·proton cũng là xạ trị chống ung thư · bảo hiểm sau 90 ngày từ ngày hợp đồng" };
+  T.vi[KMJ] = { when: "Trong 10 năm sau khi chẩn đoán ung thư (trừ ung thư nhẹ), mỗi năm có phẫu thuật·xạ trị·thuốc chống ung thư thì trả số tiền tham gia 1 lần/năm", note: "Điều trị nhiều lần trong năm vẫn chỉ 1 lần · ung thư tuyến giáp·ung thư da khác có số tiền riêng · bảo hiểm sau 90 ngày từ ngày hợp đồng" };
+  T.vi[KHMJ] = { when: "Mỗi năm phẫu thuật·xạ trị·thuốc chống ung thư (trừ ung thư nhẹ) tại bệnh viện tuyến trên hoặc Trung tâm Ung thư Quốc gia thì trả số tiền tham gia 1 lần/năm, trong 10 năm sau chẩn đoán", note: "Điều trị ở bệnh viện khác không được trả · nhiều lần trong năm vẫn 1 lần · bảo hiểm sau 90 ngày từ ngày hợp đồng" };
+  T.vi[KTMJ] = { when: "Trong 10 năm sau khi chẩn đoán ung thư tuyến giáp·ung thư da khác, mỗi năm có phẫu thuật·xạ trị·thuốc chống ung thư thì trả số tiền tham gia 1 lần/năm", note: "Điều trị nhiều lần trong năm vẫn chỉ 1 lần" };
+  T.vi[KNMJ] = { when: "Trong 10 năm sau khi chẩn đoán ung thư, mỗi năm có phẫu thuật·xạ trị·thuốc chống ung thư ngoài bảo hiểm y tế (kể cả tự trả toàn bộ) thì trả số tiền tham gia 1 lần/năm", note: "Năm chỉ điều trị trong BHYT thì không trả · bao gồm ung thư tuyến giáp·ung thư da khác · ung thư (trừ ung thư nhẹ) bảo hiểm sau 90 ngày" };
+  T.ru[K26D] = { when: "При лекарственной терапии рака (кроме малых форм) — страховая сумма 1 раз впервые для каждого вида рака; при другом виде рака или метастазах выплата повторяется", note: "13 видов рака (желудок·пищевод, кишечник и пищеварение, печень·желчные пути·поджелудочная, лёгкие, молочная железа·простата, половые органы, рак крови и др.) · защита через 90 дней после договора" };
+  T.ru[K26R] = { when: "При лучевой терапии рака (кроме малых форм) — страховая сумма 1 раз впервые для каждого вида рака; при другом виде рака или метастазах выплата повторяется", note: "13 видов рака · терапия тяжёлыми ионами и протонами тоже лучевая терапия · защита через 90 дней после договора" };
+  T.ru[KMJ] = { when: "В течение 10 лет после диагноза рака (кроме малых форм) — страховая сумма 1 раз в каждый год, когда была операция, лучевая или лекарственная терапия рака", note: "Несколько процедур в году — 1 выплата · для рака щитовидной железы и прочих раков кожи сумма отдельная · защита через 90 дней после договора" };
+  T.ru[KHMJ] = { when: "В каждый год операции, лучевой или лекарственной терапии рака (кроме малых форм) в больнице высшего уровня или Национальном онкоцентре — страховая сумма 1 раз в году, 10 лет после диагноза", note: "Лечение в других больницах не оплачивается · несколько раз в году — 1 выплата · защита через 90 дней после договора" };
+  T.ru[KTMJ] = { when: "В течение 10 лет после диагноза рака щитовидной железы или прочего рака кожи — страховая сумма 1 раз в каждый год операции, лучевой или лекарственной терапии", note: "Несколько процедур в году — 1 выплата" };
+  T.ru[KNMJ] = { when: "В течение 10 лет после диагноза рака — страховая сумма 1 раз в каждый год операции, лучевой или лекарственной терапии рака вне госстраховки (включая полную оплату пациентом)", note: "В год только со страховым лечением не выплачивается · рак щитовидной железы и прочие раки кожи тоже · рак (кроме малых форм) — через 90 дней" };
+  Object.assign(TERMS, T[MJ_LANG]);
+  var P = {}; P[K26D] = P[K26R] = "각 최초 1회"; P[KMJ] = P[KHMJ] = P[KTMJ] = P[KNMJ] = "매년 1회"; Object.assign(PAY, P);
+  // 언어판: 담보 이름 사전에 넣는다(사전 이름은 판마다 다름)
+  var tt = MJ_L[MJ_LANG].t;
+  [typeof ZN !== "undefined" ? ZN : null, typeof VN !== "undefined" ? VN : null, typeof RN !== "undefined" ? RN : null].forEach(function(dict){ if (dict) Object.assign(dict, tt); });
+})();
+// 설계서 담보 한 줄을 위 담보로 읽는다. 읽었으면 true
+function mjRider(D, byN, nm, x, renew){
+  var s = nm.replace(/\s/g, ""), inc = /체증형/.test(s) ? " (체증형)" : "";
+  function put(n, max, hosp){
+    var it = byN[n]; if (!it) { it = byN[n] = { n: n, now: 0, rec: 0, add: 0 }; D.groups[2].items.push(it); }
+    it.add = max ? Math.max(+it.add || 0, x.amt) : (+it.add || 0) + x.amt;
+    if (!it.rider) it.rider = nm; if (renew) it.renew = 1; if (hosp) it.hosp = true;
+    // 체증형·상급종합병원 갑상선암 담보: 기본 담보 설명에 한 줄 덧붙인다
+    if (!TERMS[n]) {
+      var b = TERMS[n.replace(" (체증형)", "").replace(/^상급종합·국립암센터 (?=갑상선암|통합암)|^상급종합병원 (?=2대질환)/, "")], X = MJ_L[MJ_LANG].x;
+      if (b) TERMS[n] = { when: b.when, note: (inc ? X.inc : "") + (/^상급종합/.test(n) && n !== KHMJ ? (/2대질환/.test(n) ? X.hosp2 : X.hosp) : "") + b.note };
+    }
+    return true;
+  }
+  if (/^26종항암방사선및약물치료비/.test(s)) {
+    // 세부보장(암 종류 × 약물/방사선)이 줄마다 나오면 가장 큰 금액, 한 줄이면 두 칸 모두 그 금액
+    var tail = s.replace(/^26종항암방사선및약물치료비(\([^)]*\))*/, ""), d = /약물/.test(tail), r = /방사선/.test(tail);
+    if (!d && !r) d = r = true;
+    if (d) put(K26D, true); if (r) put(K26R, true); return true;
+  }
+  var thy = /기타피부암및갑상선암|갑상선암및기타피부암/.test(s);
+  if (/^비급여암주요치료비/.test(s)) return put(KNMJ + inc, false);
+  if (/^상급종합병원,?국립암센터암주요치료비/.test(s)) return put((thy ? "상급종합·국립암센터 " + KTMJ : KHMJ) + inc, false, true);
+  if (/^암주요치료비/.test(s)) return put((thy ? KTMJ : KMJ) + inc, false);
+  // 통합암·2대질환 주요치료비: 설명은 이미 있는데(띄어쓴 이름) 설계서 이름과 맞지 않아 '확인 중'으로 나오던 담보. 통합암은 암 종류별 줄 중 가장 큰 금액
+  if (/^(상급종합병원,?국립암센터)?통합암주요치료비/.test(s)) { var h1 = /^상급/.test(s); return put((h1 ? "상급종합·국립암센터 " : "") + "통합암 주요치료비(연간1회한, 10년간)" + inc, true, h1); }
+  if (/^(상급종합병원)?2대질환주요치료비/.test(s)) { var h2 = /^상급/.test(s); return put((h2 ? "상급종합병원 " : "") + "2대질환 주요치료비(연간1회한, 10년간)" + inc, false, h2); }
+  return false;
+}
+// 치료 예시에 위 담보를 넣는다: 이 예시에서 처음 항암약물·항암방사선을 받는 단계, 처음 주요치료(수술·방사선·약물)·처음 비급여 치료 단계
+function jsAug(j){
+  if (j.grp !== "암") return j.steps;
+  var thy = /thyroid|갑상선|甲状腺|giáp|щитовид/.test((j.id || "") + (j.title || "")), W = MJ_L[MJ_LANG].why;
+  var dD = false, dR = false, mj = false, nb = false, have = {};
+  DATA.groups.forEach(function(g){ g.items.forEach(function(it){ have[it.n] = 1; }); }); // 없는 담보는 넣지 않는다
+  return j.steps.map(function(s){
+    var ks = {}, ids = {};
+    s.pays.forEach(function(p){ ids[p.i] = 1; if (p.k) Object.keys(p.k).forEach(function(k){ ks[k] = 1; }); if (p.i === C17) ks.nbv = 1; });
+    var isD = ks.chemo || ks.tgt || ks.imm || ks.chemoT || ids["항암약물치료비"], isR = ks.rad || ks.pro || ks.imrt || ks.radT || ids["항암중입자방사선치료비"];
+    var isS = ks.surg || ks.dv || ks.surgS || ks.dvS, isNb = ks.nbv || ks.tgt || ks.imm || ks.pro || ids["항암중입자방사선치료비"];
+    var add = [];
+    if (!thy && isD && !dD) { dD = true; add.push({ i: K26D, why: W.d }); }
+    if (!thy && isR && !dR) { dR = true; add.push({ i: K26R, why: W.r }); }
+    if ((isD || isR || isS) && !mj) { mj = true; if (thy) add.push({ i: KTMJ, why: W.y }); else { add.push({ i: KMJ, why: W.y }); add.push({ i: KHMJ, why: W.y }); } }
+    if (isNb && !nb) { nb = true; add.push({ i: KNMJ, why: W.nb }); }
+    add = add.filter(function(p){ return have[p.i]; });
+    return add.length ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s;
+  });
+}
 // ---------- PDF로 만들기 ----------
 // PDF는 이 브라우저 안에서만 읽고 어디로도 보내지 않는다. 고객 이름·생년월일 줄은 쓰지 않는다(이름·나이는 직접 입력).
 var PDFJS_BASE = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
@@ -2324,6 +2437,7 @@ function buildFromPdf(ana, prop, who){
     if ((m = nm.match(/^수술비Ⅱ\(1-5종\)\[(상해|질병)(\d)종\]/))) { var it5 = byN[m[1] + " " + m[2] + "종 수술비"]; it5.add = (+it5.add || 0) + x.amt; matched++; return; }
     if ((m = nm.match(/^(상해|질병)1-5종수술비\(plus\).*\((\d)종/))) { plus[m[1]][m[2]] = (plus[m[1]][m[2]] || 0) + x.amt; matched++; return; }
     if ((m = nm.match(/^130대질병수술비\[(.+?)\]/)) && C130_KEY[m[1]]) { s130[C130_KEY[m[1]]] = (s130[C130_KEY[m[1]]] || 0) + x.amt; matched++; return; }
+    if (mjRider(D, byN, nm, x, renew)) { matched++; return; } // 26종·암 주요치료비 (2026-11-30)
     for (var i = 0; i < PROP_MAP.length; i++) if (PROP_MAP[i][0].test(nm)) {
       var it = byN[PROP_MAP[i][1]];
       if (PROP_MAP[i][2]) it.add = Math.max(+it.add || 0, x.amt); else { it.add = (+it.add || 0) + x.amt; (it.parts = it.parts || []).push(x.amt); }
