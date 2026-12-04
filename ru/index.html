@@ -2102,7 +2102,7 @@ function fillGapsRun(part){
   }
   if (doS) tipFill(pages, roomS, '.pf');
   // PT: 지금 볼 장까지만 바로 맞추고 나머지는 한 장씩 뒤에서 맞춘다(순서는 그대로). 2026-12-04 처음 여는 속도
-  if (doP) { PTQ = { els: slides, i: 0, step: function(el){ fitOne(el); if (el !== slides[slides.length - 1]) run([el], ptPool, roomP, null); tipFill([el], roomP, null); } }; ptUpto(Math.max(0, Math.min(slides.length - 1, cur))); }
+  if (doP) { PTQ = { els: slides, i: 0, step: function(el){ fitOne(el); if (el !== slides[slides.length - 1]) run([el], ptPool, roomP, null); tipFill([el], function(){ return roomP() + 4; }, null); } }; ptUpto(Math.max(0, Math.min(slides.length - 1, cur))); }
   vs.classList.toggle("on", sOn); vp.classList.toggle("on", pOn);
   showSlide(cur);
 }
