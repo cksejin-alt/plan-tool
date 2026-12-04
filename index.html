@@ -2036,6 +2036,7 @@ function fit(){
 }
 function showSlide(i){
   cur = Math.max(0, Math.min(SL.length - 1, i));
+  if (VIEW === "pt" && PTQ && !document.documentElement.classList.contains('meas')) ptUpto(cur);
   [].forEach.call(document.querySelectorAll('#stage .slide'), function(el, k){ el.style.display = k === cur ? '' : 'none'; });
   fit();
 }
@@ -2046,7 +2047,7 @@ function setView(v){
   VIEW = v; drawView(v); document.getElementById("vSum").classList.toggle("on", v === "sum"); document.getElementById("vPt").classList.toggle("on", v === "pt");
   document.getElementById("bSum").classList.toggle("on", v === "sum"); document.getElementById("bPt").classList.toggle("on", v === "pt");
   document.getElementById("pageRule").textContent = v === "pt" ? "@page{size:A4;margin:0}" : "@page{size:A4;margin:8mm}";
-  if (v === "pt") fit();
+  if (v === "pt") { fit(); ptIdle(); }
 }
 // ---------- 빈 곳 채우기: 장마다 남은 높이를 재서 들어가는 정보만 넣는다 ----------
 // 내용은 확인된 사실만: 약관(감액·면책), MeAI(상급종합 47곳 등), 복지부 암통계, 일반 안내.
@@ -2205,7 +2206,7 @@ function fillGapsRun(part){
     cps.forEach(function(el){ var r = el.querySelector('.rcs'); if (r.children.length % 2) { r.lastElementChild.style.gridColumn = '1 / -1'; if (contentH0(el) > roomP()) r.lastElementChild.style.gridColumn = ''; } });
   })();
   // PT: 장마다 남는 높이만큼 내용을 키워 아래 공란을 없앤다 (최대 1.3배, 폭은 그대로)
-  if (doP) slides.forEach(function(el){
+  function fitOne(el){
     var kids = [].filter.call(el.children, function(c){ return getComputedStyle(c).position !== 'absolute' && !c.classList.contains('cvb'); });
     if (!kids.length) return;
     var w = document.createElement('div'); w.className = 'fitw'; el.insertBefore(w, kids[0]); kids.forEach(function(c){ w.appendChild(c); });
@@ -2214,9 +2215,8 @@ function fillGapsRun(part){
     while (zi < zj) { var zm = (zi + zj + 1) >> 1, s = 1 + zm * 0.05; w.style.zoom = s; w.style.width = (780 / s) + 'px'; if (contentH0(el) <= roomP()) zi = zm; else zj = zm - 1; }
     lo = 1 + zi * 0.05;
     w.style.zoom = lo; w.style.width = (780 / lo) + 'px';
-  });
+  }
   var ptPool = fillers(true); ptPool = ptPool.slice(1, ptPool.length - 1); ptPool.splice(1, 1); // 마무리 장에 쓴 0·2·끝 번 제외
-  if (doP) run(slides.slice(0, -1), ptPool, roomP, null);
   // 그래도 남는 작은 틈은 한 줄 안내로 채운다 (늘리기·벌리기는 하지 않음)
   var tips = [
     '💡 금액은 담보를 모두 더한 예시예요. 가입 1년 이후 기준이고, 실제 지급은 약관과 심사 기준을 따라요.',
@@ -2225,8 +2225,8 @@ function fillGapsRun(part){
     '💡 진단비는 처음 한 번 목돈, 치료비·수술비는 치료할 때마다 나와요.',
     '💡 궁금한 점은 ' + esc(M.d.agent) + ' 컨설턴트에게 언제든 물어봐 주세요.'
   ];
+  var ti = 0;
   function tipFill(els, room, before){
-    var ti = 0;
     els.forEach(function(el){
       var g = 0;
       while (g++ < 6) {
@@ -2237,7 +2237,8 @@ function fillGapsRun(part){
     });
   }
   if (doS) tipFill(pages, roomS, '.pf');
-  if (doP) tipFill(slides, roomP, null);
+  // PT: 지금 볼 장까지만 바로 맞추고 나머지는 한 장씩 뒤에서 맞춘다(순서는 그대로). 2026-12-04 처음 여는 속도
+  if (doP) { PTQ = { els: slides, i: 0, step: function(el){ fitOne(el); if (el !== slides[slides.length - 1]) run([el], ptPool, roomP, null); tipFill([el], roomP, null); } }; ptUpto(Math.max(0, Math.min(slides.length - 1, cur))); }
   vs.classList.toggle("on", sOn); vp.classList.toggle("on", pOn);
   showSlide(cur);
 }
@@ -2246,7 +2247,23 @@ var SHOW_LIST = true; try { SHOW_LIST = localStorage.getItem("planShowList") !==
 function listBtn(){ var b = document.getElementById("bList"); if (!b) return; b.classList.toggle("swOn", SHOW_LIST); b.setAttribute("aria-pressed", SHOW_LIST ? "true" : "false"); b.innerHTML = '📋 담보 목록 <span class="sw" aria-hidden="true"><i></i></span><b>' + (SHOW_LIST ? "ON" : "OFF") + '</b>'; }
 // 지금 보는 화면(요약형·PT형)만 그린다. 다른 쪽은 그 화면을 열 때 그린다 (2026-12-04 멈춤 현상 고침)
 var STALE = { sum: true, pt: true };
-function drawView(v){ if (!STALE[v] || !M) return; if (v === "pt") renderPt(); else renderSum(); fillGaps(v); STALE[v] = false; }
+var PTQ = null, PTT = 0;
+function ptUpto(n){
+  var q = PTQ; if (!q || q.i > n) return;
+  q.els.forEach(function(e){ e.style.display = 'none'; });
+  while (q.i <= n && q.i < q.els.length) {
+    var el = q.els[q.i++], tf = el.style.transform; el.style.display = ''; el.style.transform = 'none';
+    try { q.step(el); } catch (e) { console.error(e); }
+    el.style.transform = tf; el.style.display = 'none';
+  }
+  if (MEAS_EL && !document.documentElement.classList.contains('meas')) { MEAS_EL.classList.remove('solo'); MEAS_EL = null; }
+}
+function ptIdle(){
+  clearTimeout(PTT);
+  if (!PTQ || PTQ.i >= PTQ.els.length || VIEW !== "pt") return;
+  PTT = setTimeout(function(){ if (!PTQ || VIEW !== "pt") return; ptUpto(PTQ.i); showSlide(cur); ptIdle(); }, 25);
+}
+function drawView(v){ if (!STALE[v] || !M) return; if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); STALE[v] = false; if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); }
 function panel(open){ document.getElementById("panel").classList.toggle("open", open); }
 function buildForm(){
@@ -2951,7 +2968,8 @@ document.addEventListener("keydown", function(e){ if (VIEW !== "pt" || document.
   if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { showSlide(cur + 1); e.preventDefault(); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { showSlide(cur - 1); e.preventDefault(); } });
 window.addEventListener("resize", fit);
-window.addEventListener("beforeprint", function(){ [].forEach.call(document.querySelectorAll('#stage .slide'), function(el){ el.style.display = ''; }); });
+function ptPrint(){ if (VIEW === "pt" && PTQ) ptUpto(PTQ.els.length - 1); [].forEach.call(document.querySelectorAll('#stage .slide'), function(el){ el.style.display = ''; }); }
+window.addEventListener("beforeprint", ptPrint);
 window.addEventListener("afterprint", function(){ showSlide(cur); });
 
 // ---------- 고객에게 보낼 링크 ----------
@@ -3521,7 +3539,7 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
   var JS_DIRTY = false;
   function flush(){ if (!JS_DIRTY) return; JS_DIRTY = false; renderAll(); }
   function close(){ box.classList.remove("open"); setTimeout(flush, 30); }
-  window.addEventListener("beforeprint", flush);
+  window.addEventListener("beforeprint", function(){ flush(); ptPrint(); });
   function jcnt(a, b){ return JP_T.cnt ? JP_T.cnt.replace("{a}", a).replace("{b}", b) : a + " / " + b; }
   function tag(j){ var s = DATA.sex === "여" ? "여" : "남"; return j.sex && j.sex !== s ? '<em class="jt">' + esc(j.sex === "여" ? JP_T.tagF : JP_T.tagM) + '</em>' : ''; }
   function row(kind, id, on, title, sub, tg){ return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-' + kind + '="' + esc(id) + '"' + (on ? " checked" : "") + '><span>' + title + '<small>' + esc(sub) + '</small></span>' + tg + '</label>'; }
