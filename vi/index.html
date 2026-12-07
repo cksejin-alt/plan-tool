@@ -1322,7 +1322,7 @@ function covAxesData(){
 function covRadar(p, by){
   var ax = p.axes.map(function(a){ return by[a.k]; }).filter(function(x){ return !x.a.opt || x.aft > 0; }), n = ax.length, W = 280, H = 150, cx = W / 2, cy = H / 2, R = 50;
   var pt = function(i, r){ var t = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; };
-  var at = function(i, v){ return pt(i, R * Math.min(1, v / ax[i].a.b)); }; // 바깥 테두리 = 기준 금액, 넘으면 테두리에 멈춘다
+  var at = function(i, v){ return pt(i, R * (v > 0 ? Math.max(0.4, Math.min(1, v / ax[i].a.b)) : 0)); }; // 가입한 칸은 작은 금액이어도 40%는 보이게(캡틴 2026-12-07) // 바깥 테두리 = 기준 금액, 넘으면 테두리에 멈춘다
   var poly = function(f){ return ax.map(function(x, i){ return f(x, i).map(function(c){ return c.toFixed(1); }).join(","); }).join(" "); };
   var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(p.t) + ' – biểu đồ theo nhóm quyền lợi">';
   [0.25, 0.5, 0.75].forEach(function(q){ s += '<polygon points="' + poly(function(x, i){ return pt(i, R * q); }) + '" fill="none" stroke="#E2E4E8" stroke-width="1"/>'; });
