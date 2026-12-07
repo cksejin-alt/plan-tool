@@ -2065,11 +2065,11 @@ function fillers(pt){
   ];
 }
 // 장 높이를 잴 때 그 장만 펼쳐 두고 잰다(나머지는 잠깐 접어 둠). 2026-12-04 멈춤 현상 고침
-var MEAS_EL = null;
+var MEAS_EL = null, FG_END = Infinity;
 function measOn(el){ if (MEAS_EL === el) return; if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = el; el.classList.add('solo'); }
 function fillGaps(part){
   var keep = [].slice.call(document.querySelectorAll('.pbox,.pwin,#jsList,.panel')).map(function(e){ return [e, e.scrollTop]; }), sx = window.scrollX, sy = window.scrollY, de = document.documentElement;
-  de.classList.add('meas');
+  de.classList.add('meas'); FG_END = performance.now() + 8000; // 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
   try { fillGapsRun(part); } finally {
     de.classList.remove('meas'); if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = null;
     keep.forEach(function(k){ if (k[0].scrollTop !== k[1]) k[0].scrollTop = k[1]; });
@@ -2096,7 +2096,7 @@ function fillGapsRun(part){
     });
   }
   var roomS = function(){ return 1123 - 34 - 26 - 34; }, roomP = function(){ return 1273 - 64 - 70; };
-  function contentH0(el){ measOn(el); var k = el.getBoundingClientRect().height / el.offsetHeight || 1, h = 0; [].forEach.call(el.children, function(c){ if (getComputedStyle(c).position !== 'absolute') h += c.getBoundingClientRect().height / k + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom); }); return h; }
+  function contentH0(el){ if (performance.now() > FG_END) throw new Error('쪽 맞추기가 끝나지 않아 멈췄어요'); measOn(el); var k = el.getBoundingClientRect().height / el.offsetHeight || 1, h = 0; [].forEach.call(el.children, function(c){ if (getComputedStyle(c).position !== 'absolute') h += c.getBoundingClientRect().height / k + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom); }); return h; }
   // 요약형: 담보 목록이 넘치면 다음 쪽을 만들어 뒤쪽 분야부터 넘긴다
   for (var pg = doS ? document.querySelector('#vSum .page') : null, np; pg; pg = pg.nextElementSibling) (function(pg){
     if (contentH0(pg) <= roomS()) return;
@@ -2115,7 +2115,7 @@ function fillGapsRun(part){
       pg.parentNode.insertBefore(np, pg.nextSibling);
       var top = function(el){ np.insertBefore(el, np.querySelector('.ph').nextElementSibling); }, nrg = null, g2 = 0;
       while (contentH0(pg) > roomS() && g2++ < 40) {
-        var last = pg.querySelector('.pf').previousElementSibling; if (!last || last.classList.contains('ph')) break;
+        var last = pg.querySelector('.pf').previousElementSibling; if (!last || last.classList.contains('ph') || last.previousElementSibling.classList.contains('ph')) break; // 한 칸만 남으면 그대로 둔다(끝없이 넘기지 않게)
         if (last === rg && rg.children.length > 1) { if (!nrg) { nrg = document.createElement('div'); nrg.className = 'rgrid'; top(nrg); } nrg.insertBefore(rg.lastElementChild, nrg.firstChild); continue; }
         top(last);
       }
@@ -2949,7 +2949,7 @@ function cutApply(){
 document.getElementById("pName").oninput = document.getElementById("pAge").oninput = pdfStatus;
 document.getElementById("pGo").onclick = function(){
   try { pdfBuild(); } catch (e) { // 멈추지 않고 무엇이 문제인지 보여 준다
-    console.error(e); var at = (String(e && e.stack).match(/:(d+):d+/) || [])[1], L = { ko: "제안서를 만들지 못했어요. 이 화면을 찍어 보내 주세요", zh: "未能生成建议书，请截图发送", vi: "Không tạo được bản đề xuất, vui lòng chụp màn hình gửi lại", ru: "Не удалось создать предложение, пришлите снимок экрана" };
+    console.error(e); var at = (String(e && e.stack).match(/:\d+(?=:\d+)/g) || []).slice(0, 4).join(' ').replace(/:/g, ''), L = { ko: "제안서를 만들지 못했어요. 이 화면을 찍어 보내 주세요", zh: "未能生成建议书，请截图发送", vi: "Không tạo được bản đề xuất, vui lòng chụp màn hình gửi lại", ru: "Не удалось создать предложение, пришлите снимок экрана" };
     document.getElementById("pResult").innerHTML = '<div class="prc bad">❌ ' + (L[(document.documentElement.lang || "ko").slice(0, 2)] || L.ko) + ': ' + esc((e && e.message) || e) + (at ? ' (' + at + ')' : '') + '</div>';
   }
 };
