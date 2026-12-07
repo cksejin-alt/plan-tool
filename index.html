@@ -205,6 +205,9 @@
   .rleg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px} .rl0{background:rgba(156,163,175,.45);border:1.5px dashed #6B7280} .rl1{background:var(--pink);border:2px solid var(--red)}
   .rnote{margin-top:6px;font-size:10.5px;line-height:1.5;color:var(--sub)}
   .care{width:100%;border-collapse:collapse;font-size:11px} .care th{background:var(--bg);font-weight:800;padding:5px 6px;border:1px solid var(--line);text-align:center} .care th small{display:block;font-weight:500;color:var(--sub);font-size:9.5px} .care td{border:1px solid var(--line);padding:4px 6px;vertical-align:top} .care td div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:2px 0} .care td b{color:var(--red)} .care td small{color:var(--sub);font-size:9.5px} .care td.cn{text-align:center;color:var(--sub)} .care td .cx{color:#9CA3AF;font-size:10.5px} .care td .cx .cp{opacity:.55} .care .cp{font-size:9.5px;font-weight:700;background:#EEF2FF;color:#3730A3;border-radius:5px;padding:0 5px} .care .cp.l{background:#FEF3C7;color:#92400E}
+  .hxb{border:1.5px solid var(--red);border-radius:12px;padding:10px 12px;background:#FFFBFB;font-size:12px} .hxb .hxk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px} .hxb .hxk>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px} .hxb .hxk span{display:block;font-size:11px;color:var(--sub)} .hxb .hxk b{font-size:18px} .hxb .hxk .on{border-color:var(--red)} .hxb .hxk .on b{color:var(--red)}
+  .hxb .hxm{font-weight:700;margin:6px 0 2px} .hxb .hx0{color:var(--red)} .hxb .hxt{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px} .hxb .hxt th,.hxb .hxt td{border:1px solid var(--line);padding:4px 6px;text-align:center} .hxb .hxt th{background:var(--bg)} .hxb .hxt td.top{background:#FBEAEC;color:var(--red);font-weight:800} .hxb .hxn{font-size:10.5px;color:var(--sub);margin-top:6px}
+  .slide .hxb{font-size:16px;padding:14px 18px} .slide .hxb .hxk span{font-size:14px} .slide .hxb .hxk b{font-size:30px} .slide .hxb .hxt{font-size:15px} .slide .hxb .hxt th,.slide .hxb .hxt td{padding:7px} .slide .hxb .hxn{font-size:13px}
   .care0{border:1px dashed var(--pink2);border-radius:10px;padding:8px 12px;font-size:11.5px;color:var(--red);background:#FFFBFB}
   .s2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
   .s2col table.n{font-size:11px} .s2col table.n td{padding:4px 6px} .s2col table.n th{padding:5px 6px;font-size:10.5px}
@@ -475,6 +478,7 @@
   .cv .cvg .fn{margin:14px 0 0;font-size:12px;color:var(--cm)}
   @media (max-width:880px){ .cv .chg{grid-template-columns:1fr} }
   /* 간병인 구역 */
+  .cv .hxt{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 4px} .cv .hxt th,.cv .hxt td{border:1px solid #E5E7EB;padding:7px 4px;text-align:center} .cv .hxt th{background:#F6F6F4;font-weight:700} .cv .hxt td.top{background:#FBEAEC;color:var(--cr);font-weight:800} .cv .hxv .cgv.no b{display:block} .cv .hxv .cgv.no b:after{display:none}
   .cv .cgw{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
   .cv .cgvs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
   .cv .cgv{border-radius:22px;padding:18px 18px 16px;position:relative;overflow:hidden}
@@ -876,7 +880,9 @@ var DATA = {
       { n: "상해 수술비", s: "상해수술", now: 0, rec: 0, add: 0, rider: "상해수술비" },
       { n: "상급종합병원 상해수술비", now: 0, rec: 0, add: 0, rider: "상급종합병원 상해수술비", hosp: true },
       { n: "130대 질병수술비 (11가지)", now: 0, rec: 0, add: 0, rider: "130대질병수술비" } ]},
-    { icon: "🛏️", name: "입원일당", items: [
+    { icon: "🛏️", name: "입원일당·입원치료비", items: [
+      { n: "질병 입원치료비 (2일 이상)", now: 0, rec: 0, add: 0, rider: "질병입원치료비(2일이상, 연간1회한)" },
+      { n: "상해 입원치료비 (2일 이상)", now: 0, rec: 0, add: 0, rider: "일반상해입원치료비(2일이상, 연간1회한)" },
       { n: "상급종합 2-3인실 입원일당", sub: "하루", now: 0, rec: 0, add: 0, rider: "2-3인실 상급종합병원 질병입원일당(1일이상 30일한도)", hosp: true },
       { n: "상급종합 1인실 입원일당", sub: "하루", now: 0, rec: 0, add: 0, rider: "상급병실(1인실) 상급종합병원 질병입원일당(1일이상 10일한도)", hosp: true },
       { n: "종합병원 1인실 질병입원일당", sub: "하루", now: 0, rec: 0, add: 0, rider: "상급병실(1인실) 종합병원 질병입원일당(1일이상 30일한도)" },
@@ -895,6 +901,8 @@ var DATA = {
 
 // 메리츠 특약 조건 (MeAI 특약검색기 ver2612, 통합간편건강보험 약관 원문에서 확인 2026-11-01)
 var TERMS = {
+  "질병 입원치료비 (2일 이상)": { when: "병으로 2일 이상 계속 입원하면(1박 2일부터) 병원 종류·병 종류별로 각각 연 1회 — 상급종합병원에서 고비용 병이면 가입금액의 100%", note: "상급종합 고비용 100%·중비용 50%·저비용 5% · 종합병원 50%·30%·5% · 병원·의원 10%·10%·5% · 기타 병 3% · 요양병원 제외 · 한 번 입원에 병이 여럿이면 높은 금액 하나" },
+  "상해 입원치료비 (2일 이상)": { when: "다쳐서 2일 이상 계속 입원하면(1박 2일부터) 병원 종류·상해 종류별로 각각 연 1회 — 상급종합병원에서 고비용 상해면 가입금액의 100%", note: "상급종합 고비용 100%·중비용 50%·저비용 5% · 종합병원 50%·30%·5% · 병원·의원 10%·10%·5% · 기타 상해 3% · 요양병원 제외 · 한 번 입원에 상해가 여럿이면 높은 금액 하나" },
   "암진단비(유사암제외)": { when: "암(유사암 제외)으로 진단확정되면 최초 1회", note: "계약 후 90일이 지난 다음날부터 보장 · 소액암은 1년 안에 진단 시 50%" },
   "유사암진단비": { when: "갑상선암·제자리암·기타피부암·경계성종양 진단 시 각각 최초 1회", note: "1년 안에 진단 시 50%" },
   "뇌혈관질환진단비Ⅱ": { when: "뇌출혈·뇌경색 등 뇌혈관질환(I60~I69)으로 진단확정되면 최초 1회", note: "90일 안 10% · 1년 안 50% · 그 뒤 100%" },
@@ -1368,7 +1376,7 @@ var PAY = {
   "암 통합치료비 (기본형·암중점)": "매년 1회", "암 통합치료비Ⅱ (비급여)": "매년 1회", "항암중입자방사선치료비": "최초 1회",
   "항암방사선약물치료비": "최초 1회", "다빈치 로봇 암수술비": "최초 1회", "특정순환계질환 통합치료비": "매년 1회",
   "상급종합·권역센터 순환계 통합치료비": "매년 1회", "순환계(주요손상및질환) 통합치료비": "매년 1회",
-  "상급종합병원 질병수술비": "회당", "상급종합 2-3인실 입원일당": "1일당", "상급종합 1인실 입원일당": "1일당",
+  "상급종합병원 질병수술비": "회당", "상급종합 2-3인실 입원일당": "1일당", "질병 입원치료비 (2일 이상)": "매년 1회", "상해 입원치료비 (2일 이상)": "매년 1회", "상급종합 1인실 입원일당": "1일당",
   "질병 1종 수술비": "회당", "상해 1종 수술비": "회당", "상해 2종 수술비": "회당", "상해 3종 수술비": "회당", "상해 4종 수술비": "회당", "상해 5종 수술비": "회당", "상해 수술비": "회당", "상급종합병원 상해수술비": "회당", "130대 질병수술비 (11가지)": "회당", "질병 1~5종 수술비 plus (연 2회째부터)": "매년 1회", "상해 1~5종 수술비 plus (연 2회째부터)": "매년 1회", "항암약물치료비": "최초 1회", "가족일상생활중 배상책임 (갱신형)": "1사고당", "종합병원 1인실 질병입원일당": "1일당", "종합병원 2-3인실 질병입원일당": "1일당", "상해 입원일당 (1인실·2-3인실)": "1일당", "표적항암약물허가치료비 (비급여)": "매년 1회", "뇌혈관질환 특정혈전치료비": "매년 1회", "허혈성심장질환 특정혈전치료비": "매년 1회", "골절 진단비": "1사고당", "질병 2종 수술비": "회당", "질병 3종 수술비": "회당", "질병 4종 수술비": "회당", "질병 5종 수술비": "회당", "질병 수술비": "회당"
 };
 // 질병별 진료인원 2024 (질병관리청 「2026년 시도 심뇌혈관질환 예방관리사업 안내」 3쪽, 자료원 심평원·건보공단 2024 건강보험 통계연보)
@@ -1399,7 +1407,7 @@ var COV_PANELS = [
     { k: "b3", n: "뇌출혈 진단", s: "뇌출혈", b: 2000, opt: 1 }, { k: "h1", n: "허혈성심장 진단", s: "허혈성", b: 3000, table: 1 }, { k: "h2", n: "급성심근경색 진단", s: "심근경색", b: 2000, table: 1 } ]},
   { t: "실손의료비·수술·입원", axes: [
     { k: "m1", n: "질병 입원(실손)", s: "질병입원", b: 5000, table: 1 }, { k: "m2", n: "질병 통원(실손)", s: "질병통원", b: 30, table: 1 }, { k: "m3", n: "상해 입원(실손)", s: "상해입원", b: 5000, table: 1 }, { k: "m4", n: "상해 통원(실손)", s: "상해통원", b: 30, table: 1 },
-    { k: "sd", n: "질병 수술비", s: "질병수술", b: 1000 }, { k: "sa", n: "상해 수술비", s: "상해수술", b: 1000 }, { k: "dy", n: "입원일당(하루)", s: "입원일당", b: 10, max: 1 } ]},
+    { k: "sd", n: "질병 수술비", s: "질병수술", b: 1000 }, { k: "sa", n: "상해 수술비", s: "상해수술", b: 1000 }, { k: "dy", n: "입원일당(하루)", s: "입원일당", b: 10, max: 1 }, { k: "hx", n: "입원치료비(2일 이상)", s: "입원치료비", b: 100, max: 1 } ]},
   { t: "운전자·기타 비용", axes: [
     { k: "t1", n: "교통사고 처리지원금", s: "처리지원", b: 20000 }, { k: "t2", n: "변호사 선임비용", s: "변호사", b: 5000 }, { k: "t3", n: "벌금", s: "벌금", b: 3000 }, { k: "t4", n: "자동차사고 부상치료비", s: "부상치료", b: 30 }, { k: "l1", n: "일상생활 배상책임", s: "배상책임", b: 10000 }, { k: "o1", n: "치아 치료비", s: "치아", b: 150 }, { k: "o2", n: "골절·화상", s: "골절·화상", b: 100 }, { k: "o9", n: "그 밖의 담보", s: "기타", b: 5000, opt: 1 } ]}
 ];
@@ -1425,6 +1433,7 @@ function covAxis(n){
   if (/암/.test(s)) return ["ct"];
   if (/순환계|혈전|2대질환|뇌혈관|뇌졸중|뇌출혈|뇌경색|허혈|심근경색|심장/.test(s)) return ["bt"];
   if (/수술/.test(s)) return /상해|골절|재해/.test(s) ? ["sa"] : ["sd"];
+  if (/입원치료비/.test(s)) return ["hx"];
   if (/일당|입원/.test(s)) return ["dy"];
   if (/처리지원/.test(s)) return ["t1"];
   if (/변호사/.test(s)) return ["t2"];
@@ -1490,7 +1499,34 @@ function lawyerWarn(){
 function covCharts(){
   var by = covAxesData();
   return '<div class="st"><h2>🛡️ 담보군별 보장 한눈에</h2><small class="rleg"><i class="rl0"></i>현재 <i class="rl1"></i>가입 후</small></div><div class="rgrid">' + COV_PANELS.map(function(p){ return covRadar(p, by); }).join('') + '</div>'
-    + '<div class="rnote">그래프 바깥 테두리가 표의 \'기준\' 금액이에요. 기준을 채우면 테두리에 닿고, 넘어도 테두리에서 멈춰요. 담보 가입금액을 더한 값이라 한 번에 받는 금액이 아니에요. 1~5종 수술비와 입원일당은 가장 큰 금액만 셌어요. 실손·배상책임은 여러 개 가입해도 실제 손해 안에서 나눠서 나와요.</div>' + careBox();
+    + '<div class="rnote">그래프 바깥 테두리가 표의 \'기준\' 금액이에요. 기준을 채우면 테두리에 닿고, 넘어도 테두리에서 멈춰요. 담보 가입금액을 더한 값이라 한 번에 받는 금액이 아니에요. 1~5종 수술비와 입원일당은 가장 큰 금액만 셌어요. 실손·배상책임은 여러 개 가입해도 실제 손해 안에서 나눠서 나와요.</div>' + careBox() + hxBox();
+}
+// 입원치료비(캡틴 요청 2026-12-08): 2일 이상 계속 입원하면 병원 종류·병 종류별 연 1회 목돈. 상급종합·고비용이면 가입금액 100%
+// 비율은 메리츠 2610 약관 질병입원치료비·일반상해입원치료비 제1조 표. 입원일당은 보장분석의 질병·상해입원일당 하루 금액 합계(dayNow).
+var HX_N = { d: "질병 입원치료비 (2일 이상)", a: "상해 입원치료비 (2일 이상)" }, HX_RATE = [["고비용", 100, 50, 10], ["중비용", 50, 30, 10], ["저비용", 5, 5, 5]];
+function hxData(){
+  var g = function(n){ var it = M.all.filter(function(x){ return x.n === n; })[0] || {}; return { now: +it.now || 0, add: +it.add || 0, aft: (+it.now || 0) + (+it.add || 0) }; };
+  var d = g(HX_N.d), a = g(HX_N.a), dn = M.d.dayNow || {};
+  return { d: d, a: a, day: (+dn.d || 0) + (+dn.a || 0), top: Math.max(d.aft, a.aft), has: d.now + a.now > 0 };
+}
+function hxRates(amt, cls){
+  return '<table class="hxt"><tr><th>가입금액 ' + won(amt) + '</th><th>상급종합병원</th><th>종합병원</th><th>병원·의원</th></tr>'
+    + HX_RATE.map(function(r, i){ return '<tr><th>' + r[0] + ' 병</th>' + r.slice(1).map(function(p, j){ return '<td' + (!i && !j ? ' class="top"' : '') + '>' + won(amt * p / 100) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+}
+function hxBox(pt){
+  var x = hxData(), amt = x.top || 100, ex = !x.top, na = M.d.noAna, np = M.d.noProp;
+  var cell = function(v, now){ return now && na ? '확인 전' : v ? won(v) : '<b class="hx0">없음</b>'; };
+  var st = '<div class="st"><h2>🛏️ 입원치료비 — 1박 2일 입원에 최대 ' + won(amt) + '</h2><small>' + (ex ? '가입금액 100만 원 예시' : '가입금액 ' + won(amt)) + ' · 상급종합병원 · 고비용 병 기준</small></div>', h = '<div class="hxb">';
+  h += '<div class="hxk"><div><span>' + (x.day ? '지금 입원일당 하루 ' + won(x.day) + ' × 2일' : '입원일당이 하루 3만 원이라면 × 2일') + '</span><b>' + won(x.day ? x.day * 2 : 3 * 2) + '</b></div>'
+    + '<div class="on"><span>입원치료비 ' + won(amt) + (ex ? '에 가입하면' : '') + ' · 1박 2일</span><b>최대 ' + won(amt) + '</b></div></div>';
+  h += '<table class="hxt"><tr><th>입원치료비</th><th>지금</th>' + (np ? '' : '<th>제안 후</th>') + '</tr>'
+    + [["질병", x.d], ["상해", x.a]].map(function(r){ return '<tr><th>' + r[0] + ' 입원치료비</th><td>' + cell(r[1].now, 1) + '</td>' + (np ? '' : '<td><b>' + cell(r[1].aft) + '</b></td>') + '</tr>'; }).join('') + '</table>';
+  var msg = na ? '' : x.has ? '✔ 입원치료비가 이미 있어요. 짧게 입원해도 목돈이 나와요.'
+    : x.day ? '💡 입원일당은 입원한 날만큼 쌓여서 1박 2일이면 ' + won(x.day * 2) + '이에요. <b>입원치료비로 바꾸면</b> 같은 1박 2일에 최대 ' + won(amt) + '까지 받을 수 있어요. (지금 보험을 정리할 때는 보장이 비는 기간과 보험료 변화를 함께 확인해요)'
+    : '💡 <b>질병·상해 입원치료비가 없어요.</b> 입원 보장이 비어 있어요. 입원치료비는 1박 2일만 입원해도 최대 ' + won(amt) + '까지 나와요.';
+  if (msg) h += '<div class="hxm">' + msg + '</div>';
+  h += hxRates(amt) + '<div class="hxn">2일 이상 \'계속\' 입원해야 나와요(입원일·퇴원일 모두 세어 1박 2일 = 2일) · 병원 종류별·병 종류별로 각각 연 1회 · 기타 병은 병원·의원 3% · 요양병원 제외 · 한 번 입원에 병이 여럿이면 높은 금액 하나 · 고·중·저비용은 약관에 정한 병 코드로 나뉘어요 · 실제 지급은 약관 기준</div></div>';
+  return pt ? h : '<div class="hxw">' + st + h + '</div>'; // 제목과 상자가 다른 쪽으로 갈라지지 않게 한 덩어리
 }
 // 간병인 보장: 담보 이름에서 사용·지원 / 질병·상해 / 일반병원·요양병원 / 보장 기간을 읽어 표로 보여 준다 (통합간편2610 약관 담보 이름 기준)
 function careParse(n){
@@ -2014,6 +2050,9 @@ function renderPt(){
   P.push(sStat); P.push(sRange);
   jSlides(jsB, '뇌·심장 치료받으면, 이만큼 받아요');
   P.push(sSurg); P.push(sInj);
+  var hxA = hxData().top || 100;
+  P.push('<div class="slide">' + kick('입원치료비') + '<h2>1박 2일만 입원해도 <em>최대 ' + won(hxA) + '</em></h2><p class="sub">입원일당은 입원한 날만큼 쌓여요. 입원치료비는 2일 이상 입원하면 병원·병 종류에 따라 한 번에 목돈이 나와요.</p>'
+    + hxBox(true) + src('메리츠 2610 약관 질병입원치료비·일반상해입원치료비 기준 · 실제 지급은 약관·심사 기준') + '</div>');
   P.push('<div class="slide">' + kick('간병인') + '<h2>간병인 비용은 <em>실손보험에서 안 나와요</em></h2><p class="sub">입원해서 간병인을 쓰면 하루 정해진 금액을 받거나, 회사가 간병인을 보내 주는 보장이에요.</p>'
     + careBox().replace(/^<div class="st">[\s\S]*?<\/div>/, '') + src('하루 금액 · 가입 후 · 실제 지급 조건은 약관 기준') + '</div>');
   sCon.forEach(function(s){ P.push(s); });
@@ -2517,6 +2556,7 @@ var PROP_MAP = [
   [/^상급종합병원상해수술비/, "상급종합병원 상해수술비"], [/^상급종합병원질병수술비/, "상급종합병원 질병수술비"], [/^상해수술비/, "상해 수술비"], [/^질병수술비/, "질병 수술비"],
   [/^2-3인실상급종합병원질병입원일당/, "상급종합 2-3인실 입원일당"], [/^상급병실\(1인실\)상급종합병원질병입원일당/, "상급종합 1인실 입원일당"], [/^상급병실\(1인실\)종합병원질병입원일당/, "종합병원 1인실 질병입원일당"], [/^2-3인실종합병원질병입원일당/, "종합병원 2-3인실 질병입원일당"],
   [/일반상해입원일당/, "상해 입원일당 (1인실·2-3인실)", 1],
+  [/^[\s()]*(?:갱신형[\s()]*)?질병입원치료비/, "질병 입원치료비 (2일 이상)"], [/^[\s()]*(?:갱신형[\s()]*)?일반상해입원치료비/, "상해 입원치료비 (2일 이상)"],
   [/^골절진단비/, "골절 진단비"], [/가족일상생활중배상책임/, "가족일상생활중 배상책임 (갱신형)"]
 ];
 var C130_KEY = { "심장질환": "심장질환", "뇌혈관질환": "뇌혈관질환", "특정31대질병": "특정31대", "다빈도61대질병": "다빈도61대", "특정다빈도29대질병": "특정다빈도29대", "백내장": "백내장", "관절염,생식기질환": "관절염·생식기", "후각특정질환": "후각특정질환", "치핵": "치핵", "유방의장애": "유방의 장애", "편도염": "편도염" };
@@ -2689,7 +2729,15 @@ function buildFromPdf(ana, prop, who){
   // 현황표에 없는 현재 보장(수술비·특정질병 등)은 회사담보명 그대로 '그 밖의 현재 보장'에 모은다
   var other = {}, covKeys = {};
   Object.keys(ANA_MAP).concat(Object.keys(ANA_NEW)).forEach(function(k){ covKeys[k] = 1; });
-  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i]) other[x.co] = (other[x.co] || 0) + x.amt; });
+  var day = { d: 0, a: 0 }, hxIn = {};
+  ana.extra.forEach(function(x, i){
+    if (skip[x.ci] || del[i]) return;
+    var c = (x.co + "|" + x.sig).replace(/\s/g, ""), sg = x.sig.replace(/\s/g, "");
+    if (/^질병입원일당/.test(sg)) day.d += x.amt; else if (/^상해입원일당/.test(sg)) day.a += x.amt;
+    if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + x.amt; hxIn[i] = 1; }
+  });
+  D.dayNow = day;
+  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) other[x.co] = (other[x.co] || 0) + x.amt; });
   var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0 }; });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
@@ -3185,6 +3233,20 @@ function renderCust(){
            + '<em class="n">' + (x.svc ? '간병인 지원' : '하루 ' + won(x.v)) + (!np && +x.it.add > 0 ? '<i>' + (+x.it.now > 0 ? '늘어남' : '새로') + '</i>' : '') + '</em></li>'; }).join('') + '</ul>'
        : '<div class="cg0">' + ico("danger-triangle-bold-duotone") + '<span>간병인 보장이 없어요. 입원해서 간병인을 쓰면 그 비용은 모두 본인이 내야 해요.</span></div>')
      + '<p class="fn">실제 지급 조건(입원 기간, 병원 종류)은 약관을 따라요. 간병인 지원일당은 회사가 간병인을 보내 주는 방식이에요.</p></div></div></div></section>';
+  // 입원치료비 (캡틴 요청 2026-12-08): 1박 2일 입원에도 목돈
+  var hx = hxData(), hxA = hx.top || 100;
+  if (hx.top || !d.noAna) {
+    var hxL = [["질병", hx.d, "병으로"], ["상해", hx.a, "다쳐서"]].map(function(r, k){ var v = np ? r[1].now : r[1].aft;
+      return '<li style="--k:' + k + '"><span class="ci">' + ico("hospital-bold-duotone") + '</span><span class="cn"><b>' + r[0] + ' 입원치료비</b><small>' + r[2] + ' 2일 이상 입원 · 연 1회</small></span><em class="n">' + (v ? won(v) : '없어요') + (!np && r[1].add > 0 ? '<i>' + (r[1].now > 0 ? '늘어남' : '새로') + '</i>' : '') + '</em></li>'; }).join('');
+    h += '<section class="sec cgS" id="cvHx"><div class="w cgw"><div data-r><span class="eyebrow"><i></i>입원치료비</span><h2>1박 2일만 입원해도<br><span class="mut">최대</span> ' + won(hxA) + '</h2>'
+       + '<p class="desc">입원일당은 입원한 날만큼 하루 금액이 쌓여요. 요즘은 입원 기간이 짧아서 하루 금액으로는 얼마 안 돼요. 입원치료비는 2일 이상 입원하면 병원과 병 종류에 따라 한 번에 목돈이 나와요.' + (hx.top ? '' : ' (가입금액 100만 원 기준 예시)') + '</p>'
+       + '<div class="cgvs hxv" data-r style="--i:1"><div class="cgv no"><span>' + ico("calendar-bold-duotone") + (hx.day ? '지금 입원일당' : '입원일당 하루 3만 원') + '</span><b class="n">' + won(hx.day ? hx.day * 2 : 6) + '</b><small>1박 2일 입원 · 하루 금액 × 2일</small></div>'
+       + '<div class="cgv yes"><span>' + ico("shield-check-bold-duotone") + '입원치료비</span><b class="n">최대 ' + won(hxA) + '</b><small>1박 2일 입원 · 상급종합병원 · 고비용 병</small></div></div></div>'
+       + '<div class="bz cgl" data-r style="--i:2"><div class="core"><p class="lbl">' + ico("hospital-bold-duotone") + (np ? '지금 입원치료비' : '제안 후 입원치료비') + '</p>'
+       + (hx.top || !np ? '<ul>' + hxL + '</ul>' : '<div class="cg0">' + ico("danger-triangle-bold-duotone") + '<span>입원치료비가 없어요. 입원하면 하루 금액(입원일당)만 받거나, 입원일당도 없으면 받을 돈이 없어요.</span></div>')
+       + hxRates(hxA)
+       + '<p class="fn">2일 이상 계속 입원해야 나와요(1박 2일 = 2일). 병원 종류·병 종류별로 각각 연 1회이고, 요양병원은 빠져요. 고·중·저비용은 약관에 정한 병 코드로 나뉘어요. 실제 지급은 약관을 따라요.</p></div></div></div></section>';
+  }
   // 보장 범위 고리
   var ck = RANGES.checks, nT = ck.length, R1 = 140, R2 = 112, L = 2 * Math.PI * R1, L2 = 2 * Math.PI * R2, nA = np ? M.nNow : M.nAft, nN = d.noAna ? 0 : M.nNow;
   h += '<section class="sec tint"><div class="w rng"><div data-r><span class="eyebrow"><i></i>보장 범위</span><h2>뇌·심장은<br><span class="mut">병 이름이</span> 넓어야<br>받아요</h2>'
