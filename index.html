@@ -2001,11 +2001,11 @@ function renderPt(){
         + '<div class="v">' + (x.now ? '현재 ' + won(x.now) : '현재 없음') + '<b>' + won(x.aft) + '</b></div></div>'; }).join('');
     var it3 = function(t, v, plus){ return '<div class="bi"><span>' + t + '</span><b>' + v + '</b>' + (plus ? '<i>' + plus + '</i>' : '') + '</div>'; };
     P.push('<div class="slide">' + kick('컨설팅 전 · 후 한눈에') + '<h2>컨설팅 받으면 <em>이렇게 달라져요</em></h2>'
-      + '<div class="ba"><div class="bc b0"><div class="bh">컨설팅 전</div>' + it3('월 보험료', wonFull(pB)) + it3('보장 담보', cB + '가지') + it3('받을 수 있는 병 (14가지 중)', M.nNow + '가지') + '</div>'
-      + '<div class="ar">→</div><div class="bc b1"><div class="bh">컨설팅 후</div>' + it3('월 보험료', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('보장 담보', cA + '가지', cA > cB ? '+' + (cA - cB) + '가지' : '') + it3('받을 수 있는 병 (14가지 중)', M.nAft + '가지', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '가지' : '') + '</div></div>'
+      + '<div class="ba"><div class="bc b0"><div class="bh">컨설팅 전</div>' + it3('월 보험료', wonFull(pB)) + it3('보장 담보', cB + '가지') + it3('뇌·심장 병 (14가지 중)', M.nNow + '가지') + '</div>'
+      + '<div class="ar">→</div><div class="bc b1"><div class="bh">컨설팅 후</div>' + it3('월 보험료', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('보장 담보', cA + '가지', cA > cB ? '+' + (cA - cB) + '가지' : '') + it3('뇌·심장 병 (14가지 중)', M.nAft + '가지', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '가지' : '') + '</div></div>'
       + '<div class="bmsg">' + (pD > 0 ? '월 <b>' + wonFull(pD) + '</b> 더 내고' : pD < 0 ? '보험료는 월 <b>' + wonFull(-pD) + '</b> 줄고' : '보험료는 그대로,') + ' 담보 <b>' + (cA - cB) + '가지</b>를 새로 더해요' + (cUpN ? ' · <b>' + cUpN + '가지</b>는 금액을 키워요' : '') + '</div>'
       + (rowsBA ? '<h3 class="h3">분야별로 <em>이만큼</em> 늘어나요</h3><p class="sub">회색 = 지금 · 빨강 = 컨설팅 후 · 담보 가입금액을 더한 값</p><div class="bgr">' + rowsBA + '</div>' : '')
-      + src('보험료는 정리(해지·삭제)하는 보험을 반영한 월 보험료 · 받을 수 있는 병은 메리츠 약관 질병코드 기준 · 실제 지급은 약관 기준') + '</div>');
+      + src('보험료는 정리(해지·삭제)하는 보험을 반영한 월 보험료 · 뇌·심장 병 14가지는 메리츠 약관 질병코드 기준(다른 회사 진단비는 범위가 조금 다를 수 있어요) · 실제 지급은 약관 기준') + '</div>');
   }
 
   // 2. 나이 통계 + 심장·뇌 범위

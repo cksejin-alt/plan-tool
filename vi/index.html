@@ -1891,11 +1891,11 @@ function renderPt(){
         + '<div class="v">' + (x.now ? 'Hiện tại ' + won(x.now) : 'Hiện chưa có') + '<b>' + won(x.aft) + '</b></div></div>'; }).join('');
     var it3 = function(t, v, plus){ return '<div class="bi"><span>' + t + '</span><b>' + v + '</b>' + (plus ? '<i>' + plus + '</i>' : '') + '</div>'; };
     P.push('<div class="slide">' + kick('Trước · sau tư vấn') + '<h2>Sau tư vấn, <em>thay đổi thế này</em></h2>'
-      + '<div class="ba"><div class="bc b0"><div class="bh">Trước tư vấn</div>' + it3('Phí bảo hiểm/tháng', wonFull(pB)) + it3('Số quyền lợi', cB + ' mục') + it3('Bệnh được chi trả (trong 14)', M.nNow + ' bệnh') + '</div>'
-      + '<div class="ar">→</div><div class="bc b1"><div class="bh">Sau tư vấn</div>' + it3('Phí bảo hiểm/tháng', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('Số quyền lợi', cA + ' mục', cA > cB ? '+' + (cA - cB) + ' mục' : '') + it3('Bệnh được chi trả (trong 14)', M.nAft + ' bệnh', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + ' bệnh' : '') + '</div></div>'
+      + '<div class="ba"><div class="bc b0"><div class="bh">Trước tư vấn</div>' + it3('Phí bảo hiểm/tháng', wonFull(pB)) + it3('Số quyền lợi', cB + ' mục') + it3('Bệnh não·tim (trong 14)', M.nNow + ' bệnh') + '</div>'
+      + '<div class="ar">→</div><div class="bc b1"><div class="bh">Sau tư vấn</div>' + it3('Phí bảo hiểm/tháng', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('Số quyền lợi', cA + ' mục', cA > cB ? '+' + (cA - cB) + ' mục' : '') + it3('Bệnh não·tim (trong 14)', M.nAft + ' bệnh', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + ' bệnh' : '') + '</div></div>'
       + '<div class="bmsg">' + (pD > 0 ? 'Đóng thêm <b>' + wonFull(pD) + '</b>/tháng' : pD < 0 ? 'Phí giảm <b>' + wonFull(-pD) + '</b>/tháng' : 'Phí giữ nguyên') + ', thêm mới <b>' + (cA - cB) + ' mục</b> quyền lợi' + (cUpN ? ' · <b>' + cUpN + ' mục</b> tăng số tiền' : '') + '</div>'
       + (rowsBA ? '<h3 class="h3">Tăng <em>bấy nhiêu</em> theo từng lĩnh vực</h3><p class="sub">Xám = hiện tại · Đỏ = sau tư vấn · cộng số tiền bảo hiểm các quyền lợi</p><div class="bgr">' + rowsBA + '</div>' : '')
-      + src('Phí đã trừ hợp đồng hủy·cắt giảm · Bệnh theo mã bệnh trong điều khoản Meritz · Chi trả thực tế theo điều khoản') + '</div>');
+      + src('Phí đã trừ hợp đồng hủy·cắt giảm · 14 bệnh não·tim theo mã bệnh trong điều khoản Meritz (công ty khác có thể hơi khác) · Chi trả thực tế theo điều khoản') + '</div>');
   }
 
   // 2. 나이 통계 + 심장·뇌 범위

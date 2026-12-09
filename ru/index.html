@@ -1889,11 +1889,11 @@ function renderPt(){
         + '<div class="v">' + (x.now ? 'Сейчас ' + won(x.now) : 'Сейчас нет') + '<b>' + won(x.aft) + '</b></div></div>'; }).join('');
     var it3 = function(t, v, plus){ return '<div class="bi"><span>' + t + '</span><b>' + v + '</b>' + (plus ? '<i>' + plus + '</i>' : '') + '</div>'; };
     P.push('<div class="slide">' + kick('До и после консультации') + '<h2>После консультации <em>вот что меняется</em></h2>'
-      + '<div class="ba"><div class="bc b0"><div class="bh">До консультации</div>' + it3('Взнос в месяц', wonFull(pB)) + it3('Покрытий', cB + '') + it3('Болезней с выплатой (из 14)', M.nNow + '') + '</div>'
-      + '<div class="ar">→</div><div class="bc b1"><div class="bh">После консультации</div>' + it3('Взнос в месяц', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('Покрытий', cA + '', cA > cB ? '+' + (cA - cB) + '' : '') + it3('Болезней с выплатой (из 14)', M.nAft + '', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '' : '') + '</div></div>'
+      + '<div class="ba"><div class="bc b0"><div class="bh">До консультации</div>' + it3('Взнос в месяц', wonFull(pB)) + it3('Покрытий', cB + '') + it3('Болезни мозга и сердца (из 14)', M.nNow + '') + '</div>'
+      + '<div class="ar">→</div><div class="bc b1"><div class="bh">После консультации</div>' + it3('Взнос в месяц', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('Покрытий', cA + '', cA > cB ? '+' + (cA - cB) + '' : '') + it3('Болезни мозга и сердца (из 14)', M.nAft + '', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '' : '') + '</div></div>'
       + '<div class="bmsg">' + (pD > 0 ? 'Плюс <b>' + wonFull(pD) + '</b> в месяц' : pD < 0 ? 'Взнос меньше на <b>' + wonFull(-pD) + '</b> в месяц' : 'Взнос без изменений') + ' — <b>' + (cA - cB) + '</b> новых покрытий' + (cUpN ? ' · у <b>' + cUpN + '</b> сумма выше' : '') + '</div>'
       + (rowsBA ? '<h3 class="h3">Рост <em>по направлениям</em></h3><p class="sub">Серый = сейчас · Красный = после консультации · сумма страховых сумм</p><div class="bgr">' + rowsBA + '</div>' : '')
-      + src('Взнос с учётом расторгаемых и сокращаемых договоров · Болезни по кодам условий Meritz · Реальная выплата — по условиям договора') + '</div>');
+      + src('Взнос с учётом расторгаемых и сокращаемых договоров · 14 болезней мозга и сердца — по кодам условий Meritz (у других компаний охват может немного отличаться) · Реальная выплата — по условиям договора') + '</div>');
   }
 
   // 2. 나이 통계 + 심장·뇌 범위

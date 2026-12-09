@@ -1877,11 +1877,11 @@ function renderPt(){
         + '<div class="v">' + (x.now ? '现在 ' + won(x.now) : '现在没有') + '<b>' + won(x.aft) + '</b></div></div>'; }).join('');
     var it3 = function(t, v, plus){ return '<div class="bi"><span>' + t + '</span><b>' + v + '</b>' + (plus ? '<i>' + plus + '</i>' : '') + '</div>'; };
     P.push('<div class="slide">' + kick('咨询前 · 后一目了然') + '<h2>接受咨询后<em>这样改变</em></h2>'
-      + '<div class="ba"><div class="bc b0"><div class="bh">咨询前</div>' + it3('每月保费', wonFull(pB)) + it3('保障项目', cB + '项') + it3('可获赔的疾病（14种中）', M.nNow + '种') + '</div>'
-      + '<div class="ar">→</div><div class="bc b1"><div class="bh">咨询后</div>' + it3('每月保费', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('保障项目', cA + '项', cA > cB ? '+' + (cA - cB) + '项' : '') + it3('可获赔的疾病（14种中）', M.nAft + '种', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '种' : '') + '</div></div>'
+      + '<div class="ba"><div class="bc b0"><div class="bh">咨询前</div>' + it3('每月保费', wonFull(pB)) + it3('保障项目', cB + '项') + it3('脑·心脏疾病（14种中）', M.nNow + '种') + '</div>'
+      + '<div class="ar">→</div><div class="bc b1"><div class="bh">咨询后</div>' + it3('每月保费', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('保障项目', cA + '项', cA > cB ? '+' + (cA - cB) + '项' : '') + it3('脑·心脏疾病（14种中）', M.nAft + '种', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '种' : '') + '</div></div>'
       + '<div class="bmsg">' + (pD > 0 ? '每月多交 <b>' + wonFull(pD) + '</b>' : pD < 0 ? '保费每月减少 <b>' + wonFull(-pD) + '</b>' : '保费不变') + '，新增 <b>' + (cA - cB) + '项</b>保障' + (cUpN ? ' · <b>' + cUpN + '项</b>金额提高' : '') + '</div>'
       + (rowsBA ? '<h3 class="h3">各领域<em>增加</em>这么多</h3><p class="sub">灰色 = 现在 · 红色 = 咨询后 · 各项保额相加</p><div class="bgr">' + rowsBA + '</div>' : '')
-      + src('保费已反映解约·删除的保险 · 可获赔疾病以Meritz条款疾病代码为准 · 实际给付以条款为准') + '</div>');
+      + src('保费已反映解约·删除的保险 · 脑·心脏疾病14种以Meritz条款疾病代码为准（其他公司诊断金范围可能略有不同） · 实际给付以条款为准') + '</div>');
   }
 
   // 2. 나이 통계 + 심장·뇌 범위
