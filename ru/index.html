@@ -283,6 +283,8 @@
 
   /* PDF로 만들기 */
   .pbox{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto} .pbox.open{display:flex}
+  /* 휴대폰: 페이지(A4 794px)가 화면보다 넓어도 창은 지금 보이는 화면에 맞춤 */
+  .pbox{right:auto;bottom:auto;left:var(--vvx,0px);top:var(--vvy,0px);width:var(--vvw,100vw);height:var(--vvh,100vh)}
   .pwin{background:#fff;border-radius:18px;padding:20px 22px;width:640px;max-width:100%;font-size:14px;line-height:1.5}
   .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer}
   .psafe{background:#ECFDF3;color:#14532D;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
@@ -3902,5 +3904,11 @@ async function shotAdd(files){
 })();
 </script>
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="1" data-role="auto" defer></script>
+<script>
+/* 창(.pbox)이 지금 보이는 화면 영역을 따라가도록 위치·크기를 알려 줌 */
+(function(){ var v=window.visualViewport; if(!v) return; var r=document.documentElement.style;
+  function f(){ r.setProperty('--vvx',v.offsetLeft+'px'); r.setProperty('--vvy',v.offsetTop+'px'); r.setProperty('--vvw',v.width+'px'); r.setProperty('--vvh',v.height+'px'); }
+  f(); v.addEventListener('resize',f); v.addEventListener('scroll',f); window.addEventListener('scroll',f,{passive:true}); })();
+</script>
 </body>
 </html>
