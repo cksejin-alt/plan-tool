@@ -7,7 +7,7 @@
 // 처음 한 번만 자동으로 넘기고, 안 넘어가도 이 화면은 그대로 보이며 위에 '인터넷 창으로 열기' 띠를 띄운다.
 (function(){
   if (!/KAKAOTALK/i.test(navigator.userAgent)) return;
-  var go = function(){ location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href); };
+  var go = function(){ location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href); };
   var first = true; try { first = !sessionStorage.getItem("kakaoExt"); sessionStorage.setItem("kakaoExt", "1"); } catch (e) {}
   if (first) go();
   var T = { ko: ["카카오톡 안에서 보고 있어요. 인터넷 창으로 열면 더 매끄러워요.", "인터넷 창으로 열기", "닫기"],
