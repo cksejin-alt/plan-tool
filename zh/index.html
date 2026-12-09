@@ -3534,7 +3534,7 @@ if (CUST) (async function(){
   try { DATA = /^#c=/.test(location.hash) ? await unpackData(location.hash.slice(3)) : await openShort(SHORT_ID, location.hash.slice(1)); renderCust(); window.scrollTo(0, 0); }
   catch (e) { document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>无法打开建议书</h2><p>' + (e && e.message === "gone" ? '链接保存期限（90天）已过。请向负责顾问索取新链接。' : '链接可能中途被截断，或手机浏览器版本过旧。请再次点击收到的完整链接，或联系负责顾问。') + '</p></div></div>'; }
 })();
-renderAll(); buildForm();
+renderAll(); buildForm(); pdfBox(true);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); }); // 글꼴을 다 불러온 뒤 높이를 다시 재서 빈 곳 채우기
 </script>
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="1" data-role="auto" defer></script>
