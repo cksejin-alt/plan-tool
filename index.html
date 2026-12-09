@@ -166,6 +166,19 @@
   .cvk{font-size:16px;font-weight:800;opacity:.85} .cvt{font-size:46px;font-weight:900;line-height:1.2;margin:8px 0 14px;letter-spacing:-1px} .cvw{font-size:16px;opacity:.9}
   .c3 .ic{font-size:40px} .c3 .t{font-size:21px;font-weight:900;margin:0} .c3 .was{font-size:15px} .c3 .big{font-size:40px} .c3 .pl{font-size:15px;margin-top:4px} .c3 .hp{font-size:13px;margin-top:4px}
   .pm{display:flex;align-items:center;gap:12px;margin-top:22px} .pm div{flex:1;background:var(--bg);border-radius:16px;padding:14px 18px} .pm .ar{flex:0;background:none;padding:0;font-size:26px;color:var(--red);font-weight:900}
+  /* 컨설팅 전·후 장 (캡틴 2026-12-09) */
+  .ba{display:grid;grid-template-columns:1fr 64px 1.25fr;align-items:stretch;margin-top:18px}
+  .ba .bc{border-radius:24px;padding:22px 24px} .ba .b0{background:var(--bg);color:#4B5563} .ba .b1{background:linear-gradient(150deg,#B11226,#E0334A);color:#fff;box-shadow:0 18px 40px rgba(177,18,38,.28)}
+  .ba .bh{font-size:17px;font-weight:900;margin-bottom:10px} .ba .b1 .bh{color:#FFE08A}
+  .ba .bi{padding:12px 0;border-top:1px solid rgba(0,0,0,.07)} .ba .b1 .bi{border-top-color:rgba(255,255,255,.22)}
+  .ba .bi span{display:block;font-size:13px;font-weight:700;opacity:.8} .ba .bi b{font-size:27px;font-weight:900;letter-spacing:-.5px} .ba .b1 .bi b{font-size:33px}
+  .ba .bi i{font-style:normal;font-size:14px;font-weight:800;margin-left:6px;background:#FFE08A;color:#7A1020;border-radius:999px;padding:2px 9px;vertical-align:middle}
+  .ba .ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--red)}
+  .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
+  .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
+  .bgr .t{position:relative;height:26px} .bgr .t i{position:absolute;left:0;height:11px;border-radius:6px} .bgr .t .i0{top:0;background:#C9CDD3} .bgr .t .i1{top:14px;background:linear-gradient(90deg,#E0334A,#B11226)}
+  .bgr .v{text-align:right;font-size:13px;color:var(--sub);font-weight:700;line-height:1.25} .bgr .v b{display:block;font-size:18px;color:var(--red);font-weight:900}
   .pm span{display:block;font-size:13px;color:var(--sub);font-weight:600} .pm b{font-size:24px;font-weight:900} .pm .hi{background:var(--red);color:#fff} .pm .hi span{color:#FFD5DB}
   .w2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 4px} .w2 div{background:var(--bg);border-radius:16px;padding:14px 16px}
   .w2 span{display:block;font-size:13px;color:var(--sub);font-weight:700} .w2 b{display:block;font-size:30px;font-weight:900;color:var(--red);margin:6px 0 2px} .w2 small{font-size:12px;color:var(--sub)}
@@ -1971,6 +1984,27 @@ function renderPt(){
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">현재 ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 상급종합병원이면 ' + won(x.hp) + ' 포함</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>가입 계약</span><b>' + d.contracts + '건</b></div><div class="ar">·</div><div class="hi"><span>지금 보장 담보</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '가지</b></div></div>' : '<div class="pm"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>이번 제안</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>늘어나는 보장</span><b>' + M.grown.length + '가지</b></div></div>')
     + src('실제 지급은 약관 기준') + '</div>');
+
+  // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09): 보험료·담보 수·받는 병·분야별 보장, '후'를 크게. 보험료 계산은 고객 링크와 같다
+  if (!d.noProp && !d.noAna) {
+    var sw = function(a){ return (a || []).reduce(function(s, x){ return s + (+x.w || 0); }, 0); };
+    var pB = (+d.premiumNow || 0) + sw(d.cutList), pA = (+d.premiumNow || 0) - sw(d.cutMan) + (+d.premiumAdd || 0), pD = pA - pB;
+    var cB = M.all.filter(function(it){ return +it.now > 0; }).length, cA = M.all.filter(function(it){ return (+it.now || 0) + (+it.add || 0) > 0; }).length;
+    var byA = covAxesData(), up = [];
+    COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ var x = byA[a.k]; if (x.aft > x.now && !x.hyAft) up.push(x); }); });
+    up.sort(function(x, y){ return Math.min(1, (y.aft - y.now) / y.a.b) - Math.min(1, (x.aft - x.now) / x.a.b); }); // 기준 대비 많이 늘어난 분야부터
+    var cUpN = M.all.filter(function(it){ return +it.now > 0 && +it.add > 0; }).length;
+    var rowsBA = up.slice(0, 9).map(function(x){ var f = function(v){ return v > 0 ? Math.max(4, Math.min(100, v / x.a.b * 100)) : 0; };
+      return '<div class="r"><div class="n">' + esc(x.a.n) + (x.now ? '' : '<small>새로</small>') + '</div><div class="t"><i class="i0" style="width:' + f(x.now) + '%"></i><i class="i1" style="width:' + f(x.aft) + '%"></i></div>'
+        + '<div class="v">' + (x.now ? '현재 ' + won(x.now) : '현재 없음') + '<b>' + won(x.aft) + '</b></div></div>'; }).join('');
+    var it3 = function(t, v, plus){ return '<div class="bi"><span>' + t + '</span><b>' + v + '</b>' + (plus ? '<i>' + plus + '</i>' : '') + '</div>'; };
+    P.push('<div class="slide">' + kick('컨설팅 전 · 후 한눈에') + '<h2>컨설팅 받으면 <em>이렇게 달라져요</em></h2>'
+      + '<div class="ba"><div class="bc b0"><div class="bh">컨설팅 전</div>' + it3('월 보험료', wonFull(pB)) + it3('보장 담보', cB + '가지') + it3('받을 수 있는 병 (14가지 중)', M.nNow + '가지') + '</div>'
+      + '<div class="ar">→</div><div class="bc b1"><div class="bh">컨설팅 후</div>' + it3('월 보험료', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('보장 담보', cA + '가지', cA > cB ? '+' + (cA - cB) + '가지' : '') + it3('받을 수 있는 병 (14가지 중)', M.nAft + '가지', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '가지' : '') + '</div></div>'
+      + '<div class="bmsg">' + (pD > 0 ? '월 <b>' + wonFull(pD) + '</b> 더 내고' : pD < 0 ? '보험료는 월 <b>' + wonFull(-pD) + '</b> 줄고' : '보험료는 그대로,') + ' 담보 <b>' + (cA - cB) + '가지</b>를 새로 더해요' + (cUpN ? ' · <b>' + cUpN + '가지</b>는 금액을 키워요' : '') + '</div>'
+      + (rowsBA ? '<h3 class="h3">분야별로 <em>이만큼</em> 늘어나요</h3><p class="sub">회색 = 지금 · 빨강 = 컨설팅 후 · 담보 가입금액을 더한 값</p><div class="bgr">' + rowsBA + '</div>' : '')
+      + src('보험료는 정리(해지·삭제)하는 보험을 반영한 월 보험료 · 받을 수 있는 병은 메리츠 약관 질병코드 기준 · 실제 지급은 약관 기준') + '</div>');
+  }
 
   // 2. 나이 통계 + 심장·뇌 범위
   var age = +d.age || 0, sex = d.sex === "여" ? "여" : "남", dec = Math.min(80, Math.max(50, Math.floor(age / 10) * 10)), nx = Math.min(80, dec + 10);
