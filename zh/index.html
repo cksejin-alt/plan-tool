@@ -738,6 +738,7 @@
     .slide:last-child{break-after:auto}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+.incb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#c8102e;color:#fff;font-size:.75em;font-weight:700;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -916,6 +917,7 @@ var TERMS = {
   "상해수술비": { when: "因意外受伤手术时，每次给付保额", note: "同一意外多次手术只给付1次" },
   "상급종합병원 상해수술비": { when: "在上级综合医院因意外受伤手术时，每次给付保额", note: "仅限上级综合医院 · 同一意外只给付1次" },
   "수술비Ⅱ(1-5종)": { when: "接受条款手术分类表中第1~5类手术时，每次手术按类别给付保额（疾病·意外分别计算）", note: "同日多项手术按最高的1项 · 部位·目的不同的手术分别给付" },
+  "수술비Ⅱ(1-5종)(체증형)": { when: "接受第1~5类手术时，同类手术次数越多给付越多。第1~3类：第1次100% → 125% → 150% → 175% → 第5次起200%。第4~5类：第1次100% → 150% → 第3次起200%", note: "次数按疾病·意外、各类别分别计算 · 同日多项手术按最高的1项 · 部位·目的不同的手术分别给付" },
   "질병수술비": { when: "因疾病手术时，每次给付保额", note: "同一疾病多次手术只给付1次（满365天后可再次）· 1年内50%" },
   "상급종합병원 질병수술비": { when: "在上级综合医院因疾病手术时，每次给付保额（含癌·脑·心脏手术）", note: "仅限上级综合医院 · 同一疾病多次手术只给付1次（满365天后可再次）· 1年内50%" },
   "2-3인실 상급종합병원 질병입원일당(1일이상 30일한도)": { when: "因疾病入住上级综合医院2·3人病房时，每天给付保额", note: "仅限上级综合医院 · 每次住院最多30天" },
@@ -1920,10 +1922,10 @@ function renderPt(){
     ["질병", "상해"].forEach(function(kind){
       var five = g.items.filter(function(it){ return +it.add > 0 && new RegExp('^' + kind + ' [1-5]종 수술비$').test(it.n); });
       if (five.length < 2) return;
-      var t = TERMS["수술비Ⅱ(1-5종)"] || {};
+      var inc = five.some(function(it){ return it.inc; }), t = TERMS[inc ? "수술비Ⅱ(1-5종)(체증형)" : "수술비Ⅱ(1-5종)"] || {};
       cards.push({ g: g, html: '<div class="rc"><div class="rch"><span class="rcg">' + g.icon + ' ' + esc(zt(g.name)) + '</span>' + payTag(five[0].n) + '</div>'
-        + '<div class="rcn">' + zt(kind) + '1~5类手术金<small class="ko">' + kind + ' 1~5종 수술비</small></div><div class="r5">' + five.map(function(it){ return '<div>' + it.n.replace(/^.. (\d)종.*/, '第$1类') + '<b>' + won(it.add).replace('韩元', '') + '</b></div>'; }).join('') + '</div>'
-        + (t.when ? '<div class="rcw">' + esc(t.when) + '</div>' : '') + (t.note ? '<div class="rcx">' + esc(t.note) + '</div>' : '') + '</div>' });
+        + '<div class="rcn">' + zt(kind) + '1~5类手术金<small class="ko">' + kind + ' 1~5종 수술비</small>' + (inc ? ' <span class="incb">' + INC_L.tag + '</span>' : '') + '</div><div class="r5">' + five.map(function(it){ return '<div>' + it.n.replace(/^.. (\d)종.*/, '第$1类') + '<b>' + won(it.add).replace('韩元', '') + '</b></div>'; }).join('') + '</div>'
+        + (t.when ? '<div class="rcw">' + esc(t.when) + '</div>' : '') + (t.note ? '<div class="rcx">' + esc(t.note) + '</div>' : '') + (inc ? '<div class="rcx"><b>' + esc(incEx(five)) + '</b></div>' : '') + '</div>' });
       five.forEach(function(it){ it._grouped = true; });
     });
     g.items.filter(function(it){ return +it.add > 0 && !it._grouped; }).forEach(function(it){
@@ -1931,10 +1933,10 @@ function renderPt(){
       var when = t.when || easy || '', note = t.note || '';
       if (UW[it.n]) { var ut = utFor(it.n, it); when = ut ? UW[it.n](ut) : '此保额的各项目金额请查看条款给付表。'; }
       cards.push({ g: g, html: '<div class="rc' + (it.hosp ? ' hp' : '') + '"><div class="rch"><span class="rcg">' + g.icon + ' ' + esc(zt(g.name)) + '</span>' + payTag(it.n) + '</div>'
-        + '<div class="rcn">' + (it.hosp ? '🏥 ' : '') + esc(zt(it.n)) + (it.sub ? ' <small>（' + esc(zt(it.sub)) + '）</small>' : '') + (it.renew && !/갱신형/.test(it.n) ? ' <small>· 续保型</small>' : '') + (ZN[it.n] ? '<small class="ko">' + esc(it.n) + '</small>' : '') + '</div>'
+        + '<div class="rcn">' + (it.hosp ? '🏥 ' : '') + esc(zt(it.n)) + (it.sub ? ' <small>（' + esc(zt(it.sub)) + '）</small>' : '') + (it.inc ? ' <span class="incb">' + INC_L.tag + '</span>' : '') + (it.renew && !/갱신형/.test(it.n) ? ' <small>· 续保型</small>' : '') + (ZN[it.n] ? '<small class="ko">' + esc(it.n) + '</small>' : '') + '</div>'
         + '<div class="rca">' + won(it.add) + (it.now ? ' <small>现有 ' + won(it.now) + ' + 追加</small>' : '') + '</div>'
         + (when && !it.unv ? '<div class="rcw">' + esc(when) + '</div>' : '<div class="rcw muted">给付条件确认中 — 设计书保障名称：' + esc(it.rider || it.n) + '</div>')
-        + (note && !it.unv ? '<div class="rcx">' + esc(note) + '</div>' : '') + '</div>' });
+        + (note && !it.unv ? '<div class="rcx">' + esc(note) + '</div>' : '') + (it.inc ? '<div class="rcx"><b>' + esc(incEx([it])) + '</b></div>' : '') + '</div>' });
     });
   });
   // 카드는 일단 한 장에 모두 넣고, 화면에 그린 뒤 실제 높이를 재서 넘치는 카드만 다음 장으로 보낸다(splitCards)
@@ -2656,7 +2658,7 @@ function buildFromPdf(ana, prop, who){
     if (cycTerm(nm)) { extraNew.push({ n: nm, now: 0, rec: 0, add: x.amt, rider: nm, renew: renew, unv: false }); matched++; return; }
     // 간병인·간호간병 일당은 병실 입원일당(1인실·2-3인실)과 다른 담보라 따로 둔다 → 간병인 보장 표
     if (careParse(nm)) { careNew.push({ n: nm, now: 0, rec: 0, add: x.amt, rider: nm, svc: x.sup || undefined, unv: !TERMS[nm] && !careTerm(nm) }); return; }
-    if ((m = nm.match(/^수술비Ⅱ\(1-5종\)\[(상해|질병)(\d)종\]/))) { var it5 = byN[m[1] + " " + m[2] + "종 수술비"]; it5.add = (+it5.add || 0) + x.amt; matched++; return; }
+    if ((m = nm.replace(/\s/g, "").match(/^수술비Ⅱ\(1-5종\)((?:\([^)]*\))*)\[(상해|질병)(\d)종\]/))) { var it5 = byN[m[2] + " " + m[3] + "종 수술비"]; it5.add = (+it5.add || 0) + x.amt; if (/체증형/.test(m[1])) { it5.inc = 1; it5.rider = "수술비Ⅱ(1-5종)(체증형)"; } matched++; return; }
     if ((m = nm.match(/^(상해|질병)1-5종수술비\(plus\).*\((\d)종/))) { plus[m[1]][m[2]] = (plus[m[1]][m[2]] || 0) + x.amt; matched++; return; }
     if ((m = nm.match(/^130대질병수술비\[(.+?)\]/)) && C130_KEY[m[1]]) { s130[C130_KEY[m[1]]] = (s130[C130_KEY[m[1]]] || 0) + x.amt; matched++; return; }
     if (mjRider(D, byN, nm, x, renew)) { matched++; return; } // 26종·암 주요치료비 (2026-11-30)
@@ -2991,24 +2993,31 @@ function countUp(el){
 var JICO = function(t){ return /심근|심장|협심|心/.test(t) ? "heart-pulse-bold-duotone" : /뇌|脑/.test(t) ? "stethoscope-bold-duotone" : /골절|다쳐|상해|骨折|意外/.test(t) ? "medical-kit-bold-duotone" : /암|癌/.test(t) ? "dna-bold-duotone" : "health-bold-duotone"; }; // 중국어판: 치료 예시 제목이 중국어라 중국어 글자도 함께 본다
 var GICO = function(n){ return /사망/.test(n) ? "shield-check-bold-duotone" : /진단/.test(n) ? "stethoscope-bold-duotone" : /치료비|통합/.test(n) ? "pill-bold-duotone" : /암·뇌·심장/.test(n) ? "dna-bold-duotone" : /수술/.test(n) ? "scissors-bold-duotone" : /입원/.test(n) ? "hospital-bold-duotone" : "shield-check-bold-duotone"; };
 // 제안 담보 칸 (PT형과 같은 설명 규칙). 첫 칸은 가장 큰 담보를 크게.
+// 수술비Ⅱ(1-5종)(체증형): 같은 종 수술 회차별 지급률(약관 제1조, 2026-12-10). 가장 큰 종으로 예시 한 줄
+var INC_L = {"tag": "递增型", "ex": "例）第{j}类 {a}：", "s3": ["第1次", "第2次", "第3次", "第4次", "第5次起"], "s5": ["第1次", "第2次", "第3次起"]};
+function incEx(five){
+  var it = five.reduce(function(a, b){ return +b.add > +a.add ? b : a; }), j = +it.n.replace(/^.. (\d)종.*/, "$1"), hi = j >= 4;
+  var r = hi ? [1, 1.5, 2] : [1, 1.25, 1.5, 1.75, 2], lb = hi ? INC_L.s5 : INC_L.s3;
+  return INC_L.ex.replace("{j}", j).replace("{a}", won(it.add)) + r.map(function(x, k){ return lb[k] + " " + won(+it.add * x); }).join(" → ");
+}
 function custTiles(){
   var out = [];
   M.d.groups.forEach(function(g){
     var gn = noEmo(g.name), gi = GICO(gn), used = {};
     ["질병", "상해"].forEach(function(kind){
       var five = g.items.filter(function(it){ return +it.add > 0 && new RegExp('^' + kind + ' [1-5]종 수술비$').test(it.n); });
-      if (five.length < 2) return; var t = TERMS["수술비Ⅱ(1-5종)"] || {}, mx = Math.max.apply(null, five.map(function(it){ return +it.add; }));
+      if (five.length < 2) return; var inc = five.some(function(it){ return it.inc; }), t = TERMS[inc ? "수술비Ⅱ(1-5종)(체증형)" : "수술비Ⅱ(1-5종)"] || {}, mx = Math.max.apply(null, five.map(function(it){ return +it.add; }));
       five.forEach(function(it){ used[it.n] = 1; });
-      out.push({ v: mx, wide: 1, h: '<div class="g">' + ico(gi) + esc(zt(g.name)) + '</div><h3>' + zt(kind) + '1~5类手术金<small class="ko">' + kind + ' 1~5종 수술비</small></h3>'
-        + '<p>' + five.map(function(it){ return it.n.replace(/^.. (\d)종.*/, '第$1类') + ' <b style="color:var(--ci)">' + won(it.add) + '</b>'; }).join(' · ') + '</p>' + (t.when ? '<p>' + esc(t.when) + '</p>' : '')
+      out.push({ v: mx, wide: 1, h: '<div class="g">' + ico(gi) + esc(zt(g.name)) + '</div><h3>' + zt(kind) + '1~5类手术金<small class="ko">' + kind + ' 1~5종 수술비</small>' + (inc ? '<span class="hpb">' + INC_L.tag + '</span>' : '') + '</h3>'
+        + '<p>' + five.map(function(it){ return it.n.replace(/^.. (\d)종.*/, '第$1类') + ' <b style="color:var(--ci)">' + won(it.add) + '</b>'; }).join(' · ') + '</p>' + (t.when ? '<p>' + esc(t.when) + '</p>' : '') + (inc ? '<p style="font-size:13px"><b>' + esc(incEx(five)) + '</b></p>' : '')
         + '<div class="a n">最高 ' + won(mx) + '</div>' });
     });
     g.items.filter(function(it){ return +it.add > 0 && !used[it.n]; }).forEach(function(it){
       var t = TERMS[it.rider] || TERMS[it.n] || careTerm(it.n) || fracTerm(it.n) || lawyerTerm(it.n) || surgTerm(it.n) || cycTerm(it.n) || polTerm(it.rider || it.n) || {}, when = t.when || EASY[it.n] || '';
       if (UW[it.n]) { var ut = utFor(it.n, it); when = ut ? UW[it.n](ut) : ''; }
-      out.push({ v: +it.add, h: '<div class="g">' + ico(gi) + esc(zt(g.name)) + (it.sub ? ' · ' + esc(zt(it.sub)) : '') + '</div><h3>' + zb(it.n) + (it.hosp ? '<span class="hpb">大医院</span>' : '') + '</h3>'
+      out.push({ v: +it.add, h: '<div class="g">' + ico(gi) + esc(zt(g.name)) + (it.sub ? ' · ' + esc(zt(it.sub)) : '') + '</div><h3>' + zb(it.n) + (it.hosp ? '<span class="hpb">大医院</span>' : '') + (it.inc ? '<span class="hpb">' + INC_L.tag + '</span>' : '') + '</h3>'
         + (when && !it.unv ? '<p>' + esc(when) + '</p>' : '<p>详细给付条件将在咨询时根据条款为您说明。</p>')
-        + (t.note && !it.unv ? '<p style="color:var(--cm);font-size:12px">' + esc(t.note) + '</p>' : '')
+        + (t.note && !it.unv ? '<p style="color:var(--cm);font-size:12px">' + esc(t.note) + '</p>' : '') + (it.inc ? '<p style="font-size:13px"><b>' + esc(incEx([it])) + '</b></p>' : '')
         + '<div class="a n">' + won(it.add) + (it.now ? '<small>在现有 ' + won(it.now) + ' 基础上追加</small>' : '') + '</div>' });
     });
   });
