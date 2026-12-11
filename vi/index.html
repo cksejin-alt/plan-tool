@@ -175,6 +175,23 @@
   .ba .bi span{display:block;font-size:13px;font-weight:700;opacity:.8} .ba .bi b{font-size:27px;font-weight:900;letter-spacing:-.5px} .ba .b1 .bi b{font-size:33px}
   .ba .bi i{font-style:normal;font-size:14px;font-weight:800;margin-left:6px;background:#FFE08A;color:#7A1020;border-radius:999px;padding:2px 9px;vertical-align:middle}
   .ba .ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--red)}
+  .ls{margin-top:6px}
+  .lsi{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:0;margin:10px 0 14px}
+  .lsi>div{border-radius:16px;padding:12px 16px;text-align:center;font-weight:800;font-size:17px;line-height:1.35}
+  .lsi .q0{background:#F3F4F6;color:#374151} .lsi .q1{background:var(--pink);color:var(--red)} .lsi .ar{font-size:15px;white-space:nowrap;color:var(--red);text-align:center;font-weight:900;padding:0;background:none}
+  .lsi small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}
+  .lsr{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:stretch;padding:12px 0;border-top:1px solid #EEF0F3}
+  .lsr .st0{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:14px;background:#F8F9FB;padding:8px}
+  .lsr .st0 .ic{font-size:34px;line-height:1.1} .lsr .st0 b{font-size:15.5px;font-weight:900;margin-top:4px} .lsr .st0 small{font-size:12px;color:var(--sub)}
+  .lsr .rk,.lsr .hl{border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5}
+  .lsr .rk{background:#FAFAFA} .lsr .hl{background:#FFF5F6}
+  .lsr .rk h4,.lsr .hl h4{margin:0 0 3px;font-size:13px;font-weight:800;color:var(--sub)} .lsr .hl h4{color:var(--red)}
+  .lsr .q{display:block;font-size:16px;font-weight:900;color:#111827;margin-bottom:2px}
+  .lsr.me .st0{background:var(--red);color:#fff} .lsr.me .st0 small{color:#FFE3E6}
+  .lsr.me .rk,.lsr.me .hl{box-shadow:inset 0 0 0 2px var(--red)}
+  .lsr .metag{display:inline-block;margin-top:5px;background:#fff;color:var(--red);font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap} .page .lsr .metag{font-size:10.5px;padding:2px 6px}
+  .page .lsi>div{font-size:14px;padding:9px 12px} .page .lsr{grid-template-columns:118px 1fr 1fr;padding:8px 0} .page .lsr .st0 .ic{font-size:26px} .page .lsr .st0 b{font-size:13px}
+  .page .lsr .rk,.page .lsr .hl{font-size:13.5px;padding:8px 11px} .page .lsr .q{font-size:15px} .page .lsr .rk h4,.page .lsr .hl h4{font-size:11px}
   .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
   .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
   .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
@@ -1778,14 +1795,32 @@ function surgTable(pt, only){
 }
 
 // ---------- ① 요약형 ----------
+// 보험이 필요한 이유 — 생애 단계별 이야기 (캡틴 2026-12-11). 고객 나이에 맞는 줄을 강조. 숫자는 넣지 않음(출처 없는 수치 금지)
+var LIFE = [
+  { ic: "🧒", t: "Con nhỏ", a: "0~19 tuổi", q: "Con bị thương hay ốm thì sao?", r: "Tốn tiền nằm viện, phẫu thuật, bố mẹ phải nghỉ làm để ở bên con. Viện phí cộng thêm thu nhập bị hụt.", h: "Bảo hiểm nằm viện, phẫu thuật, gãy xương bù viện phí và phần thu nhập lúc bố mẹ nghỉ làm." },
+  { ic: "🧑‍💼", t: "Mới đi làm", a: "Khoảng 20 tuổi", q: "Ốm khi chưa có thu nhập?", r: "Vẫn phải trả tiền chữa bệnh nhưng không làm được nên mất thu nhập. Tiền tiết kiệm cạn trước tiên.", h: "Tiền chẩn đoán là khoản tiền lớn dùng tùy ý — cho chữa bệnh và sinh hoạt, giúp bạn có thời gian vượt qua." },
+  { ic: "👨‍👩‍👧", t: "Trụ cột gia đình", a: "30~40 tuổi", q: "Nếu tôi không còn, gia đình sẽ ra sao?", r: "Khoản vay, sinh hoạt phí, học phí của con dồn lên gia đình. Trụ cột mắc bệnh nặng thì thu nhập gia đình cũng dừng.", h: "Tiền bảo hiểm tử vong giúp trả nợ và duy trì cuộc sống gia đình. Khi bệnh nặng, tiền chẩn đoán bù phần thu nhập." },
+  { ic: "🧓", t: "Từ 50 tuổi", a: "Cả nam và nữ", q: "Đến tuổi bệnh nặng nhiều hơn?", r: "Ung thư, bệnh não, tim tăng lên và điều trị kéo dài. Thêm chi phí người chăm sóc, tiền dưỡng già hao rất nhanh.", h: "Tiền chẩn đoán ung thư, não, tim, tiền điều trị, phẫu thuật và bảo hiểm người chăm sóc giúp giữ tiền dưỡng già." },
+  { ic: "🏠🚗", t: "Nhà và lái xe", a: "Mọi lứa tuổi", q: "Một sơ suất gây thiệt hại lớn cho người khác?", r: "Nhà cháy lan sang hàng xóm, hay lái xe gây tai nạn làm người bị thương — tiền bồi thường, hòa giải, kiện tụng là của bạn.", h: "Bảo hiểm cháy nổ giúp bồi thường cho hàng xóm; bảo hiểm lái xe giúp tiền hòa giải hình sự, thuê luật sư, tiền phạt." }
+];
+function lifeIdx(age){ age = +age; if (!age) return -1; return age < 20 ? 0 : age < 30 ? 1 : age < 50 ? 2 : 3; }
+function lifeStory(d){
+  var me = lifeIdx(d.age);
+  return '<div class="ls"><div class="lsi"><div class="q0">Không thường xảy ra<small>Nên thấy tiếc tiền phí bảo hiểm</small></div><div class="ar">Nhưng</div><div class="q1">Nếu xảy ra, kinh tế gia đình chao đảo<small>Nên cần chuẩn bị trước — đó là bảo hiểm</small></div></div>'
+    + LIFE.map(function(x, i){ return '<div class="lsr' + (i === me ? ' me' : '') + '"><div class="st0"><div class="ic">' + x.ic + '</div><b>' + x.t + '</b><small>' + x.a + '</small>' + (i === me ? '<span class="metag">Bạn hiện tại · ' + d.age + ' tuổi</span>' : '') + '</div>'
+      + '<div class="rk"><h4>Nếu chuyện này xảy ra</h4><span class="q">' + x.q + '</span>' + x.r + '</div><div class="hl"><h4>Bảo hiểm giúp như thế này</h4>' + x.h + '</div></div>'; }).join('')
+    + '</div>';
+}
 function renderSum(){
   var d = M.d, h = '', maxUp = M.top.length ? M.top[0] : null;
   var head = function(sub){ return '<div class="ph"><div><span class="tag">Tóm tắt đề xuất bảo hiểm ' + (sub ? ' · ' + sub : '') + '</span><h1><em>' + esc(d.customer) + '</em> – bản đề xuất bảo hiểm</h1>'
     + '<div class="meta">' + (d.age ? d.age + ' tuổi · ' + esc(zsex(d.sex)) + ' · ' : '') + esc(d.date) + ' · Đơn vị tiền: won</div></div>'
     + '<div class="ag"><b>' + esc(d.agent) + ' (tư vấn viên)</b>' + esc(d.branch) + '</div></div>'; };
-  var foot = function(n){ return '<div class="pf"><span>Trên đây là số tiền ví dụ, chi trả thực tế theo điều khoản · tiêu chuẩn thẩm định. Nội dung hợp đồng vui lòng xem điều khoản và bảng thiết kế hợp đồng.</span><span>' + n + ' / 2</span></div>'; };
+  var foot = function(n){ return '<div class="pf"><span>Trên đây là số tiền ví dụ, chi trả thực tế theo điều khoản · tiêu chuẩn thẩm định. Nội dung hợp đồng vui lòng xem điều khoản và bảng thiết kế hợp đồng.</span><span>' + n + ' / 3</span></div>'; };
 
-  // 1쪽
+  // 1쪽: 보험이 필요한 이유
+  h += '<div class="page">' + head('Lý do cần bảo hiểm') + '<div class="st"><h2>🛡️ Những chuyện lớn có thể xảy ra trong đời — bảo hiểm giúp như thế này</h2><small>Mỗi lứa tuổi một nỗi lo</small></div>' + lifeStory(d) + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div>' + foot(1) + '</div>';
+  // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
   if (d.noProp) h += '<div class="kpi"><div><span>Phí hằng tháng hiện tại</span><b>' + curP(d) + '</b></div><div><span>Hợp đồng đã tham gia</span><b>' + d.contracts + ' hợp đồng</b></div><div><span>Số quyền lợi hiện có</span><b>' + nowCnt + ' mục</b></div><div class="hi"><span>Khi bệnh nhận tối đa</span><b>' + won(nowMax) + '</b></div></div>';
@@ -1812,9 +1847,9 @@ function renderSum(){
      + '<div class="sl"><span>Phạm vi tiền chẩn đoán bệnh mạch máu não (I60~I69)</span><b style="color:var(--red)">100%</b></div>'
      + '<div class="sl"><span>Xem quyền lợi theo mã bệnh (14 bệnh)</span><b>' + (d.noProp ? 'Bảo hiểm hiện có chi trả ' + M.nNow + ' bệnh' : 'Hiện có ' + curN('') + ' → sau đề xuất <span style="color:var(--red)">' + M.nAft + '</span>') + '</b></div></div></div>'
      + '<div class="note">Nguồn: ' + SHARE.src + '. Phân loại bệnh theo phân loại thống kê; trong nhóm bệnh mạch máu não khác cũng có lẫn một số mã được tiền chẩn đoán đột quỵ chi trả (xuất huyết dưới nhện...).</div>';
-  h += foot(1) + '</div>';
+  h += foot(2) + '</div>';
 
-  // 2쪽
+  // 3쪽
   h += '<div class="page">' + head('So sánh quyền lợi');
   h += surgTable(false);
   // 담보 목록을 두 칸으로: 줄 수가 반씩 되도록 분야 단위로 나눈다 (풀담보도 한 장 안에)
@@ -1841,7 +1876,7 @@ function renderSum(){
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
   h += covCharts();
   h += '<div class="warn"><b>Xin nhất định xác nhận</b> · 🏥 là quyền lợi trả khi điều trị ở BV tuyến trên (ung thư gồm cả cơ sở ung thư trọng điểm). · Có quyền lợi bị giảm trừ trong 90 ngày · 1 năm sau khi tham gia.</div>';
-  h += foot(2) + '</div>';
+  h += foot(3) + '</div>';
   document.getElementById("vSum").innerHTML = h;
 }
 
@@ -1878,6 +1913,10 @@ function renderPt(){
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">Hiện có ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 Ở BV tuyến trên gồm ' + won(x.hp) + '</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>Phí hằng tháng hiện tại</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>Hợp đồng đã tham gia</span><b>' + d.contracts + ' hợp đồng</b></div><div class="ar">·</div><div class="hi"><span>Số quyền lợi hiện có</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + ' mục</b></div></div>' : '<div class="pm"><div><span>Phí hằng tháng hiện tại</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>Đề xuất lần này</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>Quyền lợi tăng thêm</span><b>' + M.grown.length + ' mục</b></div></div>')
     + src('Chi trả thực tế theo điều khoản') + '</div>');
+
+  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  P.push('<div class="slide">' + kick('Lý do cần bảo hiểm') + '<h2>' + esc(d.customer) + ', vì sao <em>cần</em> chuẩn bị bảo hiểm?</h2><p class="sub">Những chuyện lớn có thể xảy ra — mỗi lứa tuổi một nỗi lo</p>' + lifeStory(d)
+    + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div>' + src('Quyền lợi tùy hạng mục và điều khoản đã tham gia · chi trả thực tế theo điều khoản') + '</div>');
 
   // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09, 한국어판 #062-67과 같은 계산)
   if (!d.noProp && !d.noAna) {

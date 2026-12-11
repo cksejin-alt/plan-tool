@@ -175,6 +175,23 @@
   .ba .bi span{display:block;font-size:13px;font-weight:700;opacity:.8} .ba .bi b{font-size:27px;font-weight:900;letter-spacing:-.5px} .ba .b1 .bi b{font-size:33px}
   .ba .bi i{font-style:normal;font-size:14px;font-weight:800;margin-left:6px;background:#FFE08A;color:#7A1020;border-radius:999px;padding:2px 9px;vertical-align:middle}
   .ba .ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--red)}
+  .ls{margin-top:6px}
+  .lsi{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:0;margin:10px 0 14px}
+  .lsi>div{border-radius:16px;padding:12px 16px;text-align:center;font-weight:800;font-size:17px;line-height:1.35}
+  .lsi .q0{background:#F3F4F6;color:#374151} .lsi .q1{background:var(--pink);color:var(--red)} .lsi .ar{font-size:15px;white-space:nowrap;color:var(--red);text-align:center;font-weight:900;padding:0;background:none}
+  .lsi small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}
+  .lsr{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:stretch;padding:12px 0;border-top:1px solid #EEF0F3}
+  .lsr .st0{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:14px;background:#F8F9FB;padding:8px}
+  .lsr .st0 .ic{font-size:34px;line-height:1.1} .lsr .st0 b{font-size:15.5px;font-weight:900;margin-top:4px} .lsr .st0 small{font-size:12px;color:var(--sub)}
+  .lsr .rk,.lsr .hl{border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5}
+  .lsr .rk{background:#FAFAFA} .lsr .hl{background:#FFF5F6}
+  .lsr .rk h4,.lsr .hl h4{margin:0 0 3px;font-size:13px;font-weight:800;color:var(--sub)} .lsr .hl h4{color:var(--red)}
+  .lsr .q{display:block;font-size:16px;font-weight:900;color:#111827;margin-bottom:2px}
+  .lsr.me .st0{background:var(--red);color:#fff} .lsr.me .st0 small{color:#FFE3E6}
+  .lsr.me .rk,.lsr.me .hl{box-shadow:inset 0 0 0 2px var(--red)}
+  .lsr .metag{display:inline-block;margin-top:5px;background:#fff;color:var(--red);font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap} .page .lsr .metag{font-size:10.5px;padding:2px 6px}
+  .page .lsi>div{font-size:14px;padding:9px 12px} .page .lsr{grid-template-columns:118px 1fr 1fr;padding:8px 0} .page .lsr .st0 .ic{font-size:26px} .page .lsr .st0 b{font-size:13px}
+  .page .lsr .rk,.page .lsr .hl{font-size:13.5px;padding:8px 11px} .page .lsr .q{font-size:15px} .page .lsr .rk h4,.page .lsr .hl h4{font-size:11px}
   .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
   .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
   .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
@@ -1764,14 +1781,32 @@ function surgTable(pt, only){
 }
 
 // ---------- ① 요약형 ----------
+// 보험이 필요한 이유 — 생애 단계별 이야기 (캡틴 2026-12-11). 고객 나이에 맞는 줄을 강조. 숫자는 넣지 않음(출처 없는 수치 금지)
+var LIFE = [
+  { ic: "🧒", t: "孩子", a: "0~19岁", q: "孩子受伤或生病时？", r: "要付住院·手术费，爸爸妈妈还得请假陪在身边。医疗费之外，父母的收入也会减少。", h: "住院·手术·骨折保障可填补医疗费和父母请假期间的收入缺口。" },
+  { ic: "🧑‍💼", t: "刚步入社会", a: "20岁左右", q: "没有收入的时候生病了？", r: "治疗费照付，却因无法工作断了收入。存款最先被花光。", h: "诊断金是不限用途的一笔钱，可用于治疗费和生活费，帮您撑过这段时间。" },
+  { ic: "👨‍👩‍👧", t: "已婚的家庭支柱", a: "30~40多岁", q: "如果我不在了，家人怎么办？", r: "贷款·生活费·孩子教育费都会落在家人身上。家庭支柱得了重病，家里的收入也会中断。", h: "身故保险金可偿还贷款、维持家人生活。得重病时，诊断金可填补收入空缺。" },
+  { ic: "🧓", t: "50岁以后", a: "男女都一样", q: "到了重病变多的年纪？", r: "癌症·脑·心脏疾病增多，治疗时间变长。再加上看护费，养老钱会很快减少。", h: "癌症·脑·心脏诊断金、治疗费·手术费和看护保障，有助于守住养老钱。" },
+  { ic: "🏠🚗", t: "住房和驾驶", a: "所有年龄", q: "一次失误给别人造成巨大损失？", r: "自家失火蔓延到邻居家，或开车出事故使人受伤，赔偿·和解·诉讼费用都要自己承担。", h: "火灾保险帮助赔偿邻居的损失，驾驶人保险帮助支付刑事和解金·律师费·罚款。" }
+];
+function lifeIdx(age){ age = +age; if (!age) return -1; return age < 20 ? 0 : age < 30 ? 1 : age < 50 ? 2 : 3; }
+function lifeStory(d){
+  var me = lifeIdx(d.age);
+  return '<div class="ls"><div class="lsi"><div class="q0">并不常发生<small>所以保费让人觉得可惜</small></div><div class="ar">但是</div><div class="q1">一旦发生，家庭经济就会动摇<small>所以要提前准备，这就是保险</small></div></div>'
+    + LIFE.map(function(x, i){ return '<div class="lsr' + (i === me ? ' me' : '') + '"><div class="st0"><div class="ic">' + x.ic + '</div><b>' + x.t + '</b><small>' + x.a + '</small>' + (i === me ? '<span class="metag">您现在 · ' + d.age + '岁</span>' : '') + '</div>'
+      + '<div class="rk"><h4>如果发生这种事</h4><span class="q">' + x.q + '</span>' + x.r + '</div><div class="hl"><h4>保险这样帮助您</h4>' + x.h + '</div></div>'; }).join('')
+    + '</div>';
+}
 function renderSum(){
   var d = M.d, h = '', maxUp = M.top.length ? M.top[0] : null;
   var head = function(sub){ return '<div class="ph"><div><span class="tag">保障建议摘要' + (sub ? ' · ' + sub : '') + '</span><h1><em>' + esc(d.customer) + '</em> 的保障建议书</h1>'
     + '<div class="meta">' + (d.age ? d.age + '岁 · ' + esc(zsex(d.sex)) + ' · ' : '') + esc(d.date) + ' · 金额单位：韩元（保额以万韩元计）</div></div>'
     + '<div class="ag"><b>' + esc(d.agent) + ' 顾问</b>' + esc(d.branch) + '</div></div>'; };
-  var foot = function(n){ return '<div class="pf"><span>以上为示例金额，实际给付以条款·审核标准为准。合同内容请查看条款和投保设计书。</span><span>' + n + ' / 2</span></div>'; };
+  var foot = function(n){ return '<div class="pf"><span>以上为示例金额，实际给付以条款·审核标准为准。合同内容请查看条款和投保设计书。</span><span>' + n + ' / 3</span></div>'; };
 
-  // 1쪽
+  // 1쪽: 보험이 필요한 이유
+  h += '<div class="page">' + head('投保的理由') + '<div class="st"><h2>🛡️ 人生中可能发生的大事，保险这样帮助您</h2><small>每个年龄段的担忧不同</small></div>' + lifeStory(d) + '<div class="bmsg">让人觉得可惜的保费，是<b>守护家庭财产的围栏</b></div>' + foot(1) + '</div>';
+  // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
   if (d.noProp) h += '<div class="kpi"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div><span>已投保合同</span><b>' + d.contracts + '份</b></div><div><span>现有保障项目</span><b>' + nowCnt + '项</b></div><div class="hi"><span>生病时最多能领</span><b>' + won(nowMax) + '</b></div></div>';
@@ -1798,9 +1833,9 @@ function renderSum(){
      + '<div class="sl"><span>脑血管疾病诊断金范围（I60~I69）</span><b style="color:var(--red)">100%</b></div>'
      + '<div class="sl"><span>按疾病代码看保障（14种疾病）</span><b>' + (d.noProp ? '现有保险覆盖 ' + M.nNow + '种' : '现有 ' + curN('') + ' → 建议后 <span style="color:var(--red)">' + M.nAft + '</span>') + '</b></div></div></div>'
      + '<div class="note">出处：' + SHARE.src + '。疾病分类以统计分类为准，其他脑血管疾病中也混有部分由脑卒中诊断金给付的代码（蛛网膜下腔出血等）。</div>';
-  h += foot(1) + '</div>';
+  h += foot(2) + '</div>';
 
-  // 2쪽
+  // 3쪽
   h += '<div class="page">' + head('保障比较');
   h += surgTable(false);
   // 담보 목록을 두 칸으로: 줄 수가 반씩 되도록 분야 단위로 나눈다 (풀담보도 한 장 안에)
@@ -1827,7 +1862,7 @@ function renderSum(){
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
   h += covCharts();
   h += '<div class="warn"><b>请务必确认</b> · 🏥 表示在上级综合医院（癌症含癌症重点治疗机构）治疗时给付。· 投保后90天·1年内有减额给付的保障。</div>';
-  h += foot(2) + '</div>';
+  h += foot(3) + '</div>';
   document.getElementById("vSum").innerHTML = h;
 }
 
@@ -1864,6 +1899,10 @@ function renderPt(){
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">现有 ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 在上级综合医院含 ' + won(x.hp) + '</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>已投保合同</span><b>' + d.contracts + '份</b></div><div class="ar">·</div><div class="hi"><span>现有保障项目</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '项</b></div></div>' : '<div class="pm"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>本次建议</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>增加的保障</span><b>' + M.grown.length + '项</b></div></div>')
     + src('实际给付以条款为准') + '</div>');
+
+  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  P.push('<div class="slide">' + kick('投保的理由') + '<h2>' + esc(d.customer) + '，为什么要<em>准备</em>保险？</h2><p class="sub">人生中可能发生的大事 — 每个年龄段的担忧不同</p>' + lifeStory(d)
+    + '<div class="bmsg">让人觉得可惜的保费，是<b>守护家庭财产的围栏</b></div>' + src('保障内容因所投保的项目·条款而异 · 实际给付以条款为准') + '</div>');
 
   // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09, 한국어판 #062-67과 같은 계산)
   if (!d.noProp && !d.noAna) {
