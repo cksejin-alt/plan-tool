@@ -1336,7 +1336,7 @@ function covAxesData(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    covAxis(it.n).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
+    (other[it.n] && it.cat ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
@@ -2690,8 +2690,9 @@ function buildFromPdf(ana, prop, who){
     if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + am(x, i); hxIn[i] = 1; }
   });
   D.dayNow = day;
-  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) other[x.co] = (other[x.co] || 0) + am(x, i); });
-  var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0 }; });
+  var ocat = {};
+  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) { other[x.co] = (other[x.co] || 0) + am(x, i); if (!ocat[x.co] || /^기타$/.test(ocat[x.co])) ocat[x.co] = String(x.sig || "").replace(/\s/g, ""); } });
+  var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0, cat: ocat[k] || "" }; });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
     var nm = cleanRider(x.name), m, renew = /갱신형|\d+년갱신/.test(x.name);
