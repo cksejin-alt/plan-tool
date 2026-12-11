@@ -317,6 +317,7 @@
   .pcut .crow{display:flex;gap:6px;align-items:center;padding:5px 0} .pcut .crow>span{flex:1;min-width:0} .pcut .crow em{font-style:normal;color:var(--red);font-weight:700} .pcut .crow small{display:block;color:var(--sub);font-size:11px}
   .pcut input[inputmode],.pcut select{border:1px solid #D9DBE0;border-radius:8px;padding:6px 8px;font:inherit} .pcut input[inputmode]{width:120px;text-align:right} .pcut select{flex:1;min-width:0}
   .pcut .cdel{border:1px dashed #D9DBE0;border-radius:9px;padding:4px 8px;margin:6px 0} .pcut .crs{display:grid;gap:2px;padding:2px 0 6px} .pcut .crs label{display:flex;gap:6px;align-items:center} .pcut .crs em{font-style:normal;color:var(--sub);margin-left:auto}
+  .pcut .crr{display:flex;gap:6px;align-items:center} .pcut .crr label{flex:1;min-width:0} .pcut .crr em{white-space:nowrap} .pcut input.cam{width:84px;padding:4px 6px;font-size:12px} .pcut input.cam:disabled{background:#F3F4F6} .pcut .crr i{font-style:normal;color:var(--sub);font-size:11.5px}
   .pcut .cx{border:0;background:none;cursor:pointer;color:var(--sub);font-size:14px} .pcut .cadd{margin-top:6px;border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;padding:7px 12px;font:600 13px "Be Vietnam Pro",Pretendard,sans-serif;cursor:pointer}
   .pcut .cnone{color:var(--sub);font-size:12px;padding:4px 0} .pcut .cmsg{display:none;margin-top:8px;color:#9A3412;background:#FFF7ED;border-radius:8px;padding:7px 10px}
   .bar button.lock{opacity:.45}
@@ -2694,8 +2695,8 @@ function buildFromPdf(ana, prop, who){
   D.groups.forEach(function(g){ g.items.forEach(function(it){ it.now = 0; it.add = 0; it.rec = 0; byN[it.n] = it; }); });
   // 해지 예정으로 체크를 푼 계약은 현황표 금액에서 그 계약 담보만큼 빼고, 그 밖의 현재 보장에서도 뺀다
   // 정리 단계에서 '담보 일부 삭제'로 체크한 담보 줄(ana.del, extra 줄 번호)도 같은 방식으로 뺀다
-  var skip = ana.skip || {}, del = ana.del || {}, cut = {};
-  ana.extra.forEach(function(x, i){ if (skip[x.ci] || del[i]) { var s = x.sig.replace(/\s/g, ""); cut[s] = (cut[s] || 0) + x.amt; } });
+  var skip = ana.skip || {}, del = ana.del || {}, red = ana.red || {}, cut = {}, am = function(x, i){ return red[i] != null ? red[i] : x.amt; };
+  ana.extra.forEach(function(x, i){ if (skip[x.ci] || del[i] || red[i] != null) { var s = x.sig.replace(/\s/g, ""); cut[s] = (cut[s] || 0) + (skip[x.ci] || del[i] ? x.amt : x.amt - red[i]); } });
   ana.order.forEach(function(k){
     var c = ana.cov[k], nm = ANA_MAP[k], nw = ANA_NEW[k];
     if (!nm && !nw) return;
@@ -2709,11 +2710,11 @@ function buildFromPdf(ana, prop, who){
   ana.extra.forEach(function(x, i){
     if (skip[x.ci] || del[i]) return;
     var c = (x.co + "|" + x.sig).replace(/\s/g, ""), sg = x.sig.replace(/\s/g, "");
-    if (/^질병입원일당/.test(sg)) day.d += x.amt; else if (/^상해입원일당/.test(sg)) day.a += x.amt;
-    if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + x.amt; hxIn[i] = 1; }
+    if (/^질병입원일당/.test(sg)) day.d += am(x, i); else if (/^상해입원일당/.test(sg)) day.a += am(x, i);
+    if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + am(x, i); hxIn[i] = 1; }
   });
   D.dayNow = day;
-  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) other[x.co] = (other[x.co] || 0) + x.amt; });
+  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) other[x.co] = (other[x.co] || 0) + am(x, i); });
   var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0 }; });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
@@ -2753,7 +2754,7 @@ function buildFromPdf(ana, prop, who){
   D.agent = who.agent || prop.agent || ana.agent || ""; D.branch = who.branch || (prop.branch || ana.branch ? "메리츠화재 " + (prop.branch || ana.branch) : "");
   var gone = (ana.list || []).filter(function(x, i){ return skip[i]; });
   D.skipped = gone.map(function(x){ return x.co + " " + x.prod; });
-  D.conList = (ana.list || []).map(function(x, i){ return { co: x.co, prod: x.prod, prem: x.prem, paid: !!x.paid, pay: x.pay || "", start: x.start || "", rows: skip[i] ? null : ana.extra.filter(function(r, ri){ return r.ci === i && !del[ri]; }).map(function(r){ return { n: r.co, sig: r.sig, amt: r.amt, kind: r.kind }; }) }; }).filter(function(x){ return x.rows; });
+  D.conList = (ana.list || []).map(function(x, i){ return { co: x.co, prod: x.prod, prem: x.prem, paid: !!x.paid, pay: x.pay || "", start: x.start || "", rows: skip[i] ? null : ana.extra.filter(function(r, ri){ return r.ci === i && !del[ri]; }).map(function(r){ return { n: r.co, sig: r.sig, amt: am(r, ana.extra.indexOf(r)), kind: r.kind }; }) }; }).filter(function(x){ return x.rows; });
   // 2023년 이전에 가입한 변호사 선임비용: 대부분 구속·기소된 경우만 보장(경찰 조사 단계는 2022년 말~2023년 상품부터)
   D.lawyerOld = D.conList.filter(function(c){ return c.start && c.start < "2023" && c.rows.some(function(r){ return /변호사/.test(r.n + r.sig); }); }).map(function(c){ return { co: c.co, start: c.start }; });
   D.contracts = ana.contracts - gone.length; D.premiumAdd = prop.total;
@@ -2809,7 +2810,7 @@ async function pdfTake(kind, file){
   } catch (e) { pdfStatus(); el.insertAdjacentHTML("beforeend", '<div class="ppf" style="color:var(--red)">❌ ' + (kind === "prop" ? esc(file.name) + ': ' : '') + esc(pdfErr(e)) + '</div>'); }
 }
 function pdfBuild(keep){
-  if (keep !== true) { PDF_IN.cut = { none: false, amt: {}, dels: [] }; if (PDF_IN.ana) PDF_IN.ana.del = {}; }
+  if (keep !== true) { PDF_IN.cut = { none: false, amt: {}, dels: [] }; if (PDF_IN.ana) { PDF_IN.ana.del = {}; PDF_IN.ana.red = {}; } }
   var today = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
   var out = buildFromPdf(PDF_IN.ana || { cov: {}, order: [], extra: [], premium: 0, contracts: 0, odd: 0 }, PDF_IN.prop || { riders: [], total: 0, agent: "", branch: "" }, { name: document.getElementById("pName").value.trim(), age: +document.getElementById("pAge").value, sex: document.getElementById("pSex").value, date: today.getFullYear() + "." + z(today.getMonth() + 1) + "." + z(today.getDate()) });
   out.data.noAna = !PDF_IN.ana; out.data.noProp = !PDF_IN.prop;
@@ -2850,6 +2851,12 @@ function cutLines(){
   if (!a || c.none) return { cl: cl, cm: cm };
   (a.list || []).forEach(function(x, i){ if (a.skip[i]) cl.push({ t: x.co + " " + x.prod + " hủy", w: numIn(c.amt[i]) || 0, ci: i }); });
   c.dels.forEach(function(d){ var x = a.list[d.ci]; if (!x) return; var rs = Object.keys(d.rows).filter(function(k){ return d.rows[k]; }).map(function(k){ return a.extra[k].co; });
+    var rd = Object.keys(d.amt || {}).filter(function(k){ var v = numIn(d.amt[k]); return !d.rows[k] && v != null && v > 0 && v < a.extra[k].amt; }).map(function(k){ return { n: a.extra[k].co, from: a.extra[k].amt, to: numIn(d.amt[k]) }; });
+    var nm = rs.concat(rd.map(function(r){ return r.n; }));
+    cm.push({ t: x.co + " " + x.prod + " " + (nm.length > 1 ? nm[0] + " v.v. " + nm.length + " mục" : nm[0] || "") + (rs.length && rd.length ? " xóa · giảm quyền lợi" : rd.length ? " giảm số tiền bảo hiểm" : " xóa quyền lợi"), w: numIn(d.w), ci: +d.ci, rs: rs, rd: rd }); });
+  return { cl: cl, cm: cm };
+  (a.list || []).forEach(function(x, i){ if (a.skip[i]) cl.push({ t: x.co + " " + x.prod + " hủy", w: numIn(c.amt[i]) || 0, ci: i }); });
+  c.dels.forEach(function(d){ var x = a.list[d.ci]; if (!x) return; var rs = Object.keys(d.rows).filter(function(k){ return d.rows[k]; }).map(function(k){ return a.extra[k].co; });
     cm.push({ t: x.co + " " + x.prod + " " + (rs.length > 1 ? rs[0] + " v.v. " + rs.length + " mục" : rs[0] || "") + " xóa quyền lợi", w: numIn(d.w), ci: +d.ci, rs: rs }); });
   return { cl: cl, cm: cm };
 }
@@ -2862,12 +2869,12 @@ function cutStep(){
     h += '<div class="csub">Hợp đồng sẽ hủy <span>(hợp đồng đã bỏ chọn trong danh sách phía trên)</span></div>';
     h += sk.length ? sk.map(function(i){ var x = a.list[i]; return '<div class="crow"><span>' + esc(x.co) + ' · ' + esc(x.prod) + ' <em>Hủy</em><small>Tham khảo PDF: ' + premTxt(x) + '</small></span><input inputmode="numeric" data-amt="' + i + '" placeholder="Phí hằng tháng giảm" value="' + esc(c.amt[i] == null ? '' : c.amt[i]) + '"><i>won</i></div>'; }).join('')
       : '<div class="cnone">Không có hợp đồng nào bị bỏ chọn. Nếu có hợp đồng cần hủy, vui lòng bỏ chọn trong danh sách phía trên.</div>';
-    h += '<div class="csub">Xóa một phần quyền lợi <span>(không hủy, chỉ xóa quyền lợi để giảm phí)</span></div>';
+    h += '<div class="csub">Xóa · giảm một phần quyền lợi <span>(không hủy; đánh dấu = xóa, ô số tiền = số tiền bảo hiểm giữ lại sau khi giảm)</span></div>';
     h += c.dels.map(function(d, di){
       var rows = d.ci === "" ? [] : a.extra.map(function(r, ri){ return { r: r, ri: ri }; }).filter(function(o){ return o.r.ci === +d.ci; });
       return '<div class="cdel"><div class="crow"><select data-dci="' + di + '"><option value="">Chọn hợp đồng</option>' + keepI.map(function(i){ var x = a.list[i]; return '<option value="' + i + '"' + (String(d.ci) === String(i) ? ' selected' : '') + '>' + esc(x.co) + ' · ' + esc(x.prod) + '</option>'; }).join('') + '</select>'
         + '<input inputmode="numeric" data-dw="' + di + '" placeholder="Không rõ có thể để trống" value="' + esc(d.w || '') + '"><i>won</i><button type="button" class="cx" data-dx="' + di + '" title="Xóa dòng này">✕</button></div>'
-        + (rows.length ? '<div class="crs">' + rows.map(function(o){ return '<label><input type="checkbox" data-dr="' + di + '" data-ri="' + o.ri + '"' + (d.rows[o.ri] ? ' checked' : '') + '>' + esc(o.r.co) + ' <em>' + won(o.r.amt) + '</em></label>'; }).join('') + '</div>' : (d.ci !== "" ? '<div class="cnone">Không đọc được quyền lợi nào trong hợp đồng này.</div>' : ''))
+        + (rows.length ? '<div class="crs">' + rows.map(function(o){ return '<div class="crr"><label><input type="checkbox" data-dr="' + di + '" data-ri="' + o.ri + '"' + (d.rows[o.ri] ? ' checked' : '') + '>' + esc(o.r.co) + '</label><em>' + won(o.r.amt) + '</em>' + '<input inputmode="numeric" class="cam" data-da="' + di + '" data-ri="' + o.ri + '" placeholder="Số tiền giữ lại" value="' + esc((d.amt || {})[o.ri] || '') + '"' + (d.rows[o.ri] ? ' disabled' : '') + '><i>×10.000 won</i></div>'; }).join('') + '</div>' : (d.ci !== "" ? '<div class="cnone">Không đọc được quyền lợi nào trong hợp đồng này.</div>' : ''))
         + '</div>'; }).join('');
     h += '<button type="button" class="cadd" id="cAdd">+ Thêm quyền lợi cần xóa</button>';
   }
@@ -2879,12 +2886,13 @@ function cutStep(){
   box.querySelector("#cNone").onchange = function(e){ c.none = e.target.checked; dirty(); cutStep(); };
   box.oninput = function(e){ var t = e.target;
     if (t.dataset.amt != null) { c.amt[t.dataset.amt] = t.value; dirty(); }
-    else if (t.dataset.dw != null) { c.dels[t.dataset.dw].w = t.value; dirty(); } };
+    else if (t.dataset.dw != null) { c.dels[t.dataset.dw].w = t.value; dirty(); }
+    else if (t.dataset.da != null) { var dd = c.dels[t.dataset.da]; (dd.amt = dd.amt || {})[t.dataset.ri] = t.value; dirty(); } };
   box.onchange = function(e){ var t = e.target;
-    if (t.dataset.dci != null) { c.dels[t.dataset.dci].ci = t.value; c.dels[t.dataset.dci].rows = {}; dirty(); cutStep(); }
-    else if (t.dataset.dr != null) { c.dels[t.dataset.dr].rows[t.dataset.ri] = t.checked; dirty(); } };
+    if (t.dataset.dci != null) { c.dels[t.dataset.dci].ci = t.value; c.dels[t.dataset.dci].rows = {}; c.dels[t.dataset.dci].amt = {}; dirty(); cutStep(); }
+    else if (t.dataset.dr != null) { c.dels[t.dataset.dr].rows[t.dataset.ri] = t.checked; dirty(); var ca = box.querySelector('input.cam[data-da="' + t.dataset.dr + '"][data-ri="' + t.dataset.ri + '"]'); if (ca) ca.disabled = t.checked; } };
   box.onclick = function(e){ var t = e.target;
-    if (t.id === "cAdd") { c.dels.push({ ci: "", rows: {}, w: "" }); dirty(); cutStep(); }
+    if (t.id === "cAdd") { c.dels.push({ ci: "", rows: {}, amt: {}, w: "" }); dirty(); cutStep(); }
     else if (t.dataset.dx != null) { c.dels.splice(+t.dataset.dx, 1); dirty(); cutStep(); }
     else if (t.id === "cOk") cutApply();
     else if (t.id === "cGuide") cutGuideCopy(); };
@@ -2922,11 +2930,11 @@ function cutGuideText(){
   // 베트남어판: 설명은 베트남어, 상담원에게 '말할 문장'은 한국 보험사 상담원이 알아듣도록 한국어 그대로 두고 뜻을 베트남어로 붙인다
   var t = "[Hướng dẫn sắp xếp bảo hiểm]\n " + (DATA.customer ? DATA.customer + ", xin chào." : "Xin chào.") + "Sau khi bảo hiểm mới được xác nhận tham gia, vui lòng sắp xếp theo thứ tự dưới đây.\n(Trước khi nhận tin nhắn xác nhận tham gia, xin đừng hủy hợp đồng, nếu không có thể có khoảng thời gian không được bảo hiểm.)\n※ Tổng đài công ty bảo hiểm nói tiếng Hàn, Quý khách chỉ cần đọc nguyên «câu tiếng Hàn» bên dưới.\n";
   all.forEach(function(o, k){
-    var c = a.list[o.x.ci] || { co: "", prod: "" }, cc = callOf(c.co), rs = (o.x.rs || []).join(", ");
-    t += "\n" + (k + 1) + ") " + c.co + " " + c.prod + " - " + (o.k === "해지" ? "Hủy" : rs + " xóa quyền lợi") + "\n"
+    var c = a.list[o.x.ci] || { co: "", prod: "" }, cc = callOf(c.co), rs = (o.x.rs || []).join(", "), rd = (o.x.rd || []).map(function(r){ return r.n + " " + won(r.from) + "→" + won(r.to); }).join(", "), rdK = (o.x.rd || []).map(function(r){ return r.n + " 특약은 가입금액을 " + r.to.toLocaleString("ko-KR") + "만 원으로 줄여 주세요."; }).join(" ");
+    t += "\n" + (k + 1) + ") " + c.co + " " + c.prod + " - " + (o.k === "해지" ? "Hủy" : [rs ? rs + " xóa quyền lợi" : "", rd ? rd + " giảm số tiền bảo hiểm" : ""].filter(Boolean).join(" · ")) + "\n"
       + "☎ " + (cc ? cc.n + " " + cc.t : c.co + " – tổng đài (số điện thoại xem trên hợp đồng)") + " → chọn nói chuyện với nhân viên\n"
       + (o.k === "해지" ? "Câu tiếng Hàn: \"계약자 본인이에요. " + c.prod + " 계약 해지 접수하려고요.\"\n(Nghĩa là: Tôi là chủ hợp đồng, muốn đăng ký hủy hợp đồng " + c.prod + ".)\n"
-                        : "Câu tiếng Hàn: \"계약자 본인이에요. " + c.prod + " 계약에서 " + rs + " 특약만 삭제해 주세요. 나머지는 유지할게요. 바뀐 월 보험료도 알려 주세요.\"\n(Nghĩa là: Tôi là chủ hợp đồng, trong hợp đồng " + c.prod + " xin chỉ xóa hợp đồng bổ sung " + rs + ", phần còn lại giữ nguyên, và cho tôi biết phí hằng tháng sau khi thay đổi.)\n");
+                        : "Câu tiếng Hàn: \"계약자 본인이에요. " + c.prod + " 계약에서 " + (rs ? rs + " 특약은 삭제해 주세요. " : "") + (rdK ? rdK + " " : "") + "나머지는 유지할게요. 바뀐 월 보험료도 알려 주세요.\"\n" + (rs ? "(Nghĩa là: Tôi là chủ hợp đồng, trong hợp đồng " + c.prod + " xin chỉ xóa hợp đồng bổ sung " + rs + ", phần còn lại giữ nguyên, và cho tôi biết phí hằng tháng sau khi thay đổi.)\n" : "") + (rd ? "(Nghĩa là: xin giảm số tiền bảo hiểm của hợp đồng bổ sung như sau: " + rd + ".)\n" : ""));
   });
   t += "\nNếu nhân viên tiếp tục thuyết phục, có thể trả lời như sau\n "
      + "· \"해지하면 손해예요\"(Hủy sẽ bị thiệt) → \"네, 돌려받는 금액도 안내받았고 알고 결정했어요. 접수해 주세요.\"(Vâng, tôi đã biết số tiền hoàn lại, tôi quyết định khi đã hiểu rõ, xin hãy tiếp nhận.)\n "
@@ -2952,12 +2960,14 @@ function cutApply(){
     for (var i = 0; i < a.list.length; i++) if (a.skip[i] && numIn(c.amt[i]) == null) return cutSay(a.list[i].co + " " + a.list[i].prod + " hủy: vui lòng ghi phí hằng tháng giảm. (Hợp đồng đã đóng xong ghi 0)");
     for (var j = 0; j < c.dels.length; j++) { var d = c.dels[j];
       if (d.ci === "") return cutSay("Xóa quyền lợi dòng " + (j + 1) + ": vui lòng chọn hợp đồng.");
-      if (!Object.keys(d.rows).some(function(k){ return d.rows[k]; })) return cutSay("Xóa quyền lợi dòng " + (j + 1) + ": vui lòng đánh dấu quyền lợi cần xóa."); }
+      for (var dk in (d.amt || {})) { var dv = numIn(d.amt[dk]); if (!d.rows[dk] && dv != null && dv >= a.extra[dk].amt) return cutSay("Xóa quyền lợi dòng " + (j + 1) + ": số tiền giữ lại của " + a.extra[dk].co + " phải nhỏ hơn số tiền hiện tại (" + won(a.extra[dk].amt) + ")."); }
+      if (!Object.keys(d.rows).some(function(k){ return d.rows[k]; }) && !Object.keys(d.amt || {}).some(function(k){ return numIn(d.amt[k]) != null; })) return cutSay("Xóa quyền lợi dòng " + (j + 1) + ": vui lòng đánh dấu quyền lợi cần xóa hoặc nhập số tiền giữ lại."); }
   }
   var cc = cutLines(), all = cc.cl.concat(cc.cm);
   if (!confirm(all.length ? "Áp dụng như sau chứ?\n\n " + all.map(function(x){ return "· " + x.t + "  " + (x.w == null ? "(phí cần xác nhận)" : "−" + wonFull(x.w)); }).join("\n") + "\n\nTổng −" + wonFull(all.reduce(function(s, x){ return s + x.w; }, 0)) : "Áp dụng là không có hợp đồng cần hủy · xóa chứ?")) return;
   cutSay("");
-  a.del = {}; if (!c.none) c.dels.forEach(function(d){ Object.keys(d.rows).forEach(function(k){ if (d.rows[k]) a.del[k] = 1; }); });
+  a.del = {}; a.red = {}; if (!c.none) c.dels.forEach(function(d){ Object.keys(d.rows).forEach(function(k){ if (d.rows[k]) a.del[k] = 1; });
+    Object.keys(d.amt || {}).forEach(function(k){ var v = numIn(d.amt[k]); if (d.rows[k] || v == null) return; if (v === 0) a.del[k] = 1; else a.red[k] = v; }); });
   pdfBuild(true);
   var b = document.getElementById("pCut"); if (b) b.scrollIntoView({ block: "center" });
 }

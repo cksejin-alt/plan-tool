@@ -317,6 +317,7 @@
   .pcut .crow{display:flex;gap:6px;align-items:center;padding:5px 0} .pcut .crow>span{flex:1;min-width:0} .pcut .crow em{font-style:normal;color:var(--red);font-weight:700} .pcut .crow small{display:block;color:var(--sub);font-size:11px}
   .pcut input[inputmode],.pcut select{border:1px solid #D9DBE0;border-radius:8px;padding:6px 8px;font:inherit} .pcut input[inputmode]{width:120px;text-align:right} .pcut select{flex:1;min-width:0}
   .pcut .cdel{border:1px dashed #D9DBE0;border-radius:9px;padding:4px 8px;margin:6px 0} .pcut .crs{display:grid;gap:2px;padding:2px 0 6px} .pcut .crs label{display:flex;gap:6px;align-items:center} .pcut .crs em{font-style:normal;color:var(--sub);margin-left:auto}
+  .pcut .crr{display:flex;gap:6px;align-items:center} .pcut .crr label{flex:1;min-width:0} .pcut .crr em{white-space:nowrap} .pcut input.cam{width:84px;padding:4px 6px;font-size:12px} .pcut input.cam:disabled{background:#F3F4F6} .pcut .crr i{font-style:normal;color:var(--sub);font-size:11.5px}
   .pcut .cx{border:0;background:none;cursor:pointer;color:var(--sub);font-size:14px} .pcut .cadd{margin-top:6px;border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;padding:7px 12px;font:600 13px Pretendard,"Noto Sans SC","Microsoft YaHei",sans-serif;cursor:pointer}
   .pcut .cnone{color:var(--sub);font-size:12px;padding:4px 0} .pcut .cmsg{display:none;margin-top:8px;color:#9A3412;background:#FFF7ED;border-radius:8px;padding:7px 10px}
   .bar button.lock{opacity:.45}
@@ -2670,8 +2671,8 @@ function buildFromPdf(ana, prop, who){
   D.groups.forEach(function(g){ g.items.forEach(function(it){ it.now = 0; it.add = 0; it.rec = 0; byN[it.n] = it; }); });
   // 해지 예정으로 체크를 푼 계약은 현황표 금액에서 그 계약 담보만큼 빼고, 그 밖의 현재 보장에서도 뺀다
   // 정리 단계에서 '담보 일부 삭제'로 체크한 담보 줄(ana.del, extra 줄 번호)도 같은 방식으로 뺀다
-  var skip = ana.skip || {}, del = ana.del || {}, cut = {};
-  ana.extra.forEach(function(x, i){ if (skip[x.ci] || del[i]) { var s = x.sig.replace(/\s/g, ""); cut[s] = (cut[s] || 0) + x.amt; } });
+  var skip = ana.skip || {}, del = ana.del || {}, red = ana.red || {}, cut = {}, am = function(x, i){ return red[i] != null ? red[i] : x.amt; };
+  ana.extra.forEach(function(x, i){ if (skip[x.ci] || del[i] || red[i] != null) { var s = x.sig.replace(/\s/g, ""); cut[s] = (cut[s] || 0) + (skip[x.ci] || del[i] ? x.amt : x.amt - red[i]); } });
   ana.order.forEach(function(k){
     var c = ana.cov[k], nm = ANA_MAP[k], nw = ANA_NEW[k];
     if (!nm && !nw) return;
@@ -2685,11 +2686,11 @@ function buildFromPdf(ana, prop, who){
   ana.extra.forEach(function(x, i){
     if (skip[x.ci] || del[i]) return;
     var c = (x.co + "|" + x.sig).replace(/\s/g, ""), sg = x.sig.replace(/\s/g, "");
-    if (/^질병입원일당/.test(sg)) day.d += x.amt; else if (/^상해입원일당/.test(sg)) day.a += x.amt;
-    if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + x.amt; hxIn[i] = 1; }
+    if (/^질병입원일당/.test(sg)) day.d += am(x, i); else if (/^상해입원일당/.test(sg)) day.a += am(x, i);
+    if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + am(x, i); hxIn[i] = 1; }
   });
   D.dayNow = day;
-  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) other[x.co] = (other[x.co] || 0) + x.amt; });
+  ana.extra.forEach(function(x, i){ if (!covKeys[x.sig] && !skip[x.ci] && !del[i] && !hxIn[i]) other[x.co] = (other[x.co] || 0) + am(x, i); });
   var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0 }; });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
@@ -2729,7 +2730,7 @@ function buildFromPdf(ana, prop, who){
   D.agent = who.agent || prop.agent || ana.agent || ""; D.branch = who.branch || (prop.branch || ana.branch ? "메리츠화재 " + (prop.branch || ana.branch) : "");
   var gone = (ana.list || []).filter(function(x, i){ return skip[i]; });
   D.skipped = gone.map(function(x){ return x.co + " " + x.prod; });
-  D.conList = (ana.list || []).map(function(x, i){ return { co: x.co, prod: x.prod, prem: x.prem, paid: !!x.paid, pay: x.pay || "", start: x.start || "", rows: skip[i] ? null : ana.extra.filter(function(r, ri){ return r.ci === i && !del[ri]; }).map(function(r){ return { n: r.co, sig: r.sig, amt: r.amt, kind: r.kind }; }) }; }).filter(function(x){ return x.rows; });
+  D.conList = (ana.list || []).map(function(x, i){ return { co: x.co, prod: x.prod, prem: x.prem, paid: !!x.paid, pay: x.pay || "", start: x.start || "", rows: skip[i] ? null : ana.extra.filter(function(r, ri){ return r.ci === i && !del[ri]; }).map(function(r){ return { n: r.co, sig: r.sig, amt: am(r, ana.extra.indexOf(r)), kind: r.kind }; }) }; }).filter(function(x){ return x.rows; });
   // 2023년 이전에 가입한 변호사 선임비용: 대부분 구속·기소된 경우만 보장(경찰 조사 단계는 2022년 말~2023년 상품부터)
   D.lawyerOld = D.conList.filter(function(c){ return c.start && c.start < "2023" && c.rows.some(function(r){ return /변호사/.test(r.n + r.sig); }); }).map(function(c){ return { co: c.co, start: c.start }; });
   D.contracts = ana.contracts - gone.length; D.premiumAdd = prop.total;
@@ -2785,7 +2786,7 @@ async function pdfTake(kind, file){
   } catch (e) { pdfStatus(); el.insertAdjacentHTML("beforeend", '<div class="ppf" style="color:var(--red)">❌ ' + (kind === "prop" ? esc(file.name) + ': ' : '') + esc(pdfErr(e)) + '</div>'); }
 }
 function pdfBuild(keep){
-  if (keep !== true) { PDF_IN.cut = { none: false, amt: {}, dels: [] }; if (PDF_IN.ana) PDF_IN.ana.del = {}; }
+  if (keep !== true) { PDF_IN.cut = { none: false, amt: {}, dels: [] }; if (PDF_IN.ana) { PDF_IN.ana.del = {}; PDF_IN.ana.red = {}; } }
   var today = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
   var out = buildFromPdf(PDF_IN.ana || { cov: {}, order: [], extra: [], premium: 0, contracts: 0, odd: 0 }, PDF_IN.prop || { riders: [], total: 0, agent: "", branch: "" }, { name: document.getElementById("pName").value.trim(), age: +document.getElementById("pAge").value, sex: document.getElementById("pSex").value, date: today.getFullYear() + "." + z(today.getMonth() + 1) + "." + z(today.getDate()) });
   out.data.noAna = !PDF_IN.ana; out.data.noProp = !PDF_IN.prop;
@@ -2826,6 +2827,12 @@ function cutLines(){
   if (!a || c.none) return { cl: cl, cm: cm };
   (a.list || []).forEach(function(x, i){ if (a.skip[i]) cl.push({ t: x.co + " " + x.prod + " 解约", w: numIn(c.amt[i]) || 0, ci: i }); });
   c.dels.forEach(function(d){ var x = a.list[d.ci]; if (!x) return; var rs = Object.keys(d.rows).filter(function(k){ return d.rows[k]; }).map(function(k){ return a.extra[k].co; });
+    var rd = Object.keys(d.amt || {}).filter(function(k){ var v = numIn(d.amt[k]); return !d.rows[k] && v != null && v > 0 && v < a.extra[k].amt; }).map(function(k){ return { n: a.extra[k].co, from: a.extra[k].amt, to: numIn(d.amt[k]) }; });
+    var nm = rs.concat(rd.map(function(r){ return r.n; }));
+    cm.push({ t: x.co + " " + x.prod + " " + (nm.length > 1 ? nm[0] + " 等" + nm.length + "项" : nm[0] || "") + (rs.length && rd.length ? " 删除·降低保障" : rd.length ? " 降低保额" : " 删除保障"), w: numIn(d.w), ci: +d.ci, rs: rs, rd: rd }); });
+  return { cl: cl, cm: cm };
+  (a.list || []).forEach(function(x, i){ if (a.skip[i]) cl.push({ t: x.co + " " + x.prod + " 解约", w: numIn(c.amt[i]) || 0, ci: i }); });
+  c.dels.forEach(function(d){ var x = a.list[d.ci]; if (!x) return; var rs = Object.keys(d.rows).filter(function(k){ return d.rows[k]; }).map(function(k){ return a.extra[k].co; });
     cm.push({ t: x.co + " " + x.prod + " " + (rs.length > 1 ? rs[0] + " 等" + rs.length + "项" : rs[0] || "") + " 删除保障", w: numIn(d.w), ci: +d.ci, rs: rs }); });
   return { cl: cl, cm: cm };
 }
@@ -2838,12 +2845,12 @@ function cutStep(){
     h += '<div class="csub">要解约的合同 <span>（在上方列表中取消勾选的合同）</span></div>';
     h += sk.length ? sk.map(function(i){ var x = a.list[i]; return '<div class="crow"><span>' + esc(x.co) + ' · ' + esc(x.prod) + ' <em>解约</em><small>PDF参考：' + premTxt(x) + '</small></span><input inputmode="numeric" data-amt="' + i + '" placeholder="减少的月保费" value="' + esc(c.amt[i] == null ? '' : c.amt[i]) + '"><i>韩元</i></div>'; }).join('')
       : '<div class="cnone">没有取消勾选的合同。如有要解约的合同，请在上方列表中取消勾选。</div>';
-    h += '<div class="csub">删除部分保障 <span>（不解约，只删除保障以减少保费的情况）</span></div>';
+    h += '<div class="csub">删除·降低部分保障 <span>（不解约，勾选=删除保障，金额栏=降低保额后保留的金额）</span></div>';
     h += c.dels.map(function(d, di){
       var rows = d.ci === "" ? [] : a.extra.map(function(r, ri){ return { r: r, ri: ri }; }).filter(function(o){ return o.r.ci === +d.ci; });
       return '<div class="cdel"><div class="crow"><select data-dci="' + di + '"><option value="">选择合同</option>' + keepI.map(function(i){ var x = a.list[i]; return '<option value="' + i + '"' + (String(d.ci) === String(i) ? ' selected' : '') + '>' + esc(x.co) + ' · ' + esc(x.prod) + '</option>'; }).join('') + '</select>'
         + '<input inputmode="numeric" data-dw="' + di + '" placeholder="不清楚可留空" value="' + esc(d.w || '') + '"><i>韩元</i><button type="button" class="cx" data-dx="' + di + '" title="删除此行">✕</button></div>'
-        + (rows.length ? '<div class="crs">' + rows.map(function(o){ return '<label><input type="checkbox" data-dr="' + di + '" data-ri="' + o.ri + '"' + (d.rows[o.ri] ? ' checked' : '') + '>' + esc(o.r.co) + ' <em>' + won(o.r.amt) + '</em></label>'; }).join('') + '</div>' : (d.ci !== "" ? '<div class="cnone">此合同中没有读取到保障。</div>' : ''))
+        + (rows.length ? '<div class="crs">' + rows.map(function(o){ return '<div class="crr"><label><input type="checkbox" data-dr="' + di + '" data-ri="' + o.ri + '"' + (d.rows[o.ri] ? ' checked' : '') + '>' + esc(o.r.co) + '</label><em>' + won(o.r.amt) + '</em>' + '<input inputmode="numeric" class="cam" data-da="' + di + '" data-ri="' + o.ri + '" placeholder="保留金额" value="' + esc((d.amt || {})[o.ri] || '') + '"' + (d.rows[o.ri] ? ' disabled' : '') + '><i>万韩元</i></div>'; }).join('') + '</div>' : (d.ci !== "" ? '<div class="cnone">此合同中没有读取到保障。</div>' : ''))
         + '</div>'; }).join('');
     h += '<button type="button" class="cadd" id="cAdd">+ 添加删除保障</button>';
   }
@@ -2855,12 +2862,13 @@ function cutStep(){
   box.querySelector("#cNone").onchange = function(e){ c.none = e.target.checked; dirty(); cutStep(); };
   box.oninput = function(e){ var t = e.target;
     if (t.dataset.amt != null) { c.amt[t.dataset.amt] = t.value; dirty(); }
-    else if (t.dataset.dw != null) { c.dels[t.dataset.dw].w = t.value; dirty(); } };
+    else if (t.dataset.dw != null) { c.dels[t.dataset.dw].w = t.value; dirty(); }
+    else if (t.dataset.da != null) { var dd = c.dels[t.dataset.da]; (dd.amt = dd.amt || {})[t.dataset.ri] = t.value; dirty(); } };
   box.onchange = function(e){ var t = e.target;
-    if (t.dataset.dci != null) { c.dels[t.dataset.dci].ci = t.value; c.dels[t.dataset.dci].rows = {}; dirty(); cutStep(); }
-    else if (t.dataset.dr != null) { c.dels[t.dataset.dr].rows[t.dataset.ri] = t.checked; dirty(); } };
+    if (t.dataset.dci != null) { c.dels[t.dataset.dci].ci = t.value; c.dels[t.dataset.dci].rows = {}; c.dels[t.dataset.dci].amt = {}; dirty(); cutStep(); }
+    else if (t.dataset.dr != null) { c.dels[t.dataset.dr].rows[t.dataset.ri] = t.checked; dirty(); var ca = box.querySelector('input.cam[data-da="' + t.dataset.dr + '"][data-ri="' + t.dataset.ri + '"]'); if (ca) ca.disabled = t.checked; } };
   box.onclick = function(e){ var t = e.target;
-    if (t.id === "cAdd") { c.dels.push({ ci: "", rows: {}, w: "" }); dirty(); cutStep(); }
+    if (t.id === "cAdd") { c.dels.push({ ci: "", rows: {}, amt: {}, w: "" }); dirty(); cutStep(); }
     else if (t.dataset.dx != null) { c.dels.splice(+t.dataset.dx, 1); dirty(); cutStep(); }
     else if (t.id === "cOk") cutApply();
     else if (t.id === "cGuide") cutGuideCopy(); };
@@ -2898,11 +2906,11 @@ function cutGuideText(){
   // 중국어판: 설명은 중국어, 상담원에게 '말할 문장'은 한국 보험사 상담원이 알아듣도록 한국어 그대로 두고 뜻을 중국어로 붙인다
   var t = "[保险整理说明]\n" + (DATA.customer ? DATA.customer + "，您好。" : "您好。") + "新保险投保确定后，请按以下顺序整理。\n（收到投保确定短信之前请不要解约，否则可能出现没有保障的空档期。）\n※ 保险公司客服说韩语，请把下面「韩语原句」照读即可。\n";
   all.forEach(function(o, k){
-    var c = a.list[o.x.ci] || { co: "", prod: "" }, cc = callOf(c.co), rs = (o.x.rs || []).join(", ");
-    t += "\n" + (k + 1) + ") " + c.co + " " + c.prod + " - " + (o.k === "해지" ? "解约" : rs + " 删除保障") + "\n"
+    var c = a.list[o.x.ci] || { co: "", prod: "" }, cc = callOf(c.co), rs = (o.x.rs || []).join(", "), rd = (o.x.rd || []).map(function(r){ return r.n + " " + won(r.from) + "→" + won(r.to); }).join(", "), rdK = (o.x.rd || []).map(function(r){ return r.n + " 특약은 가입금액을 " + r.to.toLocaleString("ko-KR") + "만 원으로 줄여 주세요."; }).join(" ");
+    t += "\n" + (k + 1) + ") " + c.co + " " + c.prod + " - " + (o.k === "해지" ? "解约" : [rs ? rs + " 删除保障" : "", rd ? rd + " 降低保额" : ""].filter(Boolean).join(" · ")) + "\n"
       + "☎ " + (cc ? cc.n + " " + cc.t : c.co + " 客服中心（号码请在保单上确认）") + " → 转接人工客服\n"
       + (o.k === "해지" ? "韩语原句：\"계약자 본인이에요. " + c.prod + " 계약 해지 접수하려고요.\"\n（意思：我是投保人本人，想申请解约" + c.prod + "合同。）\n"
-                        : "韩语原句：\"계약자 본인이에요. " + c.prod + " 계약에서 " + rs + " 특약만 삭제해 주세요. 나머지는 유지할게요. 바뀐 월 보험료도 알려 주세요.\"\n（意思：我是投保人本人，请只删除" + c.prod + "合同中的" + rs + "附加险，其余保留，也请告诉我变更后的月保费。）\n");
+                        : "韩语原句：\"계약자 본인이에요. " + c.prod + " 계약에서 " + (rs ? rs + " 특약은 삭제해 주세요. " : "") + (rdK ? rdK + " " : "") + "나머지는 유지할게요. 바뀐 월 보험료도 알려 주세요.\"\n" + (rs ? "（意思：我是投保人本人，请只删除" + c.prod + "合同中的" + rs + "附加险，其余保留，也请告诉我变更后的月保费。）\n" : "") + (rd ? "（意思：请把以下附加险的保额降低为：" + rd + "。）\n" : ""));
   });
   t += "\n客服再次劝说时，可以这样回答\n"
      + "· \"해지하면 손해예요\"（解约会吃亏）→ \"네, 돌려받는 금액도 안내받았고 알고 결정했어요. 접수해 주세요.\"（是的，退还金额我已了解，是知情后决定的，请受理。）\n"
@@ -2928,12 +2936,14 @@ function cutApply(){
     for (var i = 0; i < a.list.length; i++) if (a.skip[i] && numIn(c.amt[i]) == null) return cutSay(a.list[i].co + " " + a.list[i].prod + " 解约：请填写减少的月保费。（已缴清的合同填0）");
     for (var j = 0; j < c.dels.length; j++) { var d = c.dels[j];
       if (d.ci === "") return cutSay("删除保障第" + (j + 1) + "行：请选择合同。");
-      if (!Object.keys(d.rows).some(function(k){ return d.rows[k]; })) return cutSay("删除保障第" + (j + 1) + "行：请勾选要删除的保障。"); }
+      for (var dk in (d.amt || {})) { var dv = numIn(d.amt[dk]); if (!d.rows[dk] && dv != null && dv >= a.extra[dk].amt) return cutSay("删除保障第" + (j + 1) + "行：" + a.extra[dk].co + " 的保留金额必须小于现在的金额（" + won(a.extra[dk].amt) + "）。"); }
+      if (!Object.keys(d.rows).some(function(k){ return d.rows[k]; }) && !Object.keys(d.amt || {}).some(function(k){ return numIn(d.amt[k]) != null; })) return cutSay("删除保障第" + (j + 1) + "行：请勾选要删除的保障，或填写要保留的金额。"); }
   }
   var cc = cutLines(), all = cc.cl.concat(cc.cm);
   if (!confirm(all.length ? "按此反映吗？\n\n" + all.map(function(x){ return "· " + x.t + "  " + (x.w == null ? "（保费待确认）" : "−" + wonFull(x.w)); }).join("\n") + "\n\n合计 −" + wonFull(all.reduce(function(s, x){ return s + x.w; }, 0)) : "按没有要解约·删除的合同反映吗？")) return;
   cutSay("");
-  a.del = {}; if (!c.none) c.dels.forEach(function(d){ Object.keys(d.rows).forEach(function(k){ if (d.rows[k]) a.del[k] = 1; }); });
+  a.del = {}; a.red = {}; if (!c.none) c.dels.forEach(function(d){ Object.keys(d.rows).forEach(function(k){ if (d.rows[k]) a.del[k] = 1; });
+    Object.keys(d.amt || {}).forEach(function(k){ var v = numIn(d.amt[k]); if (d.rows[k] || v == null) return; if (v === 0) a.del[k] = 1; else a.red[k] = v; }); });
   pdfBuild(true);
   var b = document.getElementById("pCut"); if (b) b.scrollIntoView({ block: "center" });
 }
