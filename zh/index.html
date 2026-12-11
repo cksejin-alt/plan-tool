@@ -1292,7 +1292,7 @@ var COV_PANELS = [
     { k: "b3", n: "脑出血诊断", s: "脑出血", b: 2000, opt: 1 }, { k: "h1", n: "缺血性心脏诊断", s: "缺血性", b: 3000, table: 1 }, { k: "h2", n: "急性心肌梗死诊断", s: "心肌梗死", b: 2000, table: 1 } ]},
   { t: "实损医疗·手术·住院", axes: [
     { k: "m1", n: "疾病住院（实损）", s: "疾病住院", b: 5000, table: 1 }, { k: "m2", n: "疾病门诊（实损）", s: "疾病门诊", b: 30, table: 1 }, { k: "m3", n: "意外住院（实损）", s: "意外住院", b: 5000, table: 1 }, { k: "m4", n: "意外门诊（实损）", s: "意外门诊", b: 30, table: 1 },
-    { k: "sd", n: "疾病手术金", s: "疾病手术", b: 1000 }, { k: "sa", n: "意外手术金", s: "意外手术", b: 1000 }, { k: "dy", n: "住院日津贴（每天）", s: "住院津贴", b: 10, max: 1 }, { k: "hx", n: "住院治疗金（2天以上）", s: "住院治疗金", b: 100, max: 1 } ]},
+    { k: "sd", n: "疾病手术金", s: "疾病手术", b: 1000 }, { k: "sa", n: "意外手术金", s: "意外手术", b: 1000 }, { k: "s5", n: "第1~5类手术金", s: "1~5类手术", b: 1000, opt: 1, max: 1 }, { k: "sn", n: "N大疾病手术金（130大等）", s: "N大手术", b: 1000, opt: 1, max: 1 }, { k: "dy", n: "住院日津贴（每天）", s: "住院津贴", b: 10, max: 1 }, { k: "hx", n: "住院治疗金（2天以上）", s: "住院治疗金", b: 100, max: 1 } ]},
   { t: "驾驶人·其他费用", axes: [
     { k: "t1", n: "交通事故处理支援金", s: "处理支援", b: 20000 }, { k: "t2", n: "律师聘请费用", s: "律师", b: 5000 }, { k: "t3", n: "罚款", s: "罚款", b: 3000 }, { k: "t4", n: "汽车事故受伤治疗金", s: "受伤治疗", b: 30 }, { k: "l1", n: "日常生活赔偿责任", s: "赔偿责任", b: 10000 }, { k: "o1", n: "牙齿治疗金", s: "牙齿", b: 150 }, { k: "o2", n: "骨折·烧伤", s: "骨折·烧伤", b: 100 }, { k: "o9", n: "其他保障", s: "其他", b: 5000, opt: 1 } ]}
 ];
@@ -1313,6 +1313,8 @@ function covAxis(n){
     if (/골절|화상/.test(s)) return ["o2"];
     return ["o9"];
   }
+  if (/수술/.test(s) && /[1-5][-~～][1-5]종|[1-5]종수술/.test(s)) return ["s5"];
+  if (/\d+대[^수]*수술/.test(s)) return ["sn"];
   if (/중입자/.test(s)) return ["cj"];
   if (/암통합치료비|항암방사선/.test(s)) return ["ct", "cj"]; // 방사선·중입자 치료 때도 나오는 담보라 두 칸에 함께 센다
   if (/암/.test(s)) return ["ct"];
@@ -1336,7 +1338,7 @@ function covAxesData(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (other[it.n] && it.cat ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
+    (other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
@@ -1384,7 +1386,7 @@ function lawyerWarn(){
 function covCharts(){
   var by = covAxesData();
   return '<div class="st"><h2>🛡️ 各类保障一览</h2><small class="rleg"><i class="rl0"></i>现有 <i class="rl1"></i>投保后</small></div><div class="rgrid">' + COV_PANELS.map(function(p){ return covRadar(p, by); }).join('') + '</div>'
-    + '<div class="rnote">图形外框是表中的“基准”金额。达到基准就碰到外框，超过也停在外框。这是各保障保额相加的值，并非一次领取的金额。1~5类手术金和住院日津贴只计最大金额。实损医疗·赔偿责任即使投保多份，也在实际损失范围内分摊给付。</div>' + careBox() + hxBox();
+    + '<div class="rnote">图形外框是表中的“基准”金额。达到基准就碰到外框，超过也停在外框。这是各保障保额相加的值，并非一次领取的金额。1~5类手术金、N大手术金和住院日津贴只计最大金额。实损医疗·赔偿责任即使投保多份，也在实际损失范围内分摊给付。</div>' + careBox() + hxBox();
 }
 // 입원치료비(캡틴 요청 2026-12-08): 2일 이상 계속 입원하면 병원 종류·병 종류별 연 1회 목돈. 상급종합·고비용이면 가입금액 100%
 // 비율은 메리츠 2610 약관 질병입원치료비·일반상해입원치료비 제1조 표. 입원일당은 보장분석의 질병·상해입원일당 하루 금액 합계(dayNow).

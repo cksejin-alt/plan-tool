@@ -1305,7 +1305,7 @@ var COV_PANELS = [
     { k: "b3", n: "Chẩn đoán xuất huyết não", s: "Xuất huyết não", b: 2000, opt: 1 }, { k: "h1", n: "Chẩn đoán thiếu máu cơ tim", s: "Thiếu máu cơ tim", b: 3000, table: 1 }, { k: "h2", n: "Chẩn đoán nhồi máu cơ tim cấp", s: "Nhồi máu cơ tim", b: 2000, table: 1 } ]},
   { t: "Chi phí y tế thực tế · phẫu thuật · nằm viện", axes: [
     { k: "m1", n: "Nằm viện do bệnh (thực tế)", s: "Nằm viện do bệnh", b: 5000, table: 1 }, { k: "m2", n: "Ngoại trú do bệnh (thực tế)", s: "Ngoại trú do bệnh", b: 30, table: 1 }, { k: "m3", n: "Nằm viện do tai nạn (thực tế)", s: "Nằm viện do tai nạn", b: 5000, table: 1 }, { k: "m4", n: "Ngoại trú do tai nạn (thực tế)", s: "Ngoại trú do tai nạn", b: 30, table: 1 },
-    { k: "sd", n: "Tiền phẫu thuật do bệnh", s: "Phẫu thuật do bệnh", b: 1000 }, { k: "sa", n: "Tiền phẫu thuật do tai nạn", s: "Phẫu thuật do tai nạn", b: 1000 }, { k: "dy", n: "Trợ cấp nằm viện (mỗi ngày)", s: "Trợ cấp nằm viện", b: 10, max: 1 }, { k: "hx", n: "Tiền điều trị nằm viện (từ 2 ngày)", s: "Điều trị nằm viện", b: 100, max: 1 } ]},
+    { k: "sd", n: "Tiền phẫu thuật do bệnh", s: "Phẫu thuật do bệnh", b: 1000 }, { k: "sa", n: "Tiền phẫu thuật do tai nạn", s: "Phẫu thuật do tai nạn", b: 1000 }, { k: "s5", n: "Tiền phẫu thuật loại 1~5", s: "PT loại 1~5", b: 1000, opt: 1, max: 1 }, { k: "sn", n: "Tiền phẫu thuật N bệnh (130 bệnh…)", s: "PT N bệnh", b: 1000, opt: 1, max: 1 }, { k: "dy", n: "Trợ cấp nằm viện (mỗi ngày)", s: "Trợ cấp nằm viện", b: 10, max: 1 }, { k: "hx", n: "Tiền điều trị nằm viện (từ 2 ngày)", s: "Điều trị nằm viện", b: 100, max: 1 } ]},
   { t: "Người lái xe · chi phí khác", axes: [
     { k: "t1", n: "Tiền hỗ trợ xử lý tai nạn giao thông", s: "Hỗ trợ xử lý", b: 20000 }, { k: "t2", n: "Chi phí thuê luật sư", s: "Luật sư", b: 5000 }, { k: "t3", n: "Tiền phạt", s: "Tiền phạt", b: 3000 }, { k: "t4", n: "Tiền điều trị chấn thương do tai nạn ô tô", s: "Điều trị chấn thương", b: 30 }, { k: "l1", n: "Trách nhiệm bồi thường trong sinh hoạt hằng ngày", s: "Trách nhiệm bồi thường", b: 10000 }, { k: "o1", n: "Tiền điều trị răng", s: "Răng", b: 150 }, { k: "o2", n: "Gãy xương · bỏng", s: "Gãy xương · bỏng", b: 100 }, { k: "o9", n: "Quyền lợi khác", s: "Khác", b: 5000, opt: 1 } ]}
 ];
@@ -1326,6 +1326,8 @@ function covAxis(n){
     if (/골절|화상/.test(s)) return ["o2"];
     return ["o9"];
   }
+  if (/수술/.test(s) && /[1-5][-~～][1-5]종|[1-5]종수술/.test(s)) return ["s5"];
+  if (/\d+대[^수]*수술/.test(s)) return ["sn"];
   if (/중입자/.test(s)) return ["cj"];
   if (/암통합치료비|항암방사선/.test(s)) return ["ct", "cj"]; // 방사선·중입자 치료 때도 나오는 담보라 두 칸에 함께 센다
   if (/암/.test(s)) return ["ct"];
@@ -1349,7 +1351,7 @@ function covAxesData(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (other[it.n] && it.cat ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
+    (other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
@@ -1397,7 +1399,7 @@ function lawyerWarn(){
 function covCharts(){
   var by = covAxesData();
   return '<div class="st"><h2>🛡️ Tổng quan theo nhóm quyền lợi</h2><small class="rleg"><i class="rl0"></i>Hiện có <i class="rl1"></i>Sau khi tham gia</small></div><div class="rgrid">' + COV_PANELS.map(function(p){ return covRadar(p, by); }).join('') + '</div>'
-    + '<div class="rnote">Viền ngoài của biểu đồ là số tiền “mức chuẩn” trong bảng. Đạt mức chuẩn thì chạm viền, vượt quá cũng chỉ dừng ở viền. Đây là tổng số tiền bảo hiểm của các quyền lợi, không phải số tiền nhận một lần. Tiền phẫu thuật loại 1~5 và trợ cấp nằm viện chỉ tính mức cao nhất. Chi phí y tế thực tế · trách nhiệm bồi thường dù tham gia nhiều hợp đồng cũng chỉ chia nhau trả trong phạm vi thiệt hại thực tế.</div>' + careBox() + hxBox();
+    + '<div class="rnote">Viền ngoài của biểu đồ là số tiền “mức chuẩn” trong bảng. Đạt mức chuẩn thì chạm viền, vượt quá cũng chỉ dừng ở viền. Đây là tổng số tiền bảo hiểm của các quyền lợi, không phải số tiền nhận một lần. Tiền phẫu thuật loại 1~5, phẫu thuật N bệnh và trợ cấp nằm viện chỉ tính mức cao nhất. Chi phí y tế thực tế · trách nhiệm bồi thường dù tham gia nhiều hợp đồng cũng chỉ chia nhau trả trong phạm vi thiệt hại thực tế.</div>' + careBox() + hxBox();
 }
 // 입원치료비(캡틴 요청 2026-12-08): 2일 이상 계속 입원하면 병원 종류·병 종류별 연 1회 목돈. 상급종합·고비용이면 가입금액 100%
 // 비율은 메리츠 2610 약관 질병입원치료비·일반상해입원치료비 제1조 표. 입원일당은 보장분석의 질병·상해입원일당 하루 금액 합계(dayNow).

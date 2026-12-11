@@ -1442,7 +1442,7 @@ var COV_PANELS = [
     { k: "b3", n: "뇌출혈 진단", s: "뇌출혈", b: 2000, opt: 1 }, { k: "h1", n: "허혈성심장 진단", s: "허혈성", b: 3000, table: 1 }, { k: "h2", n: "급성심근경색 진단", s: "심근경색", b: 2000, table: 1 } ]},
   { t: "실손의료비·수술·입원", axes: [
     { k: "m1", n: "질병 입원(실손)", s: "질병입원", b: 5000, table: 1 }, { k: "m2", n: "질병 통원(실손)", s: "질병통원", b: 30, table: 1 }, { k: "m3", n: "상해 입원(실손)", s: "상해입원", b: 5000, table: 1 }, { k: "m4", n: "상해 통원(실손)", s: "상해통원", b: 30, table: 1 },
-    { k: "sd", n: "질병 수술비", s: "질병수술", b: 1000 }, { k: "sa", n: "상해 수술비", s: "상해수술", b: 1000 }, { k: "dy", n: "입원일당(하루)", s: "입원일당", b: 10, max: 1 }, { k: "hx", n: "입원치료비(2일 이상)", s: "입원치료비", b: 100, max: 1 } ]},
+    { k: "sd", n: "질병 수술비", s: "질병수술", b: 1000 }, { k: "sa", n: "상해 수술비", s: "상해수술", b: 1000 }, { k: "s5", n: "1~5종 수술비", s: "1~5종 수술", b: 1000, opt: 1, max: 1 }, { k: "sn", n: "N대 수술비 (130대 등)", s: "N대 수술", b: 1000, opt: 1, max: 1 }, { k: "dy", n: "입원일당(하루)", s: "입원일당", b: 10, max: 1 }, { k: "hx", n: "입원치료비(2일 이상)", s: "입원치료비", b: 100, max: 1 } ]},
   { t: "운전자·기타 비용", axes: [
     { k: "t1", n: "교통사고 처리지원금", s: "처리지원", b: 20000 }, { k: "t2", n: "변호사 선임비용", s: "변호사", b: 5000 }, { k: "t3", n: "벌금", s: "벌금", b: 3000 }, { k: "t4", n: "자동차사고 부상치료비", s: "부상치료", b: 30 }, { k: "l1", n: "일상생활 배상책임", s: "배상책임", b: 10000 }, { k: "o1", n: "치아 치료비", s: "치아", b: 150 }, { k: "o2", n: "골절·화상", s: "골절·화상", b: 100 }, { k: "o9", n: "그 밖의 담보", s: "기타", b: 5000, opt: 1 } ]}
 ];
@@ -1463,6 +1463,8 @@ function covAxis(n){
     if (/골절|화상/.test(s)) return ["o2"];
     return ["o9"];
   }
+  if (/수술/.test(s) && /[1-5][-~～][1-5]종|[1-5]종수술/.test(s)) return ["s5"];
+  if (/\d+대[^수]*수술/.test(s)) return ["sn"];
   if (/중입자/.test(s)) return ["cj"];
   if (/암통합치료비|항암방사선/.test(s)) return ["ct", "cj"]; // 방사선·중입자 치료 때도 나오는 담보라 두 칸에 함께 센다
   if (/암/.test(s)) return ["ct"];
@@ -1486,7 +1488,7 @@ function covAxesData(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (other[it.n] && it.cat ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
+    (other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? ["o9"] : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
@@ -1534,7 +1536,7 @@ function lawyerWarn(){
 function covCharts(){
   var by = covAxesData();
   return '<div class="st"><h2>🛡️ 담보군별 보장 한눈에</h2><small class="rleg"><i class="rl0"></i>현재 <i class="rl1"></i>가입 후</small></div><div class="rgrid">' + COV_PANELS.map(function(p){ return covRadar(p, by); }).join('') + '</div>'
-    + '<div class="rnote">그래프 바깥 테두리가 표의 \'기준\' 금액이에요. 기준을 채우면 테두리에 닿고, 넘어도 테두리에서 멈춰요. 담보 가입금액을 더한 값이라 한 번에 받는 금액이 아니에요. 1~5종 수술비와 입원일당은 가장 큰 금액만 셌어요. 실손·배상책임은 여러 개 가입해도 실제 손해 안에서 나눠서 나와요.</div>' + careBox() + hxBox();
+    + '<div class="rnote">그래프 바깥 테두리가 표의 \'기준\' 금액이에요. 기준을 채우면 테두리에 닿고, 넘어도 테두리에서 멈춰요. 담보 가입금액을 더한 값이라 한 번에 받는 금액이 아니에요. 1~5종 수술비·N대 수술비와 입원일당은 가장 큰 금액만 셌어요. 실손·배상책임은 여러 개 가입해도 실제 손해 안에서 나눠서 나와요.</div>' + careBox() + hxBox();
 }
 // 입원치료비(캡틴 요청 2026-12-08): 2일 이상 계속 입원하면 병원 종류·병 종류별 연 1회 목돈. 상급종합·고비용이면 가입금액 100%
 // 비율은 메리츠 2610 약관 질병입원치료비·일반상해입원치료비 제1조 표. 입원일당은 보장분석의 질병·상해입원일당 하루 금액 합계(dayNow).
