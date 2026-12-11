@@ -174,6 +174,23 @@
   .ba .bi span{display:block;font-size:13px;font-weight:700;opacity:.8} .ba .bi b{font-size:27px;font-weight:900;letter-spacing:-.5px} .ba .b1 .bi b{font-size:33px}
   .ba .bi i{font-style:normal;font-size:14px;font-weight:800;margin-left:6px;background:#FFE08A;color:#7A1020;border-radius:999px;padding:2px 9px;vertical-align:middle}
   .ba .ar{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--red)}
+  .ls{margin-top:6px}
+  .lsi{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:0;margin:10px 0 14px}
+  .lsi>div{border-radius:16px;padding:12px 16px;text-align:center;font-weight:800;font-size:17px;line-height:1.35}
+  .lsi .q0{background:#F3F4F6;color:#374151} .lsi .q1{background:var(--pink);color:var(--red)} .lsi .ar{font-size:15px;white-space:nowrap;color:var(--red);text-align:center;font-weight:900;padding:0;background:none}
+  .lsi small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}
+  .lsr{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:stretch;padding:12px 0;border-top:1px solid #EEF0F3}
+  .lsr .st0{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:14px;background:#F8F9FB;padding:8px}
+  .lsr .st0 .ic{font-size:34px;line-height:1.1} .lsr .st0 b{font-size:15.5px;font-weight:900;margin-top:4px} .lsr .st0 small{font-size:12px;color:var(--sub)}
+  .lsr .rk,.lsr .hl{border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5}
+  .lsr .rk{background:#FAFAFA} .lsr .hl{background:#FFF5F6}
+  .lsr .rk h4,.lsr .hl h4{margin:0 0 3px;font-size:13px;font-weight:800;color:var(--sub)} .lsr .hl h4{color:var(--red)}
+  .lsr .q{display:block;font-size:16px;font-weight:900;color:#111827;margin-bottom:2px}
+  .lsr.me .st0{background:var(--red);color:#fff} .lsr.me .st0 small{color:#FFE3E6}
+  .lsr.me .rk,.lsr.me .hl{box-shadow:inset 0 0 0 2px var(--red)}
+  .lsr .metag{display:inline-block;margin-top:5px;background:#fff;color:var(--red);font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap} .page .lsr .metag{font-size:10.5px;padding:2px 6px}
+  .page .lsi>div{font-size:14px;padding:9px 12px} .page .lsr{grid-template-columns:118px 1fr 1fr;padding:8px 0} .page .lsr .st0 .ic{font-size:26px} .page .lsr .st0 b{font-size:13px}
+  .page .lsr .rk,.page .lsr .hl{font-size:13.5px;padding:8px 11px} .page .lsr .q{font-size:15px} .page .lsr .rk h4,.page .lsr .hl h4{font-size:11px}
   .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
   .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
   .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
@@ -1888,14 +1905,32 @@ function surgTable(pt, only){
 }
 
 // ---------- ① 요약형 ----------
+// 보험이 필요한 이유 — 생애 단계별 이야기 (캡틴 2026-12-11). 고객 나이에 맞는 줄을 강조. 숫자는 넣지 않음(출처 없는 수치 금지)
+var LIFE = [
+  { ic: "🧒", t: "어린 자녀", a: "0~19세", q: "아이가 다치거나 아프면?", r: "입원·수술비가 들고, 엄마·아빠가 일을 쉬고 곁을 지켜야 해요. 병원비에 부모의 수입 공백까지 겹쳐요.", h: "입원비·수술비·골절 보장이 병원비와 부모가 쉬는 동안의 빈자리를 채워요." },
+  { ic: "🧑‍💼", t: "사회 첫걸음", a: "20대 전후", q: "돈을 못 버는 때 아프면?", r: "치료비는 나가는데 일을 못 하니 들어오는 돈이 끊겨요. 모아 둔 돈이 가장 먼저 무너져요.", h: "진단비는 쓰임을 정하지 않은 목돈이에요. 치료비와 생활비로 버틸 시간을 줘요." },
+  { ic: "👨‍👩‍👧", t: "결혼한 가장", a: "30~40대", q: "내가 없으면 우리 가족은?", r: "대출·생활비·아이 교육비가 남은 가족 몫이 돼요. 가장이 큰 병에 걸려도 집안 수입이 멈춰요.", h: "사망보험금이 대출을 갚고 가족의 생활을 이어 줘요. 큰 병엔 진단비가 수입 공백을 메워요." },
+  { ic: "🧓", t: "50대 이후", a: "남녀 모두", q: "큰 병이 많아지는 나이에는?", r: "암·뇌·심장 질환이 늘고 치료가 길어져요. 간병비까지 더해지면 노후 자금이 빠르게 줄어요.", h: "암·뇌·심장 진단비와 치료비·수술비, 간병인 보장이 노후 자금을 지키는 데 도움을 줘요." },
+  { ic: "🏠🚗", t: "집과 운전", a: "모든 나이", q: "실수 하나로 남에게 큰 손해를 주면?", r: "우리 집 불이 이웃집으로 번지거나, 운전 중 사고로 사람이 다치면 배상·합의·재판 비용이 내 몫이 돼요.", h: "화재보험은 이웃 피해 배상을, 운전자보험은 형사합의금·변호사 선임비·벌금을 도와줘요." }
+];
+function lifeIdx(age){ age = +age; if (!age) return -1; return age < 20 ? 0 : age < 30 ? 1 : age < 50 ? 2 : 3; }
+function lifeStory(d){
+  var me = lifeIdx(d.age);
+  return '<div class="ls"><div class="lsi"><div class="q0">자주 일어나지는 않아요<small>그래서 보험료가 아깝게 느껴져요</small></div><div class="ar">하지만</div><div class="q1">일어나면 집안 살림이 흔들려요<small>그래서 미리 준비하는 게 보험이에요</small></div></div>'
+    + LIFE.map(function(x, i){ return '<div class="lsr' + (i === me ? ' me' : '') + '"><div class="st0"><div class="ic">' + x.ic + '</div><b>' + x.t + '</b><small>' + x.a + '</small>' + (i === me ? '<span class="metag">지금 고객님 · ' + d.age + '세</span>' : '') + '</div>'
+      + '<div class="rk"><h4>이런 일이 생기면</h4><span class="q">' + x.q + '</span>' + x.r + '</div><div class="hl"><h4>보험이 이렇게 도와줘요</h4>' + x.h + '</div></div>'; }).join('')
+    + '</div>';
+}
 function renderSum(){
   var d = M.d, h = '', maxUp = M.top.length ? M.top[0] : null;
   var head = function(sub){ return '<div class="ph"><div><span class="tag">보장 제안 요약' + (sub ? ' · ' + sub : '') + '</span><h1><em>' + esc(d.customer) + '</em> 님 보장 제안</h1>'
     + '<div class="meta">' + (d.age ? d.age + '세 · ' + esc(d.sex) + ' · ' : '') + esc(d.date) + ' · 금액 단위 원(가입금액은 만원)</div></div>'
     + '<div class="ag"><b>' + esc(d.agent) + ' 컨설턴트</b>' + esc(d.branch) + '</div></div>'; };
-  var foot = function(n){ return '<div class="pf"><span>예시 금액이며 실제 지급은 약관·심사 기준을 따릅니다. 계약 내용은 약관과 가입설계서를 확인하세요.</span><span>' + n + ' / 2</span></div>'; };
+  var foot = function(n){ return '<div class="pf"><span>예시 금액이며 실제 지급은 약관·심사 기준을 따릅니다. 계약 내용은 약관과 가입설계서를 확인하세요.</span><span>' + n + ' / 3</span></div>'; };
 
-  // 1쪽
+  // 1쪽: 보험이 필요한 이유
+  h += '<div class="page">' + head('보험이 필요한 이유') + '<div class="st"><h2>🛡️ 살면서 생길 수 있는 큰일, 보험이 이렇게 도와줘요</h2><small>나이마다 걱정이 달라요</small></div>' + lifeStory(d) + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div>' + foot(1) + '</div>';
+  // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
   if (d.noProp) h += '<div class="kpi"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div><span>가입 계약</span><b>' + d.contracts + '건</b></div><div><span>지금 보장 담보</span><b>' + nowCnt + '가지</b></div><div class="hi"><span>아플 때 가장 많이 받는 돈</span><b>' + won(nowMax) + '</b></div></div>';
@@ -1922,9 +1957,9 @@ function renderSum(){
      + '<div class="sl"><span>뇌혈관질환 진단비 범위 (I60~I69)</span><b style="color:var(--red)">100%</b></div>'
      + '<div class="sl"><span>질병코드로 본 보장 (14가지 병)</span><b>' + (d.noProp ? '지금 보험으로 ' + M.nNow + '가지' : '현재 ' + curN('') + ' → 제안 후 <span style="color:var(--red)">' + M.nAft + '</span>') + '</b></div></div></div>'
      + '<div class="note">출처: ' + SHARE.src + '. 질병 분류는 통계 분류 기준이며, 기타 뇌혈관질환에는 뇌졸중 진단비로 나오는 코드(거미막하출혈 등)도 일부 섞여 있어요.</div>';
-  h += foot(1) + '</div>';
+  h += foot(2) + '</div>';
 
-  // 2쪽
+  // 3쪽
   h += '<div class="page">' + head('담보 비교');
   h += surgTable(false);
   // 담보 목록을 두 칸으로: 줄 수가 반씩 되도록 분야 단위로 나눈다 (풀담보도 한 장 안에)
@@ -1951,7 +1986,7 @@ function renderSum(){
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
   h += covCharts();
   h += '<div class="warn"><b>꼭 확인해 주세요</b> · 🏥는 상급종합병원(암은 암중점치료기관 포함)에서 치료할 때 나와요. · 가입 후 90일·1년 안에는 줄어드는 담보가 있어요.</div>';
-  h += foot(2) + '</div>';
+  h += foot(3) + '</div>';
   document.getElementById("vSum").innerHTML = h;
 }
 
@@ -1988,6 +2023,10 @@ function renderPt(){
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">현재 ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 상급종합병원이면 ' + won(x.hp) + ' 포함</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>가입 계약</span><b>' + d.contracts + '건</b></div><div class="ar">·</div><div class="hi"><span>지금 보장 담보</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '가지</b></div></div>' : '<div class="pm"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>이번 제안</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>늘어나는 보장</span><b>' + M.grown.length + '가지</b></div></div>')
     + src('실제 지급은 약관 기준') + '</div>');
+
+  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  P.push('<div class="slide">' + kick('보험이 필요한 이유') + '<h2>' + esc(d.customer) + ' 님, 보험은 <em>왜</em> 준비할까요?</h2><p class="sub">살면서 생길 수 있는 큰일 — 나이마다 걱정이 달라요</p>' + lifeStory(d)
+    + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div>' + src('보장 내용은 가입한 담보·약관에 따라 달라요 · 실제 지급은 약관 기준') + '</div>');
 
   // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09): 보험료·담보 수·받는 병·분야별 보장, '후'를 크게. 보험료 계산은 고객 링크와 같다
   if (!d.noProp && !d.noAna) {
