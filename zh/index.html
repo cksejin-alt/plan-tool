@@ -257,6 +257,7 @@
   .sgp .sgr{grid-template-columns:230px 1fr 150px;padding:12px 16px;border-radius:14px} .sgp .sgl b{font-size:18px} .sgp .sgl small{font-size:13px}
   .sgp .sgk{font-size:12px;padding:2px 8px} .sgp .sgp2{font-size:13.5px;gap:5px} .sgp .sgp2 span{padding:4px 8px} .sgp .sgt small{font-size:13px} .sgp .sgt b{font-size:32px}
   .sgp{gap:9px;margin-top:8px}
+  .sgr{grid-template-columns:190px minmax(0,1fr) auto} .sgp .sgr{grid-template-columns:230px minmax(0,1fr) auto} .sgp2 span{white-space:normal} .sgt b{white-space:nowrap}
   .sn{background:#FFFBFB;border:1.5px solid var(--pink2);border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:10px}
   .snh{font-weight:800;font-size:12px;margin-bottom:4px} .snh em{font-style:normal;color:var(--red)}
   .snb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -2224,7 +2225,7 @@ function fillGapsRun(part){
   function tipFill(els, room, before){
     els.forEach(function(el){
       var g = 0;
-      while (g++ < 6) {
+      while (g++ < Math.min(6, tips.length)) { // 한 장에 같은 안내가 두 번 들어가지 않게
         var t = document.createElement('div'); t.className = 'fbm'; t.textContent = tips[ti % tips.length];
         var ref = before ? el.querySelector(before) : null; ref ? el.insertBefore(t, ref) : el.appendChild(t);
         if (contentH0(el) > room()) { t.remove(); break; } ti++;
@@ -2233,7 +2234,7 @@ function fillGapsRun(part){
   }
   if (doS) tipFill(pages, roomS, '.pf');
   // PT: 지금 볼 장까지만 바로 맞추고 나머지는 한 장씩 뒤에서 맞춘다(순서는 그대로). 2026-12-04 처음 여는 속도
-  if (doP) { PTQ = { els: slides, i: 0, step: function(el){ fitOne(el); if (el !== slides[slides.length - 1]) run([el], ptPool, roomP, null); tipFill([el], function(){ return roomP() + 4; }, null); } }; ptUpto(Math.max(0, Math.min(slides.length - 1, cur))); }
+  if (doP) { PTQ = { els: slides, i: 0, step: function(el){ fitOne(el); if (el !== slides[slides.length - 1]) run([el], ptPool, roomP, null); tipFill([el], roomP, null); } }; ptUpto(Math.max(0, Math.min(slides.length - 1, cur))); }
   vs.classList.toggle("on", sOn); vp.classList.toggle("on", pOn);
   showSlide(cur);
 }
