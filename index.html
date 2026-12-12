@@ -3767,7 +3767,9 @@ function nz(s){ return String(s == null ? "" : s).replace(/\s/g, ""); }
 function shotLev(a, b){ var m = a.length, n = b.length, p = [], q, i, j; for (j = 0; j <= n; j++) p[j] = j; for (i = 1; i <= m; i++) { q = [i]; for (j = 1; j <= n; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[n]; }
 function shotSim(a, b){ a = nz(a); b = nz(b); if (!a || !b) return 0; return 1 - shotLev(a, b) / Math.max(a.length, b.length); }
 // OCR이 한두 글자 틀린 보장구분은 목록의 가장 가까운 이름으로 고친다(예: 삼해사망 → 상해사망)
-function shotCat(s){ s = nz(s); if (!s) return ""; var best = "", bd = 99; SHOT_CATS.forEach(function(c){ var d = shotLev(s, c); if (d < bd) { bd = d; best = c; } }); return bd <= Math.max(1, Math.floor(best.length / 4)) ? best : s; }
+function shotCat(s){ s = nz(s); if (!s) return ""; var best = "", bd = 99; SHOT_CATS.forEach(function(c){ var d = shotLev(s, c); if (d < bd) { bd = d; best = c; } }); if (bd > Math.max(1, Math.floor(best.length / 4))) return s; return /(질병|상해)입원$/.test(best) && !/입/.test(s) ? best.replace(/입원$/, "통원") : ioFix(best, s); }
+// 실손 입원·통원은 한 글자 차이라 읽은 글자에 통·외래가 있으면 통원, 입이 있으면 입원으로 바로잡는다
+function ioFix(cat, t){ t = String(t || ""); if (/(질병|상해)입원$/.test(cat) && /통|외래/.test(t) && !/입원/.test(t)) return cat.replace(/입원$/, "통원"); if (/(질병|상해)통원$/.test(cat) && /입원/.test(t) && !/통원|외래/.test(t)) return cat.replace(/통원$/, "입원"); return cat; }
 // 담보명에서 OCR이 자주 틀리는 글자 바로잡기
 var SHOT_FIX = [[/골설/g, "골절"], [/융터|흉더/g, "흉터"], [/김스/g, "깁스"], [/간추간병/g, "간호간병"], [/충증/g, "중증"], [/삼해/g, "상해"], [/\(\]~/g, "(1~"], [/요양병원제외 \)/g, "요양병원 제외)"], [/진딘/g, "진단"], [/입윈|입웜/g, "입원"]];
 function shotFix(s){ SHOT_FIX.forEach(function(f){ s = s.replace(f[0], f[1]); }); return s; }
@@ -3982,7 +3984,7 @@ function shotAna(){
     var etc = 0;
     k.rows.forEach(function(x){
       if (x.amt == null || isNaN(x.amt)) { r.odd++; return; }
-      var sig = nz(x.cat) || "기타", co = String(x.name || "").trim(), gen = !nz(co) || shotSim(co, k.prod) > 0.8 || Object.keys(cats[nz(co)] || {}).length > 1;
+      var sig = ioFix(nz(x.cat) || "기타", nz(x.name)), co = String(x.name || "").trim(), gen = !nz(co) || shotSim(co, k.prod) > 0.8 || Object.keys(cats[nz(co)] || {}).length > 1;
       if (gen) co = sig !== "기타" ? sig : (k.prod || "상품") + " 기타 담보 " + (++etc);
       r.extra.push({ co: co, sig: sig, amt: +x.amt, kind: "정액", ci: ci });
       if (ANA_MAP[sig] || ANA_NEW[sig]) { if (!r.cov[sig]) { r.cov[sig] = { now: 0, rec: 0, pct: 0 }; r.order.push(sig); } r.cov[sig].now += +x.amt; }
