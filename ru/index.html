@@ -514,7 +514,7 @@
   .cv .cvg .fn{margin:14px 0 0;font-size:12px;color:var(--cm)}
   @media (max-width:880px){ .cv .chg{grid-template-columns:1fr} }
   /* 간병인 구역 */
-  .cv .hxs{margin:14px 0 4px;border-radius:12px;background:var(--cr);color:#fff;padding:12px 14px;font-size:14px} .cv .hxt small.hxe{font-size:11px;color:#6B7280} .cv .hxt small.hxe i{color:#111}
+  .cv .hxs{margin:14px 0 4px;border-radius:12px;background:var(--cr);color:#fff;padding:12px 14px;font-size:14px} .cv .hxt small.hxe{font-size:11px;color:#6B7280} .cv .hxt small.hxe i{color:#111} .cv .hxt th,.cv .hxt td{word-break:normal;overflow-wrap:normal;hyphens:none} .cv .hxt td,.cv .hxt th{font-size:12px;padding:7px 3px} .cv .hxt small.hxe{overflow-wrap:anywhere} .cv .hxt:last-of-type{table-layout:fixed} .cv .hxt:last-of-type tr:first-child th:first-child{width:34%} .cv .hxt th:first-child{text-align:left}
   .cv .hxt{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 4px} .cv .hxt th,.cv .hxt td{border:1px solid #E5E7EB;padding:7px 4px;text-align:center} .cv .hxt th{background:#F6F6F4;font-weight:700} .cv .hxt td.top{background:#FBEAEC;color:var(--cr);font-weight:800} .cv .hxv .cgv.no b{display:block} .cv .hxv .cgv.no b:after{display:none}
   .cv .cgw{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
   .cv .cgvs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
@@ -1441,7 +1441,7 @@ function hxData(){
 var HX_EX = [["Инфаркт мозга·острый инфаркт миокарда·сепсис·холецистит·острая почечная недостаточность", "Внутричерепная травма (сотрясение и др.)·перелом бедра·перелом голени·лодыжки"], ["Пневмония·стенокардия·острый панкреатит·кишечная непроходимость·пиелонефрит·рак щитовидной железы", "Перелом рёбер·поясничного отдела·таза·плеча·руки"], ["Энтерит·опоясывающий лишай·диабет·гипертония·мигрень·катаракта", "Перелом запястья·кисти·растяжение колена·лодыжки·рваная рана головы"]]; // 약관 별표102~107에서 고른 예시(질병, 상해)
 function hxRates(amt){
   return '<table class="hxt"><tr><th>' + HX_T.rateHead(won(amt)) + '</th>' + HX_T.hosp.map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr>'
-    + HX_RATE.map(function(r, i){ return '<tr><th>' + HX_T.lv[r[0]] + '<small class="hxe"><i>Болезнь</i> ' + HX_EX[i][0] + '<br><i>Травма</i> ' + HX_EX[i][1] + '</small></th>' + r.slice(1).map(function(p, j){ return '<td' + (!i && !j ? ' class="top"' : '') + '>' + won(amt * p / 100) + '</td>'; }).join('') + '</tr>'; }).join('')
+    + HX_RATE.map(function(r, i){ return '<tr><th>' + HX_T.lv[r[0]] + '<small class="hxe"><i>Болезнь</i> ' + HX_EX[i][0] + '<br><i>Травма</i> ' + HX_EX[i][1] + '</small></th>' + r.slice(1).map(function(p, j){ return '<td' + (!i && !j ? ' class="top"' : '') + '>' + won(amt * p / 100).split(NB).join(' ') + '</td>'; }).join('') + '</tr>'; }).join('')
     + '<tr><th>Прочие болезни·травмы<small class="hxe">Нет в списке выше</small></th><td colspan="3">Больница·клиника (кроме больниц длительного ухода) ' + won(amt * 3 / 100) + '</td></tr></table>';
 }
 // 수술 없이 입원만 해도 나온다는 강조 줄 (예시 금액: 중비용·종합병원 30%, 고비용·상급종합병원 100%)
