@@ -238,6 +238,8 @@
   .care{width:100%;border-collapse:collapse;font-size:11px} .care th{background:var(--bg);font-weight:800;padding:5px 6px;border:1px solid var(--line);text-align:center} .care th small{display:block;font-weight:500;color:var(--sub);font-size:9.5px} .care td{border:1px solid var(--line);padding:4px 6px;vertical-align:top} .care td div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:2px 0} .care td b{color:var(--red)} .care td small{color:var(--sub);font-size:9.5px} .care td.cn{text-align:center;color:var(--sub)} .care td .cx{color:#9CA3AF;font-size:10.5px} .care td .cx .cp{opacity:.55} .care .cp{font-size:9.5px;font-weight:700;background:#EEF2FF;color:#3730A3;border-radius:5px;padding:0 5px} .care .cp.l{background:#FEF3C7;color:#92400E}
   .hxb{border:1.5px solid var(--red);border-radius:12px;padding:10px 12px;background:#FFFBFB;font-size:12px} .hxb .hxk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px} .hxb .hxk>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px} .hxb .hxk span{display:block;font-size:11px;color:var(--sub)} .hxb .hxk b{font-size:18px} .hxb .hxk .on{border-color:var(--red)} .hxb .hxk .on b{color:var(--red)}
   .hxb .hxm{font-weight:700;margin:6px 0 2px} .hxb .hx0{color:var(--red)} .hxb .hxt{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px} .hxb .hxt th,.hxb .hxt td{border:1px solid var(--line);padding:4px 6px;text-align:center} .hxb .hxt th{background:var(--bg)} .hxb .hxt td.top{background:#FBEAEC;color:var(--red);font-weight:800} .hxb .hxn{font-size:10.5px;color:var(--sub);margin-top:6px}
+  .hxt small.hxe{display:block;font-weight:400;font-size:.82em;color:var(--sub);line-height:1.35;margin-top:2px;text-align:left} .hxt small.hxe i{font-style:normal;font-weight:700;color:var(--ink)} .hxt th:first-child{text-align:left}
+  .hxs{margin:8px 0 2px;border-radius:10px;background:var(--red);color:#fff;padding:8px 12px} .hxs b{display:block;font-size:1.25em;font-weight:900} .hxs span{display:block;font-weight:700} .hxs small{display:block;opacity:.92;margin-top:2px}
   .slide .hxb{font-size:16px;padding:14px 18px} .slide .hxb .hxk span{font-size:14px} .slide .hxb .hxk b{font-size:30px} .slide .hxb .hxt{font-size:15px} .slide .hxb .hxt th,.slide .hxb .hxt td{padding:7px} .slide .hxb .hxn{font-size:13px}
   .care0{border:1px dashed var(--pink2);border-radius:10px;padding:8px 12px;font-size:11.5px;color:var(--red);background:#FFFBFB}
   .s2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
@@ -502,6 +504,7 @@
   .cv .cvg .fn{margin:14px 0 0;font-size:12px;color:var(--cm)}
   @media (max-width:880px){ .cv .chg{grid-template-columns:1fr} }
   /* 간병인 구역 */
+  .cv .hxs{margin:14px 0 4px;border-radius:12px;background:var(--cr);color:#fff;padding:12px 14px;font-size:14px} .cv .hxt small.hxe{font-size:11px;color:#6B7280} .cv .hxt small.hxe i{color:#111}
   .cv .hxt{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 4px} .cv .hxt th,.cv .hxt td{border:1px solid #E5E7EB;padding:7px 4px;text-align:center} .cv .hxt th{background:#F6F6F4;font-weight:700} .cv .hxt td.top{background:#FBEAEC;color:var(--cr);font-weight:800} .cv .hxv .cgv.no b{display:block} .cv .hxv .cgv.no b:after{display:none}
   .cv .cgw{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
   .cv .cgvs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
@@ -1422,16 +1425,22 @@ function hxData(){
   var d = g(HX_N.d), a = g(HX_N.a), dn = M.d.dayNow || {};
   return { d: d, a: a, day: (+dn.d || 0) + (+dn.a || 0), top: Math.max(d.aft, a.aft), has: d.now + a.now > 0 };
 }
+var HX_EX = [["脑梗死·急性心肌梗死·败血症·胆囊炎·急性肾衰竭", "颅内损伤(脑震荡等)·大腿骨骨折·小腿·脚踝骨折"], ["肺炎·心绞痛·急性胰腺炎·肠梗阻·肾盂肾炎·甲状腺癌", "肋骨骨折·腰椎·骨盆骨折·肩部·手臂骨折"], ["肠炎·带状疱疹·糖尿病·高血压·偏头痛·白内障", "手腕·手部骨折·膝盖·脚踝扭伤·头部撕裂伤"]]; // 약관 별표102~107에서 고른 예시(질병, 상해)
 function hxRates(amt){
   return '<table class="hxt"><tr><th>' + HX_T.rateHead(won(amt)) + '</th>' + HX_T.hosp.map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr>'
-    + HX_RATE.map(function(r, i){ return '<tr><th>' + HX_T.lv[r[0]] + '</th>' + r.slice(1).map(function(p, j){ return '<td' + (!i && !j ? ' class="top"' : '') + '>' + won(amt * p / 100) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    + HX_RATE.map(function(r, i){ return '<tr><th>' + HX_T.lv[r[0]] + '<small class="hxe"><i>疾病</i> ' + HX_EX[i][0] + '<br><i>受伤</i> ' + HX_EX[i][1] + '</small></th>' + r.slice(1).map(function(p, j){ return '<td' + (!i && !j ? ' class="top"' : '') + '>' + won(amt * p / 100) + '</td>'; }).join('') + '</tr>'; }).join('')
+    + '<tr><th>其他疾病·受伤<small class="hxe">不在上述清单中的疾病·受伤</small></th><td colspan="3">医院·诊所(疗养医院除外) ' + won(amt * 3 / 100) + '</td></tr></table>';
+}
+// 수술 없이 입원만 해도 나온다는 강조 줄 (예시 금액: 중비용·종합병원 30%, 고비용·상급종합병원 100%)
+function hxNoOp(amt){
+  return '<div class="hxs"><b>✂️ 不做手术也能领取</b><span>只用药·打针治疗，连续住院2天以上也能领取。</span><small>' + "例) 因肺炎在综合医院住院3天(无手术) → {a} · 因脑梗死在上级综合医院住院用药治疗 → {b}".replace('{a}', won(amt * 30 / 100)).replace('{b}', won(amt)) + '</small></div>';
 }
 function hxBox(pt){
   var x = hxData(), amt = x.top || 100, ex = !x.top, na = M.d.noAna, np = M.d.noProp, T = HX_T;
   var cell = function(v, now){ return now && na ? T.unk : v ? won(v) : '<b class="hx0">' + T.none + '</b>'; };
   var st = '<div class="st"><h2>' + T.h2(won(amt)) + ' <small class="ko">입원치료비</small></h2><small>' + (ex ? T.subEx(won(100)) : T.sub(won(amt))) + T.subStd + '</small></div>', h = '<div class="hxb">';
   h += '<div class="hxk"><div><span>' + (x.day ? T.dayLbl(won(x.day)) : T.dayEx(won(3))) + '</span><b>' + won(x.day ? x.day * 2 : 3 * 2) + '</b></div>'
-    + '<div class="on"><span>' + T.txLbl(won(amt), ex) + '</span><b>' + T.max(won(amt)) + '</b></div></div>';
+    + '<div class="on"><span>' + T.txLbl(won(amt), ex) + '</span><b>' + T.max(won(amt)) + '</b></div></div>' + hxNoOp(amt);
   h += '<table class="hxt"><tr><th>' + T.th[0] + '</th><th>' + T.th[1] + '</th>' + (np ? '' : '<th>' + T.th[2] + '</th>') + '</tr>'
     + [[T.row[0], x.d], [T.row[1], x.a]].map(function(r){ return '<tr><th>' + r[0] + '</th><td>' + cell(r[1].now, 1) + '</td>' + (np ? '' : '<td><b>' + cell(r[1].aft) + '</b></td>') + '</tr>'; }).join('') + '</table>';
   var msg = na ? '' : x.has ? T.msgHas : x.day ? T.msgSwitch(won(x.day * 2), won(amt)) : T.msgNone(won(amt));
@@ -3218,7 +3227,7 @@ function renderCust(){
        + '<div class="cgv yes"><span>' + ico("shield-check-bold-duotone") + HT.yesLbl + '</span><b class="n">' + HT.max(won(hxA)) + '</b><small>' + HT.yesSmall + '</small></div></div></div>'
        + '<div class="bz cgl" data-r style="--i:2"><div class="core"><p class="lbl">' + ico("hospital-bold-duotone") + (np ? HT.lblNp : HT.lblProp) + '</p>'
        + (hx.top || !np ? '<ul>' + hxL + '</ul>' : '<div class="cg0">' + ico("danger-triangle-bold-duotone") + '<span>' + HT.cg0 + '</span></div>')
-       + hxRates(hxA) + '<p class="fn">' + HT.fn + '</p></div></div></div></section>';
+       + hxNoOp(hxA) + hxRates(hxA) + '<p class="fn">' + HT.fn + '</p></div></div></div></section>';
   }
   // 보장 범위 고리
   var ck = RANGES.checks, nT = ck.length, R1 = 140, R2 = 112, L = 2 * Math.PI * R1, L2 = 2 * Math.PI * R2, nA = np ? M.nNow : M.nAft, nN = d.noAna ? 0 : M.nNow;
