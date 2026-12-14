@@ -829,6 +829,21 @@
 var SHORT_BASE = "https://go.bojang-plan.workers.dev";
 // 고객 링크는 늘 누구나 열 수 있는 공개 주소로 (도구를 비밀번호 걸린 다른 주소에서 열어도) — 캡틴 2026-12-15
 var PUB_HERE = (function(){ var h = location.href.split(/[?#]/)[0]; return /^file:|^https?:\/\/(localhost|127\.)/.test(h) ? h : h.replace(/^https?:\/\/[^\/]+\/plan-tool\//, "https://cksejin-alt.github.io/plan-tool/"); })();
+// 도구를 다른 주소(비밀번호 걸린 sytool)에서 열면 서버가 직접 저장을 막으므로, 공개 주소의 중계 페이지(relay.html)를 거쳐 저장 — 캡틴 2026-12-15
+async function shortPost(body, agent){
+  var u = SHORT_BASE + "/s" + (agent ? "?a=" + encodeURIComponent(agent) : "");
+  try { return await fetch(u, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body }); }
+  catch (e) { if (PUB_HERE === location.href.split(/[?#]/)[0]) throw e; }
+  var id = await new Promise(function(ok, no){
+    var f = document.createElement("iframe"), n = Math.random().toString(36).slice(2), t = setTimeout(function(){ end(); no(new Error("relay timeout")); }, 15000);
+    function end(){ clearTimeout(t); removeEventListener("message", on); f.remove(); }
+    function on(e){ if (e.source !== f.contentWindow || !e.data) return;
+      if (e.data.t === "relay-ready") f.contentWindow.postMessage({ t: "short", n: n, b: body, a: agent || "" }, "https://cksejin-alt.github.io");
+      else if (e.data.t === "short" && e.data.n === n) { end(); e.data.id ? ok(e.data.id) : no(new Error("relay save")); } }
+    addEventListener("message", on); f.style.display = "none"; f.src = "https://cksejin-alt.github.io/plan-tool/relay.html"; document.body.appendChild(f);
+  });
+  return { ok: true, json: function(){ return Promise.resolve({ id: id }); } };
+}
 var SHORT_ID = (location.search.match(/[?&]s=([A-Za-z0-9]{5,12})/) || [])[1] || "";
 var CUST = /^#c=/.test(location.hash) || !!(SHORT_ID && location.hash.length > 1);
 if (CUST) document.documentElement.classList.add("cust");
@@ -3381,7 +3396,7 @@ async function shortLink(packed, agent){
   var k = await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]);
   var ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(packed)));
   var all = new Uint8Array(iv.length + ct.length); all.set(iv); all.set(ct, iv.length);
-  var r = await fetch(SHORT_BASE + "/s" + (agent ? "?a=" + encodeURIComponent(agent) : ""), { method: "POST", headers: { "Content-Type": "text/plain" }, body: b64u(all) });
+  var r = await shortPost(b64u(all), agent);
   if (!r.ok) throw new Error("save " + r.status);
   // 베트남어판: 짧은 링크 서버의 이동 주소는 한국어판(/plan-tool/)이라, 베트남어판 화면으로 바로 열리게 이 페이지 주소에 ?s=아이디를 붙인다 (저장·암호는 같음)
   return PUB_HERE + "?s=" + (await r.json()).id + "#" + b64u(key);
