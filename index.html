@@ -1941,8 +1941,6 @@ function renderSum(){
     + '<div class="ag"><b>' + esc(d.agent) + ' 컨설턴트</b>' + esc(d.branch) + '</div></div>'; };
   var foot = function(n){ return '<div class="pf"><span>예시 금액이며 실제 지급은 약관·심사 기준을 따릅니다. 계약 내용은 약관과 가입설계서를 확인하세요.</span><span>' + n + ' / 3</span></div>'; };
 
-  // 1쪽: 보험이 필요한 이유
-  h += '<div class="page">' + head('보험이 필요한 이유') + '<div class="st"><h2>🛡️ 살면서 생길 수 있는 큰일, 보험이 이렇게 도와줘요</h2><small>나이마다 걱정이 달라요</small></div>' + lifeStory(d) + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div>' + foot(1) + '</div>';
   // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
@@ -1970,7 +1968,7 @@ function renderSum(){
      + '<div class="sl"><span>뇌혈관질환 진단비 범위 (I60~I69)</span><b style="color:var(--red)">100%</b></div>'
      + '<div class="sl"><span>질병코드로 본 보장 (14가지 병)</span><b>' + (d.noProp ? '지금 보험으로 ' + M.nNow + '가지' : '현재 ' + curN('') + ' → 제안 후 <span style="color:var(--red)">' + M.nAft + '</span>') + '</b></div></div></div>'
      + '<div class="note">출처: ' + SHARE.src + '. 질병 분류는 통계 분류 기준이며, 기타 뇌혈관질환에는 뇌졸중 진단비로 나오는 코드(거미막하출혈 등)도 일부 섞여 있어요.</div>';
-  h += foot(2) + '</div>';
+  h += foot(1) + '</div>';
 
   // 3쪽
   h += '<div class="page">' + head('담보 비교');
@@ -1999,7 +1997,9 @@ function renderSum(){
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
   h += covCharts();
   h += '<div class="warn"><b>꼭 확인해 주세요</b> · 🏥는 상급종합병원(암은 암중점치료기관 포함)에서 치료할 때 나와요. · 가입 후 90일·1년 안에는 줄어드는 담보가 있어요.</div>';
-  h += foot(3) + '</div>';
+  h += foot(2) + '</div>';
+  // 3쪽: 보험이 필요한 이유 (캡틴 요청: 맨 뒤)
+  h += '<div class="page">' + head('보험이 필요한 이유') + '<div class="st"><h2>🛡️ 살면서 생길 수 있는 큰일, 보험이 이렇게 도와줘요</h2><small>나이마다 걱정이 달라요</small></div>' + lifeStory(d) + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div>' + foot(3) + '</div>';
   document.getElementById("vSum").innerHTML = h;
 }
 

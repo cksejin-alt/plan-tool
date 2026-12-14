@@ -1831,8 +1831,6 @@ function renderSum(){
     + '<div class="ag"><b>' + esc(d.agent) + ' (tư vấn viên)</b>' + esc(d.branch) + '</div></div>'; };
   var foot = function(n){ return '<div class="pf"><span>Trên đây là số tiền ví dụ, chi trả thực tế theo điều khoản · tiêu chuẩn thẩm định. Nội dung hợp đồng vui lòng xem điều khoản và bảng thiết kế hợp đồng.</span><span>' + n + ' / 3</span></div>'; };
 
-  // 1쪽: 보험이 필요한 이유
-  h += '<div class="page">' + head('Lý do cần bảo hiểm') + '<div class="st"><h2>🛡️ Những chuyện lớn có thể xảy ra trong đời — bảo hiểm giúp như thế này</h2><small>Mỗi lứa tuổi một nỗi lo</small></div>' + lifeStory(d) + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div>' + foot(1) + '</div>';
   // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
@@ -1860,7 +1858,7 @@ function renderSum(){
      + '<div class="sl"><span>Phạm vi tiền chẩn đoán bệnh mạch máu não (I60~I69)</span><b style="color:var(--red)">100%</b></div>'
      + '<div class="sl"><span>Xem quyền lợi theo mã bệnh (14 bệnh)</span><b>' + (d.noProp ? 'Bảo hiểm hiện có chi trả ' + M.nNow + ' bệnh' : 'Hiện có ' + curN('') + ' → sau đề xuất <span style="color:var(--red)">' + M.nAft + '</span>') + '</b></div></div></div>'
      + '<div class="note">Nguồn: ' + SHARE.src + '. Phân loại bệnh theo phân loại thống kê; trong nhóm bệnh mạch máu não khác cũng có lẫn một số mã được tiền chẩn đoán đột quỵ chi trả (xuất huyết dưới nhện...).</div>';
-  h += foot(2) + '</div>';
+  h += foot(1) + '</div>';
 
   // 3쪽
   h += '<div class="page">' + head('So sánh quyền lợi');
@@ -1889,7 +1887,9 @@ function renderSum(){
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
   h += covCharts();
   h += '<div class="warn"><b>Xin nhất định xác nhận</b> · 🏥 là quyền lợi trả khi điều trị ở BV tuyến trên (ung thư gồm cả cơ sở ung thư trọng điểm). · Có quyền lợi bị giảm trừ trong 90 ngày · 1 năm sau khi tham gia.</div>';
-  h += foot(3) + '</div>';
+  h += foot(2) + '</div>';
+  // 3쪽: 보험이 필요한 이유 (캡틴 요청: 맨 뒤)
+  h += '<div class="page">' + head('Lý do cần bảo hiểm') + '<div class="st"><h2>🛡️ Những chuyện lớn có thể xảy ra trong đời — bảo hiểm giúp như thế này</h2><small>Mỗi lứa tuổi một nỗi lo</small></div>' + lifeStory(d) + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div>' + foot(3) + '</div>';
   document.getElementById("vSum").innerHTML = h;
 }
 

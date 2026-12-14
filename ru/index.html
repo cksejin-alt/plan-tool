@@ -1830,8 +1830,6 @@ function renderSum(){
     + '<div class="ag"><b>' + esc(d.agent) + ', консультант</b>' + esc(d.branch) + '</div></div>'; };
   var foot = function(n){ return '<div class="pf"><span>Суммы — примерные, реальная выплата — по договору и правилам проверки. Содержание договора смотрите в правилах и коммерческом предложении.</span><span>' + n + ' / 3</span></div>'; };
 
-  // 1쪽: 보험이 필요한 이유
-  h += '<div class="page">' + head('Зачем нужна страховка') + '<div class="st"><h2>🛡️ Серьёзные события в жизни — как поможет страховка</h2><small>В каждом возрасте свои риски</small></div>' + lifeStory(d) + '<div class="bmsg">Взносы, которых бывает жалко, — это <b>ограда, защищающая имущество семьи</b></div>' + foot(1) + '</div>';
   // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
@@ -1859,7 +1857,7 @@ function renderSum(){
      + '<div class="sl"><span>Охват выплаты при цереброваскулярной болезни (I60~I69)</span><b style="color:var(--red)">100%</b></div>'
      + '<div class="sl"><span>Покрытие по кодам болезней (14 болезней)</span><b>' + (d.noProp ? 'текущие страховки покрывают ' + M.nNow : 'сейчас ' + curN('') + ' → после <span style="color:var(--red)">' + M.nAft + '</span>') + '</b></div></div></div>'
      + '<div class="note">Источник: ' + SHARE.src + '. Группы болезней — по статистической классификации; среди «других болезней сосудов мозга» есть и коды, по которым платит выплата при инсульте (субарахноидальное кровоизлияние и др.).</div>';
-  h += foot(2) + '</div>';
+  h += foot(1) + '</div>';
 
   // 3쪽
   h += '<div class="page">' + head('Сравнение покрытий');
@@ -1888,7 +1886,9 @@ function renderSum(){
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
   h += covCharts();
   h += '<div class="warn"><b>Обязательно проверьте</b> · 🏥 — выплата при лечении в больнице высшей категории (для рака — также в центре лечения рака). · Некоторые покрытия в первые 90 дней или 1 год после оформления выплачиваются в уменьшенном размере.</div>';
-  h += foot(3) + '</div>';
+  h += foot(2) + '</div>';
+  // 3쪽: 보험이 필요한 이유 (캡틴 요청: 맨 뒤)
+  h += '<div class="page">' + head('Зачем нужна страховка') + '<div class="st"><h2>🛡️ Серьёзные события в жизни — как поможет страховка</h2><small>В каждом возрасте свои риски</small></div>' + lifeStory(d) + '<div class="bmsg">Взносы, которых бывает жалко, — это <b>ограда, защищающая имущество семьи</b></div>' + foot(3) + '</div>';
   document.getElementById("vSum").innerHTML = h;
 }
 
