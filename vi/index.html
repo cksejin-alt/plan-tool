@@ -3392,8 +3392,8 @@ document.getElementById("lMake").onclick = async function(){
 };
 // 짧은 링크: 휴대폰 안에서 암호(AES-GCM)로 잠가 서버에 올리고, 열쇠는 링크 # 뒤에만 둔다. 서버는 내용을 볼 수 없다.
 async function shortLink(packed, agent){
-  var key = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  var k = await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]);
+  var key = crypto.getRandomValues(new Uint8Array(6)), iv = crypto.getRandomValues(new Uint8Array(12));
+  var k = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", key), "AES-GCM", false, ["encrypt"]);
   var ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(packed)));
   var all = new Uint8Array(iv.length + ct.length); all.set(iv); all.set(ct, iv.length);
   var r = await shortPost(b64u(all), agent);
@@ -3404,7 +3404,7 @@ async function shortLink(packed, agent){
 async function openShort(id, keyTxt){
   var r = await fetch(SHORT_BASE + "/d/" + id, { cache: "no-store" });
   if (!r.ok) throw new Error(r.status === 404 ? "gone" : "net");
-  var all = unb64u(await r.text()), k = await crypto.subtle.importKey("raw", unb64u(keyTxt), "AES-GCM", false, ["decrypt"]);
+  var all = unb64u(await r.text()), k = await crypto.subtle.importKey("raw", await (function(u){ return u.length === 16 ? u : crypto.subtle.digest("SHA-256", u); })(unb64u(keyTxt)), "AES-GCM", false, ["decrypt"]);
   var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.subarray(0, 12) }, k, all.subarray(12));
   return unpackData(new TextDecoder().decode(pt));
 }
