@@ -194,6 +194,7 @@
   .page .lsi>div{font-size:14px;padding:9px 12px} .page .lsr{grid-template-columns:118px 1fr 1fr;padding:8px 0} .page .lsr .st0 .ic{font-size:26px} .page .lsr .st0 b{font-size:13px}
   .page .lsr .rk,.page .lsr .hl{font-size:13.5px;padding:8px 11px} .page .lsr .q{font-size:15px} .page .lsr .rk h4,.page .lsr .hl h4{font-size:11px}
   .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
+  .cv .ls{margin-top:18px} .cv .lsi{grid-template-columns:1fr;gap:6px} .cv .lsi>div{font-size:15px;padding:10px 12px} .cv .lsi .ar{padding:0} .cv .lsr{grid-template-columns:1fr;gap:8px;padding:14px 0} .cv .lsr .st0{flex-direction:row;gap:8px;flex-wrap:wrap;padding:8px 12px} .cv .lsr .st0 .ic{font-size:26px} .cv .lsr .st0 b{margin-top:0} .cv .lsr .metag{margin-top:0} .cv .lsr .rk,.cv .lsr .hl{font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere} .cv .bmsg{font-size:16px;word-break:keep-all}
   .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
   .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
   .bgr .t{position:relative;height:26px} .bgr .t i{position:absolute;left:0;height:11px;border-radius:6px} .bgr .t .i0{top:0;background:#C9CDD3} .bgr .t .i1{top:14px;background:linear-gradient(90deg,#E0334A,#B11226)}
@@ -1926,9 +1927,6 @@ function renderPt(){
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>Взнос сейчас в месяц</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>Договоров</span><b>' + d.contracts + '</b></div><div class="ar">·</div><div class="hi"><span>Покрытий сейчас</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '</b></div></div>' : '<div class="pm"><div><span>Взнос сейчас в месяц</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>Предложение</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>Усиленных покрытий</span><b>' + M.grown.length + '</b></div></div>')
     + src('Реальная выплата — по условиям договора') + '</div>');
 
-  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
-  P.push('<div class="slide">' + kick('Зачем нужна страховка') + '<h2>' + esc(d.customer) + ', зачем <em>готовить</em> страховку?</h2><p class="sub">Серьёзные события в жизни — в каждом возрасте свои риски</p>' + lifeStory(d)
-    + '<div class="bmsg">Взносы, которых бывает жалко, — это <b>ограда, защищающая имущество семьи</b></div>' + src('Покрытие зависит от выбранных рисков и условий договора · фактическая выплата — по договору') + '</div>');
 
   // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09, 한국어판 #062-67과 같은 계산)
   if (!d.noProp && !d.noAna) {
@@ -2041,6 +2039,9 @@ function renderPt(){
     + '<div class="chk" style="font-size:17px;line-height:1.9">✔ Покрытия с 🏥 платят при лечении в больнице высшей категории (для рака — также в центре лечения рака)<br>✔ Покрытия «вне госстраховки» не платят за лечение по госстраховке<br>✔ Комплексная выплата на лечение — за год не больше страховой суммы<br>✔ Все суммы — примеры, реальная выплата — по договору и правилам проверки</div>'
     + fx[0] + fx[2] + fx[fx.length - 1] + '</div>');
   sCards.forEach(function(s){ P.push(s); });
+  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  P.push('<div class="slide">' + kick('Зачем нужна страховка') + '<h2>' + esc(d.customer) + ', зачем <em>готовить</em> страховку?</h2><p class="sub">Серьёзные события в жизни — в каждом возрасте свои риски</p>' + lifeStory(d)
+    + '<div class="bmsg">Взносы, которых бывает жалко, — это <b>ограда, защищающая имущество семьи</b></div>' + src('Покрытие зависит от выбранных рисков и условий договора · фактическая выплата — по договору') + '</div>');
 
   SL = P; if (cur >= SL.length) cur = SL.length - 1;
   var stage = document.getElementById("stage");
@@ -3275,6 +3276,8 @@ function renderCust(){
      + '<li>' + ico("hospital-bold-duotone") + '<span>Силсон возмещает реально оплаченные медицинские расходы, а эти покрытия платят установленные суммы — их можно тратить и на жизнь, и на уход.</span></li>'
      + '<li>' + ico("calendar-bold-duotone") + '<span>Перед оформлением обязательно прочитайте коммерческое предложение, описание продукта и правила страхования.</span></li></ul></div></div></div></section>';
   // 전화 유도
+  // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
+  h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>Зачем нужна страховка</span><h2>Серьёзные события в жизни — как поможет страховка</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">Взносы, которых бывает жалко, — это <b>ограда, защищающая имущество семьи</b></div></div></div></section>';
   var bw = '<span>Страховое предложение</span><span>10 минут консультации</span><span>' + esc(d.agent || '') + ', консультант</span><span>Звоните с вопросами</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>Консультация</span><h2>Есть вопросы?<br>Хватит <span class="mut">10 минут</span> разговора</h2>'
      + '<p class="desc">Если взнос кажется большим или хотите убрать какое-то покрытие — скажите мне. Я пересчитаю под вашу ситуацию.</p></div><div class="btns" data-r style="--i:1">'

@@ -193,6 +193,7 @@
   .page .lsi>div{font-size:14px;padding:9px 12px} .page .lsr{grid-template-columns:118px 1fr 1fr;padding:8px 0} .page .lsr .st0 .ic{font-size:26px} .page .lsr .st0 b{font-size:13px}
   .page .lsr .rk,.page .lsr .hl{font-size:13.5px;padding:8px 11px} .page .lsr .q{font-size:15px} .page .lsr .rk h4,.page .lsr .hl h4{font-size:11px}
   .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
+  .cv .ls{margin-top:18px} .cv .lsi{grid-template-columns:1fr;gap:6px} .cv .lsi>div{font-size:15px;padding:10px 12px} .cv .lsi .ar{padding:0} .cv .lsr{grid-template-columns:1fr;gap:8px;padding:14px 0} .cv .lsr .st0{flex-direction:row;gap:8px;flex-wrap:wrap;padding:8px 12px} .cv .lsr .st0 .ic{font-size:26px} .cv .lsr .st0 b{margin-top:0} .cv .lsr .metag{margin-top:0} .cv .lsr .rk,.cv .lsr .hl{font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere} .cv .bmsg{font-size:16px;word-break:keep-all}
   .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
   .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
   .bgr .t{position:relative;height:26px} .bgr .t i{position:absolute;left:0;height:11px;border-radius:6px} .bgr .t .i0{top:0;background:#C9CDD3} .bgr .t .i1{top:14px;background:linear-gradient(90deg,#E0334A,#B11226)}
@@ -1927,9 +1928,6 @@ function renderPt(){
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>Phí hằng tháng hiện tại</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>Hợp đồng đã tham gia</span><b>' + d.contracts + ' hợp đồng</b></div><div class="ar">·</div><div class="hi"><span>Số quyền lợi hiện có</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + ' mục</b></div></div>' : '<div class="pm"><div><span>Phí hằng tháng hiện tại</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>Đề xuất lần này</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>Quyền lợi tăng thêm</span><b>' + M.grown.length + ' mục</b></div></div>')
     + src('Chi trả thực tế theo điều khoản') + '</div>');
 
-  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
-  P.push('<div class="slide">' + kick('Lý do cần bảo hiểm') + '<h2>' + esc(d.customer) + ', vì sao <em>cần</em> chuẩn bị bảo hiểm?</h2><p class="sub">Những chuyện lớn có thể xảy ra — mỗi lứa tuổi một nỗi lo</p>' + lifeStory(d)
-    + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div>' + src('Quyền lợi tùy hạng mục và điều khoản đã tham gia · chi trả thực tế theo điều khoản') + '</div>');
 
   // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09, 한국어판 #062-67과 같은 계산)
   if (!d.noProp && !d.noAna) {
@@ -2042,6 +2040,9 @@ function renderPt(){
     + '<div class="chk" style="font-size:17px;line-height:1.9">✔ Quyền lợi có ký hiệu 🏥 được trả khi điều trị ở BV tuyến trên (ung thư gồm cả cơ sở ung thư trọng điểm)<br>✔ Quyền lợi chỉ dành cho ngoài BHYT không trả cho điều trị có BHYT chi trả<br>✔ Tiền điều trị tổng hợp mỗi năm trả trong hạn mức số tiền bảo hiểm<br>✔ Mọi số tiền đều là ví dụ, chi trả thực tế theo điều khoản và tiêu chuẩn thẩm định</div>'
     + fx[0] + fx[2] + fx[fx.length - 1] + '</div>');
   sCards.forEach(function(s){ P.push(s); });
+  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  P.push('<div class="slide">' + kick('Lý do cần bảo hiểm') + '<h2>' + esc(d.customer) + ', vì sao <em>cần</em> chuẩn bị bảo hiểm?</h2><p class="sub">Những chuyện lớn có thể xảy ra — mỗi lứa tuổi một nỗi lo</p>' + lifeStory(d)
+    + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div>' + src('Quyền lợi tùy hạng mục và điều khoản đã tham gia · chi trả thực tế theo điều khoản') + '</div>');
 
   SL = P; if (cur >= SL.length) cur = SL.length - 1;
   var stage = document.getElementById("stage");
@@ -3286,6 +3287,8 @@ function renderCust(){
      + '<li>' + ico("hospital-bold-duotone") + '<span>Bảo hiểm thực tế hoàn lại chi phí y tế đã trả; quyền lợi lần này là nhận số tiền quy định, cũng có thể dùng làm sinh hoạt phí hoặc tiền chăm sóc.</span></li>'
      + '<li>' + ico("calendar-bold-duotone") + '<span>Trước khi tham gia, xin nhất định xem bảng thiết kế hợp đồng, tài liệu giới thiệu sản phẩm và điều khoản.</span></li></ul></div></div></div></section>';
   // 전화 유도
+  // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
+  h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>Lý do cần bảo hiểm</span><h2>Những chuyện lớn có thể xảy ra trong đời — bảo hiểm giúp như thế này</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div></div></div></section>';
   var bw = '<span>Đề xuất bảo hiểm</span><span>Tư vấn 10 phút</span><span>' + esc(d.agent || '') + ' (tư vấn viên)</span><span>Có thắc mắc xin gọi điện</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>Tư vấn</span><h2>Có thắc mắc?<br><span class="mut">gọi điện 10 phút</span> là đủ</h2>'
      + '<p class="desc">Nếu thấy phí nặng hoặc có quyền lợi muốn bỏ, xin cho tôi biết. Tôi sẽ thiết kế lại theo hoàn cảnh của Quý khách.</p></div><div class="btns" data-r style="--i:1">'

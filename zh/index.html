@@ -193,6 +193,7 @@
   .page .lsi>div{font-size:14px;padding:9px 12px} .page .lsr{grid-template-columns:118px 1fr 1fr;padding:8px 0} .page .lsr .st0 .ic{font-size:26px} .page .lsr .st0 b{font-size:13px}
   .page .lsr .rk,.page .lsr .hl{font-size:13.5px;padding:8px 11px} .page .lsr .q{font-size:15px} .page .lsr .rk h4,.page .lsr .hl h4{font-size:11px}
   .bmsg{margin:18px 0 6px;padding:14px 20px;border-radius:16px;background:var(--pink);font-size:18px;font-weight:700;text-align:center} .bmsg b{color:var(--red);font-weight:900}
+  .cv .ls{margin-top:18px} .cv .lsi{grid-template-columns:1fr;gap:6px} .cv .lsi>div{font-size:15px;padding:10px 12px} .cv .lsi .ar{padding:0} .cv .lsr{grid-template-columns:1fr;gap:8px;padding:14px 0} .cv .lsr .st0{flex-direction:row;gap:8px;flex-wrap:wrap;padding:8px 12px} .cv .lsr .st0 .ic{font-size:26px} .cv .lsr .st0 b{margin-top:0} .cv .lsr .metag{margin-top:0} .cv .lsr .rk,.cv .lsr .hl{font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere} .cv .bmsg{font-size:16px;word-break:keep-all}
   .bgr .r{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
   .bgr .n{font-size:15px;font-weight:800} .bgr .n small{display:inline-block;margin-left:5px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:middle}
   .bgr .t{position:relative;height:26px} .bgr .t i{position:absolute;left:0;height:11px;border-radius:6px} .bgr .t .i0{top:0;background:#C9CDD3} .bgr .t .i1{top:14px;background:linear-gradient(90deg,#E0334A,#B11226)}
@@ -1913,9 +1914,6 @@ function renderPt(){
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>已投保合同</span><b>' + d.contracts + '份</b></div><div class="ar">·</div><div class="hi"><span>现有保障项目</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '项</b></div></div>' : '<div class="pm"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div class="ar">+</div><div><span>本次建议</span><b>' + wonFull(d.premiumAdd) + '</b></div><div class="ar">→</div><div class="hi"><span>增加的保障</span><b>' + M.grown.length + '项</b></div></div>')
     + src('实际给付以条款为准') + '</div>');
 
-  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
-  P.push('<div class="slide">' + kick('投保的理由') + '<h2>' + esc(d.customer) + '，为什么要<em>准备</em>保险？</h2><p class="sub">人生中可能发生的大事 — 每个年龄段的担忧不同</p>' + lifeStory(d)
-    + '<div class="bmsg">让人觉得可惜的保费，是<b>守护家庭财产的围栏</b></div>' + src('保障内容因所投保的项目·条款而异 · 实际给付以条款为准') + '</div>');
 
   // 1-2. 컨설팅 전·후 한눈에 (캡틴 2026-12-09, 한국어판 #062-67과 같은 계산)
   if (!d.noProp && !d.noAna) {
@@ -2028,6 +2026,9 @@ function renderPt(){
     + '<div class="chk" style="font-size:17px;line-height:1.9">✔ 带🏥标记的保障在上级综合医院（癌症含癌症重点治疗机构）治疗时给付<br>✔ 非医保专用保障对医保覆盖的治疗不给付<br>✔ 综合治疗金每年以保额为限给付<br>✔ 所有金额均为示例，实际给付以条款和审核标准为准</div>'
     + fx[0] + fx[2] + fx[fx.length - 1] + '</div>');
   sCards.forEach(function(s){ P.push(s); });
+  // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  P.push('<div class="slide">' + kick('投保的理由') + '<h2>' + esc(d.customer) + '，为什么要<em>准备</em>保险？</h2><p class="sub">人生中可能发生的大事 — 每个年龄段的担忧不同</p>' + lifeStory(d)
+    + '<div class="bmsg">让人觉得可惜的保费，是<b>守护家庭财产的围栏</b></div>' + src('保障内容因所投保的项目·条款而异 · 实际给付以条款为准') + '</div>');
 
   SL = P; if (cur >= SL.length) cur = SL.length - 1;
   var stage = document.getElementById("stage");
@@ -3262,6 +3263,8 @@ function renderCust(){
      + '<li>' + ico("hospital-bold-duotone") + '<span>实损医疗险是报销实际支付医疗费的保险；本次的保障是领取规定金额，也可以用作生活费或护理费。</span></li>'
      + '<li>' + ico("calendar-bold-duotone") + '<span>投保前请务必查看投保设计书、产品说明书和条款。</span></li></ul></div></div></div></section>';
   // 전화 유도
+  // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
+  h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>投保的理由</span><h2>人生中可能发生的大事，保险这样帮助您</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">让人觉得可惜的保费，是<b>守护家庭财产的围栏</b></div></div></div></section>';
   var bw = '<span>保障建议</span><span>10分钟咨询</span><span>' + esc(d.agent || '') + ' 顾问</span><span>有疑问请来电</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>咨询</span><h2>有疑问<br><span class="mut">通话10分钟</span>就够了</h2>'
      + '<p class="desc">如觉得保费有负担或有想去掉的保障，请告诉我。我会按您的情况重新设计。</p></div><div class="btns" data-r style="--i:1">'
