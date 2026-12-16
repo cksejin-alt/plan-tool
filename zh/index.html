@@ -2237,6 +2237,7 @@ function renderSum(){
   h += foot(2) + '</div>';
   // 3쪽: 보험이 필요한 이유 (캡틴 요청: 맨 뒤)
   h += '<div class="page">' + head('投保的理由') + '<div class="st"><h2>🛡️ 人生中可能发生的大事，保险这样帮助您</h2><small>每个年龄段的担忧不同</small></div>' + lifeStory(d) + '<div class="bmsg">让人觉得可惜的保费，是<b>守护家庭财产的围栏</b></div>' + foot(3) + '</div>';
+  h += hospPage(head, foot); // 병원 지도 (캡틴 2026-12-16)
   document.getElementById("vSum").innerHTML = h;
 }
 
@@ -2451,8 +2452,12 @@ function hospSlides(){ // 한 장에 전국 지도 + 수도권 확대 지도 + 5
     + lab(G["서울"], 300, 36, 17) + lab(G["인천"], 72, 118, 17) + lab(G["경기"], 380, 232, 17) + A.pb.map(function(p){ return pin(p, 9.5); }).join('') + '</svg>';
   return ['<style>.hsl .sub{margin-bottom:10px}.hleg{display:flex;gap:10px;margin:0 0 10px}.hleg>div{flex:1;border:2px solid;border-radius:12px;padding:7px 10px;display:flex;gap:9px;align-items:center;font-size:12px;line-height:1.4;color:#4B5563}.hleg b{font-size:32px;font-weight:900;letter-spacing:-1px}.hleg strong{font-size:14.5px;color:#1F2328}.hsl i{font-style:normal;color:#fff;font-size:10px;font-weight:800;border-radius:5px;padding:1px 4px;margin-left:2px;white-space:nowrap}.hleg i{margin-left:0}'
     + '.hmap{display:flex;gap:10px;align-items:flex-start}.hmap>svg{width:44%;flex:none;overflow:visible}.hz{flex:1;min-width:0}.hz>svg{width:100%;display:block;background:#EEF4F8;border:2px solid #1F2328;border-top:0;border-radius:0 0 12px 12px;box-sizing:border-box}.hz h4{margin:0;padding:6px 12px;background:#1F2328;color:#FFD84D;font-size:15px;font-weight:900;border-radius:12px 12px 0 0}.hz .hr{margin:8px 0 0}.hz .hr>div{columns:2;column-gap:14px}'
-    + '.hall{columns:4;column-gap:14px;margin-top:6px}.hr{break-inside:avoid;padding-bottom:7px}.hr h5{margin:0 0 2px;font-size:14px;font-weight:900;color:#1F2328;border-bottom:2px solid #1F2328;padding-bottom:1px}.hh{break-inside:avoid;display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;line-height:1.2;padding:' + (ko ? '2.5px' : '1.5px') + ' 0;color:#1F2328;letter-spacing:-.3px}.hh u{text-decoration:none;flex:none;width:17px;font-size:11px;font-weight:800;color:#6B7280;text-align:right}.hh span{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}.hh small{display:block;font-size:10px;font-weight:500;color:#6B7280}.hh em{flex:none;font-style:normal;white-space:nowrap}</style>'
+    + '.hall{columns:4;column-gap:14px;margin-top:6px}.hr{break-inside:avoid;padding-bottom:7px}.hr h5{margin:0 0 2px;font-size:14px;font-weight:900;color:#1F2328;border-bottom:2px solid #1F2328;padding-bottom:1px}.hh{break-inside:avoid;display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;line-height:1.2;padding:' + (ko ? '2.5px' : '1.5px') + ' 0;color:#1F2328;letter-spacing:-.3px}.hh u{text-decoration:none;flex:none;width:17px;font-size:11px;font-weight:800;color:#6B7280;text-align:right}.hh span{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}.hh small{display:block;font-size:10px;font-weight:500;color:#6B7280}.hh em{flex:none;font-style:normal;white-space:nowrap}.hsw .hmap{width:' + (ko ? '94%' : '84%') + ';margin:0 auto}.hsw .hh{padding:2px 0}.hsw .hh small{display:inline;margin-left:4px}</style>'
     + '<h2>' + HTX.h1 + '</h2><p class="sub">' + HTX.s1 + '</p>' + leg + '<div class="hmap">' + ma + '<div class="hz"><h4>' + HTX.zoom + '</h4>' + mb + list(["서울"]) + '</div></div><div class="hall">' + list(["경기","인천","강원","충북","충남","대전","전북","광주","전남","제주","경북","대구","울산","부산","경남"]) + '</div>'];
+}
+function hospPage(head, foot){ // 요약형 맨 마지막 쪽: PT형과 같은 지도. 크기는 fillGapsRun에서 쪽에 맞춘다 (캡틴 2026-12-16)
+  return '<div class="page">' + head(HTX.kick) + '<div class="st"><h2>🏥 ' + HTX.h1.replace(/<[^>]+>/g, '') + '</h2><small>' + HTX.s1 + '</small></div><div class="hsl hsw">'
+    + hospSlides()[0].replace(/<h2>.*?<\/p>/, '') + '<div style="font-size:10.5px;line-height:1.35;color:#6B7280;margin-top:2px">' + HTX.src + '</div></div>' + foot(1) + '</div>';
 }
 // ==병원지도 끝==
 function fillers(pt){
@@ -2503,6 +2508,8 @@ function fillGapsRun(part){
   function contentH0(el){ if (performance.now() > FG_END) throw new Error('쪽 맞추기가 끝나지 않아 멈췄어요'); measOn(el); var k = el.getBoundingClientRect().height / el.offsetHeight || 1, h = 0; [].forEach.call(el.children, function(c){ if (getComputedStyle(c).position !== 'absolute') h += c.getBoundingClientRect().height / k + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom); }); return h; }
   // 요약형: 담보 목록이 넘치면 다음 쪽을 만들어 뒤쪽 분야부터 넘긴다
   for (var pg = doS ? document.querySelector('#vSum .page') : null, np; pg; pg = pg.nextElementSibling) (function(pg){
+    var hw = pg.querySelector('.hsw'); // 병원 지도 쪽은 넘기지 않고 한 쪽에 들어가는 가장 큰 크기로
+    if (hw) { for (var hz = 1; hz > 0.6; hz -= 0.01) { hw.style.zoom = hz; hw.style.width = (718 / hz) + 'px'; if (contentH0(pg) <= roomS()) break; } return; }
     if (contentH0(pg) <= roomS()) return;
     var cw = pg.querySelector('.colwrap'), rg = pg.querySelector('.rgrid');
     if (!cw && rg) { // 담보군 그래프 쪽이 조금(130px 안) 넘치면 그래프를 살짝 줄여 한 쪽에 맞춘다
@@ -2653,7 +2660,7 @@ function fillGapsRun(part){
   function tipFill(els, room, before){
     els.forEach(function(el){ if (el.querySelector('table.cpt')) return; // 비교 장에는 일반 안내를 붙이지 않는다
       var g = 0;
-      while (g++ < (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : Math.min(6, tips.length)))) { // 한 장에 같은 안내가 두 번 들어가지 않게
+      while (g++ < (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : Math.min(6, tips.length))))) { // 한 장에 같은 안내가 두 번 들어가지 않게
         var t = document.createElement('div'); t.className = 'fbm'; t.textContent = tips[ti % tips.length];
         var ref = before ? el.querySelector(before) : null; ref ? el.insertBefore(t, ref) : el.appendChild(t);
         if (contentH0(el) > room()) { t.remove(); break; } ti++;
