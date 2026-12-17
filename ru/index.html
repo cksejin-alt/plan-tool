@@ -165,6 +165,17 @@
   table.cpt tr.why td{border-top:0;padding-top:0} table.cpt tr.why i{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin:0 6px 3px 0} table.cpt i.g{background:#FFF1F3;color:var(--red)} table.cpt i.b{background:#E8F5EE;color:#166534}
   table.cpt .ctag{display:inline-block;text-align:center;white-space:nowrap;line-height:1.35;border-radius:8px;padding:4px 6px;font-size:12px;font-weight:900;background:#F3F4F6;color:#4B5563} table.cpt .ctag.k-good{background:var(--red);color:#fff} table.cpt .ctag.k-keep{background:#166534;color:#fff} table.cpt .ctag.k-mix{background:#FFEDD5;color:#9A3412}
   .cmh span{word-break:keep-all} .page table.cpt{font-size:11.5px} .page table.cpt small{font-size:10.5px} .page table.cpt tr.why i{font-size:10.5px} .page table.cpt th{font-size:11px} .page .cmh b{font-size:24px} .page .cmh span{font-size:11.5px} .page table.cpt .ctag{font-size:10.5px}
+  /* ==담보풀이 시작== */
+  .akw{max-width:1180px;margin:0 auto;padding:22px 16px 110px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere} .akh h2{margin:0;font-size:26px;font-weight:900} .akh p{margin:6px 0 2px;font-size:15.5px} .akh small{color:var(--sub);font-size:13px}
+  .akg{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start} .akL{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);position:sticky;top:var(--bt)} .akf{display:grid;gap:8px} .akf select,.akf input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:600 16px Pretendard,sans-serif;background:#fff;color:var(--ink)}
+  #akList{max-height:calc(100vh - 240px);overflow:auto;margin-top:8px} #akList h4{margin:12px 2px 6px;font-size:14px;font-weight:900} #akList h4 span{color:var(--red)} #akList h5{margin:10px 2px 4px;font-size:12px;color:var(--sub);font-weight:700} #akList p{font-size:13.5px;color:var(--sub);line-height:1.5;margin:10px 2px}
+  #akList button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;margin:0 0 6px;cursor:pointer;font-family:inherit;color:var(--ink)} #akList button b{display:block;font-size:14.5px;line-height:1.35} #akList button small{font-size:12px;color:#6B7280} #akList button:hover{border-color:var(--ink)} #akList button.on{border-color:var(--red);background:#FFF1F3}
+  #akOut{scroll-margin-top:var(--bt)} .ak0{background:#fff;border-radius:16px;padding:60px 20px;text-align:center;color:var(--sub);font-size:16px} .akc{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 4px rgba(0,0,0,.07)} .akn>small{color:var(--sub);font-size:13px} .akn h3{margin:4px 0 8px;font-size:22px;line-height:1.35;font-weight:900} .akn h3 em{font-style:normal;color:var(--red)} .akb{display:inline-block;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:800} .akb.y{background:#E8F5EE;color:#166534} .akb.n{background:#FFEDD5;color:#9A3412}
+  .akt{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0;font-size:15px;line-height:1.5} .akt th{width:19%;text-align:left;vertical-align:top;font-size:13.5px;color:var(--sub);font-weight:800;padding:10px 8px 10px 0} .akt td{vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)} .akt th{border-top:1px solid var(--line)} .akt tr:first-child th{border:0} .akt .hd{border:0;background:#F3F4F6;font-weight:800;font-size:14px;border-radius:10px 0 0 0} .akt .hd.mz{background:var(--red);color:#fff;border-radius:0 10px 0 0} .akt .hd b{display:block;font-size:15.5px} .akt .hd .ko{color:#fff;opacity:.85} .akt ul{margin:0;padding-left:18px} .akt .ck{color:#9A3412;font-weight:700}
+  .akr{border:1.5px dashed #C9CDD4;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.5} .akr p{margin:4px 0} .akr small{color:#6B7280;font-size:12.5px} .akv{border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#F3F4F6} .akv h4{margin:0 0 6px;font-size:17px;font-weight:900} .akv p{margin:0;font-size:14.5px;line-height:1.5} .akv ul{list-style:none;margin:0;padding:0} .akv li{font-size:15px;font-weight:700;line-height:1.5;padding:3px 0} .akv li.g{color:var(--red)} .akv li.b{color:#166534} .akv.k-good{background:#FFF1F3} .akv.k-keep{background:#E8F5EE} .akv.k-mix{background:#FFF7ED} .aka{border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.5;margin-bottom:12px} .aks{font-size:12.5px;color:#6B7280;line-height:1.5;margin:10px 0 0}
+  @media (max-width:899px){ .akg{grid-template-columns:minmax(0,1fr)} .akL{position:static} #akList{max-height:46vh} .akc{padding:16px 14px} .akt{font-size:14px} .akt th{width:21%;font-size:12.5px} .akt td{padding:9px 8px} .akn h3{font-size:19px} }
+  @media print{ .akL,.akh{display:none} .akg{display:block} .akc{box-shadow:none} }
+  /* ==담보풀이 끝== */
   table.sco{width:100%;border-collapse:collapse;font-size:16px}
   table.sco th{background:var(--ink);color:#fff;padding:8px 10px;text-align:left;font-size:14px} table.sco th:nth-child(n+2){text-align:right}
   table.sco td{padding:6px 10px;border-bottom:1px solid var(--line)} table.sco td.v{text-align:right;white-space:nowrap} table.sco td:last-child{text-align:right;width:1%}
@@ -800,6 +811,7 @@
   <button id="bPdf">📄 Создать из PDF / фото</button>
   <button id="bSum" class="on">① Кратко</button>
   <button id="bPt">② Презентация</button>
+  <button id="bAsk">③ Разбор покрытий</button>
   <button id="bEdit">Изменить цифры</button>
   <button id="bList" title="Показывать ли список предлагаемых покрытий в кратком отчёте и презентации">📋 Показать список покрытий</button>
   <button class="pri" id="bPrint">Печать · сохранить PDF</button>
@@ -825,6 +837,7 @@
 <div class="view on" id="vSum"></div>
 <div class="view" id="vPt"><div class="stage" id="stage"></div>
   <div class="nav"><button id="prev">◀</button><button id="full">Во весь экран</button><button id="next">▶</button></div></div>
+<div class="view" id="vAsk"></div>
 <div class="pbox" id="pdfBox"><div class="pwin">
   <div class="phd"><b>📄 Создать предложение из PDF / фото</b><button onclick="pdfBox(false)">✕</button></div>
   <div class="psafe">🔒 PDF и фото читаются только внутри этого браузера. Никуда не отправляются. Готовое предложение хранится на этом устройстве 7 дней, чтобы можно было продолжить. Имя клиента из PDF не считывается (если имя есть на снимке экрана, оно попадёт в поле имени).<br>📊 Чтобы улучшить инструмент, мы анонимно считаем только нажатия кнопок. Данные клиента, суммы и содержимое PDF не отправляются.</div>
@@ -1801,8 +1814,8 @@ function cRule(c, n){ var p = cPack(c); if (!p) return null; var s = String(n ||
 function cCutMin(ct){ return !ct ? 0 : ct.length > 2 ? ct[0] * (1 - ct[1]) + (ct[2] - ct[0]) * (1 - ct[3]) : ct[0] * (1 - ct[1]); } // 감액이 클수록 큰 수
 var C_F = { 1: "최초 1회만", 2: "연 1회", 3: "받을 때마다" };
 // 한 담보 비교. good = 메리츠가 나은 점, bad = 지금 보험이 나은 점 (둘 다 그대로 보여 준다)
-function cCompare(c, r, k){
-  var z = MZ[k], p = cRule(c, r.n), s = cNorm(r.n), good = [], bad = [], easy = /간편|유병자|초경증|더경증|3\.?\d+\.?5/.test((c.prod || "").replace(/\s/g, "")), zc = k === "s_jong" && /상해|재해/.test(s) && !/질병/.test(s) ? null : easy ? z.e : z.h; // 1~5종은 질병수술에만 초기 감액이 있다
+function cCompare(c, r, k, px){
+  var z = MZ[k], p = px || cRule(c, r.n), s = cNorm(r.n), good = [], bad = [], easy = /간편|유병자|초경증|더경증|3\.?\d+\.?5/.test((c.prod || "").replace(/\s/g, "")), zc = k === "s_jong" && /상해|재해/.test(s) && !/질병/.test(s) ? null : easy ? z.e : z.h; // 1~5종은 질병수술에만 초기 감액이 있다
   var f = p ? p.f : /최초1회|최초1회한/.test(s) ? 1 : /연간?1회/.test(s) ? 2 : undefined, sx = /상급종합병원\)?제외/.test(s), hosp = !sx && /상급종합|권역/.test(s) ? 2 : /종합병원/.test(s) ? 1 : 0;
   var nx = s.replace(/\([^()]*제외[^()]*\)/g, ""); // 괄호 속 "제외"는 보장하는 병이 아니다
   // 이름만으로도 확실한 범위 차이
@@ -1883,6 +1896,81 @@ function cmpHead(cd){ var n = cd.n, d = function(c, v, t){ return '<div class="'
   return '<div class="cmh">' + d("g", n.good, "메리츠가 나은<br>점이 있어요") + (n.mix ? d("x", n.mix, "장단점이<br>있어요") : "") + d("m", n.same, "비슷하거나<br>함께 봐요") + d("k", n.keep, "지금 보험이<br>나아요") + d("c", n.chk, "증권을<br>확인해요") + '</div><div class="cmw">⚠️ ' + ct('새로 가입하면 기다리는 기간과 초기 감액이 다시 시작돼요. 지금 보험을 해지하기 전에 꼭 상담하세요.') + '</div>'; }
 var CMP_SRC = "메리츠에 비슷한 담보가 있는 것만 비교했어요 · 메리츠 기준은 2026년 10월 상품 약관 · 지금 조건은 해당 보험사 약관(그 약관 판매 뒤 가입한 계약만) · 지급 조건만 비교했고 치료별 지급액과 보험료는 비교하지 않았어요 · 실제 지급은 가입한 약관 기준";
 // ==회사별비교 끝==
+// ==담보풀이 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
+Object.assign(CTD, {"담보 풀이":"Разбор покрытий","궁금한 다른 회사 담보를 고르면 그 회사 약관으로 풀어 주고, 메리츠 담보와 비교해 드려요.":"Выберите покрытие другой компании: объясним его по условиям этой компании и сравним с покрытием Meritz.","상담하는 분만 보는 화면이에요. 제안서와 고객 링크에는 들어가지 않아요.":"Экран только для консультанта. Не входит в предложение и ссылку для клиента.","보험사":"Страховая компания","모든 보험사":"Все страховые компании","담보 이름":"Название покрытия","담보 이름 (예: 뇌졸중, 표적항암)":"Название (на корейском или русском)","왼쪽에서 궁금한 담보를 눌러 주세요.":"Нажмите на интересующее покрытие в списке.","이 고객이 가입한 담보":"Покрытия этого клиента","보험사 약관에서 찾은 담보":"Найдено в условиях страховых компаний","많아서 앞에서부터 보여 드려요. 이름을 더 적어 주세요.":"Результатов много, показаны первые. Уточните название.","찾는 담보가 없나요?":"Не нашли нужное покрытие?","적은 이름으로만 풀어 보기":"Объяснить только по введённому названию","보장분석 PDF를 넣으면 고객이 가입한 담보가 여기에 나와요. 지금은 보험사를 고르거나 담보 이름을 적어 찾아보세요.":"Загрузите PDF анализа, и здесь появятся покрытия клиента. Пока выберите компанию или введите название.","증권 확인":"Проверьте полис","가입":"оформлено","회사를 고르지 않았어요":"Компания не выбрана","약관을 읽고 확인했어요":"Проверено по условиям","실제 낸 병원비를 돌려받는 담보예요":"Покрытие возмещает фактические расходы на лечение","이 계약의 약관은 아직 읽지 않았어요. 담보 이름으로만 풀었어요":"Условия этого договора ещё не изучены. Объяснение только по названию","지금 담보":"Текущее покрытие","다른 회사 담보":"Покрытие другой компании","언제 얼마를 주나요":"Когда и сколько платят","함께 볼 조건":"Другие условия","몇 번 받나요":"Сколько раз","입원·이용한 날마다":"За каждый день","위 설명 참고":"См. описание выше","기다리는 기간":"Период ожидания","가입 초기 감액":"Снижение выплат в начале","건강고지형":"С полной анкетой здоровья","간편형":"Упрощённая","참고: 같은 회사가 지금 파는 약관":"Справочно: условия, по которым компания продаёт сейчас","고객이 가입한 때의 약관과 다를 수 있어서 비교에는 쓰지 않았어요.":"Может отличаться от условий на момент оформления, поэтому в сравнении не использовано.","메리츠가 나은 점이 있어요":"У Meritz есть преимущества","서로 나은 점이 달라요":"У каждого свои преимущества","조건이 비슷해요":"Условия похожи","지금 담보가 나은 점이 있어요. 해지는 신중하게":"У текущего покрытия есть преимущества. Не спешите расторгать","이름만으로는 어느 쪽이 나은지 알 수 없어요":"Только по названию нельзя сказать, что лучше","견줄 수 있는 조건에서는 차이를 찾지 못했어요. 가입금액과 보험료를 함께 보세요.":"В сопоставимых условиях различий не найдено. Сравните также страховую сумму и взнос.","증권이나 약관에서 몇 번 받는지, 기다리는 기간, 가입 초기 감액을 확인해 주세요.":"Проверьте в полисе или условиях число выплат, период ожидания и снижение в начале.","이번 제안에 들어 있는 메리츠 담보":"Покрытия Meritz в этом предложении","메리츠와 비교하지 않는 담보예요":"Это покрытие не сравнивается с Meritz","비교 자료에 짝이 되는 메리츠 담보가 없어요. 비슷한 담보가 있는지는 설계할 때 확인해 주세요.":"В данных для сравнения нет соответствующего покрытия Meritz. Уточните при подборе программы.","메리츠 기준은 2026년 10월 상품 약관 · 다른 회사는 2026년 하반기에 파는 약관 · 지급 조건만 비교했고 보험료는 비교하지 않았어요 · 실제 지급은 가입한 약관과 심사 기준을 따라요":"Meritz — условия продуктов за октябрь 2026 · другие компании — условия, действующие во второй половине 2026 · сравнивались только условия выплат, не взносы · фактическая выплата — по вашим условиям и результатам рассмотрения","메리츠 약관 확인":"Проверьте условия Meritz"});
+// 담보 풀이 칸(상담하는 사람만 보는 화면): 다른 회사 담보를 고르면 그 회사 약관으로 풀어 주고 메리츠 기준(MZ)과 비교한다 (캡틴 2026-12-17)
+// 비교 판단은 회사별비교 구간의 cClass·cCompare를 그대로 쓴다. 약관을 읽지 않은 계약은 추측하지 않고 이름으로만 본다고 적는다.
+var ASK = [], ASKR = null;
+function akNorm(s){ return String(s || "").toLowerCase().replace(/[\s·,()]/g, ""); }
+function akRules(){ // 회사 약관에서 읽은 담보 전체. 이름과 조건이 같으면 한 번만
+  if (ASKR) return ASKR; ASKR = [];
+  Object.keys(CPOL).forEach(function(co){ var by = {}; CPOL[co].r.forEach(function(p){
+    var id = p.n + "|" + p.w + "|" + p.nt, d = CPOL[co].pd[p.p || 0]; if (by[id]) return; by[id] = 1;
+    ASKR.push({ co: co, prod: d.n, from: d.from, n: p.n, p: p, q: akNorm(p.n + (typeof CTD === "undefined" ? "" : zt(p.n))) }); }); });
+  return ASKR;
+}
+function akMine(){ // 보장분석에서 읽은 다른 회사 담보
+  var o = []; ((M && M.d.conList) || []).forEach(function(c, i){ if (/메리츠/.test(c.co)) return; (c.rows || []).forEach(function(r){ if (+r.amt > 0) o.push({ c: c, ci: i, r: r, n: r.n, q: akNorm(r.n + (typeof CTD === "undefined" ? "" : zt(r.n))) }); }); });
+  return o;
+}
+function akRef(co, n){ // 가입 시기가 달라 쓸 수 없는 계약: 같은 회사가 지금 파는 약관의 같은 이름 담보(참고용)
+  var k = callOf(co || ""), p = k && CPOL[k.n]; if (!p) return null;
+  for (var q = [String(n).replace(/\s/g, ""), cNorm(n)], j = 0; j < 2; j++) for (var i = 0; i < p.r.length; i++) if (new RegExp(p.r[i].re).test(q[j])) return { p: p.r[i], d: p.pd[p.r[i].p || 0] };
+  return null;
+}
+function askDraw(){
+  var v = document.getElementById("vAsk"), T = ct, bt = function(){ v.style.setProperty("--bt", document.querySelector(".bar").offsetHeight + 10 + "px"); }; bt(); // 위 단추 줄에 가리지 않게
+  if (!v.firstChild) {
+    v.innerHTML = '<div class="akw"><div class="akh"><h2>🔎 ' + T("담보 풀이") + '</h2><p>' + T("궁금한 다른 회사 담보를 고르면 그 회사 약관으로 풀어 주고, 메리츠 담보와 비교해 드려요.") + '</p><small>' + T("상담하는 분만 보는 화면이에요. 제안서와 고객 링크에는 들어가지 않아요.") + '</small></div>'
+      + '<div class="akg"><div class="akL"><div class="akf"><select id="akCo" aria-label="' + T("보험사") + '"><option value="">' + T("모든 보험사") + '</option>' + Object.keys(CPOL).sort().map(function(c){ return '<option value="' + c + '">' + (typeof CTD === "undefined" ? c : esc(zt(c)) + " (" + c + ")") + '</option>'; }).join("") + '</select>'
+      + '<input id="akQ" type="search" autocomplete="off" aria-label="' + T("담보 이름") + '" placeholder="' + T("담보 이름 (예: 뇌졸중, 표적항암)") + '"></div><div id="akList"></div></div><div id="akOut" aria-live="polite"></div></div></div>';
+    document.getElementById("akCo").onchange = document.getElementById("akQ").oninput = askList;
+    document.getElementById("akList").onclick = function(e){ var b = e.target.closest("button[data-i]"); if (!b) return;
+      [].forEach.call(this.querySelectorAll(".on"), function(x){ x.classList.remove("on"); }); b.classList.add("on"); var o = document.getElementById("akOut"); o.innerHTML = askCard(ASK[+b.dataset.i]);
+      bt(); if (innerWidth < 900) o.scrollIntoView({ block: "start" }); };
+  }
+  document.getElementById("akOut").innerHTML = '<div class="ak0">👈 ' + T("왼쪽에서 궁금한 담보를 눌러 주세요.") + '</div>'; askList();
+}
+function askList(){
+  var T = ct, co = document.getElementById("akCo").value, raw = document.getElementById("akQ").value.trim(), ws = raw.split(/\s+/).map(akNorm).filter(Boolean), hit = function(x){ return ws.every(function(w){ return x.q.indexOf(w) >= 0; }); };
+  var mine = akMine().filter(function(x){ var k = callOf(x.c.co); return (!co || k && k.n === co) && hit(x); }), rs = ws.length || co ? akRules().filter(function(x){ return (!co || x.co === co) && hit(x); }) : [], h = "", last = -1, MAX = 80;
+  rs.sort(function(a, b){ return a.q.length - b.q.length; }); // 짧은 이름(기본 담보)부터
+  ASK = []; var btn = function(x, sub){ ASK.push(x); return '<button type="button" data-i="' + (ASK.length - 1) + '"><b>' + cNm(x.n) + '</b><small>' + sub + '</small></button>'; };
+  if (mine.length) { h += '<h4>🗂️ ' + T("이 고객이 가입한 담보") + ' <span>' + mine.length + '</span></h4>'; mine.forEach(function(x){ if (x.ci !== last) { last = x.ci; h += '<h5>' + esc(x.c.co) + ' · ' + esc(x.c.prod || "") + (x.c.start ? ' · ' + esc(x.c.start) : "") + '</h5>'; } h += btn(x, won(x.r.amt)); }); }
+  if (rs.length) { h += '<h4>📖 ' + T("보험사 약관에서 찾은 담보") + ' <span>' + rs.length + '</span></h4>' + rs.slice(0, MAX).map(function(x){ return btn(x, (typeof CTD === "undefined" ? x.co : zb(x.co)) + ' · ' + esc(x.prod)); }).join("") + (rs.length > MAX ? '<p>' + T("많아서 앞에서부터 보여 드려요. 이름을 더 적어 주세요.") + '</p>' : ""); }
+  if (ws.length) h += '<h4>✏️ ' + T("찾는 담보가 없나요?") + '</h4>' + btn({ n: raw, co: co, typed: 1 }, T("적은 이름으로만 풀어 보기"));
+  if (!h) h = '<p>' + T("보장분석 PDF를 넣으면 고객이 가입한 담보가 여기에 나와요. 지금은 보험사를 고르거나 담보 이름을 적어 찾아보세요.") + '</p>';
+  document.getElementById("akList").innerHTML = h;
+}
+function askCard(x){
+  var T = ct, c = x.c || { co: x.co || "", prod: x.prod || "", start: x.p ? new Date().toLocaleDateString("sv") : "" }, r = x.r || { n: x.n, sig: "", amt: 0 }, loss = r.kind === "실손", p = x.p || (loss ? null : cRule(c, r.n)), k = loss ? null : cClass(r.n, r.sig), m = k ? cCompare(c, r, k, p) : null, z = k && MZ[k];
+  var ref = !p && !loss && !x.typed ? akRef(c.co, r.n) : null, ask = '<span class="ck">' + T("증권 확인") + '</span>', tx = p && cTxt(p), w = tx && cHas(tx.w) ? T(tx.w) : conExplain(r.n, r.sig || "", r.kind);
+  var see = function(re){ return re.test(z.w) ? E("위 설명 참고") : '<span class="ck">' + T("메리츠 약관 확인") + '</span>'; }; // 설명에 적혀 있을 때만 위를 보라고 한다
+  var tr = function(a, l, g){ return '<tr><th>' + T(a) + '</th><td>' + l + '</td>' + (z ? '<td>' + g + '</td>' : '') + '</tr>'; }, E = function(s){ return esc(T(s)); };
+  var h = '<div class="akc"><div class="akn"><small>' + (c.co ? esc(c.co) + (c.prod ? ' · ' + esc(c.prod) : '') + (x.c && c.start ? ' · ' + esc(c.start) + ' ' + T("가입") : '') : T("회사를 고르지 않았어요")) + '</small><h3>' + cNm(r.n) + (+r.amt > 0 ? ' <em>' + won(r.amt) + '</em>' : '') + '</h3>'
+    + '<span class="akb ' + (p ? 'y' : 'n') + '">' + (p ? '✅ ' + T("약관을 읽고 확인했어요") : '⚠️ ' + T(loss ? "실제 낸 병원비를 돌려받는 담보예요" : "이 계약의 약관은 아직 읽지 않았어요. 담보 이름으로만 풀었어요")) + '</span></div>';
+  h += '<table class="akt"><tr><th></th><td class="hd">' + T(x.c ? "지금 담보" : "다른 회사 담보") + '</td>' + (z ? '<td class="hd mz">' + T("메리츠") + '<b>' + esc(T(z.n)) + '</b>' + (typeof CTD === "undefined" ? '' : '<small class="ko">' + esc(z.n) + '</small>') + '</td>' : '') + '</tr>'
+    + tr("언제 얼마를 주나요", esc(w), z ? E(z.w) : '');
+  if (tx && tx.nt.filter(cHas).length) h += '<tr><th>' + T("함께 볼 조건") + '</th><td><ul>' + tx.nt.filter(cHas).map(function(t){ return '<li>' + E(t) + '</li>'; }).join("") + '</ul></td>' + (z ? '<td></td>' : '') + '</tr>';
+  if (z && z.f || p && p.f) { var f = p && p.f; h += tr("몇 번 받나요", f ? E(f === 9 ? "입원·이용한 날마다" : f === 3 && /^s_/.test(k) ? "수술할 때마다" : C_F[f]) : ask, z ? (z.f ? E(k === "c_treat" || k === "circ" ? "항목마다 해마다 다시" : z.ft || (z.f === 3 ? "수술할 때마다" : C_F[z.f])) : see(/회|마다|날/)) : ''); }
+  if (z && z.wt != null || p && p.wt != null) h += tr("기다리는 기간", p && p.wt != null ? E(p.wt ? p.wt + "일" : "없음") : ask, z ? (z.wt != null ? E(z.wt ? z.wt + "일" : "없음") : see(/\d+일 뒤/)) : '');
+  if (z && (z.h !== undefined || z.e !== undefined) || p && p.ct !== undefined) {
+    var inj = k === "s_jong" && /상해|재해/.test(r.n) && !/질병/.test(r.n), a = z && (inj || z.h === undefined ? undefined : z.zt || cCutTxt(z.h)), b = z && (inj || z.e === undefined ? undefined : z.zt || cCutTxt(z.e));
+    h += tr("가입 초기 감액", p && p.amb ? E("가입 유형에 따라 달라요, 증권 확인") : p && p.ct !== undefined ? E(cCutTxt(p.ct)) : ask, !z ? '' : inj ? E("없음") : a === undefined && b === undefined ? see(/안 \d+%|감액/) : a === b ? E(a) : [a !== undefined ? E("건강고지형") + ': ' + E(a) : '', b !== undefined ? E("간편형") + ': ' + E(b) : ''].filter(Boolean).join('<br>'));
+  }
+  h += '</table>';
+  if (ref) { var rt = cTxt(ref.p); if (cHas(rt.w)) h += '<div class="akr"><b>📎 ' + T("참고: 같은 회사가 지금 파는 약관") + '</b><p>' + [rt.w].concat(rt.nt.filter(cHas)).map(E).join(" · ") + '</p><small>' + esc(ref.d.n) + ' · ' + T("고객이 가입한 때의 약관과 다를 수 있어서 비교에는 쓰지 않았어요.") + '</small></div>'; }
+  if (m) {
+    var li = function(l, cl, ic){ return l.map(function(t){ return '<li class="' + cl + '">' + ic + ' ' + E(t) + '</li>'; }).join(""); };
+    h += '<div class="akv k-' + m.v + '"><h4>' + T({ good: "메리츠가 나은 점이 있어요", mix: "서로 나은 점이 달라요", same: "조건이 비슷해요", keep: "지금 담보가 나은 점이 있어요. 해지는 신중하게", chk: "이름만으로는 어느 쪽이 나은지 알 수 없어요" }[m.v]) + '</h4>'
+      + (m.good.length + m.bad.length ? '<ul>' + li(m.good, "g", "👍") + li(m.bad, "b", "✋") + '</ul>' : '<p>' + T(m.v === "same" ? "견줄 수 있는 조건에서는 차이를 찾지 못했어요. 가입금액과 보험료를 함께 보세요." : "증권이나 약관에서 몇 번 받는지, 기다리는 기간, 가입 초기 감액을 확인해 주세요.") + '</p>') + '</div>';
+    var add = M ? M.all.filter(function(it){ return +it.add > 0 && cClass(it.n, "") === k; }) : [];
+    if (add.length) h += '<div class="aka">✅ ' + T("이번 제안에 들어 있는 메리츠 담보") + ': ' + add.map(function(it){ return '<b>' + cNm(it.n) + '</b> ' + won(it.add); }).join(', ') + '</div>';
+    h += '<div class="cmw">⚠️ ' + T('새로 가입하면 기다리는 기간과 초기 감액이 다시 시작돼요. 지금 보험을 해지하기 전에 꼭 상담하세요.') + '</div>';
+  } else h += '<div class="akv k-chk"><h4>' + T("메리츠와 비교하지 않는 담보예요") + '</h4><p>' + T("비교 자료에 짝이 되는 메리츠 담보가 없어요. 비슷한 담보가 있는지는 설계할 때 확인해 주세요.") + '</p></div>';
+  return h + '<p class="aks">' + T("메리츠 기준은 2026년 10월 상품 약관 · 다른 회사는 2026년 하반기에 파는 약관 · 지급 조건만 비교했고 보험료는 비교하지 않았어요 · 실제 지급은 가입한 약관과 심사 기준을 따라요") + '</p></div>';
+}
+// ==담보풀이 끝==
 function conTables(maxRows){
   var out = [];
   (M.d.conList || []).forEach(function(c){
@@ -2421,6 +2509,7 @@ var VIEW = "sum";
 function setView(v){
   VIEW = v; drawView(v); document.getElementById("vSum").classList.toggle("on", v === "sum"); document.getElementById("vPt").classList.toggle("on", v === "pt");
   document.getElementById("bSum").classList.toggle("on", v === "sum"); document.getElementById("bPt").classList.toggle("on", v === "pt");
+  document.getElementById("vAsk").classList.toggle("on", v === "ask"); document.getElementById("bAsk").classList.toggle("on", v === "ask");
   document.getElementById("pageRule").textContent = v === "pt" ? "@page{size:A4;margin:0}" : "@page{size:A4;margin:8mm}";
   if (v === "pt") { fit(); ptIdle(); }
 }
@@ -2702,7 +2791,7 @@ function ptIdle(){
   if (!PTQ || PTQ.i >= PTQ.els.length || VIEW !== "pt") return;
   PTT = setTimeout(function(){ if (!PTQ || VIEW !== "pt") return; ptUpto(PTQ.i); showSlide(cur); ptIdle(); }, 25);
 }
-function drawView(v){ if (!STALE[v] || !M) return; if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); STALE[v] = false; if (v === "pt") ptIdle(); }
+function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); STALE[v] = false; if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); }
 function panel(open){ document.getElementById("panel").classList.toggle("open", open); }
 function buildForm(){
@@ -3414,6 +3503,7 @@ document.getElementById("pGo").onclick = function(){
 document.getElementById("bPdf").onclick = function(){ pdfBox(true); };
 document.getElementById("bSum").onclick = function(){ setView("sum"); };
 document.getElementById("bPt").onclick = function(){ setView("pt"); };
+document.getElementById("bAsk").onclick = function(){ setView("ask"); };
 document.getElementById("bList").addEventListener("click", function(){ SHOW_LIST = !SHOW_LIST; try { localStorage.setItem("planShowList", SHOW_LIST ? "1" : "0"); } catch (e) {} listBtn(); try { renderAll(); } catch (e) { console.error(e); } });
 listBtn();
 document.getElementById("bEdit").onclick = function(){ panel(!document.getElementById("panel").classList.contains("open")); };
