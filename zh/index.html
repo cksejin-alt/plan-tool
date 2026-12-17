@@ -2271,11 +2271,13 @@ function compute(){
     steps.forEach(function(st){ var sa = 0; st.rows.forEach(function(r){ n += r.now; a += r.aft; sa += r.aft; if (r.hp) hpv += r.aft; }); st.sum = sa; });
     return { j: j, now: n, aft: a, hp: hpv, steps: steps };
   });
-  function has(name, after){ var it = byName[name]; if (!it) return false; return (after ? (+it.now || 0) + (+it.add || 0) : (+it.now || 0)) > 0; }
+  function has0(name, after){ var it = byName[name]; if (!it) return false; return (after ? (+it.now || 0) + (+it.add || 0) : (+it.now || 0)) > 0; }
+  function has(name, after){ return has0(name, after) || (name === R274 && has0(R275, after)); }
+  function hpOnly(c, after){ return c.by.every(function(n){ return !has0(n, after); }) && c.by.indexOf(R274) >= 0 && has0(R275, after); }
   var nNow = 0, nAft = 0;
   RANGES.checks.forEach(function(c){ if (c.by.some(function(n){ return has(n, false); })) nNow++; if (c.by.some(function(n){ return has(n, true); })) nAft++; });
   var grown = all.filter(function(it){ return it.add > 0; });
-  M = { d: d, all: all, byName: byName, js: js, has: has, nNow: nNow, nAft: nAft, grown: grown,
+  M = { d: d, all: all, byName: byName, js: js, has: has, hpOnly: hpOnly, nNow: nNow, nAft: nAft, grown: grown,
         top: js.filter(function(x){ return x.aft > x.now; }).sort(function(a, b){ return (b.aft - b.now) - (a.aft - a.now); }) };
 }
 
@@ -2563,15 +2565,15 @@ function renderPt(){
   RANGES.rings.forEach(function(g){
     var inner = '';
     for (var k = g.rows.length - 1; k >= 0; k--) { var r = g.rows[k], c1 = M.has(r.n, false), a1 = M.has(r.n, true);
-      inner = '<div class="ring ' + (c1 ? 'cur' : a1 ? 'new' : '') + ' lv' + k + '"><div class="rh"><b>' + zb(r.n) + '</b><span>' + esc(r.c) + (c1 ? ' · 现有' : a1 ? ' · 建议' : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
+      inner = '<div class="ring ' + (c1 ? 'cur' : a1 ? 'new' : '') + ' lv' + k + '"><div class="rh"><b>' + zb(r.n) + (M.hpOnly({ by: [r.n] }, true) ? ' 🏥' : '') + '</b><span>' + esc(r.c) + (c1 ? ' · 现有' : a1 ? ' · 建议' : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
     rg += '<div><div class="rgt">' + g.title + '</div>' + inner + '</div>';
   });
   var rows = RANGES.checks.map(function(c){ var a = c.by.some(function(n){ return M.has(n, false); }), b = c.by.some(function(n){ return M.has(n, true); });
-    return '<tr class="' + (!a && b ? 'gain' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small></td><td class="c">' + (M.d.noAna ? '–' : a ? '⭕' : '❌') + '</td><td class="c">' + (b ? '⭕' : '❌') + '</td></tr>'; });
+    return '<tr class="' + (!a && b ? 'gain' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small></td><td class="c">' + (M.d.noAna ? '–' : a ? (M.hpOnly(c, false) ? '⭕🏥' : '⭕') : '❌') + '</td><td class="c">' + (b ? (M.hpOnly(c, true) ? '⭕🏥' : '⭕') : '❌') + '</td></tr>'; });
   var half = Math.ceil(rows.length / 2);
   var sRange = ('<div class="slide">' + kick('保障范围') + '<h2>范围<em>广的保障</em>包住范围窄的保障</h2><p class="sub">灰色 = 现有保障 · 红色·紫色 = 本次建议</p><div class="rg3">' + rg + '</div>'
     + (d.noProp ? '<h3 class="h3">得了这些病能领吗？现有保险覆盖 <em>' + M.nNow + '种</em></h3>' : '<h3 class="h3">得了这些病能领吗？现有 <em style="color:var(--sub)">' + curN('种') + '</em> → 建议后 <em>' + M.nAft + '种</em></h3>')
-    + '<div class="ck3"><table class="ck2"><tr><th>疾病</th><th>现有</th><th>建议</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>疾病</th><th>现有</th><th>建议</th></tr>' + rows.slice(half).join('') + '</table></div>'
+    + '<div class="ck3"><table class="ck2"><tr><th>疾病</th><th>现有</th><th>建议</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>疾病</th><th>现有</th><th>建议</th></tr>' + rows.slice(half).join('') + '</table></div>' + (RANGES.checks.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:8px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 标记的疾病仅在上级综合医院·区域心脑血管疾病中心治疗时才赔付（未投保一般特定循环系统疾病综合治疗费，仅投保上级综合·区域中心险种）")+'</p>' : '')
     + src('以Meritz条款疾病代码为准 · 其他公司的脑卒中·急性心肌梗死诊断金范围可能略有不同') + '</div>');
 
   // 4. 담보별 설명: 설계서에 제안한(add > 0) 담보를 분야 순서대로 모두. 12개씩 한 장 (풀담보면 장이 늘어남)
@@ -3917,7 +3919,8 @@ function renderCust(){
      + (np ? '' : '<div class="lgd"><span><i style="background:var(--cr)"></i>建议后 ' + nA + '种</span><span><i style="background:#C4C8CF"></i>现在 ' + (d.noAna ? '待确认' : nN + '种') + '</span></div>') + '</div>'
      + '<div data-r style="--i:1"><div class="bz"><div class="core"><p style="margin:0 0 14px;font-size:14px;color:var(--cs)">脑·心脏疾病 ' + nT + '种' + (np ? '' : ' · <b style="color:var(--cr)">红色格</b>是本次新增能领的疾病') + '</p><ul class="chips">'
      + ck.map(function(c, k){ var a = c.by.some(function(n){ return M.has(n, true); }), n0 = !d.noAna && c.by.some(function(n){ return M.has(n, false); });
-         return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0) ? 'cur' : 'no') + '">' + esc(c.d) + '</li>'; }).join('')
+         return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0) ? 'cur' : 'no') + '">' + esc(c.d) + (M.hpOnly(c, true) ? ' 🏥' : '') + '</li>'; }).join('')
+     + '</ul>' + (ck.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:12px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 标记的疾病仅在上级综合医院·区域心脑血管疾病中心治疗时才赔付（未投保一般特定循环系统疾病综合治疗费，仅投保上级综合·区域中心险种）")+'</p>' : '') + '<ul style="display:none">'
      + '</ul><p style="margin:16px 0 0;font-size:12px;color:var(--cm)">以Meritz条款疾病代码为准。各疾病给付的保障和金额不同。</p></div></div></div></div></section>';
   // 이번에 더하는 담보
   if (!np && M.grown.length) {

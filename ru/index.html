@@ -2272,11 +2272,13 @@ function compute(){
     steps.forEach(function(st){ var sa = 0; st.rows.forEach(function(r){ n += r.now; a += r.aft; sa += r.aft; if (r.hp) hpv += r.aft; }); st.sum = sa; });
     return { j: j, now: n, aft: a, hp: hpv, steps: steps };
   });
-  function has(name, after){ var it = byName[name]; if (!it) return false; return (after ? (+it.now || 0) + (+it.add || 0) : (+it.now || 0)) > 0; }
+  function has0(name, after){ var it = byName[name]; if (!it) return false; return (after ? (+it.now || 0) + (+it.add || 0) : (+it.now || 0)) > 0; }
+  function has(name, after){ return has0(name, after) || (name === R274 && has0(R275, after)); }
+  function hpOnly(c, after){ return c.by.every(function(n){ return !has0(n, after); }) && c.by.indexOf(R274) >= 0 && has0(R275, after); }
   var nNow = 0, nAft = 0;
   RANGES.checks.forEach(function(c){ if (c.by.some(function(n){ return has(n, false); })) nNow++; if (c.by.some(function(n){ return has(n, true); })) nAft++; });
   var grown = all.filter(function(it){ return it.add > 0; });
-  M = { d: d, all: all, byName: byName, js: js, has: has, nNow: nNow, nAft: nAft, grown: grown,
+  M = { d: d, all: all, byName: byName, js: js, has: has, hpOnly: hpOnly, nNow: nNow, nAft: nAft, grown: grown,
         top: js.filter(function(x){ return x.aft > x.now; }).sort(function(a, b){ return (b.aft - b.now) - (a.aft - a.now); }) };
 }
 
@@ -2564,15 +2566,15 @@ function renderPt(){
   RANGES.rings.forEach(function(g){
     var inner = '';
     for (var k = g.rows.length - 1; k >= 0; k--) { var r = g.rows[k], c1 = M.has(r.n, false), a1 = M.has(r.n, true);
-      inner = '<div class="ring ' + (c1 ? 'cur' : a1 ? 'new' : '') + ' lv' + k + '"><div class="rh"><b>' + zb(r.n) + '</b><span>' + esc(r.c) + (c1 ? ' · сейчас' : a1 ? ' · предложение' : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
+      inner = '<div class="ring ' + (c1 ? 'cur' : a1 ? 'new' : '') + ' lv' + k + '"><div class="rh"><b>' + zb(r.n) + (M.hpOnly({ by: [r.n] }, true) ? ' 🏥' : '') + '</b><span>' + esc(r.c) + (c1 ? ' · сейчас' : a1 ? ' · предложение' : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
     rg += '<div><div class="rgt">' + g.title + '</div>' + inner + '</div>';
   });
   var rows = RANGES.checks.map(function(c){ var a = c.by.some(function(n){ return M.has(n, false); }), b = c.by.some(function(n){ return M.has(n, true); });
-    return '<tr class="' + (!a && b ? 'gain' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small></td><td class="c">' + (M.d.noAna ? '–' : a ? '⭕' : '❌') + '</td><td class="c">' + (b ? '⭕' : '❌') + '</td></tr>'; });
+    return '<tr class="' + (!a && b ? 'gain' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small></td><td class="c">' + (M.d.noAna ? '–' : a ? (M.hpOnly(c, false) ? '⭕🏥' : '⭕') : '❌') + '</td><td class="c">' + (b ? (M.hpOnly(c, true) ? '⭕🏥' : '⭕') : '❌') + '</td></tr>'; });
   var half = Math.ceil(rows.length / 2);
   var sRange = ('<div class="slide">' + kick('Широта покрытия') + '<h2><em>Широкое покрытие</em> включает узкое</h2><p class="sub">серый — текущее покрытие · красный и фиолетовый — предложение</p><div class="rg3">' + rg + '</div>'
     + (d.noProp ? '<h3 class="h3">Будет ли выплата при этих болезнях? Сейчас покрыто <em>' + M.nNow + '</em></h3>' : '<h3 class="h3">Будет ли выплата при этих болезнях? Сейчас <em style="color:var(--sub)">' + curN('') + '</em> → после <em>' + M.nAft + '</em></h3>')
-    + '<div class="ck3"><table class="ck2"><tr><th>Болезнь</th><th>Сейчас</th><th>После</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>Болезнь</th><th>Сейчас</th><th>После</th></tr>' + rows.slice(half).join('') + '</table></div>'
+    + '<div class="ck3"><table class="ck2"><tr><th>Болезнь</th><th>Сейчас</th><th>После</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>Болезнь</th><th>Сейчас</th><th>После</th></tr>' + rows.slice(half).join('') + '</table></div>' + (RANGES.checks.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:8px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 Отмеченные болезни оплачиваются только при лечении в больнице высшего уровня или региональном центре сердечно-сосудистых заболеваний (подключено только покрытие для крупных больниц, без обычного покрытия по особым болезням системы кровообращения)")+'</p>' : '')
     + src('По кодам болезней в договорах Meritz · у других компаний охват выплат при инсульте и остром инфаркте может немного отличаться') + '</div>');
 
   // 4. 담보별 설명: 설계서에 제안한(add > 0) 담보를 분야 순서대로 모두. 12개씩 한 장 (풀담보면 장이 늘어남)
@@ -3920,7 +3922,8 @@ function renderCust(){
      + (np ? '' : '<div class="lgd"><span><i style="background:var(--cr)"></i>после: ' + nA + '</span><span><i style="background:#C4C8CF"></i>сейчас: ' + (d.noAna ? 'уточняется' : nN) + '</span></div>') + '</div>'
      + '<div data-r style="--i:1"><div class="bz"><div class="core"><p style="margin:0 0 14px;font-size:14px;color:var(--cs)">Болезни мозга и сердца: ' + nT + (np ? '' : ' · <b style="color:var(--cr)">красные</b> — болезни, по которым выплата появляется сейчас') + '</p><ul class="chips">'
      + ck.map(function(c, k){ var a = c.by.some(function(n){ return M.has(n, true); }), n0 = !d.noAna && c.by.some(function(n){ return M.has(n, false); });
-         return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0) ? 'cur' : 'no') + '">' + esc(c.d) + '</li>'; }).join('')
+         return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0) ? 'cur' : 'no') + '">' + esc(c.d) + (M.hpOnly(c, true) ? ' 🏥' : '') + '</li>'; }).join('')
+     + '</ul>' + (ck.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:12px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 Отмеченные болезни оплачиваются только при лечении в больнице высшего уровня или региональном центре сердечно-сосудистых заболеваний (подключено только покрытие для крупных больниц, без обычного покрытия по особым болезням системы кровообращения)")+'</p>' : '') + '<ul style="display:none">'
      + '</ul><p style="margin:16px 0 0;font-size:12px;color:var(--cm)">По кодам болезней в договорах Meritz. По каждой болезни платят разные покрытия и суммы.</p></div></div></div></div></section>';
   // 이번에 더하는 담보
   if (!np && M.grown.length) {
