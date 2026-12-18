@@ -195,7 +195,6 @@
   .page table.jn th,.page table.jn td{padding-left:5px;padding-right:5px} .page table.jn td:not(:first-child),.page table.jn th{white-space:nowrap} .page table.jn td.big{font-size:15px} .jn .jcut{color:#374151;font-weight:700} .jn .jh{display:block;font-size:10.5px;font-weight:700;color:var(--pur)}
   .ck3 table.ck2 tr.lost td{background:#F3F4F6}
   html:not([lang^=ko]) .slide table.pol{font-size:14.5px} html:not([lang^=ko]) .slide table.pol td,html:not([lang^=ko]) .slide table.pol th{padding-left:7px;padding-right:7px} html:not([lang^=ko]) .jb1 .jbn b{font-size:32px;white-space:nowrap} html:not([lang^=ko]) .jt td span{white-space:normal} html:not([lang^=ko]) .page table.jn th{white-space:normal;font-size:11.5px} html:not([lang^=ko]) .page table.jn td{font-size:11.5px;padding-left:4px;padding-right:4px} html:not([lang^=ko]) .page table.jn td.big{font-size:13px}
-  @media(max-width:480px){html:not([lang^=ko]) .cv table.cfT{font-size:12px} html:not([lang^=ko]) .cv table.cfT td,html:not([lang^=ko]) .cv table.cfT th{white-space:normal;padding-left:5px;padding-right:5px}}
   .cv .cvk{margin-top:14px;border-radius:14px;background:var(--cb);padding:8px 14px;font-size:13.5px} .cv .cvk div{display:flex;justify-content:space-between;gap:12px;padding:4px 0} .cv .cvk b{white-space:nowrap;font-weight:600} .cv .cvk .p b{color:var(--ci)} .cv .cvk .t{border-top:1px solid var(--cl);margin-top:4px;padding-top:8px;font-weight:700} .cv .cvk .t b{color:var(--cr);font-weight:800}
   .cv .cvd{font-size:13px;color:var(--cs);line-height:1.6;margin-top:10px} .cv .cvd p{margin:0 0 6px} .cv .fine .note{font-size:12.5px;margin:6px 0;line-height:1.6;background:none;border:0;padding:0;color:inherit}
   .cv .cvl{margin:16px 0;border-radius:14px;background:#F3F4F6;padding:12px 14px;font-size:13.5px} .cv .cvl ul{list-style:none;margin:6px 0 0;padding:0} .cv .cvl li{display:flex;justify-content:space-between;gap:12px;padding:5px 0} .cv .cvl small{display:block;color:var(--cs);font-size:12px} .cv .cvl em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}
@@ -4456,7 +4455,6 @@ function renderCust(){
          return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0 && !M.b) ? 'cur' : 'no') + '\">' + esc(c.d) + (M.b && !a && n0 ? CV_GONE : '') + (M.hpOnly(c, true) ? ' 🏥' : '') + (!a && !n0 && cfHit(k, true).length ? ' 📄' : '') + '</li>'; }).join('')
      + '</ul>' + (ck.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:12px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 Bệnh có dấu này chỉ được chi trả khi điều trị tại bệnh viện đa khoa cấp cao hoặc trung tâm tim mạch–mạch máu não khu vực (chỉ tham gia quyền lợi bệnh viện lớn, không có chi phí điều trị tổng hợp bệnh tuần hoàn đặc định thông thường)")+'</p>' : '') + '<ul style="display:none">'
      + '</ul><p style="margin:16px 0 0;font-size:12px;color:var(--cm)">Theo mã bệnh trong điều khoản Meritz. Quyền lợi và số tiền chi trả khác nhau tùy bệnh.</p></div></div></div></div></section>';
-  h += cfCust();
   // 이번에 더하는 담보
   if (!np && M.grown.length) {
     var tl = custTiles(), first = tl.slice(0, 9), rest = tl.slice(9);
@@ -4479,7 +4477,6 @@ function renderCust(){
   // 전화 유도
   // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
   h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>Lý do cần bảo hiểm</span><h2>Những chuyện lớn có thể xảy ra trong đời — bảo hiểm giúp như thế này</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">Tiền phí tưởng phí phạm chính là <b>hàng rào bảo vệ tài sản gia đình</b></div></div></div></section>';
-  h += hospCust(); // 병원 지도 (캡틴 2026-12-17)
   var bw = '<span>Đề xuất bảo hiểm</span><span>Tư vấn 10 phút</span><span>' + esc(d.agent || '') + ' (tư vấn viên)</span><span>Có thắc mắc xin gọi điện</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>Tư vấn</span><h2>Có thắc mắc?<br><span class="mut">gọi điện 10 phút</span> là đủ</h2>'
      + '<p class="desc">Nếu thấy phí nặng hoặc có quyền lợi muốn bỏ, xin cho tôi biết. Tôi sẽ thiết kế lại theo hoàn cảnh của Quý khách.</p></div><div class="btns" data-r style="--i:1">'
