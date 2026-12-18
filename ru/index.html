@@ -190,15 +190,19 @@
   .pcut input.cwhy{width:100%;border:1px solid #D9DBE0;border-radius:8px;padding:8px;font:13px Pretendard,sans-serif;margin:0 0 6px}
   .jt{width:100%;border-collapse:collapse;margin:12px 0 8px;font-size:15px} .jt th{text-align:left;white-space:nowrap;padding:8px 12px;font-weight:800;vertical-align:middle} .jt td{padding:8px 10px;vertical-align:middle;font-size:13px;line-height:1.45;color:#4B5563;border:0} .jt td span{white-space:nowrap} .jt td:last-child{text-align:right;white-space:nowrap;font-size:18px;font-weight:900;color:var(--ink,#1F2328)}
   .jt tr{border-bottom:1px solid var(--line)} .jt tr.x th,.jt tr.x td:last-child{color:#374151} .jt tr.x{background:#F3F4F6} .jt tr.p th,.jt tr.p td:last-child{color:#C2410C} .jt tr.p{background:#FFF7ED} .jt tr.t{background:var(--red);border:0} .jt tr.t th,.jt tr.t td,.jt tr.t td:last-child{color:#fff} .jt tr.t td:last-child{font-size:24px}
-  .jto{font-size:12.5px;color:#92400E;background:#FFFBEB;border-radius:8px;padding:6px 10px;margin:0 0 8px} .jtn{font-size:13px;color:#4B5563;margin:12px 0 8px} .jtn b{font-size:15px;color:#1F2328}
+  .jt+.note{margin:0 0 8px} .jtn{font-size:13px;color:#4B5563;margin:12px 0 8px} .jtn b{font-size:15px;color:#1F2328}
   .jb1 .jbt{font-size:26px;word-break:keep-all} .jb1 .jbn b{font-size:42px} .jb1 .cs .ct{font-size:15.5px} .jb1 .cs li{font-size:13px;padding:4px 0 4px 8px} .jb1 .jn2{font-size:13px}
   .page table.jn th,.page table.jn td{padding-left:5px;padding-right:5px} .page table.jn td:not(:first-child),.page table.jn th{white-space:nowrap} .page table.jn td.big{font-size:15px} .jn .jcut{color:#374151;font-weight:700} .jn .jh{display:block;font-size:10.5px;font-weight:700;color:var(--pur)}
   .ck3 table.ck2 tr.lost td{background:#F3F4F6}
   html:not([lang^=ko]) .slide table.pol{font-size:14.5px} html:not([lang^=ko]) .slide table.pol td,html:not([lang^=ko]) .slide table.pol th{padding-left:7px;padding-right:7px} html:not([lang^=ko]) .jb1 .jbn b{font-size:32px;white-space:nowrap} html:not([lang^=ko]) .jt td span{white-space:normal} html:not([lang^=ko]) .page table.jn th{white-space:normal;font-size:11.5px} html:not([lang^=ko]) .page table.jn td{font-size:11.5px;padding-left:4px;padding-right:4px} html:not([lang^=ko]) .page table.jn td.big{font-size:13px}
+  @media(max-width:480px){html:not([lang^=ko]) .cv table.cfT{font-size:12px} html:not([lang^=ko]) .cv table.cfT td,html:not([lang^=ko]) .cv table.cfT th{white-space:normal;padding-left:5px;padding-right:5px}}
+  .cv .cvk{margin-top:14px;border-radius:14px;background:var(--cb);padding:8px 14px;font-size:13.5px} .cv .cvk div{display:flex;justify-content:space-between;gap:12px;padding:4px 0} .cv .cvk b{white-space:nowrap;font-weight:600} .cv .cvk .p b{color:var(--ci)} .cv .cvk .t{border-top:1px solid var(--cl);margin-top:4px;padding-top:8px;font-weight:700} .cv .cvk .t b{color:var(--cr);font-weight:800}
+  .cv .cvd{font-size:13px;color:var(--cs);line-height:1.6;margin-top:10px} .cv .cvd p{margin:0 0 6px} .cv .fine .note{font-size:12.5px;margin:6px 0;line-height:1.6;background:none;border:0;padding:0;color:inherit}
+  .cv .cvl{margin:16px 0;border-radius:14px;background:#F3F4F6;padding:12px 14px;font-size:13.5px} .cv .cvl ul{list-style:none;margin:6px 0 0;padding:0} .cv .cvl li{display:flex;justify-content:space-between;gap:12px;padding:5px 0} .cv .cvl small{display:block;color:var(--cs);font-size:12px} .cv .cvl em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}
   .ckm{margin-top:18px} .ckm .h3{margin:0 0 8px} .ckm .chk{font-size:15.5px;line-height:1.75;padding:12px 18px}
   /* ==해지전 끝== */
   /* ==순서 시작== */
-  #bOrd i{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:var(--red)} #bOrd i[hidden]{display:none}
+  #bOrd i{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#FDE047} .bar #bOrd{position:relative;overflow:hidden;color:#fff;background-image:linear-gradient(110deg,#065F46,#0E9F6E,#065F46);background-size:200% 100%;animation:vbG 4s ease-in-out infinite;box-shadow:0 2px 10px rgba(0,0,0,.18)} .bar #bOrd::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:vbS 2.6s ease-in-out 1.8s infinite;pointer-events:none} .bar #bOrd[aria-expanded=true]{outline:3px solid #FACC15;outline-offset:2px} @media (prefers-reduced-motion:reduce){.bar #bOrd,.bar #bOrd::after{animation:none}} #bOrd i[hidden]{display:none}
   body:has(#vAsk.on) #bOrd{display:none}
   #ordBox{position:fixed;top:0;right:0;width:340px;height:100vh;height:100dvh;overflow:auto;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:30;padding:14px 14px 24px;font:500 14px Pretendard,sans-serif;word-break:keep-all} #ordBox[hidden]{display:none}
   #ordBox button{font:700 14px Pretendard,sans-serif;border:0;background:#F1F2F4;color:var(--ink);border-radius:10px;min-height:40px;padding:6px 10px;cursor:pointer} #ordBox button:disabled{opacity:.35;cursor:default} #ordBox button:focus-visible{outline:3px solid #1769AA;outline-offset:1px}
@@ -2106,18 +2110,11 @@ function jsDiff(a, b){ return Object.keys(Object.assign({}, a, b)).map(function(
 function jsCalc(x){ var B = jsSum(x.was, "now"), K = jsSum(x.steps, "now"), A = jsSum(x.steps, "aft"); return { was: jsDiff(B, {}), cut: jsDiff(B, K), keep: jsDiff(K, {}), add: jsDiff(A, K) }; }
 function sgn(v, s){ return v ? (v > 0 ? s : s === "+" ? "−" : "+") + won(Math.abs(v)) : "нет"; }
 var CUT_NOTE = "Закрытые и удалённые покрытия не учтены.";
-// 조건을 몰라 계산에 못 넣은 담보 중 이번에 해지하는 것(이 치료와 관계있는 것만)
-function jsOut(x){
-  var op = x.steps.some(function(st){ return st.s.pays.some(function(q){ return q.k && q.k.surg || /수술/.test(q.i); }); }), L = [];
-  M.d.before.groups.forEach(function(g){ if (/^그 밖의/.test(g.name)) g.items.forEach(function(it){ var n = it.n, o = M.byName[n]; if (!(+it.now > 0) || (o && aftV(o) >= +it.now) || !/진단|수술|치료/.test(n) || /의료비|골절|화상|상해/.test(n) || (/수술/.test(n) && !op)) return;
-    if (/암/.test(n) ? x.j.grp === "암" : /뇌|심장|심근|혈관|순환/.test(n) ? x.j.grp === "뇌·심장" : true) L.push(esc(zt(n)) + " " + won(it.now - (o ? aftV(o) : 0))); }); });
-  return L.length ? '<div class="jto">Отдельно проверьте закрываемое покрытие: ' + L.join(", ") + " (условия указаны в полисе, в расчёт выше не вошло)</div>" : "";
-}
 function jsTable(x){
   var c = jsCalc(x), li = function(a, none){ return a.length ? a.map(function(y){ return "<span>" + esc(zt(y.n)) + " " + (y.v < 0 ? "−" : "") + won(Math.abs(y.v)) + "</span>"; }).join(" · ") : none; }, tr = function(k, t, l, v){ return '<tr class="' + k + '"><th>' + t + "</th><td>" + l + "</td><td>" + v + "</td></tr>"; };
   return '<table class="jt">' + tr("a", "Было", li(c.was, "Нет покрытий для этого лечения"), won(x.now)) + tr("x", "Уйдёт с договором", li(c.cut, "По этому лечению ничего не закрываем"), sgn(x.now - x.keep, "−"))
     + tr("k", "Остаётся", li(c.keep, "Ничего не остаётся"), won(x.keep)) + tr("p", "Добавим", li(c.add, "По этому лечению ничего не добавили"), sgn(x.aft - x.keep, "+"))
-    + tr("t", "Итого", "Остаётся + добавим", won(x.aft)) + "</table>" + jsOut(x);
+    + tr("t", "Итого", "Остаётся + добавим", won(x.aft)) + "</table>" + outNote();
 }
 function jsRowSum(x){
   return '<td>' + won(x.now) + '</td><td class="jcut">' + sgn(x.now - x.keep, "−") + '</td><td class="plus">' + sgn(x.aft - x.keep, "+") + '</td><td class="big' + (x.aft < x.now ? " low" : "") + '">' + won(x.aft) + (x.hp ? '<small class="jh">🏥 ' + "вкл. " + won(x.hp) + "</small>" : "") + '</td><td class="plus">' + (difW(x) || "-") + "</td></tr>";
@@ -2128,10 +2125,10 @@ function downLine(){
   var L = M.b ? M.js.filter(function(x){ return x.aft < x.now; }).sort(function(a, b){ return (b.now - b.aft) - (a.now - a.aft); }) : []; if (!L.length) return "";
   return '<div class="dnx"><b>По некоторым лечениям станет меньше</b> ' + L.slice(0, 3).map(function(x){ return '<span class="dnw">' + esc(x.j.short || x.j.title) + " " + won(x.now) + " → " + won(x.aft) + "</span>"; }).join(" · ") + (L.length > 3 ? " и ещё " + (L.length - 3) : "") + "</div>";
 }
-// 이름만 있고 조건을 모르는 담보(암수술특약 등)는 치료 예시 금액에 못 넣으므로 그렇다고 밝힌다
+// 조건을 모르는 이전 담보(암수술특약 등)는 금액에 못 넣는다. 이름은 늘어놓지 않고 개수만 밝힌다(캡틴 2026-12-18 "해지 담보가 아예 안 나오게"). 이름은 설계사 알림(cutAlert)에만
 function outNote(){
-  if (!M.b) return ""; var L = []; M.d.before.groups.forEach(function(g){ if (/^그 밖의/.test(g.name)) g.items.forEach(function(it){ if (+it.now > 0 && /진단|수술|치료/.test(it.n) && !/의료비|골절|화상/.test(it.n)) L.push(it); }); }); if (!L.length) return "";
-  return '<div class="note">Прежние покрытия, не вошедшие в сумму: ' + L.slice(0, 4).map(function(it){ return esc(zt(it.n)) + " " + won(it.now); }).join(", ") + (L.length > 4 ? " и ещё " + (L.length - 4) : "") + " (условия нужно проверить в полисе)</div>";
+  if (!M.b) return ""; var n = 0; M.d.before.groups.forEach(function(g){ if (/^그 밖의/.test(g.name)) g.items.forEach(function(it){ if (+it.now > 0 && /진단|수술|치료/.test(it.n) && !/의료비|골절|화상/.test(it.n)) n++; }); });
+  return n ? '<div class="note">Прежние покрытия, условия которых нужно проверить в полисе (' + n + "), в эту сумму не вошли.</div>" : "";
 }
 // 제안서를 만든 뒤 설계사에게만 보이는 알림
 function cutAlert(){
@@ -2176,6 +2173,33 @@ function conAllPages(head, foot){
   var out = [], cur = "", n = 0; conTables(16, M.d.pols).forEach(function(x){ var w = x.rows.length + 2; if (n && n + w > 30) { out.push(cur); cur = ""; n = 0; } cur += conTable(x, false); n += w; }); if (cur) out.push(cur);
   return out.map(function(t, i){ return '<div class="page">' + head(ct("회사별 담보")) + (i ? "" : '<div class="st"><h2>🗂️ Что есть в каждой компании</h2><small>по анализу покрытия · страховая сумма</small></div>') + '<div class="colwrap one cal">' + t + "</div>" + foot(1) + "</div>"; }).join("");
 }
+
+// ---------- 고객 링크 (캡틴 2026-12-18 "링크에도 넣기") ----------
+// 링크에는 계산에 쓰는 담보 이름·금액만 넣는다. 상품명·보험료·납입 내용(pols)은 넣지 않는다
+function slimBefore(d){
+  delete d.pols; var b = d.before; if (!b) return;
+  b.groups.forEach(function(g){ g.items = g.items.map(function(it){ if (!(+it.now > 0)) return { n: it.n }; delete it.rec; delete it.s; delete it.rider; return it; }); });
+  b.conList = (b.conList || []).map(function(c){ return { co: c.co, rows: (c.rows || []).map(function(r){ return { n: r.n, sig: r.sig, kind: r.kind, amt: r.amt }; }) }; });
+}
+function cvN(d){ return (+d.contracts || 0) + (M.b ? (d.cutN != null ? +d.cutN : +d.cut || 0) : 0); }
+function cvLost(){ return M.b ? M.all.filter(function(it){ return /[dx]/.test(chgOf(it)); }).sort(function(a, b){ return (wv(b) - aftV(b)) - (wv(a) - aftV(a)); }) : []; }
+function cvDn(){ var n = cvLost().length; return n ? " Уменьшатся или исчезнут: <b>" + n + "</b>." : ""; }
+function cvLg(){ var n = cvLost().length; return n ? '<span><i style="background:#3A4150"></i>меньше или исчезнут: ' + n + "</span>" : ""; }
+function cvLostBox(){
+  var L = cvLost(); return L.length ? '<div class="cvl"><b>Уменьшатся или исчезнут</b><ul>' + L.map(function(it){ return "<li><span>" + esc(zt(it.n)) + (!aftV(it) && simNew(it) ? "<small>предлагаем похожее</small>" : "") + '</span><em class="n">' + won(wv(it)) + " → " + (aftV(it) ? won(aftV(it)) : "нет") + "</em></li>"; }).join("") + "</ul></div>" : "";
+}
+function cvLess(x){ return M.b && x.aft < x.now ? '<span>по сравнению с текущими <b class="n">−' + won(x.now - x.aft) + "</b></span>" : ""; }
+function cvCalc(x){
+  if (!M.b) return ""; var r = function(t, v, c){ return '<div class="' + (c || "") + '"><span>' + t + '</span><b class="n">' + v + "</b></div>"; };
+  return '<div class="cvk">' + r("Было", won(x.now)) + r("Уйдёт с договором", sgn(x.now - x.keep, "−")) + r("Остаётся", won(x.keep)) + r("Добавим", sgn(x.aft - x.keep, "+"), "p") + r("Итого", won(x.aft), "t") + "</div>";
+}
+function cvDet(x){
+  if (!M.b) return ""; var c = jsCalc(x), r = function(t, a){ return a.length ? "<p><b>" + t + "</b> " + a.map(function(y){ return esc(zt(y.n)) + " " + (y.v < 0 ? "−" : "") + won(Math.abs(y.v)); }).join(" · ") + "</p>" : ""; };
+  return '<div class="cvd">' + r("Добавим", c.add) + "<p>" + CUT_NOTE + "</p>" + "</div>";
+}
+function cvSt(w, a){ return a < w ? "меньше" : "без изменений"; }
+function cvNow(){ return "«Сейчас» — все страховки до расторжения и удаления покрытий. В суммы «после» закрытые покрытия не входят. "; }
+var CV_GONE = " · уйдёт с договором", CV_DOWN = "меньше";
 // ==해지전 끝==
 // ==순서 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
 Object.assign(CTD, {"보험료·보장 요약":"Взносы и покрытие кратко","아프면 받는 돈":"Выплаты при болезни","보장 범위":"Объём покрытия","수술비":"Выплаты за операции","제안 담보 목록":"Список предлагаемых покрытий","지금 가입한 보험":"Действующие страховки","담보군별 보장 그래프":"Графики по группам покрытий","간병인":"Сиделка","입원치료비":"Выплата за стационар","보험이 필요한 이유":"Зачем нужна страховка","병원 지도":"Карта больниц","표지 · 아프면 받는 돈":"Обложка · выплаты при болезни","컨설팅 전 · 후 한눈에":"До и после консультации","암 치료 예시":"Примеры лечения рака","공식 통계":"Официальная статистика","뇌·심장 치료 예시":"Примеры лечения мозга и сердца","상해·골절":"Травмы и переломы","함께 확인할 점":"Что проверить вместе","제안 담보 하나씩 보기":"Предлагаемые покрытия по одному","순서·빼기":"Порядок и скрытие","PT형 순서·빼기":"Презентация: порядок","요약형 순서·빼기":"Краткая версия: порядок","닫기":"Закрыть","되돌리기":"Отменить","처음대로":"Сбросить","끌거나 ▲▼로 옮겨요.":"Перетащите или нажмите ▲▼.","다음 고객에게도 이대로 나와요":"Для следующего клиента порядок сохранится","다시 넣기":"Вернуть","뺀 내용이 있어요":"Есть скрытые разделы","N장":"N стр.","앞으로":"выше","뒤로":"ниже","빼기":"Скрыть","뺀 것 (고객에게 안 보여요)":"Скрыто (клиент не видит)","되돌렸어요":"Отменено","처음 순서로 돌렸어요":"Порядок сброшен","다시 넣었어요":"Снова показано","뺐어요":"Скрыто"});
@@ -2261,7 +2285,7 @@ function ordFill(a){ var off = function(k){ return ORD.sum.x.indexOf(k) >= 0; };
   return a.filter(function(x, i){ return !had.some(function(h){ return x.indexOf(h) >= 0; }) && !(i === 1 && off("hosp") || i === 6 && off("range")); }); }
 
 // ---------- 고르는 창 ----------
-document.getElementById("bList").insertAdjacentHTML("afterend", '<button type="button" id="bOrd" aria-expanded="false" aria-controls="ordBox">🔀 ' + ct("순서·빼기") + '<i hidden></i></button>');
+document.getElementById("bAsk").insertAdjacentHTML("afterend", '<button type="button" id="bOrd" aria-expanded="false" aria-controls="ordBox">🔀 ' + ct("순서·빼기") + '<i hidden></i></button>');
 document.body.insertAdjacentHTML("beforeend", '<aside id="ordBox" hidden aria-label="' + ct("순서·빼기") + '"><div class="os"><div class="oh"><b></b><button type="button" id="ordX" aria-label="' + ct("닫기") + '">✕</button></div><div class="ot"><button type="button" id="ordU">↶ ' + ct("되돌리기") + '</button><button type="button" id="ordR">' + ct("처음대로") + '</button></div></div><p class="op">' + ct("끌거나 ▲▼로 옮겨요.") + ' <b>' + ct("다음 고객에게도 이대로 나와요") + '</b></p><div id="ordOff"></div><ul id="ordL"></ul><div id="ordS" role="status"></div></aside>');
 function ordName(v, k){ return ct(ORD_DEF[v].filter(function(a){ return a[0] === k; })[0][1]); }
 function ordCount(v, k){
@@ -4192,12 +4216,11 @@ async function unpackData(t){
 function slimData(withName){
   var d = JSON.parse(JSON.stringify(DATA));
   d.groups.forEach(function(g){ g.items = g.items.map(function(it){
-    if (!(+it.now) && !(+it.add)) return { n: it.n };
+    if (!(+it.now) && !(+it.add) && !(+it.was > 0)) return { n: it.n };
     delete it.rec; delete it.s; if (!(+it.add > 0)) delete it.rider; return it; }); });
   d.cut = (d.skipped || []).length;
   ["cutList", "cutMan"].forEach(function(k){ d[k] = (d[k] || []).map(function(x){ return { t: x.t, w: x.w }; }); }); delete d.fromPdf; delete d.cutOk; // 고객 링크에는 줄 이름·금액만
-  delete d.skipped; delete d.paidList; delete d.before; delete d.pols;
-  d.groups.forEach(function(g){ g.items = g.items.filter(function(it){ delete it.was; return !it.gone; }); });
+  delete d.skipped; delete d.paidList; slimBefore(d);
   d.conList = (d.conList || []).map(function(c){ return { co: c.co, rows: (c.rows || []).filter(function(r){ return /수술|순환계|변호사/.test(r.n + "|" + r.sig); }) }; });
   if (!withName) { d.customer = ""; d.age = 0; }
   return d;
@@ -4258,7 +4281,7 @@ function custTiles(){
       out.push({ v: +it.add, h: '<div class="g">' + ico(gi) + esc(zt(g.name)) + (it.sub ? ' · ' + esc(zt(it.sub)) : '') + '</div><h3>' + zb(it.n) + (it.hosp ? '<span class="hpb">крупная больница</span>' : '') + (it.inc ? '<span class="hpb">' + INC_L.tag + '</span>' : '') + '</h3>'
         + (when && !it.unv ? '<p>' + esc(when) + '</p>' : '<p>Подробные условия выплаты консультант объяснит по договору при встрече.</p>')
         + (t.note && !it.unv ? '<p style="color:var(--cm);font-size:12px">' + esc(t.note) + '</p>' : '') + (it.inc ? '<p style="font-size:13px"><b>' + esc(incEx([it])) + '</b></p>' : '')
-        + '<div class="a n">' + won(it.add) + (it.now ? '<small>в дополнение к текущим ' + won(it.now) + '</small>' : '') + '</div>' });
+        + '<div class="a n">' + won(it.add) + (M.b && +it.now > 0 ? '<small>' + nowWd() + ' ' + won(it.now) + ' + ' + won(it.add) + '</small>' : it.now ? '<small>в дополнение к текущим ' + won(it.now) + '</small>' : '') + '</div>' });
     });
   });
   // 가장 큰 담보 하나를 맨 앞 큰 칸으로
@@ -4278,9 +4301,9 @@ function renderCust(){
   // 첫 화면
   var head = np ? 'Ваши текущие страховки<br><i class="mut">на одной странице</i>'
     : top ? 'Выплаты при болезни<br><i class="mut">вырастут до</i> <i class="acc">+' + won(top.aft - top.now) + '</i>' : 'Ваше страховое<br>предложение готово';
-  var lead = np ? 'Мы разобрали каждую из ваших страховок (' + d.contracts + '). Сколько можно получить при болезни или травме — смотрите ниже.'
+  var lead = np ? 'Мы разобрали каждую из ваших страховок (' + cvN(d) + '). Сколько можно получить при болезни или травме — смотрите ниже.'
     : d.noAna ? 'Мы посчитали, сколько дают предлагаемые страховки при разных болезнях. Ваши текущие страховки проверим вместе на встрече.'
-    : 'Мы разобрали каждую из ваших страховок (' + d.contracts + '). Вот как закрыть пробелы в защите. Сколько можно получить при разных болезнях — смотрите ниже.';
+    : 'Мы разобрали каждую из ваших страховок (' + cvN(d) + '). Вот как закрыть пробелы в защите. Сколько можно получить при разных болезнях — смотрите ниже.';
   // 심장 박동 선: 평평하다가 두 번 크게 뛰는 모양
   var ekg = 'M0 80 L240 80 L262 80 L272 60 L282 80 L300 80 L312 20 L326 140 L340 80 L380 80 L396 68 L410 80 L700 80 L722 80 L732 62 L742 80 L760 80 L772 8 L788 150 L802 80 L842 80 L858 66 L872 80 L1200 80';
   h += '<section class="hero" id="cvHero"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>'
@@ -4295,13 +4318,13 @@ function renderCust(){
   var chipSrc = (np ? M.all.filter(function(it){ return +it.now > 0; }) : M.grown).slice().sort(function(a, b){ return (+b.add || +b.now) - (+a.add || +a.now); }).slice(0, 3);
   h += '<div class="tw" id="cvTw">' + chipSrc.map(function(it, k){ return '<span class="chip c' + k + '" style="--k:' + k + '"><i>+</i>' + esc(zt(it.n).replace(/\s*[（(].*?[)）]\s*/g, ' ').trim()) + ' <b class="n">' + won(np ? it.now : it.add) + '</b></span>'; }).join('')
      + '<div class="tilt"><div class="bz heroCard"><div class="core"><div class="ct"><span class="tag">' + ico("shield-check-bold-duotone") + 'Кратко</span><span>' + (d.age ? yrs(d.age) + ' · ' + esc(zsex(d.sex)) : '') + '</span></div><div class="two">'
-     + '<div><p>Взнос сейчас в месяц' + (d.contracts ? ' (' + d.contracts + ' дог.)' : '') + '</p><b class="n">' + (d.noAna ? 'уточняется' : cnt(d.premiumNow, 'full')) + '</b></div>'
+     + '<div><p>Взнос сейчас в месяц' + (d.contracts ? ' (' + cvN(d) + ' дог.)' : '') + '</p><b class="n">' + (d.noAna ? 'уточняется' : cnt(M.b ? premBA(d).b : d.premiumNow, 'full')) + '</b></div>'
      + (np ? '<div><p>Покрытий сейчас</p><b class="n">' + M.all.filter(function(it){ return +it.now > 0; }).length + '</b></div>' : '<div><p>Предлагаемый взнос в месяц</p><b class="n">' + cnt(d.premiumAdd, 'full', '+') + '</b></div>') + '</div>';
   if (top && !np) h += '<div class="bigr"><p>Прибавка при лечении: ' + esc(noEmo(top.j.short || top.j.title)) + '</p><b class="n">' + cnt(top.aft - top.now, 'won', '+') + '</b><small>' + 'Пример: ' + esc(top.j.case) + '</small></div>'
      + '<div class="cmp"><div><span>Сейчас</span><div class="trk"><i class="fill" style="--v:' + (d.noAna ? 0 : top.now / mx0).toFixed(3) + '"></i></div><em class="n">' + curW(top.now) + '</em></div>'
      + '<div><span>После</span><div class="trk"><i class="fill red" style="--v:' + (top.aft / mx0).toFixed(3) + '"></i></div><em class="n" style="color:var(--cr)">' + won(top.aft) + '</em></div></div>';
   var cutW = ((d.cutList || []).concat(d.cutMan || [])).reduce(function(s, x){ return s + (+x.w || 0); }, 0), net = (+d.premiumAdd || 0) - cutW;
-  if (!np) h += '<p class="csum">' + (cutW && !d.noAna ? 'С учётом расторгаемых страховок взнос в месяц ' + (net >= 0 ? 'вырастет на' : 'уменьшится на') + ' <b class="n">' + wonFull(Math.abs(net)) + '</b>' : 'Взнос в месяц вырастет на <b class="n">' + wonFull(d.premiumAdd) + '</b>') + ', усиленных покрытий — <b>' + M.grown.length + '</b>.</p>';
+  if (!np) h += '<p class="csum">' + (cutW && !d.noAna ? 'С учётом расторгаемых страховок взнос в месяц ' + (net >= 0 ? 'вырастет на' : 'уменьшится на') + ' <b class="n">' + wonFull(Math.abs(net)) + '</b>' : 'Взнос в месяц вырастет на <b class="n">' + wonFull(d.premiumAdd) + '</b>') + ', усиленных покрытий — <b>' + M.grown.length + '</b>.' + cvDn() + '</p>';
   h += '</div></div></div></div></div></section>';
   // 흐르는 담보 띠
   var mq = (np ? M.all.filter(function(it){ return +it.now > 0; }) : M.grown).slice().sort(function(a, b){ return ((+b.add || +b.now) - (+a.add || +a.now)); }).slice(0, 14);
@@ -4313,17 +4336,18 @@ function renderCust(){
     var pOrig = (+d.premiumNow || 0) + sw(cl), pAft = (+d.premiumNow || 0) - sw(cm) + (+d.premiumAdd || 0), pDif = pAft - pOrig;
     var nOrig = (+d.contracts || 0) + (d.cutN != null ? +d.cutN : (d.cut || cl.length));
     var rk = 0, row = function(cls, icn, t, v, sub){ return '<div class="row ' + cls + '" style="--k:' + (rk++) + '"><span><i class="dot">' + ico(icn) + '</i><span>' + esc(t) + (sub ? '<small>' + sub + '</small>' : '') + '</span></span><b class="n">' + v + '</b></div>'; };
-    var cntd = M.all.filter(function(it){ return !it.sub || it.sub !== '하루'; });
-    var cB = M.all.filter(function(it){ return +it.now > 0; }).length, cA = M.all.filter(function(it){ return (+it.now || 0) + (+it.add || 0) > 0; }).length;
-    var cUp = M.all.filter(function(it){ return +it.add > 0 && (+it.now > 0 || akSim(it)); }).length, cNew = M.all.filter(function(it){ return +it.add > 0; }).length - cUp;
-    var aB = cntd.reduce(function(s, it){ return s + (+it.now || 0); }, 0), aA = cntd.reduce(function(s, it){ return s + (+it.now || 0) + (+it.add || 0); }, 0), aM = Math.max(aA, aB, 1);
-    var grw = d.groups.map(function(g){ var its = g.items.filter(function(it){ return !it.sub || it.sub !== '하루'; }), up = its.reduce(function(s, it){ return s + (+it.add > 0 ? +it.add : 0); }, 0), k = g.items.filter(function(it){ return +it.add > 0; }).length;
-      var gn = noEmo(g.name); return { n: zt(g.name).replace(/\s*[（(].*?[)）]\s*/g, ' ').trim(), i: GICO(gn), up: up, k: k }; }).filter(function(x){ return x.k > 0; }).sort(function(a, b){ return b.up - a.up; }).slice(0, 6);
+    var cntd = M.all.filter(function(it){ return (!it.sub || it.sub !== '하루') && !(M.b && /일당/.test(it.n)); });
+    var cB = M.all.filter(function(it){ return wv(it) > 0; }).length, cA = M.all.filter(function(it){ return (+it.now || 0) + (+it.add || 0) > 0; }).length;
+    var cUp = M.all.filter(function(it){ return +it.add > 0 && (+it.now > 0 || akSim(it)); }).length, cNew = M.all.filter(function(it){ return +it.add > 0; }).length - cUp; var cg = M.b && chgN(); if (cg) { cUp = cg.u; cNew = cg.n + cg.c; }
+    var aB = cntd.reduce(function(s, it){ return s + wv(it); }, 0), aA = cntd.reduce(function(s, it){ return s + (+it.now || 0) + (+it.add || 0); }, 0), aM = Math.max(aA, aB, 1);
+    var grw = d.groups.map(function(g){ var its = g.items.filter(function(it){ return (!it.sub || it.sub !== '하루') && !(M.b && /일당/.test(it.n)); }), up = its.reduce(function(s, it){ return s + (M.b ? aftV(it) - wv(it) : +it.add > 0 ? +it.add : 0); }, 0), k = g.items.filter(function(it){ return M.b ? /[ncu]/.test(chgOf(it)) : +it.add > 0; }).length;
+      var gn = noEmo(g.name); return { n: zt(g.name).replace(/\s*[（(].*?[)）]\s*/g, ' ').trim(), i: GICO(gn), up: up, k: k }; }).filter(function(x){ return x.k > 0 && (!M.b || x.up > 0); }).sort(function(a, b){ return b.up - a.up; }).slice(0, 6);
     var gM = Math.max.apply(null, grw.map(function(x){ return x.up; }).concat(1));
-    var dots = '', dk = 0, keep = d.noAna ? 0 : Math.max(0, cB - cUp);
+    var dots = '', dk = 0, keep = cg ? cg.s : d.noAna ? 0 : Math.max(0, cB - cUp);
     for (var di2 = 0; di2 < keep; di2++) dots += '<i style="--d:' + (dk++) + '"></i>';
     for (di2 = 0; di2 < cUp; di2++) dots += '<i class="up" style="--d:' + (dk++) + '"></i>';
     for (di2 = 0; di2 < cNew; di2++) dots += '<i class="nw" style="--d:' + (dk++) + '"></i>';
+    for (di2 = 0; di2 < cvLost().length; di2++) dots += '<i style=\"background:#3A4150;--d:' + (dk++) + '\"></i>';
     h += '<section class="sec chgS" id="cvChg"><div class="orb a"></div><div class="orb b"></div><div class="w"><div data-r><span class="eyebrow"><i></i>Взнос и покрытие</span><h2>Как изменится взнос<br>и как изменится <span class="mut">защита</span></h2>'
        + '<p class="desc">Из текущего взноса вычитаем расторгаемые страховки и добавляем новую.</p></div><div class="chg">';
     // 왼쪽: 월 보험료 영수증
@@ -4331,19 +4355,20 @@ function renderCust(){
        + (d.noAna ? '' : row('', 'wallet-money-bold-duotone', 'Взнос сейчас' + (nOrig ? ' (' + nOrig + ' дог.)' : ''), wonFull(pOrig)))
        + cl.map(function(x){ return row('m', 'close-circle-bold-duotone', x.t, '− ' + wonFull(x.w)); }).join('')
        + cm.map(function(x){ return row('m', 'minus-circle-bold-duotone', x.t, x.w == null ? 'уточняется' : '− ' + wonFull(x.w)); }).join('')
-       + row('p', 'add-circle-bold-duotone', 'Новая страховка', '+ ' + wonFull(d.premiumAdd), cNew + cUp ? 'покрытий: ' + (cNew + cUp) : '')
+       + row('p', 'add-circle-bold-duotone', 'Новая страховка', '+ ' + wonFull(d.premiumAdd), M.grown.length ? 'покрытий: ' + (M.grown.length) : '')
        + '<div class="tot" style="--k:' + rk + '"><span>Взнос после в месяц</span><b class="n">' + cnt(Math.max(pAft, 0), 'full') + '</b></div>'
-       + (d.noAna ? '' : '<p class="say"><i class="ar' + (pDif < 0 ? ' dn' : '') + '">' + ico("arrow-up-bold") + '</i><span>В месяц ' + (pDif >= 0 ? 'на' : 'меньше на') + ' <span class="r n">' + wonFull(Math.abs(pDif)) + '</span>' + (pDif >= 0 ? ' больше' : '') + (top ? ', а при болезни — до <span class="r n">+' + won(top.aft - top.now) + '</span>' : ', +' + (cNew + cUp) + ' покрытий') + '</span></p>')
+       + (d.noAna ? '' : '<p class="say"><i class="ar' + (pDif < 0 ? ' dn' : '') + '">' + ico("arrow-up-bold") + '</i><span>В месяц ' + (pDif >= 0 ? 'на' : 'меньше на') + ' <span class="r n">' + wonFull(Math.abs(pDif)) + '</span>' + (pDif >= 0 ? ' больше' : '') + (top ? ', а при болезни — до <span class="r n">+' + won(top.aft - top.now) + '</span>' : ', +' + (M.grown.length) + ' покрытий') + '</span></p>')
        + '<p class="fn">Взнос может зависеть от возраста, здоровья и результата андеррайтинга. ' + (cm.some(function(x){ return x.w == null; }) ? 'Насколько уменьшится взнос после удаления покрытий, сообщим после проверки — взнос «после» станет меньше. ' : '') + (cl.length ? 'Решение о расторжении — после завершения проверки новой страховки.' : '') + '</p></div></div></div>';
     // 오른쪽: 담보 수(점) + 보장금액(막대)
     h += '<div class="bz cvg" data-r style="--i:1"><div class="core"><p class="lbl">' + ico("shield-plus-bold-duotone") + 'Число покрытий</p><div class="big">'
        + (d.noAna ? '' : '<b class="n" style="color:var(--cm)">' + cnt(cB, 'int') + '</b><span class="to">→</span>') + '<b class="n" style="color:var(--cr)">' + cnt(cA, 'int') + '</b><span class="u"></span>' + (d.noAna ? '' : '<span class="pl n">+' + (cA - cB) + '</span>') + '</div>'
        + '<div class="dots" aria-hidden="true">' + dots + '</div>'
-       + '<div class="lg">' + (keep ? '<span><i style="background:#D4D7DC"></i>текущие</span>' : '') + (cUp ? '<span><i style="background:#F2A2B1"></i>сумма выросла: ' + cUp + '</span>' : '') + '<span><i style="background:var(--cr)"></i>новые: ' + cNew + '</span></div><hr>'
-       + '<p class="lbl">' + ico("graph-up-bold-duotone") + 'Сумма покрытий (сложение страховых сумм)</p><div class="big"><b class="n" style="color:var(--cr);font-size:clamp(36px,4.8vw,52px)">' + cnt(aA - aB, 'won', '+') + '</b><span class="u">прибавка</span></div>'
+       + '<div class="lg">' + (keep ? '<span><i style="background:#D4D7DC"></i>текущие</span>' : '') + (cUp ? '<span><i style="background:#F2A2B1"></i>сумма выросла: ' + cUp + '</span>' : '') + '<span><i style="background:var(--cr)"></i>новые: ' + cNew + '</span>' + cvLg() + '</div><hr>'
+       + '<p class="lbl">' + ico("graph-up-bold-duotone") + 'Сумма покрытий (сложение страховых сумм)</p><div class="big"><b class="n" style="color:var(--cr);font-size:clamp(36px,4.8vw,52px)">' + (aA < aB ? '−' + won(aB - aA) : cnt(aA - aB, 'won', '+')) + '</b><span class=\"u\">' + (aA < aB ? CV_DOWN : 'прибавка') + '</span></div>'
        + '<div class="sumb">' + (d.noAna ? '' : '<div><span>Сейчас</span><div class="trk"><i class="fill" style="--v:' + (aB / aM).toFixed(3) + '"></i></div><em class="n">' + won(aB) + '</em></div>')
        + '<div><span>После</span><div class="trk"><i class="fill red" style="--v:' + (aA / aM).toFixed(3) + '"></i></div><em class="n" style="color:var(--cr)">' + won(aA) + '</em></div></div>'
        + '<div class="grw">' + grw.map(function(x, k){ return '<div style="--k:' + k + '"><span class="gi">' + ico(x.i) + '</span><span>' + esc(x.n) + '<small>' + x.k + ' покр.</small></span><b class="n">+' + won(x.up) + '</b><span class="mb"><i style="--v:' + (x.up / gM).toFixed(3) + '"></i></span></div>'; }).join('') + '</div>'
+       + cvLostBox()
        + '<p class="fn">У каждого покрытия свои условия выплаты — это не сумма, которую получают за один раз. Суточные в больнице (сумма в день) в итог не входят.</p></div></div>';
     h += '</div></div></section>';
   }
@@ -4366,13 +4391,13 @@ function renderCust(){
   M.js.forEach(function(x, k){
     var a = np ? x.now : x.aft;
     h += '<div class="bz" data-r style="--k:' + k + '"><div class="core"><span class="jnum">' + (k < 9 ? '0' : '') + (k + 1) + ' / ' + (M.js.length < 10 ? '0' : '') + M.js.length + '</span><div class="jh"><span class="ji">' + ico(JICO(x.j.title)) + '</span><div><h3>' + esc(noEmo(x.j.title)) + '</h3><small>' + esc(x.j.case) + '</small></div></div>'
-       + '<div class="ja"><b class="n">' + cnt(a, 'won') + '</b>' + (!np && x.aft > x.now ? '<span>больше, чем сейчас, на <b class="n" style="color:var(--ci)">+' + won(x.aft - x.now) + '</b></span>' : '') + '</div>'
+       + '<div class="ja"><b class="n">' + cnt(a, 'won') + '</b>' + (!np && x.aft > x.now ? '<span>больше, чем сейчас, на <b class="n" style="color:var(--ci)">+' + won(x.aft - x.now) + '</b></span>' : np ? '' : cvLess(x)) + '</div>'
        + '<div class="jbr">' + (np ? '' : '<div><span>Сейчас</span><div class="trk"><i class="fill" style="--v:' + (d.noAna ? 0 : x.now / jmx).toFixed(3) + '"></i></div><em class="n">' + curW(x.now) + '</em></div>')
        + '<div><span>' + (np ? 'Сейчас' : 'После') + '</span><div class="trk"><i class="fill red" style="--v:' + (a / jmx).toFixed(3) + '"></i></div><em class="n" style="color:var(--cr)">' + won(a) + '</em></div></div>'
-       + '<details class="jst"><summary>По этапам<span class="ic">' + SV_DOWN + '</span></summary><ul class="stp">'
-       + x.steps.map(function(st, si){ return '<li style="--i:' + si + '"><span>' + esc(st.s.t) + '</span><b class="n">' + won(np ? st.rows.reduce(function(s, r){ return s + r.now; }, 0) : st.sum) + '</b></li>'; }).join('') + '</ul></details></div></div>';
+       + (np ? '' : cvCalc(x)) + '<details class="jst"><summary>По этапам<span class="ic">' + SV_DOWN + '</span></summary><ul class="stp">'
+       + x.steps.map(function(st, si){ return '<li style="--i:' + si + '"><span>' + esc(st.s.t) + '</span><b class="n">' + won(np ? st.rows.reduce(function(s, r){ return s + r.now; }, 0) : st.sum) + '</b></li>'; }).join('') + '</ul>' + (np ? '' : cvDet(x)) + '</details></div></div>';
   });
-  h += '<p class="fine" data-r>' + (d.cut && !np ? "«Сейчас» — это страховки, которые остаются после расторжения. " : '') + '«Крупная больница» — больница высшей категории (для рака — также центр лечения рака). Комплексная выплата на лечение — за год не больше годового лимита (страховой суммы).</p></div></div></section>';
+  h += '<p class=\"fine\" data-r>' + (M.b && !np ? cvNow() + outNote() : d.cut && !np ? "«Сейчас» — это страховки, которые остаются после расторжения. " : '') + '«Крупная больница» — больница высшей категории (для рака — также центр лечения рака). Комплексная выплата на лечение — за год не больше годового лимита (страховой суммы).</p></div></div></section>';
   // 수술 예시
   var sr = surgRows().filter(function(r){ return r.tot > 0; }), smx = Math.max.apply(null, sr.map(function(r){ return r.tot; }).concat(1));
   if (sr.length) {
@@ -4391,14 +4416,14 @@ function renderCust(){
      + '<div class="bz cgl" data-r style="--i:2"><div class="core"><p class="lbl">' + ico("user-heart-bold-duotone") + (np ? 'Текущее покрытие сиделки' : 'Покрытие сиделки после') + (cgNew && !np ? ' · <b style="color:var(--cr)">новых/усиленных: ' + cgNew + '</b>' : '') + '</p>'
      + (cgs.length ? '<ul>' + cgs.map(function(x, k){ var nm = x.it.n.replace(/\(통합간편가입\)|\s*\(.*?\)\s*$/g, '').trim();
          return '<li style="--k:' + k + '"><span class="ci">' + ico(x.p.kind === "sup" ? "users-group-rounded-bold-duotone" : "user-hand-up-bold-duotone") + '</span><span class="cn"><b>' + zb(nm) + '</b><small>' + 'Госпитализация ' + (x.p.who === "inj" ? 'из-за травмы' : 'из-за болезни') + ' · ' + (x.p.kind === "sup" ? 'сиделка от компании' : x.p.kind === "nis" ? 'палата комплексного ухода' : 'сумма в день при сиделке') + (cgPer[x.p.per] ? ' · ' + cgPer[x.p.per] : '') + '</small></span>'
-           + '<em class="n">' + (x.svc ? 'сиделка от компании' : won(x.v) + ' в день') + (!np && +x.it.add > 0 ? '<i>' + (+x.it.now > 0 ? 'больше' : 'новое') + '</i>' : '') + '</em></li>'; }).join('') + '</ul>'
+           + '<em class="n">' + (x.svc ? 'сиделка от компании' : won(x.v) + ' в день') + (!np && +x.it.add > 0 ? '<i>' + (wv(x.it) > 0 ? (M.b && aftV(x.it) <= wv(x.it) ? cvSt(wv(x.it), aftV(x.it)) : 'больше') : 'новое') + '</i>' : '') + '</em></li>'; }).join('') + '</ul>'
        : '<div class="cg0">' + ico("danger-triangle-bold-duotone") + '<span>Нет покрытия сиделки. Если в больнице понадобится сиделка, все расходы — за свой счёт.</span></div>')
      + '<p class="fn">Реальные условия (срок госпитализации, тип больницы) — по договору. «Сиделка от компании» — компания сама направляет сиделку.</p></div></div></div></section>';
   // 입원치료비 (캡틴 요청 2026-12-08): 1박 2일 입원에도 목돈
   var hx = hxData(), hxA = hx.top || 100, HT = HX_T;
   if (hx.top || !d.noAna) {
     var hxL = [[HT.liName[0], hx.d, HT.liSmall[0]], [HT.liName[1], hx.a, HT.liSmall[1]]].map(function(r, k){ var v = np ? r[1].now : r[1].aft;
-      return '<li style="--k:' + k + '"><span class="ci">' + ico("hospital-bold-duotone") + '</span><span class="cn"><b>' + r[0] + '</b><small>' + r[2] + '</small></span><em class="n">' + (v ? won(v) : HT.none) + (!np && r[1].add > 0 ? '<i>' + (r[1].now > 0 ? HT.up : HT.nw) + '</i>' : '') + '</em></li>'; }).join('');
+      return '<li style="--k:' + k + '"><span class="ci">' + ico("hospital-bold-duotone") + '</span><span class="cn"><b>' + r[0] + '</b><small>' + r[2] + '</small></span><em class="n">' + (v ? won(v) : HT.none) + (!np && r[1].add > 0 ? '<i>' + (r[1].now > 0 ? (M.b && r[1].aft <= r[1].now ? cvSt(r[1].now, r[1].aft) : HT.up) : HT.nw) + '</i>' : '') + '</em></li>'; }).join('');
     h += '<section class="sec cgS" id="cvHx"><div class="w cgw"><div data-r><span class="eyebrow"><i></i>' + HT.eyebrow + '</span><h2>' + HT.cH2(won(hxA)) + '</h2>'
        + '<p class="desc">' + HT.desc + (hx.top ? '' : HT.exSuffix(won(100))) + '</p>'
        + '<div class="cgvs hxv" data-r style="--i:1"><div class="cgv no"><span>' + ico("calendar-bold-duotone") + (hx.day ? HT.noLblDay : HT.noLblEx(won(3))) + '</span><b class="n">' + won(hx.day ? hx.day * 2 : 6) + '</b><small>' + HT.noSmall + '</small></div>'
@@ -4418,7 +4443,7 @@ function renderCust(){
      + (np ? '' : '<div class="lgd"><span><i style="background:var(--cr)"></i>после: ' + nA + '</span><span><i style="background:#C4C8CF"></i>сейчас: ' + (d.noAna ? 'уточняется' : nN) + '</span></div>') + '</div>'
      + '<div data-r style="--i:1"><div class="bz"><div class="core"><p style="margin:0 0 14px;font-size:14px;color:var(--cs)">Болезни мозга и сердца: ' + nT + (np ? '' : ' · <b style="color:var(--cr)">красные</b> — болезни, по которым выплата появляется сейчас') + '</p><ul class="chips">'
      + ck.map(function(c, k){ var a = c.by.some(function(n){ return M.has(n, true); }), n0 = !d.noAna && c.by.some(function(n){ return M.has(n, false); });
-         return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0) ? 'cur' : 'no') + '">' + esc(c.d) + (M.hpOnly(c, true) ? ' 🏥' : '') + (!a && !n0 && cfHit(k, true).length ? ' 📄' : '') + '</li>'; }).join('')
+         return '<li style="--i:' + k + '" class="' + (!np && a && !n0 ? 'new' : (a || n0 && !M.b) ? 'cur' : 'no') + '\">' + esc(c.d) + (M.b && !a && n0 ? CV_GONE : '') + (M.hpOnly(c, true) ? ' 🏥' : '') + (!a && !n0 && cfHit(k, true).length ? ' 📄' : '') + '</li>'; }).join('')
      + '</ul>' + (ck.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:12px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 Отмеченные болезни оплачиваются только при лечении в больнице высшего уровня или региональном центре сердечно-сосудистых заболеваний (подключено только покрытие для крупных больниц, без обычного покрытия по особым болезням системы кровообращения)")+'</p>' : '') + '<ul style="display:none">'
      + '</ul><p style="margin:16px 0 0;font-size:12px;color:var(--cm)">По кодам болезней в договорах Meritz. По каждой болезни платят разные покрытия и суммы.</p></div></div></div></div></section>';
   h += cfCust();
