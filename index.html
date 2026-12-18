@@ -2167,7 +2167,7 @@ function downLine(){
 }
 // 조건을 모르는 이전 담보(암수술특약 등)는 금액에 못 넣는다. 이름은 늘어놓지 않고 개수만 밝힌다(캡틴 2026-12-18 "해지 담보가 아예 안 나오게"). 이름은 설계사 알림(cutAlert)에만
 function outNote(){
-  if (!M.b) return ""; var n = 0; M.d.before.groups.forEach(function(g){ if (/^그 밖의/.test(g.name)) g.items.forEach(function(it){ if (+it.now > 0 && /진단|수술|치료/.test(it.n) && !/의료비|골절|화상/.test(it.n)) n++; }); });
+  if (!M.b) return ""; var n = 0; M.d.before.groups.forEach(function(g){ if (/^그 밖의/.test(g.name)) g.items.forEach(function(it){ if (+it.now > 0 && /진단|수술|치료/.test(it.n) && !/의료비|골절|화상/.test(it.n) && !paidIn(g, it)) n++; }); });
   return n ? '<div class="note">이전 보험 담보 중 ' + n + "가지는 지급 조건을 증권에서 확인해야 해서 이 금액에 넣지 않았어요.</div>" : "";
 }
 // 제안서를 만든 뒤 설계사에게만 보이는 알림
@@ -2240,6 +2240,27 @@ function cvDet(x){
 function cvSt(w, a){ return a < w ? "줄어듦" : "그대로"; }
 function cvNow(){ return "'지금'은 해지·담보 삭제를 하기 전 보험 전부예요. 제안 후 금액에는 해지·삭제한 담보가 들어 있지 않아요. "; }
 var CV_GONE = " · 해지로 없어짐", CV_DOWN = "줄어요";
+
+// ---------- 이름만으로 조건이 분명한 예전 담보 (캡틴 2026-12-18 "기존에 받는 돈에 넣어주세요 확실한 담보만요") ----------
+// 우리 제안 담보와 같은 잣대: 관을 넣는 시술도 수술로 본다. N대질병수술비·1-5종수술비·'4대순환계'처럼 이름만으로 병·금액을 모르는 것은 넣지 않는다
+// at = { 치료 예시: 단계 }, 조건 근거: 02_자료/회사자료 약관 글자본(2610)·회사별 약관 규칙(CPOL)
+var XP = [
+  [/^뇌혈관질환수술비(?!.*체증)/, { at: { stroke: 2, ich: 1, aneurysm: 1 } }],
+  [/^뇌졸중수술비(?!.*체증)/, { at: { stroke: 2, ich: 1 } }],
+  [/^뇌출혈수술비(?!.*체증)/, { at: { ich: 1 } }],
+  [/^(허혈성?)?심장질환수술비(?!.*체증)/, { at: { heart: 1, angina: 1 } }],
+  [/^급성심근경색증?수술비(?!.*체증)/, { at: { heart: 1 } }],
+  [/^혈전용해치료비(?!.*(심장|심근))/, { at: { stroke: 1 } }],
+  [/^중증질환자\(?뇌혈관질환\)?산정특례대상진단비/, { at: { stroke: 2, ich: 1, aneurysm: 1 } }],
+  [/^중증질환자\(?심장질환\)?산정특례대상진단비/, { at: { heart: 1, angina: 1, afib: 1 } }],
+  [/^암수술비(\((최초1회한?|매회|매회지급|수술1회당)\))*$/, { mode: "each", keys: ["surg", "dv"] }]
+];
+function xpFind(n){ var s = polNorm(n), x = XP.filter(function(r){ return r[0].test(s); })[0]; return x ? { n: n, ex: x[1] } : null; }
+function polFindX(g, it){
+  if (g.name === "그 밖의 현재 보장" && /^(특정순환계|\d+대(순환계|심장))/.test(polNorm(it.n))) return null; // 회사마다 들어가는 병이 달라 이름만으로 모른다
+  return polFind(it.rider || it.n) || (/^그 밖의/.test(g.name) ? xpFind(it.n) : null);
+}
+function paidIn(g, it){ var p = polFindX(g, it); return !!(p && p.ex && !p.ex.sx); } // 치료 예시 계산에 들어가는 담보인가
 // ==해지전 끝==
 // ==순서 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
 // 요약형·PT형의 내용 순서를 바꾸고 뺄 것을 고른다 (캡틴 2026-12-18 "쉽게 빼고 순서를 바꾸고"). 이 기기에만 저장하고 고객 정보는 담지 않는다
@@ -2755,7 +2776,7 @@ function compute0(){
   var d = DATA, all = [], byName = {};
   d.groups.forEach(function(g){ g.items.forEach(function(it){ all.push(it); byName[it.n] = it; }); });
   function payOf(p){
-    var it = byName[p.i]; if (!it) return { now: 0, aft: 0, ok: false, label: p.i + ' (담보 없음)' };
+    var it = p.it || byName[p.i]; if (!it) return { now: 0, aft: 0, ok: false, label: p.i + ' (담보 없음)' };
     var cur = +it.now || 0, tot = cur + (+it.add || 0), hp = !!it.hosp;
     if (!tot) return { skip: true }; // 가입하지 않은 담보는 줄을 만들지 않는다
     if (p.days) return { now: cur * p.days, aft: tot * p.days, ok: true, isNew: tot > cur, hp: hp, label: it.n + ' · ' + won(tot) + ' × ' + p.days + '일' };
@@ -3649,8 +3670,8 @@ function polTerm(n){ var p = polFind(n); if (!p) return null; var t = (POL_T[MJ_
 function polAugHeart(j, steps){
   var L = [], W = POL_W[MJ_LANG];
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){
-    if (it.rider !== it.n) return; // 기본 칸(뇌혈관질환 진단비 등)에 이미 합쳐진 담보는 한 번 더 세지 않는다
-    var p = polFind(it.rider); if (!p || !p.ex || !p.ex.at || p.ex.at[j.id] == null || !((+it.now || 0) + (+it.add || 0))) return;
+    if (it.rider !== it.n && !/^그 밖의/.test(g.name)) return; // 기본 칸(뇌혈관질환 진단비 등)에 이미 합쳐진 담보는 한 번 더 세지 않는다
+    var p = polFindX(g, it); if (!p || !p.ex || !p.ex.at || p.ex.at[j.id] == null || !((+it.now || 0) + (+it.add || 0))) return;
     if (p.hosp) it.hosp = true; L.push({ it: it, p: p });
   }); });
   if (!L.length) return steps;
@@ -3659,7 +3680,7 @@ function polAugHeart(j, steps){
     L.forEach(function(o){
       var a = o.p.ex.at[j.id], st = Array.isArray(a) ? a[0] : a, n = Array.isArray(a) ? a[1] : 1; if (st !== si) return;
       var r = (o.p.ex.rate || 1) * n, pc = (o.p.ex.rate || 1) < 1 ? " · " + Math.round(o.p.ex.rate * 100) + "%" : "";
-      add.push({ i: o.it.n, why: (n > 1 ? W.times.replace("N", n) : si === 0 && /진단/.test(o.p.n) ? W.diag : W.once) + pc, r: r });
+      add.push({ i: o.it.n, it: o.it, why: (n > 1 ? W.times.replace("N", n) : si === 0 && /진단/.test(o.p.n) ? W.diag : W.once) + pc, r: r });
     });
     return add.length ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s;
   });
@@ -3669,7 +3690,7 @@ function polAug(j, steps){
   if (j.grp !== "암") return steps;
   var thy = /thyroid|갑상선|甲状腺|giáp|щитовид/.test((j.id || "") + (j.title || "")), L = [], W = POL_W[MJ_LANG];
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){
-    var p = polFind(it.rider || it.n); if (!p || !p.ex || p.ex.at || p.ex.sx || !((+it.now || 0) + (+it.add || 0))) return;
+    var p = polFindX(g, it); if (!p || !p.ex || p.ex.at || p.ex.sx || !((+it.now || 0) + (+it.add || 0))) return;
     if (p.tb) { UT[it.n] = p.tb; it.cap = true; } if (p.hosp) it.hosp = true;
     L.push({ it: it, p: p, done: {} });
   }); });
@@ -3682,7 +3703,7 @@ function polAug(j, steps){
     s.pays.forEach(function(q){ if (q.k) Object.keys(q.k).forEach(function(k){ ks[k] = Math.max(ks[k] || 0, q.k[k]); }); });
     L.forEach(function(o){
       var e = o.p.ex, nm = o.it.n;
-      if (e.mode === "diag") { if (si === 0 && !thy) add.push({ i: nm, why: W.diag, r: o.it.mix || 1 }); return; }
+      if (e.mode === "diag") { if (si === 0 && !thy) add.push({ i: nm, it: o.it, why: W.diag, r: o.it.mix || 1 }); return; }
       if (e.mode === "mir14" || e.mode === "mir17nb") {
         // 통합치료비: 같은 단계의 기본 통합치료비 항목을 이 담보 지급표로 다시 센다(한 해 한도 적용)
         var ok = {}, k2 = {};
@@ -3700,10 +3721,10 @@ function polAug(j, steps){
       if (thy) keys = keys.concat(keys.map(function(k){ return { rad: "radT", chemo: "chemoT", imrt: "radT" }[k]; }).filter(Boolean));
       var hit = keys.filter(function(k){ return ks[k]; }); if (!hit.length) return;
       var r = thy && e.tr ? e.tr : 1, pc = r < 1 ? " · " + Math.round(r * 100) + "%" : "";
-      if (e.sep) { hit.forEach(function(k){ var g = k === "imm" ? "imm" : "tgt"; if (!o.done[g]) { o.done[g] = 1; add.push({ i: nm, why: W[g] + pc, r: r }); } }); return; }
-      if (e.mode === "first") { if (o.done.f) return; o.done.f = 1; add.push({ i: nm, why: W.first + pc, r: r }); return; }
-      if (e.cnt) { var c = Math.min(Math.max.apply(null, hit.map(function(k){ return ks[k]; })), e.cnt - (o.done.c || 0)); if (c > 0) { o.done.c = (o.done.c || 0) + c; add.push({ i: nm, why: W.times.replace("N", c), r: r * c }); } return; }
-      add.push({ i: nm, why: W.each + pc, r: r });
+      if (e.sep) { hit.forEach(function(k){ var g = k === "imm" ? "imm" : "tgt"; if (!o.done[g]) { o.done[g] = 1; add.push({ i: nm, it: o.it, why: W[g] + pc, r: r }); } }); return; }
+      if (e.mode === "first") { if (o.done.f) return; o.done.f = 1; add.push({ i: nm, it: o.it, why: W.first + pc, r: r }); return; }
+      if (e.cnt) { var c = Math.min(Math.max.apply(null, hit.map(function(k){ return ks[k]; })), e.cnt - (o.done.c || 0)); if (c > 0) { o.done.c = (o.done.c || 0) + c; add.push({ i: nm, it: o.it, why: W.times.replace("N", c), r: r * c }); } return; }
+      add.push({ i: nm, it: o.it, why: W.each + pc, r: r });
     });
     return add.length ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s;
   });
