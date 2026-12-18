@@ -175,6 +175,25 @@
   @media (max-width:600px){ .cv table.cfT{font-size:14px} .cv table.cfT td,.cv table.cfT th{padding:8px 6px} }
   .cfk{font-size:13px;margin:8px 0 0;color:#4b5563}
   /* ==담보찾기 끝== */
+  /* ==순서 시작== */
+  #bOrd i{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:var(--red)} #bOrd i[hidden]{display:none}
+  body:has(#vAsk.on) #bOrd{display:none}
+  #ordBox{position:fixed;top:0;right:0;width:340px;height:100vh;height:100dvh;overflow:auto;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:30;padding:14px 14px 24px;font:500 14px Pretendard,sans-serif;word-break:keep-all} #ordBox[hidden]{display:none}
+  #ordBox button{font:700 14px Pretendard,sans-serif;border:0;background:#F1F2F4;color:var(--ink);border-radius:10px;min-height:40px;padding:6px 10px;cursor:pointer} #ordBox button:disabled{opacity:.35;cursor:default} #ordBox button:focus-visible{outline:3px solid #1769AA;outline-offset:1px}
+  #ordBox .os{position:sticky;top:-14px;z-index:2;background:#fff;margin:-14px -14px 0;padding:14px 14px 2px;border-bottom:1px solid #E5E7EB}
+  #ordBox .oh{display:flex;justify-content:space-between;align-items:center;font-size:17px} #ordBox .oh button{min-width:40px}
+  #ordBox .ot{display:flex;gap:8px;margin:10px 0} #ordBox .ot button{flex:1} #ordBox .op b{color:#B11226} #ordBox .op{margin:10px 0;font-size:13px;color:#4B5563;line-height:1.5}
+  #ordL{list-style:none;margin:0;padding:0} #ordL li{display:flex;align-items:center;gap:4px;padding:4px 0;border-top:1px solid #E5E7EB;background:#fff} #ordL li.od{background:#FFF1F2;box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative}
+  #ordL .og{touch-action:none;cursor:grab;padding:9px 6px;font-size:18px;color:#6B7280;user-select:none;-webkit-user-select:none}
+  #ordL .on{flex:1;min-width:0;text-align:left;background:none;padding:6px 2px;line-height:1.3} #ordL .on small{font-weight:500;color:#4B5563;white-space:nowrap} #ordL [data-a=up],#ordL [data-a=dn]{padding:6px 0;width:36px;flex:none} #ordL .ox{color:#B11226;background:#FDECEE;flex:none}
+  #ordOff h4{margin:4px 0 8px;font-size:14px} #ordOff:not(:empty){margin-bottom:14px} #ordOff button b{color:#1D4ED8;white-space:nowrap} #ordOff button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;margin:0 0 6px;border:1px dashed #9CA3AF;background:#fff}
+  #ordS{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html.ordOn .view{margin-right:340px} html.ordOn .bar{padding-right:356px} html.ordOn .nav{left:calc(50% - 170px)}
+  @media (max-width:899px){ #ordBox{top:auto;bottom:0;width:100%;height:50vh;height:50dvh;box-shadow:0 -8px 30px rgba(0,0,0,.2);border-radius:16px 16px 0 0} html.ordOn .view{margin-right:0;padding-bottom:52vh} html.ordOn .bar,html.ordOn .nav{display:none} html.ordOn .stage{height:49vh;height:49dvh} html.ordOn #vPt{padding-bottom:0} }
+  html.ordOn #syNav{display:none!important} /* 창을 가리는 '처음으로' 단추 */
+  html.meas #ordBox{visibility:hidden}
+  @media print{ #ordBox{display:none!important} html.ordOn .view{margin:0;padding:0} }
+  /* ==순서 끝== */
   /* ==담보풀이 시작== */
   .akw{max-width:1180px;margin:0 auto;padding:22px 16px 110px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere} .akh h2{margin:0;font-size:26px;font-weight:900} .akh p{margin:6px 0 2px;font-size:15.5px} .akh small{color:var(--sub);font-size:13px}
   .akg{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start} .akL{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);position:sticky;top:var(--bt)} .akf{display:grid;gap:8px} .akf select,.akf input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:600 16px Pretendard,sans-serif;background:#fff;color:var(--ink)}
@@ -1622,7 +1641,7 @@ function lawyerWarn(){
 function covCharts(){
   var by = covAxesData();
   return '<div class="st"><h2>🛡️ 담보군별 보장 한눈에</h2><small class="rleg"><i class="rl0"></i>현재 <i class="rl1"></i>가입 후</small></div><div class="rgrid">' + COV_PANELS.map(function(p){ return covRadar(p, by); }).join('') + '</div>'
-    + '<div class="rnote">그래프 바깥 테두리가 표의 \'기준\' 금액이에요. 기준을 채우면 테두리에 닿고, 넘어도 테두리에서 멈춰요. 담보 가입금액을 더한 값이라 한 번에 받는 금액이 아니에요. 1~5종 수술비·N대 수술비와 입원일당은 가장 큰 금액만 셌어요. 실손·배상책임은 여러 개 가입해도 실제 손해 안에서 나눠서 나와요.</div>' + careBox() + hxBox();
+    + '<div class="rnote">그래프 바깥 테두리가 표의 \'기준\' 금액이에요. 기준을 채우면 테두리에 닿고, 넘어도 테두리에서 멈춰요. 담보 가입금액을 더한 값이라 한 번에 받는 금액이 아니에요. 1~5종 수술비·N대 수술비와 입원일당은 가장 큰 금액만 셌어요. 실손·배상책임은 여러 개 가입해도 실제 손해 안에서 나눠서 나와요.</div>' + OB("care") + careBox() + OB("adm") + hxBox();
 }
 // 입원치료비(캡틴 요청 2026-12-08): 2일 이상 계속 입원하면 병원 종류·병 종류별 연 1회 목돈. 상급종합·고비용이면 가입금액 100%
 // 비율은 메리츠 2610 약관 질병입원치료비·일반상해입원치료비 제1조 표. 입원일당은 보장분석의 질병·상해입원일당 하루 금액 합계(dayNow).
@@ -2048,6 +2067,163 @@ function cfCust(){ var r = cfRows(); return r.length ? '<section class="sec" id=
 // 30종 통합암을 제안하면 비교 자료의 메리츠 통합암 설명도 30종 기준으로 바꾼다
 (function(){ var w5 = MZ.c_meta.w; Object.defineProperty(MZ.c_meta, "w", { enumerable: true, get: function(){ return M && M.grown && M.grown.some(function(it){ return /암종별\(30종\)통합암/.test(it.n); }) ? "암을 30가지로 나눠 종류마다 최초 1회 · 재진단암은 1년마다 다시 · 90일 뒤 보장" : w5; } }); })();
 // ==담보찾기 끝==
+// ==순서 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
+// 요약형·PT형의 내용 순서를 바꾸고 뺄 것을 고른다 (캡틴 2026-12-18 "쉽게 빼고 순서를 바꾸고"). 이 기기에만 저장하고 고객 정보는 담지 않는다
+var ORD_DEF = {
+  sum: [["kpi", "보험료·보장 요약"], ["money", "아프면 받는 돈"], ["range", "보장 범위"], ["score", "보장 성적표"], ["cmp", "지금 보험과 메리츠 비교"], ["surg", "수술비"], ["list", "제안 담보 목록"], ["con", "지금 가입한 보험"], ["cov", "담보군별 보장 그래프"], ["care", "간병인"], ["adm", "입원치료비"], ["why", "보험이 필요한 이유"], ["hosp", "병원 지도"]],
+  pt: [["cover", "표지 · 아프면 받는 돈"], ["ba", "컨설팅 전 · 후 한눈에"], ["score", "보장 성적표"], ["cmp", "지금 보험과 메리츠 비교"], ["cancer", "암 치료 예시"], ["stat", "공식 통계"], ["range", "보장 범위"], ["found", "암·뇌·심장 담보"], ["brain", "뇌·심장 치료 예시"], ["surg", "수술비"], ["inj", "상해·골절"], ["adm", "입원치료비"], ["care", "간병인"], ["con", "지금 가입한 보험"], ["hosp", "병원 지도"], ["check", "함께 확인할 점"], ["cards", "제안 담보 하나씩 보기"], ["why", "보험이 필요한 이유"]]
+};
+var ORD = { sum: { o: [], x: [] }, pt: { o: [], x: [] } }, ORD_HAS = { sum: [], pt: [] }, ORD_K = [""], ORD_UNDO = [], ORD_OUT = {};
+function ordKeys(v){ return ORD_DEF[v].map(function(a){ return a[0]; }); }
+function ordFix(v, c){ // 저장된 순서에 없는 항목(나중에 생긴 것)은 원래 앞 항목 바로 뒤에 넣는다
+  var d = ordKeys(v), ok = function(a){ return (Array.isArray(a) ? a : []).filter(function(k, i, s){ return d.indexOf(k) >= 0 && s.indexOf(k) === i; }); }, o = ok(c && c.o);
+  if (o.length) d.forEach(function(k, i){ if (o.indexOf(k) < 0) o.splice(i ? o.indexOf(d[i - 1]) + 1 : 0, 0, k); }); else o = d;
+  return { o: o, x: ok(c && c.x) };
+}
+(function(){ var s = null; try { s = JSON.parse(localStorage.getItem("planOrder") || "null"); } catch (e) {} ["sum", "pt"].forEach(function(v){ ORD[v] = ordFix(v, s && s[v]); }); })();
+function ordOn(v){ // 이 고객에게 있는 항목 중 보여 줄 것. 남는 것이 없으면 빈 제안서가 되지 않게 모두 보여 준다
+  var h = ORD[v].o.filter(function(k){ return ORD_HAS[v].indexOf(k) >= 0; }), on = h.filter(function(k){ return ORD[v].x.indexOf(k) < 0; }); return on.length ? on : h;
+}
+function ordSame(v){ return ordOn(v).join() === ordKeys(v).filter(function(k){ return ORD_HAS[v].indexOf(k) >= 0; }).join(); }
+// PT형: 장을 만들 때 주제 이름표를 붙이고(ORD_K) 마지막에 순서대로 다시 세운다
+function ordTag(P){ P.push = function(x){ var k = ORD_K.length > 1 ? ORD_K.shift() : ORD_K[0]; return Array.prototype.push.call(P, x.replace('<div class="slide', '<div data-ok="' + k + '" class="slide')); }; return P; }
+function ordPt(P){
+  var of = function(x){ return x.match(/data-ok="(\w*)"/)[1]; };
+  ORD_OUT = {}; ORD_HAS.pt = ordKeys("pt").filter(function(k){ return P.some(function(x){ return of(x) === k; }); });
+  return [].concat.apply([], ordOn("pt").map(function(k){ return P.filter(function(x){ return of(x) === k; }); }));
+}
+// 이미 그린 PT형은 다시 그리지 않고 장의 자리만 옮긴다(다시 그리면 한 번에 2~3초). 뺀 장은 ORD_OUT에 두었다가 도로 넣는다. 못 옮기면 false
+function ordShift(){
+  var st = document.getElementById("stage"), by = {}, k = "", els = [], on = ordOn("pt"), n; if (!PTQ) return false;
+  [].forEach.call(st.querySelectorAll(".slide"), function(el){ k = el.dataset.ok || k; (by[k] = by[k] || []).push(el); });
+  Object.keys(ORD_OUT).forEach(function(x){ by[x] = by[x] || ORD_OUT[x]; });
+  if (on.some(function(x){ return !by[x]; })) return false;
+  PTQ.els.slice(0, PTQ.i).forEach(function(el){ el.ordFit = true; });
+  ORD_OUT = {}; Object.keys(by).forEach(function(x){ by[x].forEach(function(el){ el.remove(); }); if (on.indexOf(x) < 0) ORD_OUT[x] = by[x]; });
+  on.forEach(function(x){ els = els.concat(by[x]); }); n = els.length;
+  els.forEach(function(el, i){ st.appendChild(el); el.querySelector(".pg").textContent = (i + 1) + " / " + n; });
+  var step = PTQ.step0 || PTQ.step;
+  SL = els.map(function(){ return ""; }); PTQ = { els: els, i: 0, step0: step, step: function(el){ if (!el.ordFit) step(el); } };
+  while (PTQ.i < n && els[PTQ.i].ordFit) PTQ.i++;
+  showSlide(cur); ptIdle(); ordDraw(); return true;
+}
+// 요약형: OB()가 남긴 이름표를 내용 칸마다 옮겨 적는다. 순서를 바꿨으면 ordPack이 쪽을 다시 짠다
+function OB(k){ return '<i class="ob" data-k="' + k + '"></i>'; }
+function ordSum(){
+  var vs = document.getElementById("vSum"), k = "", has = {};
+  [].slice.call(vs.children).forEach(function(pg){
+    if (pg.classList.contains("ob")) { k = pg.dataset.k; pg.remove(); return; }
+    if (!pg.querySelector(".ob")) { if (k) { pg.dataset.ok = k; has[k] = 1; } return; }
+    var c = "";
+    [].slice.call(pg.children).forEach(function(el){
+      if (el.classList.contains("ob")) { c = el.dataset.k; el.remove(); } else if (c && !el.classList.contains("pf")) { el.dataset.ok = c; has[c] = 1; } });
+  });
+  ORD_HAS.sum = ordKeys("sum").filter(function(x){ return has[x]; });
+}
+function ordPack(height, room){
+  if (ordSame("sum")) return;
+  var vs = document.getElementById("vSum"), old = [].slice.call(vs.children), on = ordOn("sum"), lead = [], warn = [], cur = null, lastFlow = null;
+  var units = {}; old.forEach(function(pg){
+    if (pg.dataset.ok) { (units[pg.dataset.ok] = units[pg.dataset.ok] || { pages: [] }).pages.push(pg); return; }
+    [].slice.call(pg.children).forEach(function(el){ var k = el.dataset.ok;
+      if (el.matches(".ph,.pf")) return; if (!k) lead.push(el); else if (k === "warn") warn.push(el); else (units[k] = units[k] || { els: [], from: pg }).els.push(el); });
+  });
+  var tpl = function(pg){ return [pg.querySelector(".ph").cloneNode(true), pg.querySelector(".pf").cloneNode(true)]; };
+  var put = function(pg, els){ els.forEach(function(el){ pg.insertBefore(el, pg.querySelector(".pf")); }); };
+  var page = function(src){ var n = document.createElement("div"); n.className = "page"; tpl(src).forEach(function(x){ n.appendChild(x); }); vs.appendChild(n); return n; };
+  on.forEach(function(k){ if (units[k].els) lastFlow = k; });
+  if (lastFlow) units[lastFlow].els = units[lastFlow].els.concat(warn); // '꼭 확인해 주세요'는 금액 칸이 하나라도 있으면 늘 함께 나온다
+  on.forEach(function(k){ var u = units[k];
+    if (u.pages) { u.pages.forEach(function(pg){ vs.appendChild(pg); }); cur = null; return; }
+    if (cur) { put(cur, u.els); if (height(cur) <= room()) return; }
+    cur = page(u.from); put(cur, u.els);
+    var sg = cur.querySelector(".sg"), hh = height(cur), w = sg && sg.offsetWidth; // 수술비 한두 줄만 다음 쪽으로 넘어가지 않게 조금 줄여 본다
+    if (sg && hh > room()) { for (var z = 0.98; z > 0.85 && height(cur) > room(); z -= 0.02) { sg.style.zoom = z; sg.style.width = w / z + "px"; } if (height(cur) > room()) sg.style.zoom = sg.style.width = ""; }
+    if (height(cur) > room()) cur = null; // 한 쪽보다 크면 뒤의 쪽 맞추기가 나눈다
+  });
+  old.forEach(function(pg){ if (!pg.dataset.ok || on.indexOf(pg.dataset.ok) < 0) pg.remove(); });
+  lead.reverse().forEach(function(el){ vs.firstElementChild.querySelector(".ph").after(el); });
+}
+// 빈 곳을 채우는 안내도 뺀 주제의 것은 쓰지 않는다 (1번 큰 병원, 6번 보장 범위)
+function ordFill(a){ var off = function(k){ return ORD.sum.x.indexOf(k) >= 0; }; var had = ordSame("sum") ? [] : [].map.call(document.querySelectorAll("#vSum .fb h4"), function(h){ return h.outerHTML; }); // 순서를 바꿨을 때는 같은 안내를 두 번 넣지 않는다
+  return a.filter(function(x, i){ return !had.some(function(h){ return x.indexOf(h) >= 0; }) && !(i === 1 && off("hosp") || i === 6 && off("range")); }); }
+
+// ---------- 고르는 창 ----------
+document.getElementById("bList").insertAdjacentHTML("afterend", '<button type="button" id="bOrd" aria-expanded="false" aria-controls="ordBox">🔀 ' + ct("순서·빼기") + '<i hidden></i></button>');
+document.body.insertAdjacentHTML("beforeend", '<aside id="ordBox" hidden aria-label="' + ct("순서·빼기") + '"><div class="os"><div class="oh"><b></b><button type="button" id="ordX" aria-label="' + ct("닫기") + '">✕</button></div><div class="ot"><button type="button" id="ordU">↶ ' + ct("되돌리기") + '</button><button type="button" id="ordR">' + ct("처음대로") + '</button></div></div><p class="op">' + ct("끌거나 ▲▼로 옮겨요.") + ' <b>' + ct("다음 고객에게도 이대로 나와요") + '</b></p><div id="ordOff"></div><ul id="ordL"></ul><div id="ordS" role="status"></div></aside>');
+function ordName(v, k){ return ct(ORD_DEF[v].filter(function(a){ return a[0] === k; })[0][1]); }
+function ordCount(v, k){
+  if (v === "sum") return 0;
+  var n = 0, c = ""; [].forEach.call(document.querySelectorAll("#stage .slide"), function(el){ if (el.dataset.ok) c = el.dataset.ok; if (c === k) n++; }); return n;
+}
+function ordDraw(){
+  var v = VIEW === "pt" ? "pt" : "sum", b = document.getElementById("bOrd"), off = ORD[v].x.filter(function(k){ return ORD_HAS[v].indexOf(k) >= 0; });
+  // 쪽을 나누며 새로 생긴 '이어서' 칸에도 이름표를 단다
+  [["colwrap", ORD_HAS.sum.indexOf("con") >= 0 ? "con" : "list"], ["sg", "surg"], ["rgrid", "cov"]].forEach(function(a){ [].forEach.call(document.querySelectorAll("#vSum ." + a[0] + ":not([data-ok])"), function(el){ el.dataset.ok = a[1]; var h = el.previousElementSibling; if (h && h.classList.contains("st")) h.dataset.ok = a[1]; }); });
+  b.querySelector("i").hidden = ordSame(v); b.title = off.length ? ct("뺀 내용이 있어요") : "";
+  if (document.getElementById("ordBox").hidden) return;
+  var on = ordOn(v);
+  document.querySelector("#ordBox .oh b").textContent = v === "pt" ? ct("PT형 순서·빼기") : ct("요약형 순서·빼기");
+  document.getElementById("ordL").innerHTML = on.map(function(k, i){ var n = esc(ordName(v, k)), c = ordCount(v, k);
+    return '<li data-k="' + k + '"><span class="og" aria-hidden="true">⠿</span><button type="button" class="on" data-a="go">' + n + (c > 1 ? " <small>" + ct("N장").replace("N", c) + "</small>" : "") + '</button>'
+      + '<button type="button" data-a="up" aria-label="' + n + " " + ct("앞으로") + '"' + (i ? "" : " disabled") + '>▲</button><button type="button" data-a="dn" aria-label="' + n + " " + ct("뒤로") + '"' + (i < on.length - 1 ? "" : " disabled") + '>▼</button>'
+      + '<button type="button" class="ox" data-a="rm"' + (on.length > 1 ? "" : " disabled") + ' aria-label="' + n + " " + ct("빼기") + '">' + ct("빼기") + '</button></li>'; }).join("");
+  document.getElementById("ordOff").innerHTML = off.length ? "<h4>" + ct("뺀 것 (고객에게 안 보여요)") + "</h4>" + off.map(function(k){ return '<button type="button" data-k="' + k + '"><span>' + esc(ordName(v, k)) + "</span><b>＋ " + ct("다시 넣기") + "</b></button>"; }).join("") : "";
+  document.getElementById("ordU").disabled = !ORD_UNDO.length; document.getElementById("ordR").disabled = ordSame(v) && !ORD[v].x.length;
+}
+function ordGo(k){
+  var v = VIEW, el = document.querySelector((v === "pt" ? "#stage" : "#vSum") + ' [data-ok="' + k + '"]'); if (!el) return;
+  if (v === "pt") showSlide([].indexOf.call(document.querySelectorAll("#stage .slide"), el)); else window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - document.querySelector(".bar").offsetHeight - 10);
+}
+function ordSet(c, go, say){ // c = 이 화면의 새 순서. 저장이 막힌 브라우저에서도 지금 화면에는 적용한다
+  ORD_UNDO.push([VIEW, JSON.stringify(ORD[VIEW])]); ordApply(VIEW, c, go, say);
+}
+function ordApply(v, c, go, say){
+  ORD[v] = ordFix(v, c); try { localStorage.setItem("planOrder", JSON.stringify(ORD)); } catch (e) {}
+  if (VIEW !== v) setView(v);
+  if (v !== "pt" || !ordShift()) { STALE[v] = true; drawView(v); }
+  if (go) ordGo(go); document.getElementById("ordS").textContent = say || "";
+}
+function ordMove(k, before){ // before가 없으면 맨 뒤로
+  var o = ORD[VIEW].o.filter(function(x){ return x !== k; }), on = ordOn(VIEW).filter(function(x){ return x !== k; }), i = before ? o.indexOf(before) : o.indexOf(on[on.length - 1]) + 1;
+  o.splice(i, 0, k); ordSet({ o: o, x: ORD[VIEW].x }, k, ordName(VIEW, k) + " · " + (ordOn(VIEW).filter(function(x){ return x !== k; }).indexOf(before) + 1 || on.length + 1));
+}
+function ordBox(open){
+  if (open && VIEW === "ask") return;
+  document.getElementById("ordBox").hidden = !open; document.documentElement.classList.toggle("ordOn", open); document.getElementById("bOrd").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) panel(false); ordDraw(); fit(); document.getElementById(open ? "ordX" : "bOrd").focus({ preventScroll: true });
+}
+document.getElementById("bOrd").onclick = function(){ ordBox(document.getElementById("ordBox").hidden); };
+document.getElementById("ordX").onclick = function(){ ordBox(false); };
+["bAsk", "bEdit"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ if (!document.getElementById("ordBox").hidden) ordBox(false); }); });
+document.getElementById("ordU").onclick = function(){ var u = ORD_UNDO.pop(); if (u) ordApply(u[0], JSON.parse(u[1]), "", ct("되돌렸어요")); };
+document.getElementById("ordR").onclick = function(){ ordSet(null, "", ct("처음 순서로 돌렸어요")); };
+document.getElementById("ordOff").onclick = function(e){ var b = e.target.closest("button"); if (!b) return; var k = b.dataset.k; ordSet({ o: ORD[VIEW].o, x: ORD[VIEW].x.filter(function(x){ return x !== k; }) }, k, ct("다시 넣었어요")); };
+document.getElementById("ordL").onclick = function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  var k = b.parentNode.dataset.k, a = b.dataset.a, on = ordOn(VIEW), i = on.indexOf(k);
+  if (a === "go") return ordGo(k);
+  if (a === "rm") ordSet({ o: ORD[VIEW].o, x: ORD[VIEW].x.concat(k) }, on[i + 1] || on[i - 1], ct("뺐어요"));
+  else ordMove(k, a === "up" ? on[i - 1] : on[i + 2]);
+  var f = document.querySelector('#ordL li[data-k="' + (a === "rm" ? on[i + 1] || on[i - 1] : k) + '"] [data-a="' + a + '"]'); if (f) (f.disabled ? f.parentNode.querySelector(".on") : f).focus({ preventScroll: true });
+};
+document.getElementById("ordBox").addEventListener("keydown", function(e){ e.stopPropagation(); if (e.key === "Escape") ordBox(false); }); // 화살표·스페이스가 뒤의 장을 넘기지 않게
+document.getElementById("ordL").addEventListener("pointerdown", function(e){
+  if (!e.target.closest(".og")) return; e.preventDefault();
+  var li = e.target.closest("li"), ul = li.parentNode, box = document.getElementById("ordBox"), was = [].indexOf.call(ul.children, li); li.classList.add("od");
+  var mv = function(ev){
+    var r = box.getBoundingClientRect(); if (ev.clientY < r.top + 120) box.scrollTop -= 12; else if (ev.clientY > r.bottom - 50) box.scrollTop += 12;
+    var nx = [].filter.call(ul.children, function(x){ if (x === li) return false; var q = x.getBoundingClientRect(); return ev.clientY < q.top + q.height / 2; })[0] || null;
+    if (nx !== li.nextElementSibling) ul.insertBefore(li, nx);
+  };
+  var end = function(ev){
+    document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", end); document.removeEventListener("pointercancel", end); li.classList.remove("od");
+    if (ev.type === "pointercancel") return ordDraw();
+    if ([].indexOf.call(ul.children, li) !== was) ordMove(li.dataset.k, li.nextElementSibling && li.nextElementSibling.dataset.k);
+  };
+  document.addEventListener("pointermove", mv); document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+});
+// ==순서 끝==
 // ==담보풀이 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
 // 담보 풀이 칸(상담하는 사람만 보는 화면): 다른 회사 담보를 고르면 그 회사 약관으로 풀어 주고 메리츠 기준(MZ)과 비교한다 (캡틴 2026-12-17)
 // 비교 판단은 회사별비교 구간의 cClass·cCompare를 그대로 쓴다. 약관을 읽지 않은 계약은 추측하지 않고 이름으로만 본다고 적는다.
@@ -2579,11 +2755,13 @@ function renderSum(){
   // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
+  h += OB("kpi");
   if (d.noProp) h += '<div class="kpi"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div><span>가입 계약</span><b>' + d.contracts + '건</b></div><div><span>지금 보장 담보</span><b>' + nowCnt + '가지</b></div><div class="hi"><span>아플 때 가장 많이 받는 돈</span><b>' + won(nowMax) + '</b></div></div>';
   else h += '<div class="kpi"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div>'
      + '<div><span>제안 월 보험료 (추가)</span><b>+' + wonFull(d.premiumAdd) + '</b></div>'
      + '<div><span>늘어나는 보장</span><b>' + M.grown.length + '가지</b></div>'
      + '<div class="hi"><span>아플 때 최대로 늘어나는 돈</span><b>' + (maxUp ? '+' + won(maxUp.aft - maxUp.now) : '-') + '</b></div></div>';
+  h += OB("money");
   h += '<div class="st"><h2>💰 아프면 받는 돈</h2><small>담보를 모두 더한 금액 · 가입 1년 이후 예시</small></div>'
      + '<table class="n"><tr><th>이런 치료를 받으면</th><th>현재 보험</th><th>제안 후</th><th>늘어나는 돈</th><th>🏥 상급종합병원 치료 시</th></tr>';
   M.js.forEach(function(x){
@@ -2593,6 +2771,7 @@ function renderSum(){
   h += '</table>';
   var H = SHARE.heart, B = SHARE.brain;
   var hAmi = H.parts[0].v, hIsc = H.parts[0].v + H.parts[1].v, hSc = hIsc + H.parts[2].v + H.parts[3].v + H.parts[4].v, bStr = B.parts[0].v + B.parts[1].v;
+  h += OB("range");
   h += '<div class="st"><h2>📐 보장 범위 — 넓어야 받아요</h2><small>2024년 병원 진료 인원 기준</small></div><div class="sharebox">'
      + '<div class="sb"><h3>🫀 심장질환 ' + Math.round(H.total / 10000) + '만 명</h3>' + hbar(H)
      + '<div class="sl"><span>급성심근경색 진단비 범위</span><b>' + pct(hAmi, H.total) + '</b></div>'
@@ -2607,14 +2786,17 @@ function renderSum(){
   // 보장 성적표 (보장분석+설계서 모두 있을 때)
   if (!d.noAna && !d.noProp) {
     var sd = scoreData();
+    h += OB("score");
     scoreTables(sd, 28, 36).forEach(function(t, i){
       h += '<div class="page">' + head('보장 성적표') + (i ? '' : '<div class="st"><h2>📊 보장 성적표 — 이전 보험과 이번 제안</h2><small>담보별 가입금액 · 빨강 = 새로 생기는 보장</small></div>' + scoreHead(sd)) + t + foot(1) + '</div>';
     });
   }
 
+  h += OB("cmp");
   if (!d.noAna) { var cd = cmpData(); if (cd.rows.length) cmpTables(cd, 50, 60).forEach(function(t, i){ h += '<div class="page">' + head('지금 보험과 메리츠 비교') + (i ? '' : '<div class="st"><h2>⚖️ 지금 보험과 메리츠, 조건을 비교했어요</h2><small>비슷한 담보끼리 · 메리츠 기준</small></div>' + cmpHead(cd)) + t + '<div class="note">' + CMP_SRC + '</div>' + foot(1) + '</div>'; }); }
   // 3쪽
   h += '<div class="page">' + head('담보 비교');
+  h += OB("surg");
   h += surgTable(false);
   // 담보 목록을 두 칸으로: 줄 수가 반씩 되도록 분야 단위로 나눈다 (풀담보도 한 장 안에)
   var gl = propGroups(d);
@@ -2635,22 +2817,28 @@ function renderSum(){
   // 긴 분야는 나눠야 두 칸 높이가 맞아 왼쪽·오른쪽에 공란이 생기지 않는다
   var glChunks = [];
   gl.forEach(function(x){ for (var ci = 0; ci < x.rows.length; ci += 8) glChunks.push({ g: ci ? { icon: x.g.icon, name: x.g.name + ' (이어서)' } : x.g, rows: x.rows.slice(ci, ci + 8) }); });
+  h += OB(M.grown.length ? "list" : "con");
   if (M.grown.length && !SHOW_LIST) {} // 캡틴 버튼으로 담보 목록을 끈 경우
   else if (M.grown.length) h += '<div class="st"><h2>📋 이번에 제안하는 담보 ' + M.grown.length + '가지</h2><small>가입금액 · 지급 방식</small></div><div class="colwrap">' + glChunks.map(function(x){ return tbl([x]); }).join('') + '</div>';
   else if (d.noProp && d.conList && d.conList.length) h += conSection();
+  h += OB("cov");
   h += covCharts();
+  h += OB("warn");
   h += '<div class="warn"><b>꼭 확인해 주세요</b> · 🏥는 상급종합병원(암은 암중점치료기관 포함)에서 치료할 때 나와요. · 가입 후 90일·1년 안에는 줄어드는 담보가 있어요.</div>';
   h += foot(2) + '</div>';
   // 3쪽: 보험이 필요한 이유 (캡틴 요청: 맨 뒤)
+  h += OB("why");
   h += '<div class="page">' + head('보험이 필요한 이유') + '<div class="st"><h2>🛡️ 살면서 생길 수 있는 큰일, 보험이 이렇게 도와줘요</h2><small>나이마다 걱정이 달라요</small></div>' + lifeStory(d) + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div>' + foot(3) + '</div>';
+  h += OB("hosp");
   h += hospPage(head, foot); // 병원 지도 (캡틴 2026-12-16)
   document.getElementById("vSum").innerHTML = h;
+  ordSum();
 }
 
 // ---------- ② PT형 ----------
 var SL = [], cur = 0;
 function renderPt(){
-  var d = M.d, P = [];
+  var d = M.d, P = []; ordTag(P);
   var kick = function(t){ return '<span class="kick">' + t + '</span>'; };
   var src = function(t){ return '<div class="src">' + t + '</div>'; };
   var H = SHARE.heart, B = SHARE.brain;
@@ -2674,6 +2862,7 @@ function renderPt(){
 
   // 1. 표지 + 핵심 3 + 보험료
   var top3 = (d.noProp ? M.js.slice().sort(function(a, b){ return b.now - a.now; }) : M.top).slice(0, 3); // 제안이 없으면 지금 보험으로 많이 받는 순
+  ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">보장 제안</div><div class="cvt">' + esc(d.customer) + ' 님을 위한<br>보장 이야기</div>'
     + '<div class="cvw">' + esc(d.agent) + ' 컨설턴트 · ' + esc(d.branch) + ' · ' + esc(d.date) + '</div></div>' + modeNote()
     + (d.noProp ? '<h3 class="h3">💰 지금 보험으로 <em>이만큼</em> 받아요</h3>' : '<h3 class="h3">💰 아프면 받는 돈이 <em>이렇게</em> 달라져요</h3>') + '<p class="sub">진단비·치료비·수술비를 한 번에 모두 더한 금액 · 가입 1년 이후 예시</p><div class="cards3">'
@@ -2695,6 +2884,7 @@ function renderPt(){
       return '<div class="r"><div class="n">' + esc(x.a.n) + (x.now ? '' : '<small>새로</small>') + '</div><div class="t"><i class="i0" style="width:' + f(x.now) + '%"></i><i class="i1" style="width:' + f(x.aft) + '%"></i></div>'
         + '<div class="v">' + (x.now ? '현재 ' + won(x.now) : '현재 없음') + '<b>' + won(x.aft) + '</b></div></div>'; }).join('');
     var it3 = function(t, v, plus){ return '<div class="bi"><span>' + t + '</span><b>' + v + '</b>' + (plus ? '<i>' + plus + '</i>' : '') + '</div>'; };
+    ORD_K = ["ba"];
     P.push('<div class="slide">' + kick('컨설팅 전 · 후 한눈에') + '<h2>컨설팅 받으면 <em>이렇게 달라져요</em></h2>'
       + '<div class="ba"><div class="bc b0"><div class="bh">컨설팅 전</div>' + it3('월 보험료', wonFull(pB)) + it3('보장 담보', cB + '가지') + it3('뇌·심장 병 (14가지 중)', M.nNow + '가지') + '</div>'
       + '<div class="ar">→</div><div class="bc b1"><div class="bh">컨설팅 후</div>' + it3('월 보험료', wonFull(pA), pD ? (pD > 0 ? '+' : '−') + wonFull(Math.abs(pD)) : '') + it3('보장 담보', cA + '가지', cA > cB ? '+' + (cA - cB) + '가지' : '') + it3('뇌·심장 병 (14가지 중)', M.nAft + '가지', M.nAft > M.nNow ? '+' + (M.nAft - M.nNow) + '가지' : '') + '</div></div>'
@@ -2703,12 +2893,14 @@ function renderPt(){
       + src('보험료는 정리(해지·삭제)하는 보험을 반영한 월 보험료 · 뇌·심장 병 14가지는 메리츠 약관 질병코드 기준(다른 회사 진단비는 범위가 조금 다를 수 있어요) · 실제 지급은 약관 기준') + '</div>');
     // 1-3. 보장 성적표 (캡틴 2026-12-14)
     var sd = scoreData(), sts = scoreTables(sd, 22, 30);
+    ORD_K = ["score"];
     sts.forEach(function(t, i){
       P.push('<div class="slide">' + kick('보장 성적표' + (sts.length > 1 ? ' ' + (i + 1) + '/' + sts.length : '')) + (i ? '<h2>보장 성적표 <em>이어서</em></h2>' : '<h2>이전 보험보다 <em>이만큼 좋아져요</em></h2><p class="sub">담보별 가입금액 · 빨강 = 새로 생기는 보장 · 주황 = 늘어나는 보장</p>' + scoreHead(sd))
         + t + src('가입금액은 보장분석·가입설계서 기준 · 실제 지급은 약관·심사 기준') + '</div>');
     });
   }
 
+  ORD_K = ["cmp"];
   if (!d.noAna) { var cdP = cmpData(), ctP = cdP.rows.length ? cmpTables(cdP, 25, 34) : []; ctP.forEach(function(t, i){ P.push('<div class="slide">' + kick('지금 보험과 메리츠 비교' + (ctP.length > 1 ? ' ' + (i + 1) + '/' + ctP.length : '')) + (i ? '<h2>조건 비교 <em>이어서</em></h2>' : '<h2>비슷한 담보, <em>조건을 비교했어요</em></h2>' + cmpHead(cdP)) + t + src(CMP_SRC) + '</div>'); }); }
   // 2. 나이 통계 + 심장·뇌 범위
   var age = +d.age || 0, sex = d.sex === "여" ? "여" : "남", dec = Math.min(80, Math.max(50, Math.floor(age / 10) * 10)), nx = Math.min(80, dec + 10);
@@ -2784,28 +2976,39 @@ function renderPt(){
         + src('🏥 보라색 = 상급종합병원이라서 더 나오는 돈 · 회색 = 현재 보험 · 입원일당은 2·3인실 기준 · 실손의료비는 따로') + '</div>');
     }
   };
+  ORD_K = ["cancer"];
   jSlides(jsC, '암 치료받으면, 이만큼 받아요');
+  ORD_K = ["stat", "range", "found"];
   P.push(sStat); P.push(sRange); cfSlides(kick, src).forEach(function(x){ P.push(x); });
+  ORD_K = ["brain"];
   jSlides(jsB, '뇌·심장 치료받으면, 이만큼 받아요');
+  ORD_K = ["surg", "inj"];
   P.push(sSurg); P.push(sInj);
+  ORD_K = ["adm"];
   var hxA = hxData().top || 100;
   P.push('<div class="slide">' + kick('입원치료비') + '<h2>1박 2일만 입원해도 <em>최대 ' + won(hxA) + '</em></h2><p class="sub">입원일당은 입원한 날만큼 쌓여요. 입원치료비는 2일 이상 입원하면 병원·병 종류에 따라 한 번에 목돈이 나와요.</p>'
     + hxBox(true) + src('메리츠 2610 약관 질병입원치료비·일반상해입원치료비 기준 · 실제 지급은 약관·심사 기준') + '</div>');
+  ORD_K = ["care"];
   P.push('<div class="slide">' + kick('간병인') + '<h2>간병인 비용은 <em>실손보험에서 안 나와요</em></h2><p class="sub">입원해서 간병인을 쓰면 하루 정해진 금액을 받거나, 회사가 간병인을 보내 주는 보장이에요.</p>'
     + careBox().replace(/^<div class="st">[\s\S]*?<\/div>/, '') + src('하루 금액 · 가입 후 · 실제 지급 조건은 약관 기준') + '</div>');
+  ORD_K = ["con"];
   sCon.forEach(function(s){ P.push(s); });
   // 마무리 장: 확인사항 + 보장 시작 시점 + 자주 묻는 질문 + 다음 단계 (빈 곳 채우기 블록 중 0·2·끝 번을 여기서 고정 사용)
+  ORD_K = ["hosp"];
   hospSlides().forEach(function(x){ P.push('<div class="slide hsl">' + kick(HTX.kick) + x + src(HTX.src) + '</div>'); }); // 병원 지도 (캡틴 2026-12-16)
+  ORD_K = ["check"];
   var fx = fillers(true);
   P.push('<div class="slide">' + kick('마무리') + '<h2>함께 <em>확인할 점</em></h2>'
     + '<div class="chk" style="font-size:17px;line-height:1.9">✔ 🏥 표시 담보는 상급종합병원(암은 암중점치료기관 포함)에서 치료할 때 나와요<br>✔ 비급여 전용 담보는 건강보험이 되는 급여 치료엔 나오지 않아요<br>✔ 통합치료비는 한 해 가입금액까지 나와요<br>✔ 모든 금액은 예시이며 실제 지급은 약관과 심사 기준을 따라요</div>'
     + fx[0] + fx[2] + fx[fx.length - 1] + '</div>');
+  ORD_K = ["cards"];
   sCards.forEach(function(s){ P.push(s); });
   // 1-1. 보험이 필요한 이유 (캡틴 2026-12-11)
+  ORD_K = ["why"];
   P.push('<div class="slide">' + kick('보험이 필요한 이유') + '<h2>' + esc(d.customer) + ' 님, 보험은 <em>왜</em> 준비할까요?</h2><p class="sub">살면서 생길 수 있는 큰일 — 나이마다 걱정이 달라요</p>' + lifeStory(d)
     + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div>' + src('보장 내용은 가입한 담보·약관에 따라 달라요 · 실제 지급은 약관 기준') + '</div>');
 
-  SL = P; if (cur >= SL.length) cur = SL.length - 1;
+  SL = ordPt(P); if (cur >= SL.length) cur = SL.length - 1;
   var stage = document.getElementById("stage");
   stage.innerHTML = SL.join('');
   [].forEach.call(stage.querySelectorAll('.slide'), function(el, i){ el.insertAdjacentHTML('beforeend', '<div class="pg">' + (i + 1) + ' / ' + SL.length + '</div>'); });
@@ -2829,7 +3032,7 @@ function setView(v){
   document.getElementById("bSum").classList.toggle("on", v === "sum"); document.getElementById("bPt").classList.toggle("on", v === "pt");
   document.getElementById("vAsk").classList.toggle("on", v === "ask"); document.getElementById("bAsk").classList.toggle("on", v === "ask");
   document.getElementById("pageRule").textContent = v === "pt" ? "@page{size:A4;margin:0}" : "@page{size:A4;margin:8mm}";
-  if (v === "pt") { fit(); ptIdle(); }
+  if (v === "pt") { fit(); ptIdle(); } ordDraw();
 }
 // ---------- 빈 곳 채우기: 장마다 남은 높이를 재서 들어가는 정보만 넣는다 ----------
 // 내용은 확인된 사실만: 약관(감액·면책), MeAI(상급종합 47곳 등), 복지부 암통계, 일반 안내.
@@ -2921,6 +3124,7 @@ function fillGapsRun(part){
   function contentH0(el){ if (performance.now() > FG_END) throw new Error('쪽 맞추기가 끝나지 않아 멈췄어요'); measOn(el); var k = el.getBoundingClientRect().height / el.offsetHeight || 1, h = 0; [].forEach.call(el.children, function(c){ if (getComputedStyle(c).position !== 'absolute') h += c.getBoundingClientRect().height / k + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom); }); return h; }
   function shrinkTo(w, wid, ok){ for (var z = 0.97; z > 0.64; z -= 0.03) { w.style.zoom = z; w.style.width = (wid / z) + 'px'; if (ok()) return; } }
   // 요약형: 담보 목록이 넘치면 다음 쪽을 만들어 뒤쪽 분야부터 넘긴다
+  if (doS) ordPack(contentH0, roomS); // 순서를 바꿨거나 뺀 것이 있으면 쪽을 다시 짠다
   for (var pg = doS ? document.querySelector('#vSum .page') : null, np; pg; pg = pg.nextElementSibling) (function(pg){
     var hw = pg.querySelector('.hsw'); // 병원 지도 쪽은 넘기지 않고 한 쪽에 들어가는 가장 큰 크기로
     if (hw) { for (var hz = 1; hz > 0.6; hz -= 0.01) { hw.style.zoom = hz; hw.style.width = (718 / hz) + 'px'; if (contentH0(pg) <= roomS()) break; } return; }
@@ -2984,7 +3188,7 @@ function fillGapsRun(part){
   });
   var pages = [].slice.call(document.querySelectorAll('#vSum .page'));
   pages.forEach(function(pg, i){ var s = pg.querySelector('.pf span:last-child'); if (s) s.textContent = (i + 1) + ' / ' + pages.length; });
-  if (doS) run(pages, fillers(false), roomS, '.pf');
+  if (doS) run(pages, ordFill(fillers(false)), roomS, '.pf');
   // PT 지금 가입한 보험 장: 담보 이름이 길어 넘치면 아래 줄부터 다음 장으로 넘긴다
   if (doP) [].slice.call(document.querySelectorAll('#stage .slide')).forEach(function(sl){
     for (var c5 = sl, g5 = 0; c5.querySelector('table.conp') && contentH0(c5) > roomP() && g5++ < 6; c5 = nx5) {
@@ -3017,7 +3221,7 @@ function fillGapsRun(part){
   })();
   var pages = [].slice.call(document.querySelectorAll('#vSum .page'));
   pages.forEach(function(pg, i){ var s = pg.querySelector('.pf span:last-child'); if (s) s.textContent = (i + 1) + ' / ' + pages.length; });
-  if (doS) run(pages, fillers(false), roomS, '.pf');
+  if (doS) run(pages, ordFill(fillers(false)), roomS, '.pf');
   // PT 담보 카드: 넘치면 다음 장을 만들어 뒤 카드부터 넘긴다
   if (doP) (function splitCards(){
     var first = document.querySelector('#stage .slide.cardpage');
@@ -3100,7 +3304,7 @@ function ptUpto(n){
   q.els.forEach(function(e){ e.style.display = 'none'; });
   while (q.i <= n && q.i < q.els.length) {
     var el = q.els[q.i++], tf = el.style.transform; el.style.display = ''; el.style.transform = 'none';
-    try { q.step(el); } catch (e) { console.error(e); }
+    try { FG_END = performance.now() + 8000; q.step(el); } catch (e) { console.error(e); }
     el.style.transform = tf; el.style.display = 'none';
   }
   if (MEAS_EL && !document.documentElement.classList.contains('meas')) { MEAS_EL.classList.remove('solo'); MEAS_EL = null; }
@@ -3110,7 +3314,7 @@ function ptIdle(){
   if (!PTQ || PTQ.i >= PTQ.els.length || VIEW !== "pt") return;
   PTT = setTimeout(function(){ if (!PTQ || VIEW !== "pt") return; ptUpto(PTQ.i); showSlide(cur); ptIdle(); }, 25);
 }
-function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); STALE[v] = false; if (v === "pt") ptIdle(); }
+function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); }
 function panel(open){ document.getElementById("panel").classList.toggle("open", open); }
 function buildForm(){
