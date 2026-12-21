@@ -3884,12 +3884,14 @@ function parseProposal(pages){
           if (top > 0) { cells = cells.slice(0, -1).concat([wonKo(top), cells[cells.length - 1]]); ai = cells.length - 2; }
         }
       }
+      // 가입금액이 '안내참조'인 담보(보험료납입지원 등): 보험료 합계에는 넣고 보장 담보로는 쓰지 않는다
+      var ref = false; if (ai < 0) cells.forEach(function(c, i){ if (ai < 0 && i > 0 && /^안내참조$/.test(c.replace(/\s/g, "")) && /^[\d,]+$/.test(cells[i + 1] || "")) { ai = i; ref = true; } });
       if (ai < 1 || !cells[ai + 1] || !/^[\d,\s]+$/.test(cells[ai + 1])) return;
       var head = cells.slice(0, ai), no = null, name = "";
       for (var i = 0; i < head.length; i++) { m = head[i].match(/^(?:[가-힣\/\s]*\s)?(\d{1,4})(?:\s+(.*))?$/); if (m) { no = m[1]; name = head.slice(i + 1).join(""); if (m[2]) name = m[2] + name; break; } }
       if (no === null) return;
       if (!name.replace(/\s/g, "")) name = lines.filter(function(o, oi){ return oi !== li && o.x < 400 && Math.abs(o.y - l.y) <= (o.x < 95 ? 10 : 7) && (o.x >= 95 || /^[가-힣·\/\s]{2,12}\|\s*\D/.test(o.t)); }).map(function(o){ return o.t.split("|")[o.x < 95 ? 1 : 0]; }).join("");
-      r.riders.push({ no: no, name: name.replace(/\s/g, ""), amt: amtMan(cells[ai]), prem: +cells[ai + 1].replace(/[\s,]/g, ""), sup: sup });
+      r.riders.push({ no: no, name: name.replace(/\s/g, ""), amt: ref ? 0 : amtMan(cells[ai]), prem: +cells[ai + 1].replace(/[\s,]/g, ""), sup: sup, ref: ref });
     });
   });
   return r;
@@ -3934,6 +3936,7 @@ function buildFromPdf(ana, prop, who){
   var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0, cat: ocat[k] || "" }; });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
+    if (x.ref) return;
     var nm = cleanRider(x.name), m, renew = /갱신형|\d+년갱신/.test(x.name);
     if (cycTerm(nm)) { extraNew.push({ n: nm, now: 0, rec: 0, add: x.amt, rider: nm, renew: renew, unv: false }); matched++; return; }
     // 간병인·간호간병 일당은 병실 입원일당(1인실·2-3인실)과 다른 담보라 따로 둔다 → 간병인 보장 표
