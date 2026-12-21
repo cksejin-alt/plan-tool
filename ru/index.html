@@ -440,7 +440,7 @@
   @media print{ html.needcut body>*{display:none!important} html.needcut body:after{content:"Сначала отметьте страховки, которые расторгаются ([📄 Создать из PDF / фото] → «Есть страховки на расторжение?»)";display:block;padding:40px;font:700 18px sans-serif} }
   .pgo{width:100%;border:0;border-radius:999px;padding:11px;background:var(--red);color:#fff;font:700 15px Pretendard,"Segoe UI",Roboto,"Noto Sans",sans-serif;cursor:pointer} .pgo:disabled{opacity:.4;cursor:default}
   .prc{margin-top:8px;border-radius:9px;padding:8px 11px;background:var(--bg);font-size:13px} .prc.ok{background:#ECFDF3;color:#14532D} .prc.bad{background:#FFF7ED;color:#9A3412} #pResult .pgo{margin-top:10px}
-  .pdz.shot{grid-column:1/-1} .pd2>*{min-width:0} .pdz .pst{white-space:normal;overflow-wrap:anywhere}
+  .pdz.shot{grid-column:1/-1} .pd2>*{min-width:0} .pdz .pst{white-space:normal;overflow-wrap:anywhere} .ppf .pfn{display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
   .shr{margin-bottom:12px;font-size:12.5px} .shr .scu{border-radius:10px;padding:8px 12px;margin-bottom:8px;background:var(--bg)} .shr .scu.ok{background:#ECFDF3;color:#14532D} .shr .scu.bad{background:#FFF7ED;color:#9A3412}
   .shr .sc{border:1px solid #D9DBE0;border-radius:10px;padding:8px 10px;margin-bottom:8px} .shr .sch{display:flex;gap:6px;align-items:center;flex-wrap:wrap} .shr .sch input{border:1px solid #D9DBE0;border-radius:7px;padding:5px 7px;font:13px Pretendard,sans-serif;min-width:0}
   .shr .sch .co{width:110px;font-weight:700} .shr .sch .pr{flex:1;min-width:160px} .shr .sch .pm{width:96px;text-align:right} .shr .sch label{display:flex;gap:4px;align-items:center;white-space:nowrap;cursor:pointer}
@@ -4008,7 +4008,7 @@ function pdfStatus(){
   conList();
   document.getElementById("pAnaS").innerHTML = a && !a.shots ? '✅ Прочитано: покрытий ' + a.order.length + ' · договоров ' + a.contracts : '';
   var ps = document.getElementById("pPropS");
-  ps.innerHTML = PDF_IN.props.length ? PDF_IN.props.map(function(x, i){ return '<div class="ppf">✅ ' + esc(x.name) + ' · покрытий ' + x.r.riders.length + ' · в месяц ' + wonFull(x.r.total) + ' <button type="button" data-pi="' + i + '" title="Убрать">✕</button></div>'; }).join('')
+  ps.innerHTML = PDF_IN.props.length ? PDF_IN.props.map(function(x, i){ return '<div class="ppf">✅ <span class="pfn" title="' + esc(x.name) + '">' + esc(x.name) + '</span> · покрытий ' + x.r.riders.length + ' · в месяц ' + wonFull(x.r.total) + ' <button type="button" data-pi="' + i + '" title="Убрать">✕</button></div>'; }).join('')
     + (PDF_IN.props.length > 1 ? '<div class="ppf"><b>Итого файлов ' + PDF_IN.props.length + ' · покрытий ' + p.riders.length + ' · в месяц ' + wonFull(p.total) + '</b></div>' : '') : '';
   [].forEach.call(ps.querySelectorAll('button'), function(b){ b.onclick = function(e){ e.stopPropagation(); PDF_IN.props.splice(+b.dataset.pi, 1); PDF_IN.prop = mergeProps(); document.getElementById("pResult").innerHTML = ""; pdfStatus(); }; });
 }
