@@ -1555,9 +1555,19 @@ function covAxes0(){
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
-    var tier = 0, sum = 0;
-    x.items.forEach(function(it){ var v = f(it); if (x.a.max || /[1-5]종 수술비$/.test(it.n) || /^통합암진단비\(/.test(it.n.replace(/\s/g, "")) || /부상치료비.*\d+-\d+급/.test(it.n.replace(/\s/g, ""))) tier = Math.max(tier, v); else sum += v; });
-    return sum + tier;
+    var tier = {}, sum = 0;
+    x.items.forEach(function(it){
+      var v = f(it), s = it.n.replace(/\s/g, ""), g = "";
+      // 자동차보험 담보(무보험차상해·다른자동차)는 사고 손해 안에서 나오는 배상형이고, 납입면제·납입지원은 보장 금액이 아니라 그래프 합계에서 뺀다(캡틴 2026-12-23)
+      if (/무보험차|다른자동차|납입면제|납입지원/.test(s)) return;
+      // 한 번에 하나만 해당하는 묶음은 묶음마다 가장 큰 금액만: 1~5종 수술·등급별 부상치료비 / 통합암 묶음 / 통합전이암 부위 / 창상봉합술 A·B·C형
+      if (x.a.max || /[1-5]종 수술비$/.test(it.n) || /부상치료비.*\d+-\d+급/.test(s)) g = "t";
+      else if (/^통합암진단비\(/.test(s)) g = "통합암";
+      else if (/^통합전이암진단비/.test(s)) g = "전이암";
+      else if (/[ABC]형$/.test(s)) g = s.slice(0, -2);
+      if (g) tier[g] = Math.max(tier[g] || 0, v); else sum += v;
+    });
+    return Object.keys(tier).reduce(function(a, k){ return a + tier[k]; }, sum);
   };
   Object.keys(by).forEach(function(k){ var x = by[k]; x.now = total(x, function(it){ return +it.now || 0; }); x.aft = total(x, function(it){ return (+it.now || 0) + (+it.add || 0); }); });
   // 변호사 선임 현물급부 선택 가능 담보: 회사가 변호사를 직접 보내 주므로 그래프는 기준까지 가득 채운다(캡틴 지시 2026-11-17)
