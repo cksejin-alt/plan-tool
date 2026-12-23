@@ -1508,14 +1508,16 @@ var COV_PANELS = [
     { k: "t1", n: "交通事故处理支援金", s: "处理支援", b: 20000 }, { k: "t2", n: "律师聘请费用", s: "律师", b: 5000 }, { k: "t3", n: "罚款", s: "罚款", b: 3000 }, { k: "t4", n: "汽车事故受伤治疗金", s: "受伤治疗", b: 30 }, { k: "l1", n: "日常生活赔偿责任", s: "赔偿责任", b: 10000 }, { k: "o1", n: "牙齿治疗金", s: "牙齿", b: 150 }, { k: "o2", n: "骨折·烧伤", s: "骨折·烧伤", b: 100 }, { k: "o9", n: "其他保障", s: "其他", b: 5000, opt: 1 } ]}
 ];
 function covAxis(n){
-  var s = n.replace(/\s/g, "");
+  // 설계서 담보명 꼬리 "(355입원,수술고지간편가입)"의 '수술', "(유사암제외)"의 '유사암'에 걸리지 않게 떼고 본다(캡틴 2026-12-23)
+  var s = n.replace(/\s/g, "").replace(/\([^()]*고지[^()]*\)/g, "").replace(/(유사암|소액암)제외/g, "");
   if (careParse(n)) return [];
   if (/후유/.test(s)) return /상해질병|질병상해/.test(s) ? ["dh", "ah"] : /질병/.test(s) ? ["dh"] : ["ah"];
   if (/사망/.test(s)) return /질병/.test(s) ? ["dd"] : ["ad"];
   if (/실손|의료비|처방조제/.test(s)) return /통원|처방/.test(s) ? [/^상해통원/.test(s) ? "m4" : "m2"] : [/^상해입원/.test(s) ? "m3" : "m1"];
   if (/진단/.test(s)) {
+    if (/전이암/.test(s) && /갑상선|기타피부암/.test(s)) return ["o9"]; // 갑상선암 전이 때만 나오는 담보 → 유사암 진단 칸에 더하지 않는다
+    if (/일반암|^암진단|재진단|통합암/.test(s)) return ["c1"]; // 통합암(특정소액암 묶음 포함)은 유사암이 아니다
     if (/유사암|소액암|갑상선|대장점막/.test(s)) return ["c2"];
-    if (/일반암|^암진단|재진단|통합암/.test(s)) return ["c1"];
     if (/뇌혈관/.test(s)) return ["b1"];
     if (/뇌졸중/.test(s) && (/뇌졸중/.test(n) || /뇌출혈/.test(n) === /뇌경색/.test(n))) return ["b2"];
     if (/뇌출혈/.test(s)) return ["b3"];
@@ -1524,7 +1526,7 @@ function covAxis(n){
     if (/골절|화상/.test(s)) return ["o2"];
     return ["o9"];
   }
-  if (/수술/.test(s) && /[1-5][-~～][1-5]종|[1-5]종수술/.test(s)) return ["s5"];
+  if (/수술/.test(s) && /[1-5][-~～][1-5]종|[1-5]종수술|^(질병|상해)종수술비$/.test(s)) return ["s5"]; // 보장분석 분류 '질병종수술비·상해종수술비' = 1~5종 수술비
   if (/\d+대[^수]*수술/.test(s)) return ["sn"];
   if (/중입자/.test(s)) return ["cj"];
   if (/암통합치료비|항암방사선/.test(s)) return ["ct", "cj"]; // 방사선·중입자 치료 때도 나오는 담보라 두 칸에 함께 센다
@@ -1554,7 +1556,7 @@ function covAxes0(){
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
     var tier = 0, sum = 0;
-    x.items.forEach(function(it){ var v = f(it); if (x.a.max || /[1-5]종 수술비$/.test(it.n) || /부상치료비.*\d+-\d+급/.test(it.n.replace(/\s/g, ""))) tier = Math.max(tier, v); else sum += v; });
+    x.items.forEach(function(it){ var v = f(it); if (x.a.max || /[1-5]종 수술비$/.test(it.n) || /^통합암진단비\(/.test(it.n.replace(/\s/g, "")) || /부상치료비.*\d+-\d+급/.test(it.n.replace(/\s/g, ""))) tier = Math.max(tier, v); else sum += v; });
     return sum + tier;
   };
   Object.keys(by).forEach(function(k){ var x = by[k]; x.now = total(x, function(it){ return +it.now || 0; }); x.aft = total(x, function(it){ return (+it.now || 0) + (+it.add || 0); }); });
@@ -3919,6 +3921,12 @@ function buildFromPdf(ana, prop, who){
     if (cfGroup(nm)) { var rw = {}; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i]) rw[x.co] = 1; }); rw = Object.keys(rw); if (rw.length) byN[nm].raw = rw; byN[nm].narrow = nm === '뇌졸중 진단비' && rw.length > 0 && rw.every(function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); });
       if (nm === '뇌졸중 진단비') { var bd = 0, isB = function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); }; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && isB(x.co)) bd += am(x, i); });
         if (bd) { byN[nm].now = Math.max(0, byN[nm].now - bd); byN[nm].narrow = false; byN[nm].raw = rw.filter(function(x){ return !isB(x); }); var bg = D.groups.filter(function(g){ return g.items.indexOf(byN[nm]) >= 0; })[0]; bg.items.splice(bg.items.indexOf(byN[nm]) + 1, 0, byN['뇌출혈 진단비'] = { n: '뇌출혈 진단비', now: bd, rec: 0, add: 0, cat: '뇌졸중진단비' }); } } }
+  });
+  // 5세대 실손(2026~): 입통원 담보 하나가 급여·비급여(중증·비중증)로 여러 줄 → 보장분석 현황표는 줄을 더해 1억1천으로 보인다.
+  // 실손은 한도 안에서 실제 쓴 돈만 나오므로 가장 큰 줄 하나만 센다. 입통원은 입원·통원이 한 한도라 통원 칸도 같은 금액(캡틴 2026-12-23)
+  ["상해", "질병"].forEach(function(p){
+    var top = 0; ana.extra.forEach(function(x, i){ if (x.kind === "실손" && !skip[x.ci] && !del[i] && x.co.replace(/\s/g, "").indexOf(p + "입통원") === 0) top = Math.max(top, am(x, i)); });
+    if (top) [p + " 입원 (실손)", p + " 통원 (실손)"].forEach(function(nm){ if (byN[nm]) byN[nm].now = top; });
   });
   // 현황표에 없는 현재 보장(수술비·특정질병 등)은 회사담보명 그대로 '그 밖의 현재 보장'에 모은다
   var other = {}, covKeys = {};
