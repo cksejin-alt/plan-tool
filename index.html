@@ -418,6 +418,13 @@
   .pd2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .pdz{border:2px dashed #D1D5DB;border-radius:12px;padding:16px 12px;text-align:center;color:var(--sub);cursor:pointer;font-size:12.5px} .pdz.on{border-color:var(--red);background:var(--pink)} .pdz b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px} .pst{margin-top:6px;font-weight:700;color:var(--ink)}
   .pcon{border:1px solid #D9DBE0;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px} .pcon small{display:block;color:var(--sub);font-size:11.5px;margin:2px 0 6px} .pcon label{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line);cursor:pointer} .pcon label span{flex:1} .pcon label em{font-style:normal;color:var(--sub);font-size:12px;white-space:nowrap}
+  .pchk{margin-top:12px;border:2px solid #D97706;border-radius:12px;padding:12px 13px;font-size:13px;background:#FFFBEB} .pchk.done{border-color:#16A34A;background:#fff}
+  .pchk>b{font-size:15px} .pchk>b em{font-style:normal;color:#9A3412} .pchk>small{display:block;color:#5C4214;font-size:12px;margin:3px 0 8px}
+  .pchk .ck{background:#fff;border:1px solid #F1D9A6;border-radius:9px;padding:9px 11px;margin-top:7px;overflow-wrap:anywhere} .pchk .ck.ok{opacity:.75} .pchk .ck.ref{border-style:dashed}
+  .pchk .ck p{margin:0 0 5px} .pchk .ck.ok p{margin:0} .pchk u{text-decoration:none;font-weight:700;background:#9A3412;color:#fff;border-radius:6px;padding:2px 7px;font-size:11.5px} .pchk .ok u{background:#14532D} .pchk .ref u{background:#4B5563} .pchk p small{color:var(--sub)}
+  .pchk .ci{display:flex;flex-wrap:wrap;gap:8px} .pchk .ci label{display:grid;gap:2px;font-size:11.5px;color:#4B5563;min-width:0} .pchk .ci label:first-child:not(:last-child){flex:1 1 200px} .pchk .ci span{display:flex;gap:4px;align-items:center} .pchk .ci i{font-style:normal}
+  .pchk input{width:110px;min-width:0;border:1px solid #9CA3AF;border-radius:8px;padding:9px;font:16px Pretendard,sans-serif;color:#1F2328} .pchk input[data-f=n]{width:100%} .pchk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(214,51,76,.18)}
+  .pchk .cb{display:flex;gap:7px;margin-top:8px} .pchk .cb button{border:1px solid #9CA3AF;background:#fff;color:#1F2328;border-radius:999px;padding:9px 15px;font:700 13px Pretendard,sans-serif;cursor:pointer} .pchk .cb .pri{background:#14532D;border-color:#14532D;color:#fff}
   .pcut{margin-top:12px;border:2px solid var(--red);border-radius:12px;padding:12px 13px;font-size:13px;background:#fff} .pcut.done{border-color:#16A34A}
   #pCut.warn .pcut{box-shadow:0 0 0 4px rgba(214,51,76,.18)}
   .pcut>b{font-size:15px} .pcut>small{display:block;color:var(--sub);font-size:11.5px;margin:3px 0 8px}
@@ -3864,7 +3871,7 @@ function parseAnalysis(pages){
       var c = cellsOf(l.t);
       if (c.length >= 2 && /^\d+$/.test(c[0]) && /^(정액|실손)$/.test(c[1])) {
         var a = c.length === 5 ? amtMan(c[4]) : c.length === 4 ? amtMan(c[3]) : null;
-        if (a === null) r.odd++;
+        if (a === null) { r.odd++; (r.miss = r.miss || []).push({ n: c[2] || "", sig: c.length > 4 ? c[3] : "기타", kind: c[1], ci: r.list.length - 1 }); }
         else if (c.length === 5) r.extra.push({ co: c[2], sig: c[3], amt: a, kind: c[1], ci: r.list.length - 1 });
         else glued.push({ raw: c[2], amt: a, kind: c[1], ci: r.list.length - 1, at: r.extra.length }); // 회사담보명이 길어 신정원담보명과 한 칸으로 붙은 줄
         return;
@@ -3935,7 +3942,7 @@ function parseProposal(pages){
       }
       // 가입금액이 '안내참조'인 담보(보험료납입지원 등): 보험료 합계에는 넣고 보장 담보로는 쓰지 않는다
       var ref = false; if (ai < 0) cells.forEach(function(c, i){ if (ai < 0 && i > 0 && /^안내참조$/.test(c.replace(/\s/g, "")) && /^[\d,]+$/.test(cells[i + 1] || "")) { ai = i; ref = true; } });
-      if (ai < 1 || !cells[ai + 1] || !/^[\d,\s]+$/.test(cells[ai + 1])) return;
+      if (ai < 1 || !cells[ai + 1] || !/^[\d,\s]+$/.test(cells[ai + 1])) { var lp = cells[cells.length - 1] || ""; if (cells.length > 1 && /^(?:[가-힣\/\s]*\s)?\d{1,4}(\s|$)/.test(cells[0]) && /^[\d,]+$/.test(lp)) (r.miss = r.miss || []).push({ n: cells.slice(0, -1).join(" ").replace(/^\D*\d{1,4}\s*/, ""), prem: +lp.replace(/,/g, "") }); return; }
       var head = cells.slice(0, ai), no = null, name = "";
       for (var i = 0; i < head.length; i++) { m = head[i].match(/^(?:[가-힣\/\s]*\s)?(\d{1,4})(?:\s+(.*))?$/); if (m) { no = m[1]; name = head.slice(i + 1).join(""); if (m[2]) name = m[2] + name; break; } }
       if (no === null) return;
@@ -4062,7 +4069,7 @@ function pdfStatus(){
   var ps = document.getElementById("pPropS");
   ps.innerHTML = PDF_IN.props.length ? PDF_IN.props.map(function(x, i){ return '<div class="ppf">✅ <span class="pfn" title="' + esc(x.name) + '">' + esc(x.name) + '</span> · 담보 ' + x.r.riders.length + '가지 · 월 ' + wonFull(x.r.total) + ' <button type="button" data-pi="' + i + '" title="빼기">✕</button></div>'; }).join('')
     + (PDF_IN.props.length > 1 ? '<div class="ppf"><b>합산 ' + PDF_IN.props.length + '개 · 담보 ' + p.riders.length + '가지 · 월 ' + wonFull(p.total) + '</b></div>' : '') : '';
-  [].forEach.call(ps.querySelectorAll('button'), function(b){ b.onclick = function(e){ e.stopPropagation(); PDF_IN.props.splice(+b.dataset.pi, 1); PDF_IN.prop = mergeProps(); document.getElementById("pResult").innerHTML = ""; pdfStatus(); }; });
+  [].forEach.call(ps.querySelectorAll('button'), function(b){ b.onclick = function(e){ e.stopPropagation(); PDF_IN.props.splice(+b.dataset.pi, 1); PDF_IN.ok = {}; PDF_IN.prop = mergeProps(); document.getElementById("pResult").innerHTML = ""; pdfStatus(); }; });
 }
 function pdfErr(e){ // 영어로 나오던 PDF 오류를 쉬운 말로
   var n = (e && e.name) || "", t = String((e && e.message) || e);
@@ -4081,6 +4088,7 @@ async function pdfTake(kind, file){
     var r = kind === "ana" ? parseAnalysis(pages) : parseProposal(pages);
     if (kind === "ana" && !r.order.length) throw new Error("보장분석표를 찾지 못했어요. 보장분석 PDF가 맞는지 확인해 주세요.");
     if (kind === "prop" && !r.riders.length) throw new Error("담보 표를 찾지 못했어요. 가입제안서 PDF가 맞는지 확인해 주세요.");
+    PDF_IN.ok = {}; // 새 파일이면 확인도 처음부터
     if (kind === "ana") PDF_IN.ana = r; else { PDF_IN.props.push({ name: file.name, r: r }); PDF_IN.prop = mergeProps(); }
     pdfStatus();
   } catch (e) { pdfStatus(); el.insertAdjacentHTML("beforeend", '<div class="ppf" style="color:var(--red)">❌ ' + (kind === "prop" ? esc(file.name) + ': ' : '') + esc(pdfErr(e)) + '</div>'); }
@@ -4105,23 +4113,94 @@ function pdfBuild(keep){
   var chk = M.js.filter(function(x){ return x.steps.some(function(s){ return s.rows.some(function(r){ return !r.ok; }); }); }).length;
   if (chk) h += '<div class="prc bad">⚠️ 치료 예시 ' + chk + '가지에 "확인" 표시가 있어요. 통합치료비 가입금액이 약관 지급표(기본형 4천만·8천만·1억 / Ⅱ 4천만·7천만·1억 / 순환계 2천만·3천만·5천만·8천만·1억)에 없는 금액이라 그 금액은 합계에서 빠졌어요.</div>';
   h += '<div class="prc">금액은 PDF에서 자동으로 읽은 값이에요. 고객에게 보여 주기 전에 설계서와 한 번 더 맞춰 보세요.</div>'
-     + (PDF_IN.ana ? '<div id="pCut"></div>' : '')
+     + '<div id="pChk"></div>' + (PDF_IN.ana ? '<div id="pCut"></div>' : '')
      + '<button class="pgo pAfter" onclick="pdfBox(false);setView(\'sum\');window.scrollTo(0,0)">제안서 보기</button>'
      + '<button class="pgo pAfter" style="background:var(--ink)" onclick="pdfBox(false);linkBox(true)">🔗 고객에게 보낼 링크 만들기</button>';
   document.getElementById("pResult").innerHTML = h;
+  chkDraw();
   if (PDF_IN.ana) cutStep();
   cutGate();
+}
+// ---------- 설계사 확인 화면 (캡틴 2026-12-25): 못 읽은 담보·유난히 큰 금액·합계가 다른 곳을 제안서 내보내기 전에 모아 보여 준다 ----------
+// 다 고치거나 확인해야 인쇄·링크가 열린다. 확인 내용은 PDF_IN에만 두고 DATA에는 넣지 않아 고객 링크로 나가지 않는다.
+var CHK_T = {
+  ko: { h: "내보내기 전에 확인해 주세요", left: function(n){ return "남은 것 " + n + "개"; }, sub: "PDF에서 못 읽었거나 이상해 보이는 곳이에요. 여기서 고치거나 확인하면 인쇄·링크 보내기가 열려요. 고객 화면에는 나오지 않아요.", ok: "✅ 못 읽은 담보, 유난히 큰 금액, 합계가 다른 곳이 없어요.", miss: "못 읽은 담보", big: "금액이 커요", sum: "합계가 달라요", ref: "참고", nm: "담보 이름", am: "금액", pr: "월 보험료", man: "만원", won: "원", add: "넣기", skip: "빼기", fix: "고치기", yes: "맞아요", seen: "확인했어요", ana: "보장분석", prop: "가입제안서", s1: function(a, b){ return "읽은 보험료 합 " + a + " · 설계서 합계 " + b; }, s2: function(a, b){ return "현황표 " + a + " · 계약표 합 " + b; }, al: "아직 확인하지 않은 금액이 있어요. '내보내기 전에 확인해 주세요' 칸을 먼저 마쳐 주세요." }, /*4개언어*/
+  zh: { h: "发送前请先确认", left: function(n){ return "还剩 " + n + " 项"; }, sub: "这些是PDF中未能读取或看起来异常的地方。在此修改或确认后，才能打印和发送链接。客户页面不会显示。", ok: "✅ 没有未读取的保障、异常大的金额或合计不符。", miss: "未读取的保障", big: "金额偏大", sum: "合计不符", ref: "参考", nm: "保障名称", am: "金额", pr: "月保费", man: "万韩元", won: "韩元", add: "加入", skip: "不加入", fix: "修改", yes: "正确", seen: "已确认", ana: "保障分析", prop: "投保建议书", s1: function(a, b){ return "读取的保费合计 " + a + " · 设计书合计 " + b; }, s2: function(a, b){ return "现况表 " + a + " · 合同表合计 " + b; }, al: "还有未确认的金额。请先完成“发送前请先确认”一栏。" },
+  vi: { h: "Hãy kiểm tra trước khi gửi", left: function(n){ return "Còn " + n + " mục"; }, sub: "Đây là những chỗ không đọc được trong PDF hoặc trông bất thường. Sửa hoặc xác nhận tại đây thì mới in và gửi liên kết được. Khách hàng không thấy phần này.", ok: "✅ Không có quyền lợi chưa đọc được, số tiền quá lớn hay tổng bị lệch.", miss: "Chưa đọc được", big: "Số tiền lớn", sum: "Tổng bị lệch", ref: "Tham khảo", nm: "Tên quyền lợi", am: "Số tiền", pr: "Phí tháng", man: "×10.000 won", won: "won", add: "Thêm", skip: "Bỏ", fix: "Sửa", yes: "Đúng rồi", seen: "Đã kiểm tra", ana: "Phân tích bảo hiểm", prop: "Bản đề xuất", s1: function(a, b){ return "Tổng phí đọc được " + a + " · Tổng trên bản thiết kế " + b; }, s2: function(a, b){ return "Bảng tổng quan " + a + " · Tổng bảng hợp đồng " + b; }, al: "Vẫn còn số tiền chưa kiểm tra. Hãy hoàn tất mục “Hãy kiểm tra trước khi gửi” trước." },
+  ru: { h: "Проверьте перед отправкой", left: function(n){ return "Осталось: " + n; }, sub: "Здесь то, что не удалось прочитать в PDF или что выглядит необычно. Исправьте или подтвердите — тогда откроются печать и отправка ссылки. Клиент этого не увидит.", ok: "✅ Непрочитанных покрытий, слишком больших сумм и расхождений в итогах нет.", miss: "Не прочитано", big: "Большая сумма", sum: "Итог не сходится", ref: "Справка", nm: "Название покрытия", am: "Сумма", pr: "Взнос в месяц", man: "×10 000 вон", won: "вон", add: "Добавить", skip: "Убрать", fix: "Исправить", yes: "Верно", seen: "Проверено", ana: "Анализ покрытия", prop: "Предложение", s1: function(a, b){ return "Сумма прочитанных взносов " + a + " · итог в предложении " + b; }, s2: function(a, b){ return "Сводная таблица " + a + " · сумма по договорам " + b; }, al: "Есть непроверенные суммы. Сначала завершите раздел «Проверьте перед отправкой»." }
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+// 유난히 큰 금액의 잣대: 담보군 기준 금액의 3배(실손·그 밖의 담보는 1억 넘을 때, 하루 일당은 50만원 넘을 때). 자동차보험 담보는 보지 않는다
+function chkBig(n, amt){
+  if (/무보험차|다른자동차|대인|대물/.test(String(n).replace(/\s/g, ""))) return false;
+  if (careParse(n)) return amt > 50;
+  var k = covAxis(n)[0], b = 0; COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ if (a.k === k) b = a.b; }); });
+  return amt > (k === "dy" ? 50 : /^(m\d|o9)$/.test(k) || !b ? 10000 : b * 3);
+}
+function chkSum(k){ var s = 0, n = 0; PDF_IN.ana.extra.forEach(function(x){ if (x.sig.replace(/\s/g, "") === k) { s += x.amt; n++; } }); return n ? Math.round(s * 1e4) / 1e4 : null; }
+// block: 마쳐야 내보낼 수 있는 것 / 아니면 참고
+function chkAll(){
+  var a = PDF_IN.ana, p = PDF_IN.prop, ok = PDF_IN.ok || {}, L = [], put = function(o){ o.done = !!ok[o.id]; L.push(o); };
+  if (a) {
+    (a.miss || []).forEach(function(x, i){ if (!a.skip[x.ci]) put({ id: "am" + i, k: "miss", src: "ana", n: x.n, i: i, block: 1 }); });
+    a.extra.forEach(function(x, i){ if (!a.skip[x.ci] && (chkBig(x.co, x.amt) || (x.sig !== "기타" && chkBig(x.sig, x.amt)))) put({ id: "ab" + i + "|" + x.amt, k: "big", src: "ana", n: x.co, co: (a.list[x.ci] || {}).co, i: i, v: x.amt, block: 1 }); });
+    a.order.forEach(function(k){ var s = chkSum(k), v = a.cov[k].now; if (s === null ? !a.extra.length && chkBig(k, v) : Math.abs(s - v) > 0.01) put(s === null ? { id: "ac" + k + "|" + v, k: "big", src: "cov", n: k, i: k, v: v, block: 1 } : { id: "as" + k + "|" + v + "|" + s, k: "ref", src: "cov", n: k, i: k, v: v, s: s }); });
+  }
+  if (p) {
+    PDF_IN.props.forEach(function(o, j){ var r = o.r, sum = r.riders.reduce(function(s, x){ return s + x.prem; }, 0), off = sum !== r.total;
+      if (off || ok["pmopen" + j]) (r.miss || []).forEach(function(x, i){ put({ id: "pm" + j + "_" + i, k: "miss", src: "prop", n: x.n, prem: x.prem, i: i, j: j, block: 1 }); });
+      r.riders.forEach(function(x, i){ if (!x.ref && chkBig(x.name, x.amt)) put({ id: "pb" + j + "_" + i + "|" + x.amt, k: "big", src: "prop", n: x.name, i: i, j: j, v: x.amt, block: 1 }); });
+      if (off) put({ id: "ps" + j + "|" + sum, k: "sum", src: "prop", n: o.name, a: sum, b: r.total, block: 1 }); });
+  }
+  return L;
+}
+function chkOpen(){ return chkAll().filter(function(o){ return o.block && !o.done; }); }
+function chkNeed(){ return !!(DATA.fromPdf && (PDF_IN.ana || PDF_IN.prop) && chkOpen().length); }
+function chkGo(){ pdfBox(true); var b = document.getElementById("pChk"); if (b) b.scrollIntoView({ block: "center" }); alert(CHK_T.al); }
+function chkDraw(){
+  var box = document.getElementById("pChk"); if (!box) return;
+  var T = CHK_T, L = chkAll(), left = chkOpen().length;
+  if (!L.length) { box.innerHTML = '<div class="prc ok">' + T.ok + '</div>'; return; }
+  L.sort(function(x, y){ return (x.done || !x.block) - (y.done || !y.block); });
+  var inp = function(f, v, l, u){ return '<label>' + l + '<span><input data-f="' + f + '"' + (f === "n" ? '' : ' inputmode="decimal"') + ' value="' + esc(v == null ? "" : v) + '">' + (u ? '<i>' + u + '</i>' : '') + '</span></label>'; };
+  box.innerHTML = '<div class="pchk' + (left ? '' : ' done') + '"><b>' + (left ? '🔎 ' : '✅ ') + T.h + ' <em>' + (left ? T.left(left) : '') + '</em></b><small>' + T.sub + '</small>' + L.map(function(o){
+    var d = L.indexOf(o), b = function(act, t, pri){ return '<button type="button" data-d="' + d + '" data-a="' + act + '"' + (pri ? ' class="pri"' : '') + '>' + t + '</button>'; };
+    var hd = '<div class="ck' + (o.done ? ' ok' : o.block ? '' : ' ref') + '" data-row="' + d + '"><p><u>' + (o.done ? '✓ ' : '') + T[o.k] + '</u> ' + esc(o.k === "miss" ? "" : o.n) + ' <small>' + T[o.src === "prop" ? "prop" : "ana"] + (o.co ? ' · ' + esc(o.co) : '') + '</small></p>';
+    if (o.done) return hd + '</div>';
+    if (o.k === "sum") return hd + '<p>' + T.s1(wonFull(o.a), wonFull(o.b)) + '</p><div class="cb">' + b("ok", T.seen, 1) + '</div></div>';
+    if (o.k === "miss") return hd + '<div class="ci">' + inp("n", o.n, T.nm) + inp("v", "", T.am, T.man) + (o.src === "prop" ? inp("p", o.prem, T.pr, T.won) : '') + '</div><div class="cb">' + b("add", T.add, 1) + b("ok", T.skip) + '</div></div>';
+    return hd + (o.k === "ref" ? '<p>' + T.s2(won(o.v), won(o.s)) + '</p>' : '<p><strong>' + won(o.v) + '</strong></p>') + '<div class="ci">' + inp("v", o.v, T.am, T.man) + '</div><div class="cb">' + (o.k === "big" ? b("ok", T.yes, 1) : '') + b("fix", T.fix) + '</div></div>';
+  }).join("") + '</div>';
+  box.onclick = function(e){ var t = e.target; if (t.dataset.a) chkDo(L[t.dataset.d], t.dataset.a, box.querySelector('[data-row="' + t.dataset.d + '"]')); };
+}
+function chkVal(el, zero){ var s = el ? el.value.replace(/[\s,]/g, "") : "", v = /^\d+(\.\d+)?$/.test(s) ? +s : amtMan(s); if (v == null || isNaN(v) || (!zero && !(v > 0))) { if (el) { el.classList.add("bad"); el.focus(); } return null; } return v; }
+function chkDo(o, act, row){
+  var a = PDF_IN.ana, f = function(k){ return row.querySelector('[data-f="' + k + '"]'); }, v;
+  PDF_IN.ok = PDF_IN.ok || {};
+  if (act !== "ok" && (v = chkVal(f("v"), act === "fix")) === null) return;
+  if (act === "ok") PDF_IN.ok[o.id] = 1;
+  else if (act === "add") {
+    var n = f("n").value.trim(); if (!n) { f("n").classList.add("bad"); f("n").focus(); return; }
+    if (o.src === "ana") { var m = a.miss[o.i]; a.extra.push({ co: n, sig: m.sig, amt: v, kind: m.kind, ci: m.ci }); a.odd = Math.max(0, a.odd - 1); }
+    else { var pv = chkVal(f("p"), true); if (pv === null) return; PDF_IN.ok["pmopen" + o.j] = 1; PDF_IN.props[o.j].r.riders.push({ no: "", name: n.replace(/\s/g, ""), amt: v, prem: Math.round(pv), sup: false, ref: false }); }
+    PDF_IN.ok[o.id] = 1;
+  } else if (o.src === "cov") a.cov[o.i].now = v;
+  else if (o.src === "ana") { // 현황표와 계약표 합이 맞던 담보는 현황표도 같은 만큼 고친다(같은 숫자를 잘못 읽은 것)
+    var x = a.extra[o.i], k = x.sig.replace(/\s/g, ""), s = chkSum(k); if (a.cov[k] && Math.abs(a.cov[k].now - s) < 0.01) a.cov[k].now = Math.max(0, a.cov[k].now + v - x.amt); x.amt = v; PDF_IN.ok["ab" + o.i + "|" + v] = 1;
+  } else { PDF_IN.props[o.j].r.riders[o.i].amt = v; PDF_IN.ok["pb" + o.j + "_" + o.i + "|" + v] = 1; }
+  PDF_IN.prop = mergeProps();
+  if (act === "ok") { chkDraw(); cutGate(); rsLater(); return; }
+  var sc = document.querySelector("#pdfBox"), y = sc.scrollTop; pdfBuild(!!(a && DATA.cutOk)); sc.scrollTop = y;
 }
 // ---------- 정리하는 보험 (해지·담보 삭제) ----------
 // 체크를 푼 계약 = 해지 줄. 줄어드는 월 보험료는 설계사가 직접 적는다(PDF 금액은 참고). 담보만 지우는 경우는 [+ 담보 삭제 추가].
 function cutNeed(){ return !!(DATA.fromPdf && !DATA.cutOk); }
 function cutGate(){
-  var lock = cutNeed();
+  var lock = cutNeed() || chkNeed();
   [].forEach.call(document.querySelectorAll("#pResult .pAfter"), function(b){ b.disabled = lock; });
   ["bPrint", "bLink"].forEach(function(id){ var b = document.getElementById(id); b.classList.toggle("lock", lock); b.title = lock ? "정리하는 보험을 먼저 확인해 주세요" : ""; });
   document.documentElement.classList.toggle("needcut", lock);
 }
-function cutBlocked(){ if (!cutNeed()) return false; pdfBox(true); var c = document.getElementById("pCut"); if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("warn"); } alert("먼저 '정리하는 보험이 있나요?'를 확인해 주세요.\n해지·담보 삭제가 없으면 '해지·삭제하는 계약이 없습니다'를 고르면 돼요."); return true; }
+function cutBlocked(){ if (chkNeed()) { chkGo(); return true; } if (!cutNeed()) return false; pdfBox(true); var c = document.getElementById("pCut"); if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("warn"); } alert("먼저 '정리하는 보험이 있나요?'를 확인해 주세요.\n해지·담보 삭제가 없으면 '해지·삭제하는 계약이 없습니다'를 고르면 돼요."); return true; }
 function numIn(v){ v = String(v == null ? "" : v).replace(/[^0-9]/g, ""); return v === "" ? null : +v; }
 function cutLines(){
   var a = PDF_IN.ana, c = PDF_IN.cut, cl = [], cm = [];
@@ -4229,6 +4308,7 @@ async function cutGuideCopy(){
 }
 function cutSay(t){ var m = document.getElementById("cMsg"); if (m) { m.textContent = t; m.style.display = t ? "block" : "none"; } }
 function cutApply(){
+  if (chkNeed()) return chkGo();
   var a = PDF_IN.ana, c = PDF_IN.cut, sk = (a.list || []).filter(function(x, i){ return a.skip[i]; });
   if (c.none) {
     if (sk.length) return cutSay("위 목록에서 체크를 푼 계약이 " + sk.length + "건 있어요. 해지하지 않으면 다시 체크해 주시고, 해지하면 '없습니다' 선택을 풀고 금액을 적어 주세요.");
@@ -4557,7 +4637,6 @@ function renderCust(){
   // 전화 유도
   // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
   h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>보험이 필요한 이유</span><h2>살면서 생길 수 있는 큰일, 보험이 이렇게 도와줘요</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div></div></div></section>';
-  h += hospCust(); // 병원 지도 (캡틴 2026-12-17)
   var bw = '<span>보장 제안</span><span>10분 상담</span><span>' + esc(d.agent || '') + ' 컨설턴트</span><span>궁금하면 전화 주세요</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>상담</span><h2>궁금한 건<br><span class="mut">통화 10분이면</span> 돼요</h2>'
      + '<p class="desc">보험료가 부담되거나 빼고 싶은 담보가 있으면 말씀해 주세요. 거기에 맞춰 다시 짜 드릴게요.</p></div><div class="btns" data-r style="--i:1">'
@@ -4739,7 +4818,7 @@ function rsRestore(){
   if (s.pdf) { PDF_IN = s.pdf; if (!PDF_IN.props) PDF_IN.props = []; }
   if (s.f) { document.getElementById("pName").value = s.f.name || ""; document.getElementById("pAge").value = s.f.age || ""; if (s.f.sex) document.getElementById("pSex").value = s.f.sex; }
   try { pdfStatus(); } catch (e) {}
-  if (s.data.fromPdf && !s.data.cutOk && s.pdf && (PDF_IN.ana || PDF_IN.prop)) {
+  if (s.data.fromPdf && (!s.data.cutOk || chkOpen().length) && s.pdf && (PDF_IN.ana || PDF_IN.prop)) {
     // '정리하는 보험' 확인 전이면 그 단계 화면을 다시 띄우고, 고친 숫자는 저장된 값으로 되돌린다
     pdfBuild(false); DATA = s.data; renderAll(); buildForm(); cutGate(); pdfBox(true);
   } else {
@@ -5177,7 +5256,7 @@ function shotAna(){
   return r;
 }
 function shotApply(resetSkip){
-  var old = PDF_IN.ana && PDF_IN.ana.shots ? PDF_IN.ana.skip : {};
+  var old = PDF_IN.ana && PDF_IN.ana.shots ? PDF_IN.ana.skip : {}; PDF_IN.ok = {};
   if (!SHOT.cons.length) { if (PDF_IN.ana && PDF_IN.ana.shots) PDF_IN.ana = null; }
   else { PDF_IN.ana = shotAna(); PDF_IN.ana.skip = resetSkip ? {} : old; }
   var cu = SHOT.cust, nm = document.getElementById("pName"), ag = document.getElementById("pAge");
