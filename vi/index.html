@@ -426,6 +426,7 @@
   .pchk .ck p{margin:0 0 5px} .pchk .ck.ok p{margin:0} .pchk u{text-decoration:none;font-weight:700;background:#9A3412;color:#fff;border-radius:6px;padding:2px 7px;font-size:11.5px} .pchk .ok u{background:#14532D} .pchk .ref u{background:#4B5563} .pchk p small{color:var(--sub)}
   .pchk .ci{display:flex;flex-wrap:wrap;gap:8px} .pchk .ci label{display:grid;gap:2px;font-size:11.5px;color:#4B5563;min-width:0} .pchk .ci label:first-child:not(:last-child){flex:1 1 200px} .pchk .ci span{display:flex;gap:4px;align-items:center} .pchk .ci i{font-style:normal}
   .pchk input{width:110px;min-width:0;border:1px solid #9CA3AF;border-radius:8px;padding:9px;font:16px Pretendard,sans-serif;color:#1F2328} .pchk input[data-f=n]{width:100%} .pchk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(214,51,76,.18)}
+  .pchk .rl{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:13px} .pchk .rl input{width:18px;height:18px;flex:none} #pRep>p{margin:8px 0 0}
   .pchk .cb{display:flex;gap:7px;margin-top:8px} .pchk .cb button{border:1px solid #9CA3AF;background:#fff;color:#1F2328;border-radius:999px;padding:9px 15px;font:700 13px Pretendard,sans-serif;cursor:pointer} .pchk .cb .pri{background:#14532D;border-color:#14532D;color:#fff}
   .pcut{margin-top:12px;border:2px solid var(--red);border-radius:12px;padding:12px 13px;font-size:13px;background:#fff} .pcut.done{border-color:#16A34A}
   #pCut.warn .pcut{box-shadow:0 0 0 4px rgba(214,51,76,.18)}
@@ -946,25 +947,28 @@ var SHORT_BASE = "https://go.bojang-plan.workers.dev";
 // 고객 링크는 늘 누구나 열 수 있는 공개 주소로 (도구를 비밀번호 걸린 다른 주소에서 열어도) — 캡틴 2026-12-15
 var PUB_HERE = (function(){ var h = location.href.split(/[?#]/)[0]; return /^file:|^https?:\/\/(localhost|127\.)/.test(h) ? h : h.replace(/^https?:\/\/[^\/]+\/plan-tool\//, "https://cksejin-alt.github.io/plan-tool/"); })();
 // 도구를 다른 주소(비밀번호 걸린 sytool)에서 열면 서버가 직접 저장을 막으므로, 공개 주소의 중계 페이지(relay.html)를 거쳐 저장 — 캡틴 2026-12-15
+function relayPost(msg){
+  return new Promise(function(ok, no){
+    var f = document.createElement("iframe"), n = Math.random().toString(36).slice(2), t = setTimeout(function(){ end(); no(new Error("relay timeout")); }, 15000);
+    function end(){ clearTimeout(t); removeEventListener("message", on); f.remove(); }
+    function on(e){ if (e.source !== f.contentWindow || !e.data) return;
+      if (e.data.t === "relay-ready") f.contentWindow.postMessage(Object.assign({ n: n }, msg), "https://cksejin-alt.github.io");
+      else if (e.data.t === msg.t && e.data.n === n) { end(); e.data.id ? ok(e.data.id) : no(new Error("relay save")); } }
+    addEventListener("message", on); f.style.display = "none"; f.src = "https://cksejin-alt.github.io/plan-tool/relay.html"; document.body.appendChild(f);
+  });
+}
 async function shortPost(body, agent){
   var u = SHORT_BASE + "/s" + (agent ? "?a=" + encodeURIComponent(agent) : "");
   try { return await fetch(u, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body }); }
   catch (e) { if (PUB_HERE === location.href.split(/[?#]/)[0]) throw e; }
-  var id = await new Promise(function(ok, no){
-    var f = document.createElement("iframe"), n = Math.random().toString(36).slice(2), t = setTimeout(function(){ end(); no(new Error("relay timeout")); }, 15000);
-    function end(){ clearTimeout(t); removeEventListener("message", on); f.remove(); }
-    function on(e){ if (e.source !== f.contentWindow || !e.data) return;
-      if (e.data.t === "relay-ready") f.contentWindow.postMessage({ t: "short", n: n, b: body, a: agent || "" }, "https://cksejin-alt.github.io");
-      else if (e.data.t === "short" && e.data.n === n) { end(); e.data.id ? ok(e.data.id) : no(new Error("relay save")); } }
-    addEventListener("message", on); f.style.display = "none"; f.src = "https://cksejin-alt.github.io/plan-tool/relay.html"; document.body.appendChild(f);
-  });
+  var id = await relayPost({ t: "short", b: body, a: agent || "" });
   return { ok: true, json: function(){ return Promise.resolve({ id: id }); } };
 }
 var SHORT_ID = (location.search.match(/[?&]s=([A-Za-z0-9]{5,12})/) || [])[1] || "";
 var CUST = /^#c=/.test(location.hash) || !!(SHORT_ID && location.hash.length > 1);
 if (CUST) document.documentElement.classList.add("cust");
 // 사용 통계 (캡틴 2026-11-29 "사람들이 쓰는지, 어떤 버튼을 누르는지"): 화면 한 번 열 때마다 '어떤 버튼을 몇 번 눌렀는지' 묶음 1건만
-// 짧은 링크 서버(/e)로 보낸다. 고객 이름·나이·금액·담보·PDF 내용·설계사 이름은 보내지 않는다. 버튼 이름도 숫자는 지우고 보낸다.
+// 짧은 링크 서버(/e)로 보낸다. 고객 이름·나이·금액·담보·PDF 내용·설계사 이름은 보내지 않는다(설계사가 직접 누르는 '못 읽은 담보 알리기'만 담보 이름을 보냄). 버튼 이름도 숫자는 지우고 보낸다.
 var STAT = { ev: {}, ver: (location.pathname.match(/\/plan-tool\/(test|zh|vi|ru)\//) || [])[1] || (/github\.io$/.test(location.hostname) ? "ko" : "local") };
 var STAT_NAME = { bPdf: "PDF·사진으로 만들기", bSum: "요약형 보기", bPt: "PT형 보기", bEdit: "숫자 고치기", bList: "담보 목록 켜고 끄기", bPrint: "인쇄·PDF 저장", bLink: "고객 링크 창 열기", lMake: "링크 만들기", lCopyMsg: "글+링크 복사", lCopy: "링크만 복사", lOpen: "고객 화면 미리 보기", lShare: "공유하기", prev: "PT 이전 장", next: "PT 다음 장", full: "PT 전체 화면", pGo: "제안서 만들기", cOk: "정리 보험 반영", cAdd: "담보 삭제 추가", cGuide: "해지·삭제 안내 복사", shotClr: "사진 모두 지우기" };
 function track(k){ k = String(k || "").replace(/[0-9]/g, "").replace(/\s+/g, " ").trim().slice(0, 40); if (!k) return; if (DATA && DATA.customer && k.indexOf(DATA.customer) >= 0) return; STAT.ev[k] = (STAT.ev[k] || 0) + 1; }
@@ -4100,10 +4104,10 @@ function pdfBuild(keep){
 // ---------- 설계사 확인 화면 (캡틴 2026-12-25): 못 읽은 담보·유난히 큰 금액·합계가 다른 곳을 제안서 내보내기 전에 모아 보여 준다 ----------
 // 다 고치거나 확인해야 인쇄·링크가 열린다. 확인 내용은 PDF_IN에만 두고 DATA에는 넣지 않아 고객 링크로 나가지 않는다.
 var CHK_T = {
-  ko: { h: "내보내기 전에 확인해 주세요", left: function(n){ return "남은 것 " + n + "개"; }, sub: "PDF에서 못 읽었거나 이상해 보이는 곳이에요. 여기서 고치거나 확인하면 인쇄·링크 보내기가 열려요. 고객 화면에는 나오지 않아요.", ok: "✅ 못 읽은 담보, 유난히 큰 금액, 합계가 다른 곳이 없어요.", miss: "못 읽은 담보", big: "금액이 커요", sum: "합계가 달라요", ref: "참고", nm: "담보 이름", am: "금액", pr: "월 보험료", man: "만원", won: "원", add: "넣기", skip: "빼기", fix: "고치기", yes: "맞아요", seen: "확인했어요", ana: "보장분석", prop: "가입제안서", s1: function(a, b){ return "읽은 보험료 합 " + a + " · 설계서 합계 " + b; }, s2: function(a, b){ return "현황표 " + a + " · 계약표 합 " + b; }, al: "아직 확인하지 않은 금액이 있어요. '내보내기 전에 확인해 주세요' 칸을 먼저 마쳐 주세요." }, /*4개언어*/
-  zh: { h: "发送前请先确认", left: function(n){ return "还剩 " + n + " 项"; }, sub: "这些是PDF中未能读取或看起来异常的地方。在此修改或确认后，才能打印和发送链接。客户页面不会显示。", ok: "✅ 没有未读取的保障、异常大的金额或合计不符。", miss: "未读取的保障", big: "金额偏大", sum: "合计不符", ref: "参考", nm: "保障名称", am: "金额", pr: "月保费", man: "万韩元", won: "韩元", add: "加入", skip: "不加入", fix: "修改", yes: "正确", seen: "已确认", ana: "保障分析", prop: "投保建议书", s1: function(a, b){ return "读取的保费合计 " + a + " · 设计书合计 " + b; }, s2: function(a, b){ return "现况表 " + a + " · 合同表合计 " + b; }, al: "还有未确认的金额。请先完成“发送前请先确认”一栏。" },
-  vi: { h: "Hãy kiểm tra trước khi gửi", left: function(n){ return "Còn " + n + " mục"; }, sub: "Đây là những chỗ không đọc được trong PDF hoặc trông bất thường. Sửa hoặc xác nhận tại đây thì mới in và gửi liên kết được. Khách hàng không thấy phần này.", ok: "✅ Không có quyền lợi chưa đọc được, số tiền quá lớn hay tổng bị lệch.", miss: "Chưa đọc được", big: "Số tiền lớn", sum: "Tổng bị lệch", ref: "Tham khảo", nm: "Tên quyền lợi", am: "Số tiền", pr: "Phí tháng", man: "×10.000 won", won: "won", add: "Thêm", skip: "Bỏ", fix: "Sửa", yes: "Đúng rồi", seen: "Đã kiểm tra", ana: "Phân tích bảo hiểm", prop: "Bản đề xuất", s1: function(a, b){ return "Tổng phí đọc được " + a + " · Tổng trên bản thiết kế " + b; }, s2: function(a, b){ return "Bảng tổng quan " + a + " · Tổng bảng hợp đồng " + b; }, al: "Vẫn còn số tiền chưa kiểm tra. Hãy hoàn tất mục “Hãy kiểm tra trước khi gửi” trước." },
-  ru: { h: "Проверьте перед отправкой", left: function(n){ return "Осталось: " + n; }, sub: "Здесь то, что не удалось прочитать в PDF или что выглядит необычно. Исправьте или подтвердите — тогда откроются печать и отправка ссылки. Клиент этого не увидит.", ok: "✅ Непрочитанных покрытий, слишком больших сумм и расхождений в итогах нет.", miss: "Не прочитано", big: "Большая сумма", sum: "Итог не сходится", ref: "Справка", nm: "Название покрытия", am: "Сумма", pr: "Взнос в месяц", man: "×10 000 вон", won: "вон", add: "Добавить", skip: "Убрать", fix: "Исправить", yes: "Верно", seen: "Проверено", ana: "Анализ покрытия", prop: "Предложение", s1: function(a, b){ return "Сумма прочитанных взносов " + a + " · итог в предложении " + b; }, s2: function(a, b){ return "Сводная таблица " + a + " · сумма по договорам " + b; }, al: "Есть непроверенные суммы. Сначала завершите раздел «Проверьте перед отправкой»." }
+  ko: { h: "내보내기 전에 확인해 주세요", left: function(n){ return "남은 것 " + n + "개"; }, sub: "PDF에서 못 읽었거나 이상해 보이는 곳이에요. 여기서 고치거나 확인하면 인쇄·링크 보내기가 열려요. 고객 화면에는 나오지 않아요.", ok: "✅ 못 읽은 담보, 유난히 큰 금액, 합계가 다른 곳이 없어요.", miss: "못 읽은 담보", big: "금액이 커요", sum: "합계가 달라요", ref: "참고", nm: "담보 이름", am: "금액", pr: "월 보험료", man: "만원", won: "원", add: "넣기", skip: "빼기", fix: "고치기", yes: "맞아요", seen: "확인했어요", ana: "보장분석", prop: "가입제안서", s1: function(a, b){ return "읽은 보험료 합 " + a + " · 설계서 합계 " + b; }, s2: function(a, b){ return "현황표 " + a + " · 계약표 합 " + b; }, al: "아직 확인하지 않은 금액이 있어요. '내보내기 전에 확인해 주세요' 칸을 먼저 마쳐 주세요.", rb: "📮 못 읽은 담보 알리기", rh: "아래 글자만 보내요", rs: "보험사와 담보 이름만 보내요. 고객 이름, 금액, PDF는 보내지 않아요. 고객 정보가 섞여 있으면 체크를 풀어 주세요.", rg: "보내기", rc: "닫기", rk: "✅ 보냈어요. 다음에 읽을 수 있게 고치는 데 쓸게요.", re: "보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요." }, /*4개언어*/
+  zh: { h: "发送前请先确认", left: function(n){ return "还剩 " + n + " 项"; }, sub: "这些是PDF中未能读取或看起来异常的地方。在此修改或确认后，才能打印和发送链接。客户页面不会显示。", ok: "✅ 没有未读取的保障、异常大的金额或合计不符。", miss: "未读取的保障", big: "金额偏大", sum: "合计不符", ref: "参考", nm: "保障名称", am: "金额", pr: "月保费", man: "万韩元", won: "韩元", add: "加入", skip: "不加入", fix: "修改", yes: "正确", seen: "已确认", ana: "保障分析", prop: "投保建议书", s1: function(a, b){ return "读取的保费合计 " + a + " · 设计书合计 " + b; }, s2: function(a, b){ return "现况表 " + a + " · 合同表合计 " + b; }, al: "还有未确认的金额。请先完成“发送前请先确认”一栏。", rb: "📮 反馈未读取的保障", rh: "只发送以下文字", rs: "只发送保险公司和保障名称，不发送客户姓名、金额或PDF。如含有客户信息，请取消勾选。", rg: "发送", rc: "关闭", rk: "✅ 已发送，将用于改进读取功能。", re: "发送失败。请检查网络后重试。" },
+  vi: { h: "Hãy kiểm tra trước khi gửi", left: function(n){ return "Còn " + n + " mục"; }, sub: "Đây là những chỗ không đọc được trong PDF hoặc trông bất thường. Sửa hoặc xác nhận tại đây thì mới in và gửi liên kết được. Khách hàng không thấy phần này.", ok: "✅ Không có quyền lợi chưa đọc được, số tiền quá lớn hay tổng bị lệch.", miss: "Chưa đọc được", big: "Số tiền lớn", sum: "Tổng bị lệch", ref: "Tham khảo", nm: "Tên quyền lợi", am: "Số tiền", pr: "Phí tháng", man: "×10.000 won", won: "won", add: "Thêm", skip: "Bỏ", fix: "Sửa", yes: "Đúng rồi", seen: "Đã kiểm tra", ana: "Phân tích bảo hiểm", prop: "Bản đề xuất", s1: function(a, b){ return "Tổng phí đọc được " + a + " · Tổng trên bản thiết kế " + b; }, s2: function(a, b){ return "Bảng tổng quan " + a + " · Tổng bảng hợp đồng " + b; }, al: "Vẫn còn số tiền chưa kiểm tra. Hãy hoàn tất mục “Hãy kiểm tra trước khi gửi” trước.", rb: "📮 Báo quyền lợi chưa đọc được", rh: "Chỉ gửi những chữ dưới đây", rs: "Chỉ gửi tên công ty bảo hiểm và tên quyền lợi, không gửi tên khách hàng, số tiền hay PDF. Nếu có thông tin khách hàng, hãy bỏ chọn.", rg: "Gửi", rc: "Đóng", rk: "✅ Đã gửi. Thông tin sẽ được dùng để cải thiện việc đọc PDF.", re: "Chưa gửi được. Hãy kiểm tra mạng rồi thử lại." },
+  ru: { h: "Проверьте перед отправкой", left: function(n){ return "Осталось: " + n; }, sub: "Здесь то, что не удалось прочитать в PDF или что выглядит необычно. Исправьте или подтвердите — тогда откроются печать и отправка ссылки. Клиент этого не увидит.", ok: "✅ Непрочитанных покрытий, слишком больших сумм и расхождений в итогах нет.", miss: "Не прочитано", big: "Большая сумма", sum: "Итог не сходится", ref: "Справка", nm: "Название покрытия", am: "Сумма", pr: "Взнос в месяц", man: "×10 000 вон", won: "вон", add: "Добавить", skip: "Убрать", fix: "Исправить", yes: "Верно", seen: "Проверено", ana: "Анализ покрытия", prop: "Предложение", s1: function(a, b){ return "Сумма прочитанных взносов " + a + " · итог в предложении " + b; }, s2: function(a, b){ return "Сводная таблица " + a + " · сумма по договорам " + b; }, al: "Есть непроверенные суммы. Сначала завершите раздел «Проверьте перед отправкой».", rb: "📮 Сообщить о непрочитанных покрытиях", rh: "Будет отправлен только этот текст", rs: "Отправляются только страховая компания и название покрытия. Имя клиента, суммы и PDF не отправляются. Если есть данные клиента, снимите отметку.", rg: "Отправить", rc: "Закрыть", rk: "✅ Отправлено. Это поможет улучшить чтение PDF.", re: "Не удалось отправить. Проверьте интернет и попробуйте ещё раз." }
 }[(document.documentElement.lang || "ko").slice(0, 2)];
 // 유난히 큰 금액의 잣대: 담보군 기준 금액의 3배(실손·그 밖의 담보는 1억 넘을 때, 하루 일당은 50만원 넘을 때). 자동차보험 담보는 보지 않는다
 function chkBig(n, amt){
@@ -4145,8 +4149,41 @@ function chkDraw(){
     if (o.k === "sum") return hd + '<p>' + T.s1(wonFull(o.a), wonFull(o.b)) + '</p><div class="cb">' + b("ok", T.seen, 1) + '</div></div>';
     if (o.k === "miss") return hd + '<div class="ci">' + inp("n", o.n, T.nm) + inp("v", "", T.am, T.man) + (o.src === "prop" ? inp("p", o.prem, T.pr, T.won) : '') + '</div><div class="cb">' + b("add", T.add, 1) + b("ok", T.skip) + '</div></div>';
     return hd + (o.k === "ref" ? '<p>' + T.s2(won(o.v), won(o.s)) + '</p>' : '<p><strong>' + won(o.v) + '</strong></p>') + '<div class="ci">' + inp("v", o.v, T.am, T.man) + '</div><div class="cb">' + (o.k === "big" ? b("ok", T.yes, 1) : '') + b("fix", T.fix) + '</div></div>';
-  }).join("") + '</div>';
-  box.onclick = function(e){ var t = e.target; if (t.dataset.a) chkDo(L[t.dataset.d], t.dataset.a, box.querySelector('[data-row="' + t.dataset.d + '"]')); };
+  }).join("") + '<div id="pRep"></div></div>';
+  repDraw();
+  box.onclick = function(e){ var t = e.target; if (t.dataset.r) repDo(t.dataset.r); else if (t.dataset.a) chkDo(L[t.dataset.d], t.dataset.a, box.querySelector('[data-row="' + t.dataset.d + '"]')); };
+}
+// 못 읽은 담보 알리기 (캡틴 2026-12-25): 설계사가 눌렀을 때만 '보험사|담보 이름'을 사용 통계 서버(/e)로 보낸다. 화면에 보인 글자 그대로만 나간다.
+// 고객 이름, 세 자리 이상 숫자(금액·전화·생년월일)는 지운다. 서버가 0~9를 지우므로 1~5종 같은 숫자는 전각(１~５)으로 바꿔 보낸다.
+var REP = { sent: {}, open: false, msg: "" };
+function repName(s){
+  s = String(s || ""); [DATA.customer, document.getElementById("pName").value].forEach(function(n){ n = String(n || "").trim(); if (n.length > 1) s = s.split(n).join(" "); });
+  return s.replace(/[\d,.\-]*\d[\d,.]*\s*(?:억|천만|백만|십만|만|천)*\s*원/g, " ").replace(/\d[\d,.\-]{2,}/g, " ").replace(/[<>|]/g, " ").replace(/\s+/g, " ").trim().replace(/\d/g, function(d){ return String.fromCharCode(d.charCodeAt(0) + 0xFEE0); });
+}
+function repList(){
+  var a = PDF_IN.ana, o = {}, put = function(co, n){ n = repName(n); if (/[가-힣A-Za-z]{2}/.test(n)) o[("못읽음|" + repName(co).slice(0, 10) + "|" + n).slice(0, 40).trim()] = 1; };
+  chkAll().forEach(function(x){ if (x.k !== "miss") return; if (x.src === "ana") put((a.list[a.miss[x.i].ci] || {}).co, x.n); else put("설계서", x.n); });
+  return Object.keys(o).filter(function(k){ return !REP.sent[k]; });
+}
+function repDraw(){
+  var el = document.getElementById("pRep"), T = CHK_T, L; if (!el) return; L = repList();
+  var m = '<p role="status">' + REP.msg + '</p>', b = function(r, t, pri){ return '<button type="button" data-r="' + r + '"' + (pri ? ' class="pri"' : '') + '>' + t + '</button>'; };
+  if (!L.length) el.innerHTML = REP.msg ? m : "";
+  else if (!REP.open) el.innerHTML = m + '<div class="cb">' + b("open", T.rb) + '</div>';
+  else el.innerHTML = '<div class="ck"><p><strong>' + T.rh + '</strong><br><small>' + T.rs + '</small></p>' + L.map(function(k){ return '<label class="rl"><input type="checkbox" checked value="' + esc(k) + '"> ' + esc(k.slice(4).replace("|", " · ")) + '</label>'; }).join("") + '<div class="cb">' + b("send", T.rg, 1) + b("close", T.rc) + '</div>' + m + '</div>';
+}
+async function repDo(r){
+  REP.msg = "";
+  if (r !== "send") { REP.open = r === "open"; return repDraw(); }
+  var el = document.getElementById("pRep"), ev = {}, ks = [].map.call(el.querySelectorAll("input:checked"), function(i){ return i.value; }).slice(0, 80); if (!ks.length) return;
+  ks.forEach(function(k){ ev[k] = 1; }); el.querySelectorAll("button").forEach(function(b){ b.disabled = true; });
+  try { await repPost(JSON.stringify({ v: STAT.ver, who: "설계사", mobile: matchMedia("(max-width:768px)").matches, ev: ev })); ks.forEach(function(k){ REP.sent[k] = 1; }); REP.open = false; REP.msg = CHK_T.rk; }
+  catch (e) { REP.msg = CHK_T.re; }
+  repDraw();
+}
+async function repPost(body){
+  try { var r = await fetch(SHORT_BASE + "/e", { method: "POST", headers: { "Content-Type": "text/plain" }, body: body }); if (!r.ok) throw new Error(r.status); }
+  catch (e) { if (PUB_HERE === location.href.split(/[?#]/)[0]) throw e; await relayPost({ t: "miss", b: body }); }
 }
 function chkVal(el, zero){ var s = el ? el.value.replace(/[\s,]/g, "") : "", v = /^\d+(\.\d+)?$/.test(s) ? +s : amtMan(s); if (v == null || isNaN(v) || (!zero && !(v > 0))) { if (el) { el.classList.add("bad"); el.focus(); } return null; } return v; }
 function chkDo(o, act, row){
