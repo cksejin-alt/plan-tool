@@ -428,6 +428,11 @@
   .pchk input{width:110px;min-width:0;border:1px solid #9CA3AF;border-radius:8px;padding:9px;font:16px Pretendard,sans-serif;color:#1F2328} .pchk input[data-f=n]{width:100%} .pchk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(214,51,76,.18)}
   .pchk .rl{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:13px} .pchk .rl input{width:18px;height:18px;flex:none} #pRep>p{margin:8px 0 0}
   .pchk .cb{display:flex;gap:7px;margin-top:8px} .pchk .cb button{border:1px solid #9CA3AF;background:#fff;color:#1F2328;border-radius:999px;padding:9px 15px;font:700 13px Pretendard,sans-serif;cursor:pointer} .pchk .cb .pri{background:#14532D;border-color:#14532D;color:#fff}
+  #pPrac{margin:0 0 10px} #pPrac button{width:100%;border:2px dashed #1D4ED8;border-radius:12px;background:#EFF6FF;color:#1E3A8A;padding:12px;font:700 15px Pretendard,sans-serif;cursor:pointer} #pPrac small{display:block;margin-top:4px;color:var(--sub);font-size:12px}
+  #pGuide{position:fixed;z-index:70;left:16px;bottom:16px;width:330px;box-sizing:border-box;background:#1E3A8A;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(15,23,42,.35);font-size:14px;line-height:1.5} #pGuide>div{display:flex;gap:8px;align-items:center} #pGuide em{font-style:normal;opacity:.85} #pGuide p{margin:7px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+  #pGuide button{margin-left:auto;border:1px solid rgba(255,255,255,.6);background:none;color:#fff;border-radius:999px;padding:7px 12px;font:600 12.5px Pretendard,sans-serif;cursor:pointer}
+  .pglow{outline:4px solid #F59E0B!important;outline-offset:3px;animation:pglow 1.2s ease-in-out infinite!important} @keyframes pglow{50%{outline-color:#FDE68A}} @media (prefers-reduced-motion:reduce){.pglow{animation:none!important}}
+  html.prac .pwin{margin-bottom:240px} html.meas #pGuide,html.cust #pGuide{display:none!important} @media print{#pGuide{display:none!important} .pglow{outline:0!important}} @media (max-width:760px){#pGuide{left:10px;right:10px;width:auto;bottom:74px}}
   .pcut{margin-top:12px;border:2px solid var(--red);border-radius:12px;padding:12px 13px;font-size:13px;background:#fff} .pcut.done{border-color:#16A34A}
   #pCut.warn .pcut{box-shadow:0 0 0 4px rgba(214,51,76,.18)}
   .pcut>b{font-size:15px} .pcut>small{display:block;color:var(--sub);font-size:11.5px;margin:3px 0 8px}
@@ -2372,7 +2377,7 @@ function ordSet(c, go, say){ // c = 이 화면의 새 순서. 저장이 막힌 �
   ORD_UNDO.push([VIEW, JSON.stringify(ORD[VIEW])]); ordApply(VIEW, c, go, say);
 }
 function ordApply(v, c, go, say){
-  ORD[v] = ordFix(v, c); try { localStorage.setItem("planOrder", JSON.stringify(ORD)); } catch (e) {}
+  ORD[v] = ordFix(v, c); if (!PRAC.on) try { localStorage.setItem("planOrder", JSON.stringify(ORD)); } catch (e) {}
   if (VIEW !== v) setView(v);
   if (v !== "pt" || !ordShift()) { STALE[v] = true; drawView(v); }
   if (go) ordGo(go); document.getElementById("ordS").textContent = say || "";
@@ -4101,6 +4106,58 @@ function pdfBuild(keep){
   if (PDF_IN.ana) cutStep();
   cutGate();
 }
+// ---------- 연습용 고객으로 해보기 (캡틴 2026-12-25): PDF 없이 가상 고객으로 끝까지 눌러 본다 ----------
+// 연습 중에는 이어 쓰기 저장·순서 저장·번호 저장·짧은 링크·담보 알리기를 하지 않는다. 끝내면 새로고침해서 하던 제안서로 돌아간다.
+var PRAC = { on: false, key: "" };
+var PRAC_T = {
+  ko: { go: "🎓 처음이세요? 연습용 고객으로 해보기", gs: "PDF 없이 가상 고객으로 처음부터 끝까지 눌러 봐요. 연습한 내용은 저장하거나 보내지 않아요.", ask: "지금 넣은 PDF는 아직 저장되지 않아서 연습을 시작하면 사라져요. 시작할까요?", nm: "연습용", hd: "🎓 연습 중", end: "연습 끝내기", no: "연습이라 실제로 보내지는 않았어요.", s: ["가상 고객의 보험 3건과 새 설계서를 넣어 뒀어요. {c} 보험을 해지한다고 해 볼게요. 목록에서 그 보험의 체크를 풀어 주세요.", "빛나는 단추를 눌러 제안서를 만들어 주세요.", "PDF에서 못 읽은 담보가 있어요. 원본에 20만원이라고 적혀 있다고 해 볼게요. 금액 칸에 20을 적고 초록 단추를 눌러 주세요.", "유난히 큰 금액이 있어요. 원본에는 5,000만원이라고 적혀 있다고 해 볼게요. 5000으로 바꾸고 흰 단추를 눌러 주세요.", "해지하는 보험의 ‘줄어드는 월 보험료’에 150000을 적고, 이 칸 맨 아래 단추를 눌러 주세요.", "확인이 끝나서 인쇄와 링크가 열렸어요. 빛나는 단추를 눌러 제안서를 보세요.", "제안서가 완성됐어요. 아래로 쭉 내려 본 뒤, 빛나는 단추를 눌러 고객에게 보낼 링크를 만들어 보세요.", "실제로 쓸 때는 본인 번호를 넣어요. 지금은 빛나는 단추만 눌러 주세요.", "다 했어요! 빛나는 단추를 누르면 고객이 보는 화면이 열려요. 연습을 끝낸 뒤 진짜 PDF를 넣으면 똑같이 하면 돼요."], b: "해지하는 보험이 없을 때는 맨 위 칸을 체크하고, 이 칸 맨 아래 단추를 눌러 주세요." }, /*4개언어*/
+  zh: { go: "🎓 第一次使用？用练习客户试一试", gs: "无需PDF，用虚拟客户从头到尾操作一遍。练习内容不会保存，也不会发送。", ask: "刚放入的PDF还没有保存，开始练习后会消失。要开始吗？", nm: "练习客户", hd: "🎓 练习中", end: "结束练习", no: "这是练习，没有实际发送。", s: ["已放入虚拟客户的3份保险和新的设计书。假设要解约 {c} 的保险，请在列表中取消它的勾选。", "请点击发亮的按钮生成建议书。", "有一项保障未能从PDF读取。假设原件上写的是20万韩元，请在金额栏输入20，然后点绿色按钮。", "有一个异常大的金额。假设原件上写的是5,000万韩元，请改成5000，然后点白色按钮。", "请在解约保险的“减少的月保费”中输入150000，然后点此栏最下方的按钮。", "确认完成，打印和链接已开放。请点发亮的按钮查看建议书。", "建议书完成了。请向下浏览一遍，再点发亮的按钮，制作发给客户的链接。", "实际使用时请填写您自己的电话。现在只需点发亮的按钮。", "全部完成！点发亮的按钮可打开客户看到的页面。结束练习后放入真实的PDF，操作方法完全相同。"], b: "没有要解约的保险时，请勾选最上面一项，然后点此栏最下方的按钮。" },
+  vi: { go: "🎓 Lần đầu sử dụng? Thử với khách hàng luyện tập", gs: "Không cần PDF, bạn thao tác từ đầu đến cuối với một khách hàng giả định. Nội dung luyện tập không được lưu hay gửi đi.", ask: "PDF vừa đưa vào chưa được lưu và sẽ mất khi bắt đầu luyện tập. Bắt đầu chứ?", nm: "Khách luyện tập", hd: "🎓 Đang luyện tập", end: "Kết thúc luyện tập", no: "Đây là luyện tập nên chưa gửi thật.", s: ["Đã đưa sẵn 3 hợp đồng của khách giả định và bản thiết kế mới. Giả sử sẽ hủy bảo hiểm {c}. Hãy bỏ chọn bảo hiểm đó trong danh sách.", "Hãy bấm nút đang sáng để tạo bản đề xuất.", "Có một quyền lợi không đọc được từ PDF. Giả sử bản gốc ghi 200.000 won. Hãy nhập 20 vào ô số tiền rồi bấm nút màu xanh lá.", "Có một số tiền lớn bất thường. Giả sử bản gốc ghi 50 triệu won. Hãy sửa thành 5000 rồi bấm nút màu trắng.", "Hãy nhập 150000 vào ô phí tháng giảm đi của bảo hiểm sẽ hủy, rồi bấm nút dưới cùng của khung này.", "Đã kiểm tra xong, in và liên kết đã mở. Hãy bấm nút đang sáng để xem bản đề xuất.", "Bản đề xuất đã hoàn thành. Hãy kéo xuống xem hết, rồi bấm nút đang sáng để tạo liên kết gửi khách hàng.", "Khi dùng thật, bạn nhập số điện thoại của mình. Bây giờ chỉ cần bấm nút đang sáng.", "Xong rồi! Bấm nút đang sáng để mở màn hình khách hàng nhìn thấy. Kết thúc luyện tập rồi đưa PDF thật vào, các bước vẫn y như vậy."], b: "Nếu không có bảo hiểm nào cần hủy, hãy chọn ô trên cùng rồi bấm nút dưới cùng của khung này." },
+  ru: { go: "🎓 Впервые здесь? Попробуйте на учебном клиенте", gs: "Без PDF: пройдите все шаги с вымышленным клиентом. Учебные данные не сохраняются и не отправляются.", ask: "Загруженный PDF ещё не сохранён и пропадёт, если начать обучение. Начать?", nm: "Учебный клиент", hd: "🎓 Обучение", end: "Закончить обучение", no: "Это обучение, на самом деле ничего не отправлено.", s: ["Уже загружены 3 договора вымышленного клиента и новое предложение. Допустим, страховку {c} расторгают. Снимите с неё отметку в списке.", "Нажмите подсвеченную кнопку, чтобы создать предложение.", "Одно покрытие не удалось прочитать из PDF. Допустим, в оригинале указано 200 000 вон. Введите 20 в поле суммы и нажмите зелёную кнопку.", "Есть необычно большая сумма. Допустим, в оригинале указано 50 млн вон. Исправьте на 5000 и нажмите белую кнопку.", "Введите 150000 в поле уменьшения ежемесячного взноса и нажмите кнопку в самом низу этого блока.", "Проверка закончена, печать и ссылка доступны. Нажмите подсвеченную кнопку, чтобы посмотреть предложение.", "Предложение готово. Пролистайте его вниз, затем нажмите подсвеченную кнопку, чтобы создать ссылку для клиента.", "В реальной работе здесь указывают свой номер. Сейчас просто нажмите подсвеченную кнопку.", "Готово! Подсвеченная кнопка откроет экран, который видит клиент. Закончите обучение и загрузите настоящий PDF: шаги те же самые."], b: "Если расторгать нечего, отметьте самый верхний пункт и нажмите кнопку в самом низу этого блока." }
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+function pracData(){ // 회사·숫자는 모두 가상. 골절진단비는 못 읽은 줄, 일반암 5억은 잘못 읽은 금액으로 일부러 넣었다
+  var X = function(ci, n, sig, amt, kind){ return { ci: ci, co: n, sig: sig, amt: amt, kind: kind || "정액" }; }, R = function(n, amt, prem){ return { no: "1", name: n, amt: amt, prem: prem, sup: false }; }; /*4개언어*/
+  var list = [{ co: "가나손해보험", prod: "건강종합보험(가상)", prem: 98000, pay: "월납/20년납/100세만기", start: "2019.03.12", end: "2074.03.12" }, { co: "다라생명", prod: "갱신형 건강보험(가상)", prem: 150000, pay: "월납/20년납/80세만기", start: "2015.05.20", end: "2054.05.20" }, { co: "자차손해보험", prod: "실손의료비보험(가상)", prem: 37000, pay: "월납/15년납/15년만기", start: "2018.11.01", end: "2033.11.01" }]; /*4개언어*/
+  var ex = [X(0, "암진단비(유사암제외)", "일반암진단비", 50000), X(0, "유사암진단비", "유사암진단비", 400), X(0, "뇌졸중진단비", "뇌졸중진단비", 1000), X(0, "급성심근경색증진단비", "급성심근경색증진단비", 1000), X(0, "질병수술비", "질병수술비", 30), X(1, "일반암진단특약", "일반암진단비", 2000), X(1, "뇌출혈진단비", "뇌졸중진단비", 2000), X(2, "질병입원의료비", "질병입원", 5000, "실손"), X(2, "상해입원의료비", "상해입원", 5000, "실손")]; /*4개언어*/
+  var r = [R("암진단비(유사암제외)", 3000, 34000), R("유사암진단비", 600, 6000), R("암통합치료비Ⅱ(비급여)", 10000, 33000), R("뇌혈관질환진단비Ⅱ", 2000, 22000), R("허혈성심장질환진단비Ⅱ", 2000, 14000), R("특정순환계질환통합치료비", 5000, 12000), R("질병수술비", 50, 12000), R("질병입원치료비", 100, 5000)]; /*4개언어*/
+  var cov = {}, order = []; ex.forEach(function(x){ if (!cov[x.sig]) { cov[x.sig] = { now: 0, rec: 0, pct: 0 }; order.push(x.sig); } cov[x.sig].now += x.amt; });
+  return { ana: { list: list, extra: ex, cov: cov, order: order, skip: {}, del: {}, red: {}, premium: 285000, contracts: 3, odd: 1, miss: [{ n: "골절진단비", sig: "기타", kind: "정액", ci: 0 }] }, /*4개언어*/
+    prop: { riders: r, total: r.reduce(function(s, x){ return s + x.prem; }, 0), agent: "", branch: "" } };
+}
+function pracStart(){
+  if (PRAC.on) return;
+  rsSave(); var kept = !RS_OFF && DATA.fromPdf && rsRead();
+  if ((PDF_IN.ana || PDF_IN.prop) && !kept && !confirm(PRAC_T.ask)) return;
+  clearTimeout(rsTimer); PRAC.on = true; LINK = "";
+  var d = pracData(); PDF_IN = { ana: d.ana, prop: null, props: [{ name: PRAC_T.nm + ".pdf", r: d.prop }] }; PDF_IN.prop = mergeProps();
+  DATA = JSON.parse(TEMPLATE); renderAll(); buildForm(); cutGate();
+  document.getElementById("pResult").innerHTML = ""; document.getElementById("pName").value = PRAC_T.nm; document.getElementById("pAge").value = 52; document.getElementById("pSex").value = "남"; /*4개언어*/
+  var g = document.createElement("div"); g.id = "pGuide"; g.innerHTML = '<div><b>' + PRAC_T.hd + '</b> <em></em><button type="button">' + PRAC_T.end + '</button></div><p role="status"></p>'; g.querySelector("button").onclick = function(){ location.reload(); }; document.body.appendChild(g);
+  document.documentElement.classList.add("prac"); pracBtn(); pdfStatus(); pdfBox(true); pracTick(); setInterval(pracTick, 300); // shortcut: 0.3초마다 지금 단계를 살핀다, 화면 그리는 함수가 하나로 모이면 거기서 부른다
+}
+function pracStep(){
+  var $ = function(s){ return document.querySelector(s); }, box = $("#pdfBox").classList.contains("open"), a = PDF_IN.ana, open = $("#pChk") ? chkOpen() : [];
+  var row = function(k){ return [].filter.call(document.querySelectorAll("#pChk .ck:not(.ok)"), function(e){ return e.querySelector("u").textContent === CHK_T[k]; })[0]; };
+  if (LINK) return [8, $("#lOpen")];
+  if ($("#linkBox").classList.contains("open")) return [7, $("#lMake")];
+  var s = !$("#pResult").innerHTML ? (a && !Object.keys(a.skip).length ? [0, ($('#pCon input[data-ci="1"]') || { closest: function(){} }).closest("label")] : [1, $("#pGo")])
+    : open.length ? (open.some(function(o){ return o.k === "miss"; }) ? [2, row("miss")] : [3, row(open[0].k)]) : !DATA.cutOk ? [4, $("#pCut")] : box ? [5, $("#pResult .pAfter")] : [6, $("#bLink")];
+  return s[0] < 5 && !box ? [s[0], $("#bPdf")] : s;
+}
+function pracTick(){
+  var s = pracStep(), n = s[0], el = s[1], g = document.getElementById("pGuide"), k = n + (el ? el.id : ""), none = n === 4 && !Object.keys(PDF_IN.ana.skip).length;
+  [].forEach.call(document.querySelectorAll(".pglow"), function(e){ if (e !== el) e.classList.remove("pglow"); }); if (el) el.classList.add("pglow");
+  if (n === 7 && !document.getElementById("lPhone").value) document.getElementById("lPhone").value = "010-0000-0000";
+  if (PRAC.key === k + none) return; PRAC.key = k + none;
+  g.querySelector("em").textContent = (n + 1) + " / " + PRAC_T.s.length; g.querySelector("p").textContent = none ? PRAC_T.b : PRAC_T.s[n].replace("{c}", PDF_IN.ana.list[1].co);
+  if (el && n !== 6) el.scrollIntoView({ block: el.offsetHeight > innerHeight / 2 ? "start" : "center" });
+}
+function pracBtn(){
+  if (CUST) return; var b = document.getElementById("pPrac");
+  if (!b) { b = document.createElement("div"); b.id = "pPrac"; b.innerHTML = '<button type="button">' + PRAC_T.go + '</button><small>' + PRAC_T.gs + '</small>'; b.firstChild.onclick = pracStart; document.querySelector("#pdfBox .phd").insertAdjacentElement("afterend", b); }
+  b.hidden = PRAC.on;
+}
+pracBtn();
 // ---------- 설계사 확인 화면 (캡틴 2026-12-25): 못 읽은 담보·유난히 큰 금액·합계가 다른 곳을 제안서 내보내기 전에 모아 보여 준다 ----------
 // 다 고치거나 확인해야 인쇄·링크가 열린다. 확인 내용은 PDF_IN에만 두고 DATA에는 넣지 않아 고객 링크로 나가지 않는다.
 var CHK_T = {
@@ -4113,8 +4170,9 @@ var CHK_T = {
 function chkBig(n, amt){
   if (/무보험차|다른자동차|대인|대물/.test(String(n).replace(/\s/g, ""))) return false;
   if (careParse(n)) return amt > 50;
+  if (/^(질병|상해)입원$/.test(String(n).replace(/\s/g, ""))) return amt > 10000; // 현황표의 실손 입원(하루 일당이 아님)
   var k = covAxis(n)[0], b = 0; COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ if (a.k === k) b = a.b; }); });
-  return amt > (k === "dy" ? 50 : /^(m\d|o9)$/.test(k) || !b ? 10000 : b * 3);
+  return amt > (k === "dy" ? 50 : /^(m\d|o9)$/.test(k) || !b ? 10000 : k === "t4" ? Math.max(1000, b * 3) : b * 3);
 }
 function chkSum(k){ var s = 0, n = 0; PDF_IN.ana.extra.forEach(function(x){ if (x.sig.replace(/\s/g, "") === k) { s += x.amt; n++; } }); return n ? Math.round(s * 1e4) / 1e4 : null; }
 // block: 마쳐야 내보낼 수 있는 것 / 아니면 참고
@@ -4177,7 +4235,7 @@ async function repDo(r){
   if (r !== "send") { REP.open = r === "open"; return repDraw(); }
   var el = document.getElementById("pRep"), ev = {}, ks = [].map.call(el.querySelectorAll("input:checked"), function(i){ return i.value; }).slice(0, 80); if (!ks.length) return;
   ks.forEach(function(k){ ev[k] = 1; }); el.querySelectorAll("button").forEach(function(b){ b.disabled = true; });
-  try { await repPost(JSON.stringify({ v: STAT.ver, who: "설계사", mobile: matchMedia("(max-width:768px)").matches, ev: ev })); ks.forEach(function(k){ REP.sent[k] = 1; }); REP.open = false; REP.msg = CHK_T.rk; }
+  try { if (!PRAC.on) await repPost(JSON.stringify({ v: STAT.ver, who: "설계사", mobile: matchMedia("(max-width:768px)").matches, ev: ev })); ks.forEach(function(k){ REP.sent[k] = 1; }); REP.open = false; REP.msg = PRAC.on ? PRAC_T.no : CHK_T.rk; }
   catch (e) { REP.msg = CHK_T.re; }
   repDraw();
 }
@@ -4724,15 +4782,15 @@ document.getElementById("lMake").onclick = async function(){
   if (telNum(ph).length < 9) return lSay("Vui lòng nhập số điện thoại khách sẽ gọi.", true);
   var kk = document.getElementById("lKakao").value.trim();
   if (kk && !kakaoOk(kk)) return lSay("Địa chỉ KakaoTalk chỉ được bắt đầu bằng https://open.kakao.com/ hoặc https://pf.kakao.com/.", true);
-  try { localStorage.setItem("planAgentPhone", ph); localStorage.setItem("planAgentKakao", kk); } catch (e) {}
-  var d = slimData(document.getElementById("lName").checked); d.phone = ph; d.agent = ag; if (kk) d.kakao = kk;
+  if (!PRAC.on) try { localStorage.setItem("planAgentPhone", ph); localStorage.setItem("planAgentKakao", kk); } catch (e) {}
+  var d = slimData(PRAC.on || document.getElementById("lName").checked); d.phone = ph; d.agent = ag; if (kk) d.kakao = kk;
   var packed = await packData(d), shortOk = false;
-  if (SHORT_BASE) { lSay("Đang tạo liên kết ngắn…"); try { LINK = await shortLink(packed, ag); shortOk = true; } catch (e) { lSay("Không kết nối được máy chủ liên kết ngắn, đã tạo liên kết dài.", true); } }
+  if (SHORT_BASE && !PRAC.on) { lSay("Đang tạo liên kết ngắn…"); try { LINK = await shortLink(packed, ag); shortOk = true; } catch (e) { lSay("Không kết nối được máy chủ liên kết ngắn, đã tạo liên kết dài.", true); } }
   if (!shortOk) LINK = PUB_HERE + "#c=" + packed;
   var who = d.customer ? d.customer : "Quý khách";
   document.getElementById("lMsg").value = who + ", xin chào. " + (ag ? "Tôi là tư vấn viên " + ag + ". " : "") + "Tôi đã sắp xếp đề xuất bảo hiểm đã giải thích trước đây thành dạng dễ xem trên điện thoại. Xin bấm vào liên kết bên dưới để xem, có thắc mắc cứ gọi cho tôi bất cứ lúc nào.";
   document.getElementById("lLen").textContent = "Độ dài liên kết " + LINK.length.toLocaleString("vi-VN") + " ký tự " + (LINK.length > 8000 ? " · quá dài, gửi bằng tin nhắn (SMS) có thể bị cắt. Vui lòng gửi qua KakaoTalk." : "");
-  document.getElementById("lOut").hidden = false; if (shortOk || !SHORT_BASE) lSay("✅ Đã tạo liên kết. Vui lòng xem trước để kiểm tra rồi hãy gửi. " + (shortOk ? "(tự hết hạn sau 90 ngày)" : ""));
+  document.getElementById("lOut").hidden = false; if (shortOk || !SHORT_BASE || PRAC.on) lSay("✅ Đã tạo liên kết. Vui lòng xem trước để kiểm tra rồi hãy gửi. " + (shortOk ? "(tự hết hạn sau 90 ngày)" : ""));
 };
 // 짧은 링크: 휴대폰 안에서 암호(AES-GCM)로 잠가 서버에 올리고, 열쇠는 링크 # 뒤에만 둔다. 서버는 내용을 볼 수 없다.
 async function shortLink(packed, agent){
@@ -4771,7 +4829,7 @@ function rsRead(){
     if (Date.now() - s.t > RS_DAYS * 864e5) { localStorage.removeItem(RS_KEY); return null; } return s; } catch (e) { return null; }
 }
 function rsSave(){
-  if (CUST || RS_OFF || !DATA || !DATA.fromPdf) return;
+  if (CUST || RS_OFF || PRAC.on || !DATA || !DATA.fromPdf) return;
   var s = { v: 1, t: Date.now(), data: DATA, view: typeof VIEW === "string" ? VIEW : "sum",
     f: { name: document.getElementById("pName").value, age: document.getElementById("pAge").value, sex: document.getElementById("pSex").value } };
   try { var pj = JSON.stringify(PDF_IN); if (pj.length < 1500000) s.pdf = JSON.parse(pj); } catch (e) {}
