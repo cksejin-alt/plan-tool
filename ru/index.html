@@ -1002,7 +1002,7 @@ var STAT = { ev: {}, ver: (location.pathname.match(/\/plan-tool\/(test|zh|vi|ru)
 var STAT_NAME = { bPdf: "PDF·사진으로 만들기", bSum: "요약형 보기", bPt: "PT형 보기", bEdit: "숫자 고치기", bList: "담보 목록 켜고 끄기", bPrint: "인쇄·PDF 저장", bLink: "고객 링크 창 열기", lMake: "링크 만들기", lCopyMsg: "글+링크 복사", lCopy: "링크만 복사", lOpen: "고객 화면 미리 보기", lShare: "공유하기", prev: "PT 이전 장", next: "PT 다음 장", full: "PT 전체 화면", pGo: "제안서 만들기", cOk: "정리 보험 반영", cAdd: "담보 삭제 추가", cGuide: "해지·삭제 안내 복사", shotClr: "사진 모두 지우기" };
 function track(k){ k = String(k || "").replace(/[0-9]/g, "").replace(/\s+/g, " ").trim().slice(0, 40); if (!k) return; if (DATA && DATA.customer && k.indexOf(DATA.customer) >= 0) return; STAT.ev[k] = (STAT.ev[k] || 0) + 1; }
 function statFlush(){
-  if (!SHORT_BASE || !Object.keys(STAT.ev).length) return;
+  if (!SHORT_BASE || !Object.keys(STAT.ev).length || (CUST && /[?&]me=1/.test(location.search))) return; // 설계사 미리 보기는 고객 숫자에 넣지 않는다
   var body = JSON.stringify({ v: STAT.ver, who: CUST ? "고객" : "설계사", mobile: matchMedia("(max-width:768px)").matches, ev: STAT.ev });
   try { navigator.sendBeacon(SHORT_BASE + "/e", body); } catch (e) {}
   STAT.ev = {};
@@ -1012,7 +1012,7 @@ addEventListener("pagehide", statFlush);
 addEventListener("beforeprint", function(){ track("인쇄 창 열림"); });
 document.addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("button,a[href],[role=button]"); if (!b) return;
-  var h = b.getAttribute("href") || "", k = STAT_NAME[b.id];
+  var h = b.getAttribute("href") || "", k = b.getAttribute("data-k") || STAT_NAME[b.id];
   if (!k && /^tel:/.test(h)) k = "전화 걸기"; else if (!k && /kakao/.test(h)) k = "카톡 상담"; else if (!k && /^sms:/.test(h)) k = "문자 보내기";
   if (!k) k = (b.getAttribute("title") || b.textContent || "").slice(0, 24);
   track((CUST ? "고객:" : "") + k);
@@ -4908,6 +4908,55 @@ function rsRestore(){
     + ".presume .rsl button{border:1px solid #E5C68F;background:#fff;border-radius:999px;padding:6px 12px;font:700 12.5px Pretendard,sans-serif;cursor:pointer;color:#3B2A10;white-space:nowrap}";
   document.head.appendChild(st);
   rsCard();
+})();
+// ---------- 고객 화면: 질문 단추 (캡틴 2026-12-25 "다음꺼 해주세요") ----------
+// 읽다가 궁금할 때 바로 누르면 담당 설계사에게 보낼 문자가 미리 적혀 열린다. 보내는 것은 고객이 직접 한다.
+// 외국어 화면에서는 설계사가 읽을 수 있게 한국어를 함께 적는다. [단추 글, 문자 글, 한국어 문자]
+var CQ_KO = { fee: "보험료를 조금 줄일 수 있을까요?", cut: "정리하는 보험을 정말 해지해도 괜찮은지 궁금해요.", sick: "병원에 다닌 적이 있는데 가입할 수 있는지 궁금해요.", lack: "지금 보험에 부족한 게 있는지 궁금해요.", call: "전화로 설명을 듣고 싶어요. 편하실 때 전화 주세요." }; /*4개언어*/
+var CQ_ST = { fee: "보험료", cut: "해지", sick: "병력", lack: "부족한 보장", call: "전화 요청" }; /*4개언어*/
+var CQ_T = {
+  ko: { h: "이런 게 궁금하세요?", s: "누르면 문자에 질문이 미리 적혀 있어요. 확인하고 보내기만 하면 돼요.", me: "{n}입니다. ", hi: "보내 주신 보장 제안을 봤어요. ", dock: "질문하기", fee: "보험료를 조금 줄일 수 있나요?", cut: "정리하는 보험, 정말 해지해도 괜찮나요?", sick: "병원에 다닌 적이 있는데 가입할 수 있나요?", lack: "지금 보험에 부족한 게 있나요?", call: "전화로 설명해 주세요" }, /*4개언어*/
+  zh: { h: "您是否想了解这些？", s: "点击后，短信里会自动写好问题，确认后发送即可。", me: "我是{n}。", hi: "我看了您发来的保障建议。", dock: "提问", fee: "保险费可以再少一点吗？", cut: "要整理的保险，真的可以退保吗？", sick: "我有过就诊记录，还能投保吗？", lack: "我现在的保险有不足的地方吗？", call: "请打电话给我讲解" }, /*4개언어*/
+  vi: { h: "Quý khách muốn hỏi điều này?", s: "Bấm vào, câu hỏi sẽ được viết sẵn trong tin nhắn. Quý khách chỉ cần xem lại và gửi.", me: "Tôi là {n}. ", hi: "Tôi đã xem đề xuất bảo hiểm được gửi. ", dock: "Đặt câu hỏi", fee: "Có thể giảm phí bảo hiểm một chút không?", cut: "Bảo hiểm định dừng, hủy có thật sự ổn không?", sick: "Tôi từng đi khám chữa bệnh, có tham gia được không?", lack: "Bảo hiểm hiện tại của tôi có thiếu gì không?", call: "Xin gọi điện giải thích cho tôi" }, /*4개언어*/
+  ru: { h: "Хотите спросить?", s: "Нажмите — вопрос уже будет написан в SMS. Останется проверить и отправить.", me: "Это {n}. ", hi: "Я посмотрел(а) ваше страховое предложение. ", dock: "Спросить", fee: "Можно ли немного снизить взнос?", cut: "Точно ли стоит расторгать прежнюю страховку?", sick: "Я обращался(ась) к врачам. Можно ли мне оформить страховку?", lack: "Чего не хватает в моей нынешней страховке?", call: "Позвоните мне и объясните" } /*4개언어*/
+};
+function cqSms(k, d){
+  var l = (document.documentElement.lang || "ko").slice(0, 2), T = CQ_T[l], K = CQ_T.ko, n = d.customer || "";
+  var ko = (n ? K.me.replace("{n}", n) : "") + K.hi + CQ_KO[k];
+  return "sms:" + telNum(d.phone) + "?&body=" + encodeURIComponent(l === "ko" ? ko : (n ? T.me.replace("{n}", n) : "") + T.hi + T[k] + "\n" + ko);
+}
+function cqBox(ks, d, all){
+  var T = CQ_T[(document.documentElement.lang || "ko").slice(0, 2)];
+  return '<div class="cq"' + (all ? ' id="cvAsk"' : "") + "><b>" + esc(T.h) + "</b><p>" + esc(T.s) + "</p>" + ks.map(function(k){ return '<a href="' + esc(cqSms(k, d)) + '" data-k="질문: ' + CQ_ST[k] + '"><span>' + esc(T[k]) + "</span>" + SV_MSG + "</a>"; }).join("") + "</div>"; /*4개언어*/
+}
+if (CUST) (function(){
+  var st = document.createElement("style");
+  st.textContent = ".cv .cq{margin:28px 0 0;padding:20px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(15,17,21,.09);max-width:560px;scroll-margin-top:84px}.cv .cq b{font-size:18px}.cv .cq p{margin:4px 0 12px;font-size:14px;line-height:1.5;color:var(--cs)}"
+    + ".cv .cq a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;margin-top:8px;border-radius:14px;background:var(--cb);font-size:16px;font-weight:600;line-height:1.4;color:var(--ci)}.cv .cq a svg{flex:none;width:20px;height:20px;color:var(--cr)}.cv .cq a:active{background:#FBE9EC}"
+    + ".cv .dock .pill.ghost{color:var(--ci)}@media (max-width:420px){.cv .dock>span:first-child{display:none}.cv .dock{padding-left:8px}.cv .dock .dbt{flex:1}.cv .dock .pill{flex:1 1 auto;padding-left:14px;gap:6px;white-space:nowrap}.cv .dock:has(.kko) .pill{justify-content:center;padding:4px 10px}.cv .dock:has(.kko) .ic{display:none}}";
+  document.head.appendChild(st);
+  // 화면 안에서 옮겨 가는 단추: 주소 끝에는 제안서를 여는 열쇠가 있어서 주소를 바꾸지 않고 옮겨 간다(바뀌면 새로고침·전달 때 안 열림)
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('#vCust a[href^="#"]'), t = a && document.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
+    e.preventDefault(); t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+  var rc = renderCust;
+  renderCust = function(){
+    var r = rc.apply(this, arguments), d = M.d, q = function(s){ return document.querySelector("#vCust " + s); }, at = function(el, h){ if (el) el.insertAdjacentHTML("beforeend", h); };
+    if (telNum(d.phone)) {
+      var np = !!d.noProp, cut = !np && (d.cutList || []).length, tl = q(".tl");
+      if (!np) { at(q("#cvChg>.w"), cqBox(cut ? ["fee", "cut"] : ["fee"], d)); if (tl) at(tl.parentNode, cqBox(["sick"], d)); }
+      at(q("#cvCall>.w"), cqBox(np ? ["lack", "call"] : cut ? ["fee", "cut", "sick", "call"] : ["fee", "sick", "call"], d, true));
+      var db = q("#cvDock .dbt"); if (db) db.insertAdjacentHTML("afterbegin", '<a class="pill ghost sm" href="#cvAsk">' + esc(CQ_T[(document.documentElement.lang || "ko").slice(0, 2)].dock) + '<span class="ic">' + SV_MSG + "</span></a>");
+    }
+    // 어디까지 읽는지: 구역마다 한 번, 이름 없이 숫자만 센다
+    if ("IntersectionObserver" in window) {
+      var tls = q(".tl"), S = [[q("#cvChg"), "보험료"], [q("#cvJs"), "치료 예시"], [tls && tls.closest("section"), "보장 시작"], [q("#cvLife"), "필요한 이유"], [q("#cvCall"), "끝까지"]]; /*4개언어*/
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; io.unobserve(e.target); S.forEach(function(s){ if (s[0] === e.target) track("고객읽음: " + s[1]); }); }); }, { rootMargin: "-45% 0px -45% 0px" }); /*4개언어*/
+      S.forEach(function(s){ if (s[0]) io.observe(s[0]); });
+    }
+    return r;
+  };
 })();
 // ---------- 고객 보관함 (캡틴 2026-12-25 "고객 보관함부터 만들어주세요") ----------
 // 만든 제안서를 고객마다 이 기기의 브라우저 저장소에만 RS_DAYS일 둔다. 서버에는 링크 번호와 고객이 열어 본 시각만 남는다(이름·내용·열쇠는 안 감).
