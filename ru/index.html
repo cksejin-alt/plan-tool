@@ -899,6 +899,51 @@
   }
 .incb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#c8102e;color:#fff;font-size:.75em;font-weight:700;vertical-align:middle}
 </style>
+<style id="mbCss" media="screen and (max-width:760px)">
+  /* 휴대폰에서 볼 때만: A4 장을 화면 폭에 맞게 다시 놓는다. 인쇄·장 높이 재기에는 쓰지 않는다(mbOff) */
+  body .bar{position:static;gap:6px;padding:8px} body .bar button{padding:8px 12px;font-size:13.5px}
+  body .page,body .slide{zoom:1.15;width:auto;height:auto;min-height:0;margin:10px 6px;padding:18px 12px 16px;border-radius:12px;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+  body .page [style*="zoom"],body .slide [style*="zoom"]{zoom:1!important;width:auto!important}
+  body #vSum,body #vPt{padding-bottom:90px}
+  body .stage{display:block;height:auto;min-height:60vh;overflow:visible} body .slide{position:relative;transform:none!important;margin-top:4px}
+  body #vPt:fullscreen{overflow:auto;background:var(--bg)}
+  body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
+  body .page .ph .ag{flex:none} body .page .st{flex-wrap:wrap;gap:2px 8px} body .page .st small{margin-left:0}
+  body .slide h2{font-size:25px;letter-spacing:-.8px} body .slide .lead,body .slide .sub{font-size:15px;margin-bottom:14px}
+  body .slide .cvb{margin:-18px -12px 18px;padding:26px 16px 20px} body .slide .cvt{font-size:30px;line-height:1.25}
+  /* 작은 글자는 읽히는 크기로 */
+  body .page :is(.pf,.pt,.sn,.sgp2,.snc,.sgk,.sgl small,.sgt small,.sng small,.sns,table small,.cp,.ctag,.pst,small.hxe,.metag),body .slide :is(.pt,.sgk,table small,.cp,.sng small,.metag,small.hxe){font-size:10.5px}
+  /* 나란히 놓인 칸: 네 칸은 두 칸으로, 두세 칸은 한 칸으로 */
+  body :is(.page,.slide) :is(.kpi,.g4,.tl){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body :is(.page,.slide) :is(.sharebox,.g2,.g3,.snb,.hxk,.rg3,.ck3,.rcs,.lsr,.lsi,.rcard,.plk,.scs,.w2,.ba,.s2col,.sgr){grid-template-columns:minmax(0,1fr);grid-auto-flow:row}
+  body :is(.page,.slide) :is(.hmap,.hleg,.cmh,.pm){flex-direction:column;align-items:stretch} body :is(.page,.slide) .hmap>svg{width:70%;margin:0 auto} body .slide .pm .ar{text-align:center;transform:rotate(90deg)}
+  body :is(.page,.slide) .hall{columns:2} body .hall .hh{flex-wrap:wrap} body :is(.page,.slide) .csg{column-count:1}
+  body :is(.page,.slide) .ba .ar{transform:rotate(90deg);justify-self:center} body :is(.page,.slide) .lsi .ar{justify-self:center}
+  body .slide .c3{grid-template-columns:44px minmax(0,1fr);padding:14px 16px;column-gap:10px} body .slide .c3>:nth-child(n+3){grid-column:2;text-align:left} body .slide .c3 .ic{font-size:32px} body .slide .c3 .big{font-size:29px} body .slide .c3 .t{font-size:18px}
+  body .slide .jbh{flex-direction:column;align-items:stretch;gap:4px} body .slide .jbn{text-align:left} body .slide .jbn b{font-size:30px} body .slide .jbt{font-size:20px}
+  body .slide .bgr .r,body .slide .bars .br{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px} body .slide :is(.bgr .r,.bars .br)>:nth-child(2){grid-column:1/-1;order:3}
+  body .slide .bmsg,body .slide .msg{font-size:18px;padding:14px 16px}
+  body .page .sgr>:last-child,body .slide .sgr>:last-child{text-align:left}
+  /* 표: 첫 칸(이름)을 한 줄로 올리고 금액은 이름표를 붙여 그 아래 나란히 (이름표는 mbLab이 붙인다) */
+  body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT):is(table),body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) tbody{display:block;width:100%}
+  body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;padding:9px 4px;border-bottom:1px solid var(--line)}
+  body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) tr:has(>td:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) tr:has(>th){display:none}
+  body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) td{display:block;width:auto!important;padding:2px 4px;border:0;text-align:left;white-space:normal}
+  body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) td:is(:first-child,[colspan]){grid-column:1/-1}
+  body :is(.page,.slide) td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;line-height:1.3;font-weight:600;color:#6B7280;text-decoration:none}
+  body .slide :is(table.n,table.pol,table.sco,table.cfT) td{font-size:14.5px} body .page :is(table.n,table.jn) td.big{font-size:15px}
+  body :is(.page,.slide) .jt tr{display:grid;grid-template-columns:minmax(0,1fr) auto} body :is(.page,.slide) .jt :is(th,td){white-space:normal;padding:6px 10px} body :is(.page,.slide) .jt td:nth-child(2){grid-column:1/-1;order:3} body :is(.page,.slide) .jt td:nth-child(2):empty{display:none}
+  body :is(.page,.slide) table.care{font-size:11px} body :is(.page,.slide) table.care :is(th,td){padding:5px 3px;white-space:normal}
+  body :is(.page,.slide) table.jn td{font-size:13px} body .page table.jn td.big{font-size:14px} body .slide :is(table.sco,table.cfT) td{font-size:13.5px}
+  body :is(.page,.slide) .hxt :is(td,th){padding:6px 4px} body :is(.page,.slide) .hxt td:not([colspan]){white-space:nowrap;font-size:13px} body :is(.page,.slide) .hxt tr:first-child th{font-size:12px}
+  body :is(.page,.slide) .colwrap{display:block;columns:1}
+  body :is(.page,.slide) table.jn td.big{grid-column:span 2} body :is(.page,.slide) table.jn td:not(.big){font-size:12.5px;padding-left:2px;padding-right:0} body :is(.page,.slide) table.jn td:is(:first-child,.big){padding-left:2px}
+  body :is(.page,.slide) .rtb :is(td,th){padding-left:2px;padding-right:2px} body .page .rtb{font-size:11px}
+  body :is(.page,.slide) :is(.hxt,.rtb) small .ko,body :is(.page,.slide) small .ko{font-size:10.5px}
+  html:not([lang^="ko"]) body .page .kpi b{font-size:18px;overflow-wrap:normal} html:not([lang^="ko"]) body :is(.page,.slide) table.jn td:not(.big){font-size:11.5px}
+  html:not([lang^="ko"]) body :is(.page,.slide) .rtb :is(td,th){white-space:normal;overflow-wrap:anywhere} html:not([lang^="ko"]) body :is(.page,.slide) .hxt :is(td,th){white-space:normal;font-size:11.5px} html:not([lang^="ko"]) body :is(.page,.slide) table.sco td:last-child *{white-space:normal}
+</style>
 </head>
 <body>
 <script>
@@ -3322,11 +3367,12 @@ function fillers(pt){
 // 장 높이를 잴 때 그 장만 펼쳐 두고 잰다(나머지는 잠깐 접어 둠). 2026-12-04 멈춤 현상 고침
 var MEAS_EL = null, FG_END = Infinity;
 function measOn(el){ if (MEAS_EL === el) return; if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = el; el.classList.add('solo'); }
+function mbOff(on){ var s = document.getElementById("mbCss"); if (s) s.disabled = on; } // 장 높이는 늘 A4 모양으로 잰다(휴대폰에서도 인쇄물이 같게)
 function fillGaps(part){
   var keep = [].slice.call(document.querySelectorAll('.pbox,.pwin,#jsList,.panel')).map(function(e){ return [e, e.scrollTop]; }), sx = window.scrollX, sy = window.scrollY, de = document.documentElement;
-  de.classList.add('meas'); FG_END = performance.now() + 8000; // 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
+  mbOff(true); de.classList.add('meas'); FG_END = performance.now() + 8000; // 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
   try { fillGapsRun(part); } finally {
-    de.classList.remove('meas'); if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = null;
+    de.classList.remove('meas'); mbOff(false); if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = null;
     keep.forEach(function(k){ if (k[0].scrollTop !== k[1]) k[0].scrollTop = k[1]; });
     if (window.scrollX !== sx || window.scrollY !== sy) window.scrollTo(sx, sy);
     showSlide(cur);
@@ -3532,12 +3578,14 @@ var STALE = { sum: true, pt: true };
 var PTQ = null, PTT = 0;
 function ptUpto(n){
   var q = PTQ; if (!q || q.i > n) return;
+  mbOff(true);
   q.els.forEach(function(e){ e.style.display = 'none'; });
   while (q.i <= n && q.i < q.els.length) {
     var el = q.els[q.i++], tf = el.style.transform; el.style.display = ''; el.style.transform = 'none';
     try { FG_END = performance.now() + 8000; q.step(el); } catch (e) { console.error(e); }
     el.style.transform = tf; el.style.display = 'none';
   }
+  if (!document.documentElement.classList.contains('meas')) mbOff(false);
   if (MEAS_EL && !document.documentElement.classList.contains('meas')) { MEAS_EL.classList.remove('solo'); MEAS_EL = null; }
 }
 function ptIdle(){
@@ -3545,7 +3593,11 @@ function ptIdle(){
   if (!PTQ || PTQ.i >= PTQ.els.length || VIEW !== "pt") return;
   PTT = setTimeout(function(){ if (!PTQ || VIEW !== "pt") return; ptUpto(PTQ.i); showSlide(cur); ptIdle(); }, 25);
 }
-function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
+function mbLab(){ // 휴대폰에서 표를 카드로 보일 때 쓸 칸 이름을 머리줄에서 옮겨 적는다
+  [].forEach.call(document.querySelectorAll('#vSum table:is(.n,.pol,.sco,.cfT),#stage table:is(.n,.pol,.sco,.cfT)'), function(t){ var h = [].map.call(t.rows[0] ? t.rows[0].cells : [], function(c){ return c.textContent; });
+    [].forEach.call(t.rows, function(r){ var k = 0; [].forEach.call(r.cells, function(c){ if (k && c.tagName === "TD" && c.colSpan === 1 && h[k]) c.setAttribute("data-l", h[k]); k += c.colSpan; }); }); });
+}
+function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); mbLab(); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); }
 function panel(open){ document.getElementById("panel").classList.toggle("open", open); }
 function buildForm(){
@@ -4439,10 +4491,11 @@ document.getElementById("bList").addEventListener("click", function(){ SHOW_LIST
 listBtn();
 document.getElementById("bEdit").onclick = function(){ panel(!document.getElementById("panel").classList.contains("open")); };
 document.getElementById("bPrint").onclick = function(){ if (cutBlocked()) return; window.print(); };
-document.getElementById("prev").onclick = function(){ showSlide(cur - 1); };
-document.getElementById("next").onclick = function(){ showSlide(cur + 1); };
+function ptGo(d){ showSlide(cur + d); var s = document.getElementById("vPt"); if (document.fullscreenElement) s.scrollTop = 0; else if (s.getBoundingClientRect().top < 0) s.scrollIntoView(); } // 넘기면 그 장의 맨 위부터
+document.getElementById("prev").onclick = function(){ ptGo(-1); };
+document.getElementById("next").onclick = function(){ ptGo(1); };
 document.getElementById("full").onclick = function(){ var el = document.getElementById("vPt"); if (el.requestFullscreen) el.requestFullscreen(); };
-document.getElementById("stage").onclick = function(e){ if (VIEW === "pt") showSlide(e.clientX > window.innerWidth / 2 ? cur + 1 : cur - 1); };
+document.getElementById("stage").onclick = function(e){ if (VIEW === "pt") ptGo(e.clientX > window.innerWidth / 2 ? 1 : -1); };
 document.addEventListener("keydown", function(e){ if (VIEW !== "pt" || document.getElementById("panel").classList.contains("open")) return;
   if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { showSlide(cur + 1); e.preventDefault(); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { showSlide(cur - 1); e.preventDefault(); } });
