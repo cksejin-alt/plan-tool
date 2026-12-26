@@ -816,7 +816,7 @@
     opacity:0;animation:cvChipIn .9s var(--ez) forwards,cvFloat 7s var(--sw) infinite;animation-delay:calc(1.9s + var(--k) * .18s),calc(2.8s + var(--k) * .9s)}
   .cv .chip i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--cr),var(--cr2));font-style:normal;font-size:14px}
   .cv .chip b{color:var(--cr)}
-  .cv .chip.c0{left:-34px;top:-22px} .cv .chip.c1{right:-26px;top:38%} .cv .chip.c2{left:-18px;bottom:-20px}
+  .cv .chip.c0{left:-34px;top:-22px} .cv .chip.c1{right:-26px;bottom:-20px} .cv .chip.c2{left:-18px;bottom:-76px}
   @keyframes cvChipIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
   /* 스크롤에 따라 배경이 천천히 움직임(지원 브라우저만) */
   @supports (animation-timeline:scroll()){
@@ -894,14 +894,17 @@
   #pdfBox .psafe summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;list-style:none;cursor:pointer;font-size:13.5px;font-weight:700} #pdfBox .psafe summary::-webkit-details-marker{display:none} #pdfBox .psafe i{font-style:normal} #pdfBox .psafe details[open] i{transform:rotate(180deg)} #pdfBox .psafe details>div{padding:4px 0 6px}
   @media (max-width:560px){ #pdfBox .pf3{grid-template-columns:1fr 62px 70px;gap:8px} .pf3>div{min-width:0} #pdfBox .pd2 .pdz{padding:12px} }
   @media (max-width:820px){ .cv{--cm:#6B7280} .cv .dock .pill,.cv header .pill{min-height:44px} .cv .cgv small{display:block} } /* 옅은 회색 글씨를 진하게, 단추는 손가락 크기로 */
+  #nxt{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:794px;margin:14px auto 0;padding:12px 14px 12px 18px;border-radius:14px;background:#FFF7E6;box-shadow:inset 0 0 0 1px #F0CF94;color:#3B2A10} #nxt[hidden],#nxt:has(+.view:not(.on)),html.ordOn #nxt,html.meas #nxt{display:none} #nxt span{min-width:0} #nxt small{display:block;font-size:13px;color:#6B4E16} #nxt b{font-size:16px;line-height:1.35;word-break:keep-all} #nxt button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px Pretendard,sans-serif;cursor:pointer} @media (max-width:820px){ #nxt{margin:10px 8px 0} } @media print{ #nxt{display:none!important} }
+  #boxCall{margin:0 0 12px;padding:12px 14px 14px;border-radius:14px;background:#FFF1F2;box-shadow:inset 0 0 0 1px #F6C7CE} #boxCall>b{display:block;font-size:15px;color:#8A0F24} #boxCall button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:600 14px/1.35 Pretendard,sans-serif;text-align:left;cursor:pointer} #boxCall button span:last-child{color:#B3122E}
+  .cv.fw .jz{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:0} .cv.fw .jz>.bz{position:static;margin:0} .cv.fw .jz .core{padding:22px 26px 10px} .cv.fw .mini>summary .ja{flex:1;margin:0} .cv.fw .mini .ja{flex-wrap:wrap;gap:2px 10px} .cv.fw .mini .ja b{white-space:nowrap} .cv.fw .mini>summary{padding:8px 0;font-size:14px;color:var(--cs)}
   /* 휴대폰 고객 화면 접기 (캡틴 2026-12-26, 시안 1): .fd는 cvFold가 붙인다 */
   .cv.fd .sec{padding:44px 0} .cv.fd .cta{padding:60px 0} .cv.fd h2{font-size:27px;margin-top:12px} .cv.fd .desc{font-size:15px;margin-top:10px}
-  .cv.fd .cvf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:15px;font-weight:700;color:var(--ci)}
-  .cv.fd .cvf>summary::-webkit-details-marker{display:none} .cv.fd .cvf>summary .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cb);transition:transform .3s} .cv.fd .cvf[open]>summary .ic{transform:rotate(180deg)}
-  .cv.fd .cvf.ln0{margin-top:10px;border-top:1px solid var(--cl)} .cv.fd .surg .cvf{padding:0 6px} .cv.fd .surg .cvf .sr{margin-bottom:10px}
+  .cv:is(.fd,.fw) .cvf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:15px;font-weight:700;color:var(--ci)}
+  .cv:is(.fd,.fw) .cvf>summary::-webkit-details-marker{display:none} .cv:is(.fd,.fw) .cvf>summary .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cb);transition:transform .3s} .cv:is(.fd,.fw) .cvf[open]>summary .ic{transform:rotate(180deg)}
+  .cv:is(.fd,.fw) .cvf.ln0{margin-top:10px;border-top:1px solid var(--cl)} .cv.fd .surg .cvf{padding:0 6px} .cv.fd .surg .cvf .sr{margin-bottom:10px}
   .cv.fd .jz{display:grid;gap:10px;padding-bottom:0} .cv.fd .jz>.bz{position:static;margin:0;padding:0;border-radius:20px} .cv.fd .jz .core{padding:14px 16px 4px;border-radius:20px}
-  .cv.fd .jnum{display:none} .cv.fd .jh{gap:10px;margin:0} .cv.fd .jh .ji{width:36px;height:36px;border-radius:12px;flex:none} .cv.fd .jh h3{font-size:16.5px;line-height:1.35}
-  .cv.fd .mini>summary{font-size:14px;font-weight:600;color:var(--cs);padding:4px 0 8px} .cv.fd .mini>summary>.cfl{flex:none} .cv.fd .mini>summary .ja{flex:1;margin:0;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;color:var(--cs);font-weight:500} .cv.fd .ja>b{font-size:25px}
+  .cv:is(.fd,.fw) .jnum{display:none} .cv.fd .jh{gap:10px;margin:0} .cv.fd .jh .ji{width:36px;height:36px;border-radius:12px;flex:none} .cv.fd .jh h3{font-size:16.5px;line-height:1.35}
+  .cv.fd .mini>summary{font-size:14px;font-weight:600;color:var(--cs);padding:4px 0 8px} .cv:is(.fd,.fw) .mini>summary>.cfl{flex:none} .cv.fd .mini>summary .ja{flex:1;margin:0;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;color:var(--cs);font-weight:500} .cv.fd .ja>b{font-size:25px}
   .cv.fd .bento{display:grid;grid-template-columns:1fr;gap:8px} .cv.fd .bento>.ln{display:block;grid-column:auto;min-height:0;padding:4px 16px;border-radius:18px;background:#fff;color:var(--ci);box-shadow:inset 0 0 0 1px var(--cl)} .cv.fd .bento>.ln:before,.cv.fd .bento>.ln:after{display:none}
   .cv.fd .ln .row>summary h3{flex:1;margin:0;font-size:16px;line-height:1.35;color:var(--ci)} .cv.fd .ln .row>summary .a{margin:0;padding:0;font-size:18px;white-space:nowrap;color:var(--cr)} .cv.fd .ln .row .g{margin:0 0 8px;color:var(--cs)} .cv.fd .ln .row p{margin:0 0 10px;color:var(--cs)} .cv.fd .ln .row>small{display:block;margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ci)}
   @media print{
@@ -947,6 +950,7 @@
   body .slide .bgr .r,body .slide .bars .br{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px} body .slide :is(.bgr .r,.bars .br)>:nth-child(2){grid-column:1/-1;order:3}
   body .slide .bmsg,body .slide .msg{font-size:18px;padding:14px 16px}
   body .page .sgr>:last-child,body .slide .sgr>:last-child{text-align:left}
+  body .page [data-sm]{font-size:12.2px!important} body .page td[data-l]::before{font-size:12.2px!important} body #vSum .rtb :is(td,th){white-space:normal;word-break:keep-all;letter-spacing:-.4px} html[lang^="ru"] body #vSum .kpi b{font-size:16px}
   /* 표: 첫 칸(이름)을 한 줄로 올리고 금액은 이름표를 붙여 그 아래 나란히 (이름표는 mbLab이 붙인다) */
   body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT):is(table),body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) tbody{display:block;width:100%}
   body :is(.page,.slide) :is(table.n,table.pol,table.sco,table.cfT) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;padding:9px 4px;border-bottom:1px solid var(--line)}
@@ -3643,11 +3647,16 @@ function ptIdle(){
   if (!PTQ || PTQ.i >= PTQ.els.length || VIEW !== "pt") return;
   PTT = setTimeout(function(){ if (!PTQ || VIEW !== "pt") return; ptUpto(PTQ.i); showSlide(cur); ptIdle(); }, 25);
 }
+function sumBig(){ // 휴대폰 요약형의 작은 글씨에 표시만 한다. 크기는 #mbCss에서 정해 인쇄·장 높이 재기는 그대로
+  if (!matchMedia("(max-width:760px)").matches) return;
+  var L = [].filter.call(document.querySelectorAll("#vSum .page *"), function(e){ return !e.closest("svg") && [].some.call(e.childNodes, function(n){ return n.nodeType === 3 && n.data.trim(); }) && parseFloat(getComputedStyle(e).fontSize) < 12.2; });
+  L.forEach(function(e){ e.setAttribute("data-sm", ""); });
+}
 function mbLab(){ // 휴대폰에서 표를 카드로 보일 때 쓸 칸 이름을 머리줄에서 옮겨 적는다
   [].forEach.call(document.querySelectorAll('#vSum table:is(.n,.pol,.sco,.cfT),#stage table:is(.n,.pol,.sco,.cfT)'), function(t){ var h = [].map.call(t.rows[0] ? t.rows[0].cells : [], function(c){ return c.textContent; });
     [].forEach.call(t.rows, function(r){ var k = 0; [].forEach.call(r.cells, function(c){ if (k && c.tagName === "TD" && c.colSpan === 1 && h[k]) c.setAttribute("data-l", h[k]); k += c.colSpan; }); }); });
 }
-function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); mbLab(); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
+function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); mbLab(); if (v === "sum") setTimeout(sumBig, 0); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); }
 function panel(open){ document.getElementById("panel").classList.toggle("open", open); }
 function buildForm(){
@@ -4386,7 +4395,25 @@ function cutGate(){
   var lock = cutNeed() || chkNeed();
   [].forEach.call(document.querySelectorAll("#pResult .pAfter"), function(b){ b.disabled = lock; });
   ["bPrint", "bLink"].forEach(function(id){ var b = document.getElementById(id); b.classList.toggle("lock", lock); b.title = lock ? "Vui lòng xác nhận bảo hiểm cần sắp xếp trước" : ""; });
-  document.documentElement.classList.toggle("needcut", lock);
+  document.documentElement.classList.toggle("needcut", lock); nxtDraw();
+}
+// 제안서를 만든 뒤 다음 할 일 한 줄 (캡틴 2026-12-26): 확인 → 링크 만들기. 링크를 만든 고객이면 사라진다
+var NXT_T = {
+  ko: { chk: "먼저 확인할 것이 $1개 있어요", cut: "해지하는 보험만 확인하면 보낼 수 있어요", go: "제안서가 준비됐어요. 고객에게 보내세요", bc: "확인하기", bg: "링크 만들기", st: "단계" }, /*4개언어*/
+  zh: { chk: "还有$1项需要先确认", cut: "确认要解约的保险后即可发送", go: "建议书已准备好，请发给客户", bc: "去确认", bg: "生成链接", st: "步骤" }, /*4개언어*/
+  vi: { chk: "Có $1 mục cần kiểm tra trước", cut: "Chỉ cần kiểm tra bảo hiểm sẽ hủy là gửi được", go: "Đề xuất đã sẵn sàng. Hãy gửi cho khách", bc: "Kiểm tra", bg: "Tạo liên kết", st: "Bước" }, /*4개언어*/
+  ru: { chk: "Сначала проверьте: $1", cut: "Проверьте расторгаемые полисы — и можно отправлять", go: "Предложение готово. Отправьте клиенту", bc: "Проверить", bg: "Создать ссылку", st: "Шаг" } /*4개언어*/
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+function nxtDraw(){
+  var v = document.getElementById("vSum"), n = document.getElementById("nxt"); if (CUST || !v) return;
+  if (!n) { n = document.createElement("div"); n.id = "nxt"; n.setAttribute("role", "status"); v.before(n); }
+  var k = chkNeed() ? 1 : cutNeed() ? 2 : 3, o = boxRead().filter(function(x){ return x.bid === BOX_ID; })[0];
+  n.hidden = !DATA.fromPdf || PRAC.on || (k === 3 && !!(o && o.links.length)); if (n.hidden) return;
+  n.innerHTML = "<span><small>" + NXT_T.st + " " + k + "/3</small><b>" + esc(k === 1 ? NXT_T.chk.replace("$1", chkOpen().length) : k === 2 ? NXT_T.cut : NXT_T.go) + '</b></span><button type="button">' + esc(k === 3 ? NXT_T.bg : NXT_T.bc) + "</button>";
+  n.querySelector("button").onclick = function(){
+    if (k === 3) { linkBox(true); return; }
+    pdfBox(true); var c = document.getElementById(k === 1 ? "pChk" : "pCut"); if (c) c.scrollIntoView({ block: "center" });
+  };
 }
 function cutBlocked(){ if (chkNeed()) { chkGo(); return true; } if (!cutNeed()) return false; pdfBox(true); var c = document.getElementById("pCut"); if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("warn"); } alert("Vui lòng xác nhận “Có bảo hiểm cần sắp xếp không?” trước.\nNếu không hủy · xóa quyền lợi nào, chỉ cần chọn “Không có hợp đồng cần hủy · xóa”."); return true; }
 function numIn(v){ v = String(v == null ? "" : v).replace(/[^0-9]/g, ""); return v === "" ? null : +v; }
@@ -4843,8 +4870,8 @@ function renderCust(){
 }
 // 휴대폰 고객 화면 줄이기 (캡틴 2026-12-26 "1안"): 내용은 그대로 두고 자세한 계산·표만 접는다. 줄거나 없어지는 담보·보장 시작·꼭 알아 두실 점은 접지 않는다.
 var FOLD_T = { ko: { up: "어디가 늘었는지 보기", calc: "계산", tap: " 누르면 계산이 나와요.", surg: "나머지 수술 $1가지 보기", hx: "병원·병 종류별 금액 보기", ill: "병 이름 모두 보기", more: "자세히 보기", num: "병원에 간 사람 수 보기" }, zh: { up: "查看增加了哪些保障", calc: "计算", tap: "点击可查看计算。", surg: "查看其余$1种手术", hx: "按医院和疾病类型查看金额", ill: "查看全部疾病名称", more: "查看详情", num: "查看就诊人数" }, vi: { up: "Xem phần nào tăng", calc: "Cách tính", tap: " Chạm để xem cách tính.", surg: "Xem $1 phẫu thuật còn lại", hx: "Xem số tiền theo loại bệnh viện và bệnh", ill: "Xem tất cả tên bệnh", more: "Xem chi tiết", num: "Xem số người đến bệnh viện" }, ru: { up: "Что увеличилось", calc: "Расчёт", tap: " Нажмите, чтобы увидеть расчёт.", surg: "Остальные операции: $1", hx: "Суммы по типу больницы и болезни", ill: "Все названия болезней", more: "Подробнее", num: "Сколько людей обратилось в больницу" } }; /*4개언어*/
-function cvFold(R){
-  if (!matchMedia("(max-width:820px)").matches) return;
+function cvFold(R){ // 휴대폰(.fd)은 모두 접고, PC(.fw)는 길이를 크게 차지하는 세 곳만 접는다 (캡틴 2026-12-26)
+  var ph = matchMedia("(max-width:820px)").matches;
   var T = FOLD_T[(document.documentElement.lang || "ko").slice(0, 2)] || FOLD_T.ko, IC = '<span class="ic">' + SV_DOWN + "</span>";
   var q = function(s, r){ return (r || R).querySelector(s); }, qa = function(s, r){ return [].slice.call((r || R).querySelectorAll(s)); }, kids = function(el, not){ return el ? [].filter.call(el.children, function(e){ return !e.matches(not); }) : []; };
   function fold(els, label, cls){
@@ -4852,10 +4879,11 @@ function cvFold(R){
     var f = document.createElement("details"); f.className = "cvf " + (cls || "ln0"); f.innerHTML = '<summary><span class="cfl">' + label + "</span>" + IC + "</summary>";
     els[0].parentNode.insertBefore(f, els[0]); els.forEach(function(e){ f.appendChild(e); }); return f;
   }
-  q(".cv").classList.add("fd");
+  q(".cv").classList.add(ph ? "fd" : "fw");
   fold([q("#cvChg .grw")], T.up);
   qa("#cvJs .jz>.bz>.core").forEach(function(c){ var f = fold(kids(c, ".jnum,.jh,.ja"), T.calc, "mini"), s = f && f.firstChild; if (s) s.insertBefore(q(".ja", c), s.firstChild); });
   var jd = q("#cvJs .desc"); if (jd) jd.textContent = jd.textContent.replace(/\s*[^.。]+[.。]\s*$/, "") + T.tap; // 마지막 문장(카드가 쌓여요)은 접은 화면에 맞지 않는다
+  var lf = q("#cvLife .bmsg"); fold(kids(lf && lf.parentNode, ".bmsg"), T.more); if (!ph) return;
   var sg = q(".surg"); if (sg) {
     var v = function(e){ return parseFloat(q(".fill", e).style.getPropertyValue("--v")) || 0; }, sr = qa(".sr", sg).sort(function(a, b){ return v(b) - v(a); });
     sr.forEach(function(e){ sg.appendChild(e); }); fold(sr.slice(3), T.surg.replace("$1", sr.length - 3), "sgm");
@@ -4866,7 +4894,6 @@ function cvFold(R){
     var a = q(".a", t), h = q("h3", t); if (!a || !h) return;
     var f = fold(kids(t, "h3,.a"), "", "row"), s = f.firstChild, sm = q("small", a); s.replaceChild(h, s.firstChild); s.insertBefore(a, s.lastChild); if (sm) f.appendChild(sm); t.classList.add("ln");
   });
-  var lf = q("#cvLife .bmsg"); fold(kids(lf && lf.parentNode, ".bmsg"), T.more);
   fold([q(".stats .sg")], T.num);
 }
 addEventListener("beforeprint", function(){ [].forEach.call(document.querySelectorAll("#vCust .cvf"), function(f){ f.open = true; }); [].forEach.call(document.querySelectorAll("#vCust .cvf [data-r]"), function(e){ e.classList.add("in"); }); });
@@ -5126,7 +5153,7 @@ function boxPut(s){
 }
 function boxLink(){
   rsSave(); var m = LINK.match(/(?:\/|[?&]s=)([A-Za-z0-9]{7})#/), l = boxRead(), o = l.filter(function(x){ return x.bid === BOX_ID; })[0]; if (!m || !o) return;
-  o.links = [{ id: m[1], url: LINK, t: Date.now() }].concat(o.links).slice(0, 5); boxWrite(l);
+  o.links = [{ id: m[1], url: LINK, t: Date.now() }].concat(o.links).slice(0, 5); boxWrite(l); nxtDraw();
 }
 function boxDrop(bid){ // 보관함과 '이어서 쓰기' 칸(언어판마다)에서 함께 지운다. bid가 없으면 모두
   boxWrite(bid ? boxRead().filter(function(x){ return x.bid !== bid; }) : []);
@@ -5177,13 +5204,27 @@ function cvBig(){
 function boxRep(x, got){ // 그 고객이 마지막으로 누른 답: [답 번호, 시각]
   return x.links.reduce(function(a, k){ var g = got && got[k.id]; return g && g[4] > a[1] ? [g[3], g[4]] : a; }, [0, 0]);
 }
+var CALL_T = { ko: { h: "연락할 고객", m: "외 $1명은 고객 보관함에 있어요" }, zh: { h: "需要联系的客户", m: "其余$1位在客户保管箱" }, vi: { h: "Khách cần liên hệ", m: "$1 khách khác ở kho khách hàng" }, ru: { h: "С кем связаться", m: "Ещё $1 — в хранилище клиентов" } }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
+function boxCall(got){ // 첫 화면: 새로 답하거나 열어 본 고객. 관심 → 부담 → 나중에 → 열어 봄 차례
+  var pb = document.getElementById("pBox"), c = document.getElementById("boxCall"); if (!pb) return;
+  var l = boxRead().map(function(x){ var r = boxRep(x, got), s = boxSeen(x, got); return { x: x, r: r[1] > (x.seen || 0) ? r[0] : 0, t: Math.max(s[0], r[1]) }; }).filter(function(o){ return o.t > (o.x.seen || 0); }).sort(function(a, b){ return (a.r || 9) - (b.r || 9) || b.t - a.t; });
+  if (c) c.remove(); if (!l.length) return;
+  c = document.createElement("div"); c.id = "boxCall";
+  c.innerHTML = "<b>📞 " + esc(CALL_T.h) + " " + l.length + "</b>" + l.slice(0, 3).map(function(o){ return '<button type="button" data-b="' + esc(o.x.bid) + '"><span>' + esc(RS_T.who((o.x.f || {}).name || o.x.data.customer)) + "</span><span>" + (o.r ? "💬 " + esc(RP_T.a[o.r - 1]) : "👀 " + esc(BOX_T.seen)) + "</span></button>"; }).join("") + (l.length > 3 ? '<button type="button"><span>' + esc(CALL_T.m.replace("$1", l.length - 3)) + "</span><span>→</span></button>" : "");
+  pb.after(c);
+  c.onclick = function(e){
+    var b = e.target.closest("button"); if (!b) return; var bid = b.getAttribute("data-b"); if (!bid) { boxShow(); return; }
+    var a = boxRead(); a.forEach(function(x){ if (x.bid === bid) x.seen = Math.max(x.seen || 0, boxSeen(x, got)[0], boxRep(x, got)[1]); }); boxWrite(a);
+    if (bid === BOX_ID && DATA.fromPdf) { BOX_NEW--; boxBadge(); boxCall(got); pdfBox(false); } else boxOpen(bid);
+  };
+}
 function boxBadge(){
   var n = boxRead().length; [].forEach.call(document.querySelectorAll(".bxb"), function(b){ b.innerHTML = esc(BOX_T.b) + (n ? " " + n : "") + (BOX_NEW ? ' <i>' + esc(BOX_T.seen) + " " + BOX_NEW + "</i>" : ""); });
 }
 async function boxShow(){
   rsSave(); var w = document.getElementById("boxBox"); w.classList.add("open");
   boxDraw(undefined); var got = await boxAsk(boxRead()), l = boxRead(); boxDraw(got);
-  if (got) { l.forEach(function(x){ x.seen = Math.max(x.seen || 0, boxSeen(x, got)[0], boxRep(x, got)[1]); }); boxWrite(l); BOX_NEW = 0; boxBadge(); }
+  if (got) { l.forEach(function(x){ x.seen = Math.max(x.seen || 0, boxSeen(x, got)[0], boxRep(x, got)[1]); }); boxWrite(l); BOX_NEW = 0; boxBadge(); boxCall(got); }
 }
 function boxDraw(got){
   var l = boxRead().sort(function(a, b){ return b.t - a.t; }), h = got === null ? '<p class="bxe">' + esc(BOX_T.err) + "</p>" : "";
@@ -5234,7 +5275,7 @@ function boxDraw(got){
   };
   if (RS_PENDING) { if (!RS_PENDING.bid) { RS_PENDING.bid = boxId(); try { localStorage.setItem(RS_KEY, JSON.stringify(RS_PENDING)); } catch (e) {} } if (!boxRead().some(function(x){ return x.bid === RS_PENDING.bid; })) boxPut(RS_PENDING); }
   boxBadge();
-  boxAsk(boxRead()).then(function(got){ if (!got) return; BOX_NEW = boxRead().filter(function(x){ return Math.max(boxSeen(x, got)[0], boxRep(x, got)[1]) > (x.seen || 0); }).length; boxBadge(); });
+  boxAsk(boxRead()).then(function(got){ if (!got) return; BOX_NEW = boxRead().filter(function(x){ return Math.max(boxSeen(x, got)[0], boxRep(x, got)[1]) > (x.seen || 0); }).length; boxBadge(); boxCall(got); });
 })();
 // ---------- 화면 언어 바꾸기 (캡틴 2026-11-30 "한국어판에 언어 선택 버튼", 1안) ----------
 // 맨 위 버튼줄에 한국어·中文·Tiếng Việt·Русский 버튼. 누르면 그 언어판으로 넘어가고, 쓰던 제안서는 그 판의 '이어서 쓰기' 저장소에 옮겨 바로 이어진다.
