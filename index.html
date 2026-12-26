@@ -51,6 +51,7 @@
   .bar #bList .sw{position:relative;width:40px;height:22px;border-radius:99px;background:#D1D5DB;transition:background .25s} .bar #bList .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .25s cubic-bezier(.16,1,.3,1)}
   .bar #bList.swOn .sw{background:#16A34A} .bar #bList.swOn .sw i{left:21px}
   .bar button.pri{background:var(--red);color:#fff}
+  .bar #bMore{display:none} /* 휴대폰에서만 보인다(mbCss) */
   .view{display:none} .view.on{display:block}
 
   /* ===== 요약형 (A4) ===== */
@@ -902,6 +903,11 @@
 <style id="mbCss" media="screen and (max-width:760px)">
   /* 휴대폰에서 볼 때만: A4 장을 화면 폭에 맞게 다시 놓는다. 인쇄·장 높이 재기에는 쓰지 않는다(mbOff) */
   body .bar{position:static;gap:6px;padding:8px} body .bar button{padding:8px 12px;font-size:13.5px}
+  /* 단추 줄: 자주 쓰는 것만 보이고 나머지는 더보기(#bMore)로 접는다 */
+  body .bar #bMore{display:block;background:var(--ink);color:#fff} body .bar :is(#bSum,#bPt,#bAsk,#bOrd,#bLink){flex:1 1 auto} body .bar :is(#bPdf,#bMore,#bSum,#bPt,#bAsk,#bOrd,#bLink){min-height:42px}
+  body .bar :is(.vlang,span:not(.plogo),#bEdit,#bList,#bJs,#bPrint,#bBox){order:9} body .bar:not(.more) :is(.vlang,span:not(.plogo),#bEdit,#bList,#bJs,#bPrint,#bBox){display:none}
+  html:not([lang^="ko"]) body .bar>button{padding:8px 8px;font-size:12.5px;letter-spacing:-.3px}
+  body .bar:not(.more):has(#bBox i) #bMore::after{content:"";display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:50%;background:#FF4D5E;vertical-align:2px}
   body .page,body .slide{zoom:1.15;width:auto;height:auto;min-height:0;margin:10px 6px;padding:18px 12px 16px;border-radius:12px;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
   body .page [style*="zoom"],body .slide [style*="zoom"]{zoom:1!important;width:auto!important}
   body #vSum,body #vPt{padding-bottom:90px}
@@ -5159,6 +5165,11 @@ function boxDraw(got){
     + "#boxBox .bxe{padding:14px;background:#F3F4F6;border-radius:12px;color:#374151}#boxBox .psafe{margin:12px 0 0}#boxBox .pwin{margin-bottom:80px}@media print{#boxBox{display:none!important}}";
   document.head.appendChild(st);
   document.getElementById("bLink").insertAdjacentHTML("afterend", '<button type="button" id="bBox" class="bxb"></button>');
+  // 휴대폰 더보기: 접힌 단추를 펴고, 하나를 누르면 다시 접는다(담보 목록 켜고 끄기는 그대로 둔다)
+  var MR = { ko: ["더보기", "접기"], zh: ["更多", "收起"], vi: ["Thêm", "Thu gọn"], ru: ["Ещё", "Свернуть"] }[(document.documentElement.lang || "ko").slice(0, 2)], bar = document.querySelector(".bar"); /*4개언어*/
+  document.getElementById("bPdf").insertAdjacentHTML("afterend", '<button type="button" id="bMore"></button>');
+  var mo = document.getElementById("bMore"), more = function(on){ bar.classList.toggle("more", on); mo.textContent = (on ? "▴ " : "▾ ") + MR[on ? 1 : 0]; mo.setAttribute("aria-expanded", on ? "true" : "false"); }; more(false);
+  bar.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b === mo) more(!bar.classList.contains("more")); else if (b && b.id !== "bList") more(false); });
   document.body.insertAdjacentHTML("beforeend", '<div class="pbox" id="boxBox" role="dialog" aria-label="' + esc(BOX_T.h) + '"><div class="pwin"><div class="phd"><b>' + esc(BOX_T.b) + '</b><button type="button" id="boxX" aria-label="✕">✕</button></div><div class="bxt"><button type="button" id="boxAdd">' + esc(BOX_T.add) + '</button><button type="button" id="boxAll">' + esc(BOX_T.all) + '</button></div><div id="boxList"></div><div class="psafe">🔒 ' + esc(BOX_T.note) + "</div></div></div>");
   document.getElementById("lOut").insertAdjacentHTML("beforeend", '<p style="margin:10px 0 0;font-size:13.5px;color:#374151">' + esc(BOX_T.link) + "</p>");
   var sf = document.querySelector("#pdfBox .psafe"); if (sf) { sf.innerHTML = sf.innerHTML.replace(/7(?=\s?(일|天|ngày|дн))/, RS_DAYS); sf.insertAdjacentHTML("beforebegin", '<button type="button" id="pBox" class="bxb"></button>'); } /*4개언어*/
