@@ -890,6 +890,16 @@
     .cv .tr .aft{font-size:15px} .cv .stats b{font-size:22px} .cv .big b{font-size:28px} .cv .btn{width:100%}
   }
 
+  /* 휴대폰 고객 화면 접기 (캡틴 2026-12-26, 시안 1): .fd는 cvFold가 붙인다 */
+  .cv.fd .sec{padding:44px 0} .cv.fd .cta{padding:60px 0} .cv.fd h2{font-size:27px;margin-top:12px} .cv.fd .desc{font-size:15px;margin-top:10px}
+  .cv.fd .cvf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:15px;font-weight:700;color:var(--ci)}
+  .cv.fd .cvf>summary::-webkit-details-marker{display:none} .cv.fd .cvf>summary .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cb);transition:transform .3s} .cv.fd .cvf[open]>summary .ic{transform:rotate(180deg)}
+  .cv.fd .cvf.ln0{margin-top:10px;border-top:1px solid var(--cl)} .cv.fd .surg .cvf{padding:0 6px} .cv.fd .surg .cvf .sr{margin-bottom:10px}
+  .cv.fd .jz{display:grid;gap:10px;padding-bottom:0} .cv.fd .jz>.bz{position:static;margin:0;padding:0;border-radius:20px} .cv.fd .jz .core{padding:14px 16px 4px;border-radius:20px}
+  .cv.fd .jnum{display:none} .cv.fd .jh{gap:10px;margin:0} .cv.fd .jh .ji{width:36px;height:36px;border-radius:12px;flex:none} .cv.fd .jh h3{font-size:16.5px;line-height:1.35}
+  .cv.fd .mini>summary{font-size:14px;font-weight:600;color:var(--cs);padding:4px 0 8px} .cv.fd .mini>summary>.cfl{flex:none} .cv.fd .mini>summary .ja{flex:1;margin:0;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;color:var(--cs);font-weight:500} .cv.fd .ja>b{font-size:25px}
+  .cv.fd .bento{display:grid;grid-template-columns:1fr;gap:8px} .cv.fd .bento>.ln{display:block;grid-column:auto;min-height:0;padding:4px 16px;border-radius:18px;background:#fff;color:var(--ci);box-shadow:inset 0 0 0 1px var(--cl)} .cv.fd .bento>.ln:before,.cv.fd .bento>.ln:after{display:none}
+  .cv.fd .ln .row>summary h3{flex:1;margin:0;font-size:16px;line-height:1.35;color:var(--ci)} .cv.fd .ln .row>summary .a{margin:0;padding:0;font-size:18px;white-space:nowrap;color:var(--cr)} .cv.fd .ln .row .g{margin:0 0 8px;color:var(--cs)} .cv.fd .ln .row p{margin:0 0 10px;color:var(--cs)} .cv.fd .ln .row>small{display:block;margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ci)}
   @media print{
     body{background:#fff} .bar,.nav,.panel,.pbox{display:none!important}
     .page{margin:0;box-shadow:none;border-radius:0;zoom:.9} /* 중국어판: 인쇄 글꼴이 화면보다 조금 커서 한 쪽이 넘침 → .93에서 .9로 */
@@ -4814,8 +4824,38 @@ function renderCust(){
   h += '</div>';
   h = h.replace(/<h2>([\s\S]*?)<\/h2>/g, function(m, c){ return '<h2>' + words(c) + '</h2>'; }); // 제목은 단어마다 차례로 나타남
   var root = document.getElementById("vCust"); root.innerHTML = h;
+  cvFold(root);
   cvMotion(root);
 }
+// 휴대폰 고객 화면 줄이기 (캡틴 2026-12-26 "1안"): 내용은 그대로 두고 자세한 계산·표만 접는다. 줄거나 없어지는 담보·보장 시작·꼭 알아 두실 점은 접지 않는다.
+var FOLD_T = { ko: { up: "어디가 늘었는지 보기", calc: "계산", tap: " 누르면 계산이 나와요.", surg: "나머지 수술 $1가지 보기", hx: "병원·병 종류별 금액 보기", ill: "병 이름 모두 보기", more: "자세히 보기", num: "병원에 간 사람 수 보기" }, zh: { up: "查看增加了哪些保障", calc: "计算", tap: "点击可查看计算。", surg: "查看其余$1种手术", hx: "按医院和疾病类型查看金额", ill: "查看全部疾病名称", more: "查看详情", num: "查看就诊人数" }, vi: { up: "Xem phần nào tăng", calc: "Cách tính", tap: " Chạm để xem cách tính.", surg: "Xem $1 phẫu thuật còn lại", hx: "Xem số tiền theo loại bệnh viện và bệnh", ill: "Xem tất cả tên bệnh", more: "Xem chi tiết", num: "Xem số người đến bệnh viện" }, ru: { up: "Что увеличилось", calc: "Расчёт", tap: " Нажмите, чтобы увидеть расчёт.", surg: "Остальные операции: $1", hx: "Суммы по типу больницы и болезни", ill: "Все названия болезней", more: "Подробнее", num: "Сколько людей обратилось в больницу" } }; /*4개언어*/
+function cvFold(R){
+  if (!matchMedia("(max-width:820px)").matches) return;
+  var T = FOLD_T[(document.documentElement.lang || "ko").slice(0, 2)] || FOLD_T.ko, IC = '<span class="ic">' + SV_DOWN + "</span>";
+  var q = function(s, r){ return (r || R).querySelector(s); }, qa = function(s, r){ return [].slice.call((r || R).querySelectorAll(s)); }, kids = function(el, not){ return el ? [].filter.call(el.children, function(e){ return !e.matches(not); }) : []; };
+  function fold(els, label, cls){
+    els = els.filter(Boolean); if (!els.length) return null;
+    var f = document.createElement("details"); f.className = "cvf " + (cls || "ln0"); f.innerHTML = '<summary><span class="cfl">' + label + "</span>" + IC + "</summary>";
+    els[0].parentNode.insertBefore(f, els[0]); els.forEach(function(e){ f.appendChild(e); }); return f;
+  }
+  q(".cv").classList.add("fd");
+  fold([q("#cvChg .grw")], T.up);
+  qa("#cvJs .jz>.bz>.core").forEach(function(c){ var f = fold(kids(c, ".jnum,.jh,.ja"), T.calc, "mini"), s = f && f.firstChild; if (s) s.insertBefore(q(".ja", c), s.firstChild); });
+  var jd = q("#cvJs .desc"); if (jd) jd.textContent = jd.textContent.replace(/\s*[^.。]+[.。]\s*$/, "") + T.tap; // 마지막 문장(카드가 쌓여요)은 접은 화면에 맞지 않는다
+  var sg = q(".surg"); if (sg) {
+    var v = function(e){ return parseFloat(q(".fill", e).style.getPropertyValue("--v")) || 0; }, sr = qa(".sr", sg).sort(function(a, b){ return v(b) - v(a); });
+    sr.forEach(function(e){ sg.appendChild(e); }); fold(sr.slice(3), T.surg.replace("$1", sr.length - 3), "sgm");
+  }
+  fold(kids(q("#cvHx .cgl .core"), ".lbl,ul,.fn,.cg0"), T.hx);
+  fold([q(".rng .chips")], T.ill);
+  qa(".bento>.tile").forEach(function(t){
+    var a = q(".a", t), h = q("h3", t); if (!a || !h) return;
+    var f = fold(kids(t, "h3,.a"), "", "row"), s = f.firstChild, sm = q("small", a); s.replaceChild(h, s.firstChild); s.insertBefore(a, s.lastChild); if (sm) f.appendChild(sm); t.classList.add("ln");
+  });
+  var lf = q("#cvLife .bmsg"); fold(kids(lf && lf.parentNode, ".bmsg"), T.more);
+  fold([q(".stats .sg")], T.num);
+}
+addEventListener("beforeprint", function(){ [].forEach.call(document.querySelectorAll("#vCust .cvf"), function(f){ f.open = true; }); [].forEach.call(document.querySelectorAll("#vCust .cvf [data-r]"), function(e){ e.classList.add("in"); }); });
 // 움직임: 화면에 들어올 때 떠오르기·숫자 올리기·막대 채우기, 아래 전화 막대, 버튼이 손가락(마우스)을 살짝 따라오기
 function cvMotion(root){
   var intro = root.querySelector(".intro"); if (intro) setTimeout(function(){ intro.remove(); }, 2000); // 움직임이 멈춘 브라우저에서도 여는 막이 남지 않게
