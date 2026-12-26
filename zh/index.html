@@ -871,7 +871,7 @@
     .cv .jz>.bz{top:calc(78px + var(--k) * 10px)}
     .cv .sec.tint{margin:0 6px;border-radius:30px}
     .cv .chip{font-size:12px;padding:7px 12px 7px 8px} .cv .chip i{width:22px;height:22px;font-size:12px}
-    .cv .chip.c0{left:-4px;top:-26px} .cv .chip.c1{right:-4px;top:auto;bottom:-32px} .cv .chip.c2{display:none}
+    .cv .tw{margin-top:8px} .cv .chip.c0{left:-4px;top:-15px} .cv .chip.c1{right:-4px;top:auto;bottom:-32px} .cv .chip.c2{display:none}
     .cv .ekg{bottom:auto;top:58%;height:110px;opacity:.35}
   }
   @media (prefers-reduced-motion:reduce){
@@ -5142,7 +5142,7 @@ function rsRestore(){
     DATA = s.data; renderAll(); buildForm(); cutGate(); pdfBox(false);
     try { setView(s.view === "pt" ? "pt" : "sum"); } catch (e) {} window.scrollTo(0, 0);
   }
-  BOX_ID = s.bid || BOX_ID; rsSave();
+  BOX_ID = s.bid || BOX_ID; rsSave(); meFill(DATA);
 }
 (function(){
   if (CUST) return;
@@ -5330,11 +5330,12 @@ var RP_T = {
   ru: { h: "Как вам предложение?", s: "Выберите один ответ. Консультант увидит только его — имя и телефон не отправляются. Можно и не отвечать.", a: ["Мне интересно", "Взнос великоват", "Посмотрю позже"], ok: "Отправлено. Консультант увидит ответ при проверке. Если срочно — позвоните или напишите. Нажмите ещё раз, чтобы отменить.", off: "Ответ отменён.", bad: "Не удалось отправить. Проверьте интернет и нажмите ещё раз.", me: "Это предпросмотр, ответ не отправляется.", got: "Ответ клиента" } /*4개언어*/
 }[(document.documentElement.lang || "ko").slice(0, 2)];
 function rpBox(me){
-  var w = document.querySelector("#cvCall>.w"), KEY = "planRep:" + SHORT_ID, cur = 0; if (!w) return;
+  var js = document.getElementById("cvJs"), w = js || document.querySelector("#cvCall>.w"), KEY = "planRep:" + SHORT_ID, cur = 0; if (!w) return;
   try { cur = me ? 0 : +localStorage.getItem(KEY) || 0; } catch (e) {}
   var b = document.createElement("div"); b.className = "cq rp"; b.id = "cvRep";
   b.innerHTML = "<b>" + esc(RP_T.h) + "</b><p>" + esc(RP_T.s) + "</p>" + RP_T.a.map(function(t, i){ return '<button type="button" data-ans="' + (i + 1) + '">' + esc(t) + "</button>"; }).join("") + '<p class="rpm" role="status"></p>';
-  w.insertBefore(b, w.querySelector("#cvAsk"));
+  // 받는 돈(치료 예시)을 본 바로 다음에 묻는다. 그 칸을 뺀 제안서는 맨 아래 상담 칸에 (캡틴 2026-12-26)
+  if (js) { var bx = document.createElement("div"); bx.className = "w"; bx.appendChild(b); js.appendChild(bx); } else w.insertBefore(b, w.querySelector("#cvAsk"));
   var say = function(t){ b.querySelector(".rpm").textContent = t; }, paint = function(){ [].forEach.call(b.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", +x.getAttribute("data-ans") === cur ? "true" : "false"); }); }, busy = false;
   paint(); if (cur) say(RP_T.ok);
   b.onclick = async function(e){
