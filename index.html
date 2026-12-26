@@ -428,6 +428,7 @@
   .pbox{right:auto;bottom:auto;left:var(--vvx,0px);top:var(--vvy,0px);width:var(--vvw,100vw);height:var(--vvh,100vh)}
   .pwin{background:#fff;border-radius:18px;padding:20px 22px;width:640px;max-width:100%;font-size:14px;line-height:1.5}
   .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer}
+  .tMb{display:none} @media (hover:none) and (pointer:coarse){ .tPc{display:none} .tMb{display:inline} }
   .psafe{background:#ECFDF3;color:#14532D;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
   .pf3{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;margin-bottom:12px} .pf3 label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px} .pf3 input,.pf3 select{width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:9px;font:500 14px Pretendard,sans-serif}
   .pd2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -950,6 +951,7 @@
   body .stage{display:block;height:auto;min-height:60vh;overflow:visible} body .slide{position:relative;transform:none!important;margin-top:4px}
   body #vPt:fullscreen{overflow:auto;background:var(--bg)}
   body .nav{left:0;right:0;bottom:0;transform:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -1px 0 var(--line)} body .nav button{flex:1;min-height:46px;padding:0 8px} body .nav #next{flex:2;background:var(--red)} body #stage{touch-action:pan-y pinch-zoom}
+  body .page .ph{display:block} body .page .ph .ag{text-align:left;margin-top:6px}
   body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
   body .page .ph .ag{flex:none} body .page .st{flex-wrap:wrap;gap:2px 8px} body .page .st small{margin-left:0}
   body .slide h2{font-size:25px;letter-spacing:-.8px} body .slide .lead,body .slide .sub{font-size:15px;margin-bottom:14px}
@@ -1020,7 +1022,7 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
 <div id="vCust"></div>
 <div class="pbox" id="linkBox"><div class="pwin lk">
   <div class="phd"><b>🔗 고객에게 보낼 링크 만들기</b><button onclick="linkBox(false)">✕</button></div>
-  <div class="psafe">🔒 제안 내용은 링크 안에 들어가요. 서버 어디에도 저장하지 않아요. 링크를 가진 사람은 누구나 볼 수 있으니 그 고객에게만 보내 주세요.</div>
+  <div class="psafe">🔒 짧은 링크를 만들면 제안 내용은 암호로 잠겨 링크 서버에 90일 동안 보관된 뒤 저절로 지워져요. 여는 열쇠는 링크에만 있어 서버는 내용을 볼 수 없어요. 카톡 미리보기에 나오는 컨설턴트 이름만 잠그지 않아요. 링크를 가진 사람은 누구나 볼 수 있으니 그 고객에게만 보내 주세요.</div>
   <label class="t" for="lAgent">컨설턴트 이름</label><input type="text" id="lAgent" autocomplete="off">
   <div class="lgh"><label class="t" id="lLangT">고객 언어</label><small>고객 화면·카톡 글이 이 언어로 나가요</small></div>
   <div class="lg" id="lLang" role="radiogroup" aria-labelledby="lLangT"><button type="button" id="lgko" data-l="ko" role="radio" lang="ko">한국어</button><button type="button" id="lgzh" data-l="zh" role="radio" lang="zh">中文</button><button type="button" id="lgru" data-l="ru" role="radio" lang="ru">Русский</button><button type="button" id="lgvi" data-l="vi" role="radio" lang="vi">Tiếng Việt</button></div>
@@ -1047,9 +1049,9 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
   <div class="psafe">🔒 PDF와 사진은 이 브라우저 안에서만 읽어요. 어디로도 보내지 않아요. 만든 제안서는 이어서 쓸 수 있게 이 기기에만 7일 동안 저장돼요. 고객 이름은 PDF에서 읽지 않아요(캡처 사진에 이름이 있으면 이름 칸에 채워요).<br>📊 도구를 더 좋게 만들려고 어떤 버튼을 몇 번 눌렀는지만 익명으로 세요. 고객 정보·금액·PDF 내용은 보내지 않아요.</div>
   <div class="pf3"><div><label for="pName">고객 이름 (호칭)</label><input id="pName" autocomplete="off"></div><div><label for="pAge">나이</label><input id="pAge" type="number" min="1" max="110"></div><div><label for="pSex">성별</label><select id="pSex"><option>남</option><option>여</option></select></div></div>
   <div class="pd2">
-    <div class="pdz" id="pAna"><b>① 보장분석 PDF</b>끌어다 놓거나 눌러서 고르세요<input type="file" accept="application/pdf" hidden><div class="pst" id="pAnaS"></div></div>
-    <div class="pdz" id="pProp"><b>② 가입제안서 PDF</b>끌어다 놓거나 눌러서 고르세요 · 여러 개면 합산<input type="file" accept="application/pdf" multiple hidden><div class="pst" id="pPropS"></div></div>
-    <div class="pdz shot" id="pShot"><b>📷 ① 대신 · 보장분석 캡처 사진</b>끌어다 놓거나, 눌러서 고르거나, Ctrl+V로 붙여 넣으세요 · 여러 장 한꺼번에 · 계약마다 위·아래로 나눠 찍어도 이어 붙여요<input type="file" accept="image/*" multiple hidden><div class="pst" id="pShotS"></div></div>
+    <div class="pdz" id="pAna"><b>① 보장분석 PDF</b><span class="tPc">끌어다 놓거나 눌러서 고르세요</span><span class="tMb">눌러서 고르세요</span><input type="file" accept="application/pdf" hidden><div class="pst" id="pAnaS"></div></div>
+    <div class="pdz" id="pProp"><b>② 가입제안서 PDF</b><span class="tPc">끌어다 놓거나 눌러서 고르세요</span><span class="tMb">눌러서 고르세요</span> · 여러 개면 합산<input type="file" accept="application/pdf" multiple hidden><div class="pst" id="pPropS"></div></div>
+    <div class="pdz shot" id="pShot"><b>📷 ① 대신 · 보장분석 캡처 사진</b><span class="tPc">끌어다 놓거나, 눌러서 고르거나, Ctrl+V로 붙여 넣으세요</span><span class="tMb">눌러서 고르세요</span> · 여러 장 한꺼번에 · 계약마다 위·아래로 나눠 찍어도 이어 붙여요<input type="file" accept="image/*" multiple hidden><div class="pst" id="pShotS"></div></div>
     <div style="grid-column:1/-1;font-size:12px;color:var(--sub)">둘 중 하나만 넣어도 만들 수 있어요. 둘 다 넣으면 현재 보장과 제안 후를 비교해요.</div>
   </div>
   <div class="shr" id="pShotR"></div>
@@ -4267,6 +4269,16 @@ async function pdfTake(kind, file){
     pdfStatus();
   } catch (e) { pdfStatus(); el.insertAdjacentHTML("beforeend", '<div class="ppf" style="color:var(--red)">❌ ' + (kind === "prop" ? esc(file.name) + ': ' : '') + esc(pdfErr(e)) + '</div>'); }
 }
+// 로그인한 본인의 이름·번호. 설계서 PDF에 컨설턴트 이름이 없을 때만 표지·PT형·인쇄에 채운다 (캡틴 2026-12-26)
+var ME = null;
+function meGet(){
+  if (!/^sytool\./.test(location.hostname) || PRAC.on) return Promise.resolve({});
+  return ME = ME || fetch("/api/me", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ ME = null; return {}; });
+}
+function meFill(d){
+  if (d.agent) return;
+  meGet().then(function(u){ if (!u.name || DATA !== d || d.agent || PRAC.on) return; d.agent = u.name; renderAll(); var e = document.querySelector('#form input[data-k="agent"]'); if (e) e.value = u.name; });
+}
 function pdfBuild(keep){
   if (keep !== true) { PDF_IN.cut = { none: false, amt: {}, dels: [] }; if (PDF_IN.ana) { PDF_IN.ana.del = {}; PDF_IN.ana.red = {}; } }
   var today = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
@@ -4276,7 +4288,7 @@ function pdfBuild(keep){
   out.data.fromPdf = true; out.data.cutOk = !PDF_IN.ana;
   if (keep === true) { var cc = cutLines(); out.data.cutList = cc.cl; out.data.cutMan = cc.cm; out.data.cutOk = true; polsWhy(out.data, cc); }
   if (!PRAC.on && (keep !== true || boxOther({ name: document.getElementById("pName").value, age: document.getElementById("pAge").value, sex: document.getElementById("pSex").value }))) boxPick(out.data);
-  DATA = out.data; renderAll(); buildForm();
+  DATA = out.data; renderAll(); buildForm(); meFill(DATA);
   var c = out.check, sumOk = c.total && c.sum === c.total, h = !PDF_IN.prop ? '<div class="prc ok">보장분석 PDF로 현재 보장만 만들었어요. 제안 담보는 없어요.</div>' : '<div class="prc ' + (sumOk ? 'ok' : 'bad') + '">' + (sumOk ? '✅ ' + (PDF_IN.props.length > 1 ? '설계서 ' + PDF_IN.props.length + '개 합산 · ' : '') + '읽은 담보 ' + c.riders + '가지의 보험료 합이 설계서 합계(' + wonFull(c.total) + ')와 같아요.' : '⚠️ 읽은 담보 보험료 합 ' + wonFull(c.sum) + ' ≠ 설계서 합계 ' + wonFull(c.total) + ' — 빠진 담보가 있을 수 있어요. [숫자 고치기]로 꼭 확인해 주세요.') + '</div>';
   var unv = M.grown.filter(function(it){ return it.unv; });
   if (unv.length) h += '<div class="prc bad">⚠️ 약관을 아직 확인하지 않은 담보 ' + unv.length + '가지는 "지급 조건 확인 중"으로 나오고 치료 예시 합계에서 빠져요: ' + unv.map(function(it){ return esc(it.n); }).join(", ") + '</div>';
@@ -5048,9 +5060,9 @@ function linkBox(open){
   try { document.getElementById("lPhone").value = localStorage.getItem("planAgentPhone") || ""; } catch (e) {}
   try { document.getElementById("lKakao").value = localStorage.getItem("planAgentKakao") || ""; } catch (e) {}
   document.getElementById("lOut").hidden = true; document.getElementById("lMsgOk").textContent = "";
-  if (/^sytool\./.test(location.hostname) && !PRAC.on) fetch("/api/me", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(u){ // 로그인한 본인의 이름·번호를 빈칸에만 채운다 (캡틴 2026-12-26)
+  meGet().then(function(u){ // 로그인한 본인의 이름·번호를 빈칸에만 채운다 (캡틴 2026-12-26)
     [["lAgent", u.name], ["lPhone", u.phone]].forEach(function(x){ var e = document.getElementById(x[0]); if (x[1] && !e.value.trim() && e !== document.activeElement) e.value = x[1]; });
-  }).catch(function(){});
+  });
   var sb = document.getElementById("lShare"); sb.hidden = false; sb.disabled = !navigator.share; sb.title = navigator.share ? "" : "휴대폰에서 열면 눌러져요"; if (!navigator.share) sb.textContent = "📤 공유하기 (휴대폰에서 열면 눌러져요)";
 }
 function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }

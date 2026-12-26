@@ -429,6 +429,7 @@
   .pbox{right:auto;bottom:auto;left:var(--vvx,0px);top:var(--vvy,0px);width:var(--vvw,100vw);height:var(--vvh,100vh)}
   .pwin{background:#fff;border-radius:18px;padding:20px 22px;width:640px;max-width:100%;font-size:14px;line-height:1.5}
   .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer}
+  .tMb{display:none} @media (hover:none) and (pointer:coarse){ .tPc{display:none} .tMb{display:inline} }
   .psafe{background:#ECFDF3;color:#14532D;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
   .pf3{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;margin-bottom:12px} .pf3 label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px} .pf3 input,.pf3 select{width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:9px;font:500 14px Pretendard,"Noto Sans SC","Microsoft YaHei",sans-serif}
   .pd2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -949,6 +950,7 @@
   body .stage{display:block;height:auto;min-height:60vh;overflow:visible} body .slide{position:relative;transform:none!important;margin-top:4px}
   body #vPt:fullscreen{overflow:auto;background:var(--bg)}
   body .nav{left:0;right:0;bottom:0;transform:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -1px 0 var(--line)} body .nav button{flex:1;min-height:46px;padding:0 8px} body .nav #next{flex:2;background:var(--red)} body #stage{touch-action:pan-y pinch-zoom}
+  body .page .ph{display:block} body .page .ph .ag{text-align:left;margin-top:6px}
   body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
   body .page .ph .ag{flex:none} body .page .st{flex-wrap:wrap;gap:2px 8px} body .page .st small{margin-left:0}
   body .slide h2{font-size:25px;letter-spacing:-.8px} body .slide .lead,body .slide .sub{font-size:15px;margin-bottom:14px}
@@ -1020,7 +1022,7 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
 <div id="vCust"></div>
 <div class="pbox" id="linkBox"><div class="pwin lk">
   <div class="phd"><b>🔗 生成发给客户的链接</b><button onclick="linkBox(false)">✕</button></div>
-  <div class="psafe">🔒 建议内容放在链接里，不会保存在任何服务器上。拥有链接的人都能查看，请只发给该客户。（中文版链接打开后是中文画面。）</div>
+  <div class="psafe">🔒 生成短链接时，建议内容会加密后在链接服务器上保存90天，之后自动删除。解锁密钥只在链接里，服务器看不到内容。只有KakaoTalk预览中显示的顾问姓名不加密。拥有链接的人都能查看，请只发给该客户。</div>
   <label class="t" for="lAgent">顾问姓名</label><input type="text" id="lAgent" autocomplete="off">
   <label class="t" for="lPhone">客户拨打的号码（我的手机）</label><input type="tel" id="lPhone" placeholder="010-0000-0000" autocomplete="off">
   <label class="t" for="lKakao">我的KakaoTalk地址（选填 · 开放资料、1:1开放聊天、KakaoTalk频道地址）</label><input type="url" id="lKakao" placeholder="https://open.kakao.com/o/..." autocomplete="off">
@@ -1044,9 +1046,9 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
   <div class="psafe">🔒 PDF只在本浏览器内读取，不会发送到任何地方。做好的建议书只保存在本设备7天，方便继续编辑。不会从PDF读取客户姓名。<br>📊 为了改进工具，只匿名统计各按钮被点了几次，不发送客户信息、金额或PDF内容。</div>
   <div class="pf3"><div><label for="pName">客户姓名（称呼）</label><input id="pName" autocomplete="off"></div><div><label for="pAge">年龄</label><input id="pAge" type="number" min="1" max="110"></div><div><label for="pSex">性别</label><select id="pSex"><option value="남">男</option><option value="여">女</option></select></div></div>
   <div class="pd2">
-    <div class="pdz" id="pAna"><b>① 保障分析 PDF<br><small>보장분석</small></b>拖放或点击选择<input type="file" accept="application/pdf" hidden><div class="pst" id="pAnaS"></div></div>
-    <div class="pdz" id="pProp"><b>② 投保设计书 PDF<br><small>가입제안서</small></b>拖放或点击选择 · 多个文件合计<input type="file" accept="application/pdf" multiple hidden><div class="pst" id="pPropS"></div></div>
-    <div class="pdz shot" id="pShot"><b>📷 代替① · 保障分析截图<small>보장분석 캡처</small></b>拖放、点击选择或用Ctrl+V粘贴 · 可一次放多张 · 同一合同分上下两张拍也会自动拼接<input type="file" accept="image/*" multiple hidden><div class="pst" id="pShotS"></div></div>
+    <div class="pdz" id="pAna"><b>① 保障分析 PDF<br><small>보장분석</small></b><span class="tPc">拖放或点击选择</span><span class="tMb">点击选择</span><input type="file" accept="application/pdf" hidden><div class="pst" id="pAnaS"></div></div>
+    <div class="pdz" id="pProp"><b>② 投保设计书 PDF<br><small>가입제안서</small></b><span class="tPc">拖放或点击选择</span><span class="tMb">点击选择</span> · 多个文件合计<input type="file" accept="application/pdf" multiple hidden><div class="pst" id="pPropS"></div></div>
+    <div class="pdz shot" id="pShot"><b>📷 代替① · 保障分析截图<small>보장분석 캡처</small></b><span class="tPc">拖放、点击选择或用Ctrl+V粘贴</span><span class="tMb">点击选择</span> · 可一次放多张 · 同一合同分上下两张拍也会自动拼接<input type="file" accept="image/*" multiple hidden><div class="pst" id="pShotS"></div></div>
     <div style="grid-column:1/-1;font-size:12px;color:var(--sub)">只放其中一个也可以生成。两个都放时，会比较现有保障和建议后保障。</div>
   </div>
   <div class="shr" id="pShotR"></div>
@@ -4229,6 +4231,16 @@ async function pdfTake(kind, file){
     pdfStatus();
   } catch (e) { pdfStatus(); el.insertAdjacentHTML("beforeend", '<div class="ppf" style="color:var(--red)">❌ ' + (kind === "prop" ? esc(file.name) + ': ' : '') + esc(pdfErr(e)) + '</div>'); }
 }
+// 로그인한 본인의 이름·번호. 설계서 PDF에 컨설턴트 이름이 없을 때만 표지·PT형·인쇄에 채운다 (캡틴 2026-12-26)
+var ME = null;
+function meGet(){
+  if (!/^sytool\./.test(location.hostname) || PRAC.on) return Promise.resolve({});
+  return ME = ME || fetch("/api/me", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ ME = null; return {}; });
+}
+function meFill(d){
+  if (d.agent) return;
+  meGet().then(function(u){ if (!u.name || DATA !== d || d.agent || PRAC.on) return; d.agent = u.name; renderAll(); var e = document.querySelector('#form input[data-k="agent"]'); if (e) e.value = u.name; });
+}
 function pdfBuild(keep){
   if (keep !== true) { PDF_IN.cut = { none: false, amt: {}, dels: [] }; if (PDF_IN.ana) { PDF_IN.ana.del = {}; PDF_IN.ana.red = {}; } }
   var today = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
@@ -4238,7 +4250,7 @@ function pdfBuild(keep){
   out.data.fromPdf = true; out.data.cutOk = !PDF_IN.ana;
   if (keep === true) { var cc = cutLines(); out.data.cutList = cc.cl; out.data.cutMan = cc.cm; out.data.cutOk = true; polsWhy(out.data, cc); }
   if (!PRAC.on && (keep !== true || boxOther({ name: document.getElementById("pName").value, age: document.getElementById("pAge").value, sex: document.getElementById("pSex").value }))) boxPick(out.data);
-  DATA = out.data; renderAll(); buildForm();
+  DATA = out.data; renderAll(); buildForm(); meFill(DATA);
   var c = out.check, sumOk = c.total && c.sum === c.total, h = !PDF_IN.prop ? '<div class="prc ok">已用保障分析PDF只生成现有保障，没有建议保障。</div>' : '<div class="prc ' + (sumOk ? 'ok' : 'bad') + '">' + (sumOk ? '✅ ' + (PDF_IN.props.length > 1 ? '设计书' + PDF_IN.props.length + '个合计 · ' : '') + '已读取的' + c.riders + '项保障保费之和与设计书合计（' + wonFull(c.total) + '）一致。' : '⚠️ 已读取的保障保费之和 ' + wonFull(c.sum) + ' ≠ 设计书合计 ' + wonFull(c.total) + ' —— 可能有遗漏的保障，请务必用［修改数字］确认。') + '</div>';
   var unv = M.grown.filter(function(it){ return it.unv; });
   if (unv.length) h += '<div class="prc bad">⚠️ 尚未核对条款的保障' + unv.length + '项会显示为“给付条件确认中”，并从治疗示例合计中扣除：' + unv.map(function(it){ return esc(it.n); }).join(", ") + '</div>';
@@ -5010,9 +5022,9 @@ function linkBox(open){
   try { document.getElementById("lPhone").value = localStorage.getItem("planAgentPhone") || ""; } catch (e) {}
   try { document.getElementById("lKakao").value = localStorage.getItem("planAgentKakao") || ""; } catch (e) {}
   document.getElementById("lOut").hidden = true; document.getElementById("lMsgOk").textContent = "";
-  if (/^sytool\./.test(location.hostname) && !PRAC.on) fetch("/api/me", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(u){ // 로그인한 본인의 이름·번호를 빈칸에만 채운다 (캡틴 2026-12-26)
+  meGet().then(function(u){ // 로그인한 본인의 이름·번호를 빈칸에만 채운다 (캡틴 2026-12-26)
     [["lAgent", u.name], ["lPhone", u.phone]].forEach(function(x){ var e = document.getElementById(x[0]); if (x[1] && !e.value.trim() && e !== document.activeElement) e.value = x[1]; });
-  }).catch(function(){});
+  });
   var sb = document.getElementById("lShare"); sb.hidden = false; sb.disabled = !navigator.share; sb.title = navigator.share ? "" : "在手机上打开后可以按"; if (!navigator.share) sb.textContent = "📤 分享（在手机上打开后可以按）";
 }
 function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
