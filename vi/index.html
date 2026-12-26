@@ -27,6 +27,20 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
 })();
 </script>
+<script>
+// 공개 주소는 고객 링크용. 설계사가 들어오면 스영툴 로그인으로 보낸다 (캡틴 2026-12-26). 파일은 여전히 공개된 곳에 있어 완전한 잠금은 아니다
+// 고객 화면(?s= · #c= · 고객 화면 안의 #cv 바로가기)과 자동 시험은 그대로 둔다. 이 주소에 고객 보관함이 있으면 먼저 옮기라고 안내한다(PLAN_MOVE)
+(function(){
+  if (location.hostname !== "cksejin-alt.github.io" || navigator.webdriver || /[?&]s=/.test(location.search) || /^#(c=|cv)/.test(location.hash)) return;
+  var to = "https://sytool.bojang-plan.workers.dev" + location.pathname + location.search;
+  try {
+    var m = +localStorage.getItem("planMoved"), l = JSON.parse(localStorage.getItem("planBox") || "[]");
+    if (!m && l && l.length) { window.PLAN_MOVE = to; return; }
+    if (m && Date.now() - m > 90 * 864e5) Object.keys(localStorage).forEach(function(k){ if (k === "planBox" || /^planResume:/.test(k)) localStorage.removeItem(k); });
+  } catch (e) {}
+  location.replace(to);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản đề xuất bảo hiểm · 보장 제안서 (Tiếng Việt)</title>
 <meta name="description" content="Chúng tôi đã phân tích từng hợp đồng bảo hiểm của Quý khách. Xem ngay quyền lợi hiện có và quyền lợi thật sự cần thiết.">
@@ -5231,6 +5245,7 @@ async function boxMove(out, file){
   if (out) {
     rsSave(); var n = boxRead().length; if (!n) { say(MV_T.zero); return; }
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([await boxSeal(pw)], { type: "application/json" })); a.download = "plany_" + dayStr(Date.now()) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 60000);
+    window.PLAN_SENT = true;
     say(MV_T.sent.replace("$1", n)); return;
   }
   try {
@@ -5567,6 +5582,24 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
   document.getElementById("jsOk").onclick = close; box.querySelector(".jx").onclick = close;
   box.onclick = function(e){ if (e.target === box) close(); };
   b.onclick = function(){ document.getElementById("jsFind").value = ""; draw(); box.classList.add("open"); };
+})();
+// 공개 주소에 고객 보관함이 있는 설계사: 파일로 옮긴 뒤 스영툴로 (내보내기 칸은 고객 보관함의 것을 그대로 옮겨 쓴다)
+if (window.PLAN_MOVE) (function(){
+  var n = boxRead().length; if (!n) { location.replace(PLAN_MOVE); return; }
+  var T = {
+    ko: {"h": "플래니 주소가 바뀌었어요", "p": "이제 스영툴에 로그인해서 써요. 이 주소에 저장된 고객이 $1명 있으니 먼저 옮겨 주세요.", "s": ["비밀번호를 정하고 ‘파일로 내보내기’를 눌러요.", "‘스영툴로 가기’를 눌러 로그인해요.", "고객 보관함 → 다른 기기로 옮기기에서 같은 비밀번호를 적고 ‘파일 불러오기’를 눌러요."], "go": "스영툴로 가기", "no": "아직 옮기지 않았어요. 고객은 이 주소에 그대로 남아요. 그래도 갈까요?", "n": "이미 보낸 고객 링크는 그대로 열려요. 옮긴 뒤 이 주소에 남은 고객은 90일이 지나면 지워요."}, /*4개언어*/
+    zh: {"h": "PLANY的网址已更改", "p": "现在需要登录SYTOOL使用。此网址中保存了$1位客户，请先转移。", "s": ["设置密码，然后点击“导出为文件”。", "点击“前往SYTOOL”并登录。", "在客户保管箱 → 转移到其他设备中输入相同密码，点击“导入文件”。"], "go": "前往SYTOOL", "no": "尚未转移。客户会保留在此网址。仍要前往吗？", "n": "已发送的客户链接仍可正常打开。转移后留在此网址的客户将在90天后删除。"}, /*4개언어*/
+    vi: {"h": "Địa chỉ PLANY đã thay đổi", "p": "Từ nay hãy đăng nhập SYTOOL để dùng. Địa chỉ này đang lưu $1 khách, hãy chuyển trước.", "s": ["Đặt mật khẩu rồi bấm “Xuất ra tệp”.", "Bấm “Đến SYTOOL” và đăng nhập.", "Vào Hộp khách hàng → Chuyển sang thiết bị khác, nhập cùng mật khẩu rồi bấm “Nhập từ tệp”."], "go": "Đến SYTOOL", "no": "Bạn chưa chuyển khách. Khách vẫn còn ở địa chỉ này. Vẫn đi tiếp?", "n": "Liên kết đã gửi cho khách vẫn mở bình thường. Khách còn lại ở địa chỉ này sẽ bị xóa sau 90 ngày kể từ khi chuyển."}, /*4개언어*/
+    ru: {"h": "Адрес PLANY изменился", "p": "Теперь нужно входить через SYTOOL. По этому адресу сохранено клиентов: $1. Сначала перенесите их.", "s": ["Задайте пароль и нажмите «Сохранить в файл».", "Нажмите «Перейти в SYTOOL» и войдите.", "В разделе «Мои клиенты» → «Перенести на другое устройство» введите тот же пароль и нажмите «Загрузить из файла»."], "go": "Перейти в SYTOOL", "no": "Клиенты ещё не перенесены и останутся по этому адресу. Всё равно перейти?", "n": "Уже отправленные клиентам ссылки открываются как прежде. Оставшиеся здесь клиенты удалятся через 90 дней после переноса."} /*4개언어*/
+  }[(document.documentElement.lang || "ko").slice(0, 2)], g = document.createElement("div");
+  g.id = "goBox"; g.className = "pbox open"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", T.h);
+  g.innerHTML = '<style>#goBox{z-index:60}#goBox .pwin{font-size:16px;word-break:keep-all;margin-bottom:40px}#goBox ol{margin:12px 0;padding-left:22px}#goBox li{margin:6px 0}#goBox #boxMv>summary,#goBox #boxMv>p:not(#mvMsg),#goBox #mvIn{display:none}#goBox #boxMv{padding-top:14px}#goBox #mvOut{width:100%;min-height:52px;border:0;border-radius:12px;background:#B01226;color:#fff;font:700 17px Pretendard,sans-serif;cursor:pointer}#goGo{width:100%;min-height:52px;margin:12px 0;border:0;border-radius:12px;background:#15161A;color:#fff;font:700 17px Pretendard,sans-serif;cursor:pointer}</style><div class="pwin"><div class="phd"><b>' + esc(T.h) + "</b></div><p>" + esc(T.p.replace("$1", n)) + "</p><ol>" + T.s.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ol><button type="button" id="goGo">' + esc(T.go) + ' ›</button><div class="psafe">🔒 ' + esc(T.n) + "</div></div>";
+  [].forEach.call(document.body.children, function(e){ e.inert = true; }); document.body.appendChild(g);
+  var v = document.getElementById("boxMv"); document.getElementById("goGo").before(v); v.open = true;
+  document.getElementById("goGo").onclick = function(){
+    if (window.PLAN_SENT) try { localStorage.setItem("planMoved", Date.now()); } catch (e) {}
+    if (window.PLAN_SENT || confirm(T.no)) location.href = PLAN_MOVE;
+  };
 })();
 if (CUST) (async function(){
   try { DATA = /^#c=/.test(location.hash) ? await unpackData(location.hash.slice(3)) : await openShort(SHORT_ID, location.hash.slice(1)); renderCust(); window.scrollTo(0, 0); }
