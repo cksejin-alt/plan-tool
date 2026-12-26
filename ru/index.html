@@ -5148,12 +5148,12 @@ function rpBox(me){
   var w = document.querySelector("#cvCall>.w"), KEY = "planRep:" + SHORT_ID, cur = 0; if (!w) return;
   try { cur = me ? 0 : +localStorage.getItem(KEY) || 0; } catch (e) {}
   var b = document.createElement("div"); b.className = "cq rp"; b.id = "cvRep";
-  b.innerHTML = "<b>" + esc(RP_T.h) + "</b><p>" + esc(RP_T.s) + "</p>" + RP_T.a.map(function(t, i){ return '<button type="button" data-r="' + (i + 1) + '">' + esc(t) + "</button>"; }).join("") + '<p class="rpm" role="status"></p>';
+  b.innerHTML = "<b>" + esc(RP_T.h) + "</b><p>" + esc(RP_T.s) + "</p>" + RP_T.a.map(function(t, i){ return '<button type="button" data-ans="' + (i + 1) + '">' + esc(t) + "</button>"; }).join("") + '<p class="rpm" role="status"></p>';
   w.insertBefore(b, w.querySelector("#cvAsk"));
-  var say = function(t){ b.querySelector(".rpm").textContent = t; }, paint = function(){ [].forEach.call(b.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", +x.getAttribute("data-r") === cur ? "true" : "false"); }); }, busy = false;
+  var say = function(t){ b.querySelector(".rpm").textContent = t; }, paint = function(){ [].forEach.call(b.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", +x.getAttribute("data-ans") === cur ? "true" : "false"); }); }, busy = false;
   paint(); if (cur) say(RP_T.ok);
   b.onclick = async function(e){
-    var x = e.target.closest("button"); if (!x || busy) return; var v = +x.getAttribute("data-r"); if (v === cur) v = 0;
+    var x = e.target.closest("button"); if (!x || busy) return; var v = +x.getAttribute("data-ans"); if (v === cur) v = 0;
     if (me) { cur = v; paint(); say(RP_T.me); return; }
     busy = true; try { var r = await fetch(BOX_API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: SHORT_ID + ":" + v }); if (!r.ok) throw 0; cur = v; paint(); say(v ? RP_T.ok : RP_T.off); try { localStorage.setItem(KEY, v); } catch (e2) {} } catch (e3) { say(RP_T.bad); } busy = false;
   };
