@@ -42,7 +42,7 @@
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .msg{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
   .foot{color:#4B5563;font-size:13.5px;margin-top:8px}
-  #tP small,#tP2 small{display:block;color:var(--sub);font-size:12.5px;font-weight:500;margin-left:24px} #tPd summary{padding:12px 4px;font-weight:700;cursor:pointer}
+  #tS small{display:block;color:var(--red);font-size:12.5px} #tP small,#tP2 small{display:block;color:var(--sub);font-size:12.5px;font-weight:500;margin-left:24px} #tPd summary{padding:12px 4px;font-weight:700;cursor:pointer}
   .note{font-size:13px;color:var(--sub);margin:0 0 6px}
   @media (max-width:640px){ .two{grid-template-columns:1fr} td.g{width:28%} .k b{font-size:20px} }
 </style>
@@ -63,6 +63,7 @@
     <div class="k"><span>휴대폰으로 연 횟수</span><b id="kM">–</b><small id="kMs"></small></div>
   </div>
   <div class="card"><h2>많이 쓴 사람</h2><p class="note">스영툴에 로그인해서 플래니를 연 횟수예요. 로그인 없이 공개 주소로 연 것은 누구인지 알 수 없어 빠져요.</p><table id="tP"></table><details id="tPd" hidden><summary></summary><table id="tP2"></table></details></div>
+  <div class="card"><h2>어디서 멈추나</h2><p class="note">설계사가 플래니를 한 번 열어서 어디까지 갔는지예요. 12월 26일 저녁부터 모았고, 연습은 빼고 세요.</p><table id="tS"></table><p class="note" id="sN"></p></div>
   <div class="card"><h2>날짜별로 연 횟수</h2><p class="note" id="cNote"></p><div class="leg"><span><i style="background:var(--ink)"></i>설계사</span><span><i style="background:var(--red)"></i>고객</span></div><div id="chart"></div></div>
   <div class="two">
     <div class="card"><h2>설계사가 많이 누른 것</h2><table id="tA"></table></div>
@@ -93,6 +94,13 @@ function people(l){ // 관리자는 시험하느라 많이 열어서 등수에�
     return '<tr' + (r && r <= 3 ? ' class="t3"' : '') + '><td><span class="rk">' + (r || "–") + '</span>' + esc(x.name || "탈퇴한 회원") + (x.admin ? ' <span class="tag">관리자</span>' : '') + '<small>' + (x.bonbu ? esc(x.bonbu) + " · " : "") + n(x.days) + '일 사용 · 마지막 ' + day(x.last) + '</small></td><td class="g"><div class="gb" style="width:' + Math.max(3, Math.round(x.n / max * 100)) + '%"></div></td><td class="n">' + n(x.n) + '번</td></tr>'; });
   return [h.slice(0, 10).join(""), h.slice(10).join(""), h.length - 10];
 }
+function steps(s){ // 앞 단계에서 다음 단계로 가지 못한 횟수가 '멈춤'
+  var L = [["열기", "플래니를 열었어요"], ["고름", "PDF나 사진을 골랐어요"], ["읽음", "내용을 읽었어요"], ["만듦", "제안서를 만들었어요"], ["전함", "링크·인쇄·PT형으로 보여 줬어요"]].map(function(x){ return [x[1], (s || {})["단계:" + x[0]] || 0]; }), a = L[0][1], w = 0;
+  if (!a) return ['<tr><td style="color:var(--sub)">아직 모인 기록이 없어요</td></tr>', ""];
+  var gap = L.map(function(x, i){ return i ? Math.max(0, L[i - 1][1] - x[1]) : 0; }); gap.forEach(function(g, i){ if (g > gap[w]) w = i; });
+  return [L.map(function(x, i){ return "<tr><td>" + x[0] + (gap[i] ? '<small>앞에서 ' + n(gap[i]) + "번 멈춤</small>" : "") + '</td><td class="g"><div class="gb" style="width:' + Math.min(100, Math.round(x[1] / a * 100)) + '%"></div></td><td class="n">' + n(x[1]) + "번</td></tr>"; }).join(""),
+    gap[w] && a >= 20 ? "가장 많이 멈추는 곳: ‘" + L[w - 1][0] + "’ 다음 (" + n(gap[w]) + "번)" : a < 20 ? "아직 " + n(a) + "번뿐이라 판단하기 일러요. 20번이 넘으면 가장 많이 멈추는 곳을 알려 드려요." : ""];
+}
 function chart(d, from, to){
   var days = [], t = new Date(from + "T00:00:00Z"), end = new Date(to + "T00:00:00Z");
   while (t <= end && days.length < 130) { days.push(t.toISOString().slice(0, 10)); t = new Date(t.getTime() + 86400e3); }
@@ -117,6 +125,7 @@ function show(j){
   var act = Object.keys(j.byDay || {}).length; $("cNote").textContent = act === 1 && j.visits ? "이 기간에는 하루만 열렸어요." : "";
   $("chart").innerHTML = chart(j.byDay || {}, j.from, j.to);
   var pp = people(j.people); $("tP").innerHTML = pp[0]; $("tP2").innerHTML = pp[1]; $("tPd").hidden = !pp[1]; $("tPd").firstChild.textContent = "나머지 " + pp[2] + "명 보기";
+  var st = steps(j.steps); $("tS").innerHTML = st[0]; $("sN").textContent = st[1];
   var top = j.top || [];
   $("tA").innerHTML = rows(top.filter(function(x){ return !/^고객/.test(x[0]); }).slice(0, 20).map(function(x){ return [esc(x[0]), x[1]]; }), "아직 기록이 없어요");
   $("tC").innerHTML = rows(top.filter(function(x){ return /^고객/.test(x[0]); }).slice(0, 15).map(function(x){ return [esc(x[0].replace(/^고객:\s*/, "")), x[1]]; }), "아직 기록이 없어요");
@@ -126,7 +135,7 @@ function show(j){
 function demo(){
   var by = {}, d = new Date(); for (var i = 6; i >= 0; i--) { var k = new Date(d.getTime() + 9 * 3600e3 - i * 86400e3).toISOString().slice(0, 10); by[k] = { 설계사: 3 + i % 4, 고객: i % 3 }; }
   var ks = Object.keys(by);
-  return { people: ["가상하나", "가상둘", "가상셋"].map(function(x, i){ return { name: x, bonbu: "가상본부", n: 12 - i * 4, days: 5 - i, last: d.getTime(), admin: i === 1 }; }), from: ks[0], to: ks[ks.length - 1], visits: 34, mobile: 15, byWho: { 설계사: 27, 고객: 7 }, byVer: { ko: 30, zh: 2, ru: 2 }, byDay: by,
+  return { steps: { "단계:열기": 27, "단계:고름": 20, "단계:읽음": 18, "단계:만듦": 16, "단계:전함": 9 }, people: ["가상하나", "가상둘", "가상셋"].map(function(x, i){ return { name: x, bonbu: "가상본부", n: 12 - i * 4, days: 5 - i, last: d.getTime(), admin: i === 1 }; }), from: ks[0], to: ks[ks.length - 1], visits: 34, mobile: 15, byWho: { 설계사: 27, 고객: 7 }, byVer: { ko: 30, zh: 2, ru: 2 }, byDay: by,
     top: [["도구 열기", 27], ["PDF·사진으로 만들기", 22], ["보장분석 PDF 넣음", 19], ["설계서 PDF 넣음", 18], ["제안서 만들기", 17], ["제안서 만들기 완료", 16], ["PT형 보기", 12], ["고객 링크 창 열기", 9], ["링크 만들기", 8], ["짧은 링크 만들기 완료", 8], ["고객 링크 열기", 7], ["글+링크 복사", 6], ["인쇄·PDF 저장", 4], ["고객:전화 걸기", 2], ["고객:카톡 상담", 1]] };
 }
 function load(days){
