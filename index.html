@@ -890,6 +890,9 @@
     .cv .tr .aft{font-size:15px} .cv .stats b{font-size:22px} .cv .big b{font-size:28px} .cv .btn{width:100%}
   }
 
+  #pdfBox .psafe summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;list-style:none;cursor:pointer;font-size:13.5px;font-weight:700} #pdfBox .psafe summary::-webkit-details-marker{display:none} #pdfBox .psafe i{font-style:normal} #pdfBox .psafe details[open] i{transform:rotate(180deg)} #pdfBox .psafe details>div{padding:4px 0 6px}
+  @media (max-width:560px){ #pdfBox .pf3{grid-template-columns:1fr 62px 70px;gap:8px} .pf3>div{min-width:0} #pdfBox .pd2 .pdz{padding:12px} }
+  @media (max-width:820px){ .cv{--cm:#6B7280} .cv .dock .pill,.cv header .pill{min-height:44px} .cv .cgv small{display:block} } /* 옅은 회색 글씨를 진하게, 단추는 손가락 크기로 */
   /* 휴대폰 고객 화면 접기 (캡틴 2026-12-26, 시안 1): .fd는 cvFold가 붙인다 */
   .cv.fd .sec{padding:44px 0} .cv.fd .cta{padding:60px 0} .cv.fd h2{font-size:27px;margin-top:12px} .cv.fd .desc{font-size:15px;margin-top:10px}
   .cv.fd .cvf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:15px;font-weight:700;color:var(--ci)}
@@ -5108,7 +5111,7 @@ function cqBox(ks, d, all){
 if (CUST) (function(){
   var st = document.createElement("style");
   st.textContent = ".cv .cq{margin:28px 0 0;padding:20px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(15,17,21,.09);max-width:560px;scroll-margin-top:84px}.cv .cq b{font-size:18px}.cv .cq p{margin:4px 0 12px;font-size:14px;line-height:1.5;color:var(--cs)}"
-    + ".cv .cq a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;margin-top:8px;border-radius:14px;background:var(--cb);font-size:16px;font-weight:600;line-height:1.4;color:var(--ci)}.cv .cq a svg{flex:none;width:20px;height:20px;color:var(--cr)}.cv .cq a:active{background:#FBE9EC}"
+    + ".cv .cq a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;margin-top:8px;border-radius:14px;background:var(--cb);font-size:16px;font-weight:600;line-height:1.4;color:var(--ci)}.cv .cq a svg{flex:none;width:20px;height:20px;color:var(--cr)}.cv .cq a:active{background:#FBE9EC}.cv .rp button{display:block;width:100%;min-height:52px;padding:10px 16px;margin-top:8px;border:0;border-radius:14px;background:var(--cb);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:left;color:var(--ci);cursor:pointer}.cv .rp button[aria-pressed=true]{background:var(--cr);color:#fff}.cv .cq .rpm{margin:10px 0 0}.cv .cq .rpm:empty{display:none}"
     + ".cv .dock .pill.ghost{color:var(--ci)}@media (max-width:420px){.cv .dock>span:first-child{display:none}.cv .dock{padding-left:8px}.cv .dock .dbt{flex:1}.cv .dock .pill{flex:1 1 auto;padding-left:14px;gap:6px;white-space:nowrap}.cv .dock:has(.kko) .pill{justify-content:center;padding:4px 10px}.cv .dock:has(.kko) .ic{display:none}}";
   document.head.appendChild(st);
   // 화면 안에서 옮겨 가는 단추: 주소 끝에는 제안서를 여는 열쇠가 있어서 주소를 바꾸지 않고 옮겨 간다(바뀌면 새로고침·전달 때 안 열림)
@@ -5139,10 +5142,10 @@ if (CUST) (function(){
 // 다른 고객을 열 때는 '이어서 쓰기' 칸에 옮겨 담고 새로고침한다. 앞 고객의 PDF·금액이 섞이지 않게 하려는 것.
 var BOX_KEY = "planBox", BOX_ID = "", BOX_NEW = 0, BOX_API = "https://sytool.bojang-plan.workers.dev/api/plan-open";
 var BOX_T = {
-  ko: { b: "🗂️ 고객 보관함", h: "고객 보관함", no: "아직 저장된 고객이 없어요. 제안서를 만들면 여기에 저절로 담겨요.", open: "이어서 보기", copy: "링크 복사", ok: "✅ 복사했어요", bad: "복사가 안 됐어요", del: "지우기", add: "＋ 새 고객 시작", all: "모두 지우기", cur: "지금 보는 고객", age: "세", none: "아직 링크를 만들지 않았어요", made: "링크 만든 날", yet: "아직 안 열어 봤어요", seen: "열어 봤어요", n: "번", err: "열어 봤는지 확인하지 못했어요. 인터넷 연결을 확인해 주세요.", note: "이 기기에만 " + RS_DAYS + "일 동안 저장돼요. 다른 기기에서는 보이지 않아요. 함께 쓰는 PC라면 다 쓴 뒤 지워 주세요. 내가 링크를 직접 눌러 본 것도 ‘열어 봤어요’로 세요.", dq: "이 고객을 보관함에서 지울까요? 이미 보낸 링크는 고객 휴대폰에서 계속 열려요.", aq: "보관함의 고객을 모두 지울까요? 되돌릴 수 없어요. 이미 보낸 링크는 고객 휴대폰에서 계속 열려요.", lose: "지금 넣은 PDF로 아직 제안서를 만들지 않았어요. 넘어가면 사라져요. 넘어갈까요?", link: "고객이 열어 보면 🗂️ 고객 보관함에 ‘열어 봤어요’가 떠요.", cust: "이 링크를 열어 본 시각은 담당 컨설턴트에게 표시돼요." }, /*4개언어*/
-  zh: { b: "🗂️ 客户保管箱", h: "客户保管箱", no: "还没有保存的客户。制作建议书后会自动保存到这里。", open: "继续查看", copy: "复制链接", ok: "✅ 已复制", bad: "复制失败", del: "删除", add: "＋ 新客户", all: "全部删除", cur: "当前客户", age: "岁", none: "还没有生成链接", made: "链接生成日", yet: "客户还没有打开", seen: "客户已打开", n: "次", err: "无法确认是否已打开。请检查网络连接。", note: "只在本设备保存" + RS_DAYS + "天，其他设备看不到。如果是共用电脑，用完后请删除。您自己点开链接也会计入“已打开”。", dq: "要从保管箱删除这位客户吗？已发送的链接在客户手机上仍可打开。", aq: "要删除保管箱里的所有客户吗？删除后无法恢复。已发送的链接在客户手机上仍可打开。", lose: "刚放入的PDF还没有制作成建议书，离开后会消失。要继续吗？", link: "客户打开后，🗂️ 客户保管箱会显示“客户已打开”。", cust: "您打开此链接的时间会显示给您的保险顾问。" }, /*4개언어*/
-  vi: { b: "🗂️ Hộp khách hàng", h: "Hộp khách hàng", no: "Chưa có khách hàng nào được lưu. Khi tạo bản đề xuất, khách sẽ tự động được lưu ở đây.", open: "Xem tiếp", copy: "Sao chép liên kết", ok: "✅ Đã sao chép", bad: "Không sao chép được", del: "Xóa", add: "＋ Khách mới", all: "Xóa tất cả", cur: "Khách đang xem", age: " tuổi", none: "Chưa tạo liên kết", made: "Ngày tạo liên kết", yet: "Khách chưa mở", seen: "Khách đã mở", n: " lần", err: "Không kiểm tra được khách đã mở hay chưa. Hãy kiểm tra kết nối mạng.", note: "Chỉ lưu trên thiết bị này trong " + RS_DAYS + " ngày, thiết bị khác không thấy được. Nếu dùng máy tính chung, hãy xóa sau khi dùng xong. Khi chính bạn mở liên kết, lần đó cũng được tính là “đã mở”.", dq: "Xóa khách này khỏi hộp? Liên kết đã gửi vẫn mở được trên điện thoại của khách.", aq: "Xóa tất cả khách trong hộp? Không thể khôi phục. Liên kết đã gửi vẫn mở được trên điện thoại của khách.", lose: "PDF vừa đưa vào chưa được tạo thành bản đề xuất và sẽ mất nếu rời đi. Tiếp tục chứ?", link: "Khi khách mở liên kết, 🗂️ Hộp khách hàng sẽ hiện “Khách đã mở”.", cust: "Thời điểm quý khách mở liên kết này sẽ được hiển thị cho tư vấn viên phụ trách." }, /*4개언어*/
-  ru: { b: "🗂️ Мои клиенты", h: "Мои клиенты", no: "Сохранённых клиентов пока нет. Когда вы создадите предложение, оно появится здесь автоматически.", open: "Открыть", copy: "Копировать ссылку", ok: "✅ Скопировано", bad: "Не удалось скопировать", del: "Удалить", add: "＋ Новый клиент", all: "Удалить всех", cur: "Открыт сейчас", age: " лет", none: "Ссылка ещё не создана", made: "Ссылка создана", yet: "Клиент ещё не открывал", seen: "Клиент открыл", n: " раз", err: "Не удалось проверить, открыта ли ссылка. Проверьте интернет.", note: "Хранится только на этом устройстве " + RS_DAYS + " дней, на других не видно. На общем компьютере удалите после работы. Если вы сами откроете ссылку, это тоже засчитается.", dq: "Удалить этого клиента из списка? Отправленная ссылка продолжит открываться у клиента.", aq: "Удалить всех клиентов из списка? Восстановить нельзя. Отправленные ссылки продолжат открываться у клиентов.", lose: "Из загруженного PDF ещё не создано предложение, и он пропадёт. Продолжить?", link: "Когда клиент откроет ссылку, это появится в разделе «🗂️ Мои клиенты».", cust: "Время открытия этой ссылки будет показано вашему страховому консультанту." } /*4개언어*/
+  ko: { b: "🗂️ 고객 보관함", h: "고객 보관함", no: "아직 저장된 고객이 없어요. 제안서를 만들면 여기에 저절로 담겨요.", open: "이어서 보기", copy: "링크 복사", ok: "✅ 복사했어요", bad: "복사가 안 됐어요", del: "지우기", add: "＋ 새 고객 시작", all: "모두 지우기", cur: "지금 보는 고객", age: "세", none: "아직 링크를 만들지 않았어요", made: "링크 만든 날", yet: "아직 안 열어 봤어요", seen: "열어 봤어요", n: "번", err: "열어 봤는지 확인하지 못했어요. 인터넷 연결을 확인해 주세요.", note: "이 기기에만 " + RS_DAYS + "일 동안 저장돼요. 다른 기기에서는 보이지 않아요. 함께 쓰는 PC라면 다 쓴 뒤 지워 주세요. 내가 링크를 직접 눌러 본 것도 ‘열어 봤어요’로 세요.", dq: "이 고객을 보관함에서 지울까요? 이미 보낸 링크는 고객 휴대폰에서 계속 열려요.", aq: "보관함의 고객을 모두 지울까요? 되돌릴 수 없어요. 이미 보낸 링크는 고객 휴대폰에서 계속 열려요.", lose: "지금 넣은 PDF로 아직 제안서를 만들지 않았어요. 넘어가면 사라져요. 넘어갈까요?", link: "고객이 열어 보면 🗂️ 고객 보관함에 ‘열어 봤어요’가 떠요.", cust: "이 링크를 열어 본 시각과 직접 누르신 답은 담당 컨설턴트에게 표시돼요." }, /*4개언어*/
+  zh: { b: "🗂️ 客户保管箱", h: "客户保管箱", no: "还没有保存的客户。制作建议书后会自动保存到这里。", open: "继续查看", copy: "复制链接", ok: "✅ 已复制", bad: "复制失败", del: "删除", add: "＋ 新客户", all: "全部删除", cur: "当前客户", age: "岁", none: "还没有生成链接", made: "链接生成日", yet: "客户还没有打开", seen: "客户已打开", n: "次", err: "无法确认是否已打开。请检查网络连接。", note: "只在本设备保存" + RS_DAYS + "天，其他设备看不到。如果是共用电脑，用完后请删除。您自己点开链接也会计入“已打开”。", dq: "要从保管箱删除这位客户吗？已发送的链接在客户手机上仍可打开。", aq: "要删除保管箱里的所有客户吗？删除后无法恢复。已发送的链接在客户手机上仍可打开。", lose: "刚放入的PDF还没有制作成建议书，离开后会消失。要继续吗？", link: "客户打开后，🗂️ 客户保管箱会显示“客户已打开”。", cust: "您打开此链接的时间和您点选的回复会显示给您的保险顾问。" }, /*4개언어*/
+  vi: { b: "🗂️ Hộp khách hàng", h: "Hộp khách hàng", no: "Chưa có khách hàng nào được lưu. Khi tạo bản đề xuất, khách sẽ tự động được lưu ở đây.", open: "Xem tiếp", copy: "Sao chép liên kết", ok: "✅ Đã sao chép", bad: "Không sao chép được", del: "Xóa", add: "＋ Khách mới", all: "Xóa tất cả", cur: "Khách đang xem", age: " tuổi", none: "Chưa tạo liên kết", made: "Ngày tạo liên kết", yet: "Khách chưa mở", seen: "Khách đã mở", n: " lần", err: "Không kiểm tra được khách đã mở hay chưa. Hãy kiểm tra kết nối mạng.", note: "Chỉ lưu trên thiết bị này trong " + RS_DAYS + " ngày, thiết bị khác không thấy được. Nếu dùng máy tính chung, hãy xóa sau khi dùng xong. Khi chính bạn mở liên kết, lần đó cũng được tính là “đã mở”.", dq: "Xóa khách này khỏi hộp? Liên kết đã gửi vẫn mở được trên điện thoại của khách.", aq: "Xóa tất cả khách trong hộp? Không thể khôi phục. Liên kết đã gửi vẫn mở được trên điện thoại của khách.", lose: "PDF vừa đưa vào chưa được tạo thành bản đề xuất và sẽ mất nếu rời đi. Tiếp tục chứ?", link: "Khi khách mở liên kết, 🗂️ Hộp khách hàng sẽ hiện “Khách đã mở”.", cust: "Thời điểm quý khách mở liên kết này và câu trả lời quý khách chọn sẽ được hiển thị cho tư vấn viên phụ trách." }, /*4개언어*/
+  ru: { b: "🗂️ Мои клиенты", h: "Мои клиенты", no: "Сохранённых клиентов пока нет. Когда вы создадите предложение, оно появится здесь автоматически.", open: "Открыть", copy: "Копировать ссылку", ok: "✅ Скопировано", bad: "Не удалось скопировать", del: "Удалить", add: "＋ Новый клиент", all: "Удалить всех", cur: "Открыт сейчас", age: " лет", none: "Ссылка ещё не создана", made: "Ссылка создана", yet: "Клиент ещё не открывал", seen: "Клиент открыл", n: " раз", err: "Не удалось проверить, открыта ли ссылка. Проверьте интернет.", note: "Хранится только на этом устройстве " + RS_DAYS + " дней, на других не видно. На общем компьютере удалите после работы. Если вы сами откроете ссылку, это тоже засчитается.", dq: "Удалить этого клиента из списка? Отправленная ссылка продолжит открываться у клиента.", aq: "Удалить всех клиентов из списка? Восстановить нельзя. Отправленные ссылки продолжат открываться у клиентов.", lose: "Из загруженного PDF ещё не создано предложение, и он пропадёт. Продолжить?", link: "Когда клиент откроет ссылку, это появится в разделе «🗂️ Мои клиенты».", cust: "Время открытия этой ссылки и выбранный вами ответ будут показаны вашему страховому консультанту." } /*4개언어*/
 }[(document.documentElement.lang || "ko").slice(0, 2)];
 function boxRead(){ try { return (JSON.parse(localStorage.getItem(BOX_KEY) || "[]") || []).filter(function(x){ return x && x.data && Date.now() - x.t < RS_DAYS * 864e5; }); } catch (e) { return []; } }
 // 최근 것부터 50명. 저장 칸이 모자라면 오래된 고객의 PDF 읽은 값부터, 그래도 모자라면 오래된 고객부터 뺀다
@@ -5191,20 +5194,49 @@ async function boxAsk(l){ // 열어 봤는지 물어보기: 링크 번호만 보
 function boxSeen(x, got){ // 그 고객에게 보낸 링크를 모두 합친 것: [마지막으로 연 시각, 횟수]
   return x.links.reduce(function(a, k){ var g = got && got[k.id]; return g ? [Math.max(a[0], g[1]), a[1] + g[2]] : a; }, [0, 0]);
 }
+// 고객이 한 번 눌러 답하기 (캡틴 2026-12-26): 링크 번호와 고른 답 번호(1~3, 0은 취소)만 보낸다. 이름·전화번호·제안 내용은 보내지 않는다
+var RP_T = {
+  ko: { h: "제안을 보시고 어떠셨어요?", s: "하나만 눌러 주세요. 고른 답만 담당 컨설턴트에게 전해지고, 이름과 전화번호는 보내지 않아요. 누르지 않으셔도 괜찮아요.", a: ["관심 있어요", "보험료가 부담돼요", "나중에 볼게요"], ok: "전해 드렸어요. 컨설턴트가 확인할 때 보여요. 급하시면 전화나 문자를 주세요. 다시 누르면 취소돼요.", off: "답을 취소했어요.", bad: "보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", me: "미리 보기라서 실제로 보내지는 않아요.", got: "고객 답" }, /*4개언어*/
+  zh: { h: "您看了建议后觉得怎么样？", s: "请点选一项。只会把您的选择告诉您的保险顾问，不会发送姓名和电话。不点也没关系。", a: ["感兴趣", "保险费有压力", "以后再看"], ok: "已转达。顾问查看时会看到。如果着急，请打电话或发短信。再点一次可取消。", off: "已取消回复。", bad: "发送失败。请检查网络后再点一次。", me: "这是预览，不会真正发送。", got: "客户回复" }, /*4개언어*/
+  vi: { h: "Quý khách thấy đề xuất này thế nào?", s: "Vui lòng chọn một mục. Chỉ câu trả lời được gửi cho tư vấn viên, không gửi tên và số điện thoại. Không chọn cũng không sao.", a: ["Tôi quan tâm", "Phí bảo hiểm hơi cao", "Tôi sẽ xem sau"], ok: "Đã gửi. Tư vấn viên sẽ thấy khi kiểm tra. Nếu gấp, xin gọi điện hoặc nhắn tin. Bấm lại để hủy.", off: "Đã hủy câu trả lời.", bad: "Không gửi được. Hãy kiểm tra mạng rồi bấm lại.", me: "Đây là bản xem trước nên không gửi thật.", got: "Khách trả lời" }, /*4개언어*/
+  ru: { h: "Как вам предложение?", s: "Выберите один ответ. Консультант увидит только его — имя и телефон не отправляются. Можно и не отвечать.", a: ["Мне интересно", "Взнос великоват", "Посмотрю позже"], ok: "Отправлено. Консультант увидит ответ при проверке. Если срочно — позвоните или напишите. Нажмите ещё раз, чтобы отменить.", off: "Ответ отменён.", bad: "Не удалось отправить. Проверьте интернет и нажмите ещё раз.", me: "Это предпросмотр, ответ не отправляется.", got: "Ответ клиента" } /*4개언어*/
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+function rpBox(me){
+  var w = document.querySelector("#cvCall>.w"), KEY = "planRep:" + SHORT_ID, cur = 0; if (!w) return;
+  try { cur = me ? 0 : +localStorage.getItem(KEY) || 0; } catch (e) {}
+  var b = document.createElement("div"); b.className = "cq rp"; b.id = "cvRep";
+  b.innerHTML = "<b>" + esc(RP_T.h) + "</b><p>" + esc(RP_T.s) + "</p>" + RP_T.a.map(function(t, i){ return '<button type="button" data-r="' + (i + 1) + '">' + esc(t) + "</button>"; }).join("") + '<p class="rpm" role="status"></p>';
+  w.insertBefore(b, w.querySelector("#cvAsk"));
+  var say = function(t){ b.querySelector(".rpm").textContent = t; }, paint = function(){ [].forEach.call(b.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", +x.getAttribute("data-r") === cur ? "true" : "false"); }); }, busy = false;
+  paint(); if (cur) say(RP_T.ok);
+  b.onclick = async function(e){
+    var x = e.target.closest("button"); if (!x || busy) return; var v = +x.getAttribute("data-r"); if (v === cur) v = 0;
+    if (me) { cur = v; paint(); say(RP_T.me); return; }
+    busy = true; try { var r = await fetch(BOX_API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: SHORT_ID + ":" + v }); if (!r.ok) throw 0; cur = v; paint(); say(v ? RP_T.ok : RP_T.off); try { localStorage.setItem(KEY, v); } catch (e2) {} } catch (e3) { say(RP_T.bad); } busy = false;
+  };
+}
+// 휴대폰 고객 화면: 14보다 작은 글씨를 14로 (캡틴 2026-12-26). 떠 있는 장식 칩은 그대로
+function cvBig(){
+  if (!matchMedia("(max-width:820px)").matches) return;
+  [].filter.call(document.querySelectorAll("#vCust .cv *"), function(e){ return !e.closest("svg,.chip") && [].some.call(e.childNodes, function(n){ return n.nodeType === 3 && n.data.trim(); }) && parseFloat(getComputedStyle(e).fontSize) < 14; }).forEach(function(e){ e.style.fontSize = "14px"; });
+}
+function boxRep(x, got){ // 그 고객이 마지막으로 누른 답: [답 번호, 시각]
+  return x.links.reduce(function(a, k){ var g = got && got[k.id]; return g && g[4] > a[1] ? [g[3], g[4]] : a; }, [0, 0]);
+}
 function boxBadge(){
   var n = boxRead().length; [].forEach.call(document.querySelectorAll(".bxb"), function(b){ b.innerHTML = esc(BOX_T.b) + (n ? " " + n : "") + (BOX_NEW ? ' <i>' + esc(BOX_T.seen) + " " + BOX_NEW + "</i>" : ""); });
 }
 async function boxShow(){
   rsSave(); var w = document.getElementById("boxBox"); w.classList.add("open");
   boxDraw(undefined); var got = await boxAsk(boxRead()), l = boxRead(); boxDraw(got);
-  if (got) { l.forEach(function(x){ x.seen = Math.max(x.seen || 0, boxSeen(x, got)[0]); }); boxWrite(l); BOX_NEW = 0; boxBadge(); }
+  if (got) { l.forEach(function(x){ x.seen = Math.max(x.seen || 0, boxSeen(x, got)[0], boxRep(x, got)[1]); }); boxWrite(l); BOX_NEW = 0; boxBadge(); }
 }
 function boxDraw(got){
   var l = boxRead().sort(function(a, b){ return b.t - a.t; }), h = got === null ? '<p class="bxe">' + esc(BOX_T.err) + "</p>" : "";
   l.forEach(function(x){
-    var s = boxSeen(x, got), k = x.links[0], nw = s[0] > (x.seen || 0), f = x.f || {};
+    var s = boxSeen(x, got), k = x.links[0], rp = boxRep(x, got), nw = Math.max(s[0], rp[1]) > (x.seen || 0), f = x.f || {};
     h += '<div class="bxr" data-b="' + esc(x.bid) + '"><div class="bxn"><b>' + esc(RS_T.who(f.name || x.data.customer)) + '</b><span>' + (+f.age ? esc(f.age) + BOX_T.age + " · " : "") + rsWhen(x.t) + "</span>" + (x.bid === BOX_ID && DATA.fromPdf ? "<em>" + esc(BOX_T.cur) + "</em>" : "") + "</div>"
-      + '<div class="bxs' + (s[1] ? " on" : "") + (nw ? " nw" : "") + '">' + (!k ? esc(BOX_T.none) : s[1] ? "👀 " + esc(BOX_T.seen) + " · " + rsWhen(s[0]) + " · " + s[1] + BOX_T.n : esc(BOX_T.made) + " " + rsWhen(k.t) + (got ? " · " + esc(BOX_T.yet) : "")) + "</div>"
+      + '<div class="bxs' + (s[1] ? " on" : "") + (nw ? " nw" : "") + '">' + (!k ? esc(BOX_T.none) : s[1] ? "👀 " + esc(BOX_T.seen) + " · " + rsWhen(s[0]) + " · " + s[1] + BOX_T.n : esc(BOX_T.made) + " " + rsWhen(k.t) + (got ? " · " + esc(BOX_T.yet) : "")) + (rp[0] ? '<span class="bxp">💬 ' + esc(RP_T.got) + ": " + esc(RP_T.a[rp[0] - 1]) + " · " + rsWhen(rp[1]) + "</span>" : "") + "</div>"
       + '<div class="bxa"><button type="button" class="pri" data-a="open">' + esc(BOX_T.open) + "</button>" + (k ? '<button type="button" data-a="copy">' + esc(BOX_T.copy) + "</button>" : "") + '<button type="button" data-a="del">' + esc(BOX_T.del) + "</button></div></div>";
   });
   document.getElementById("boxList").innerHTML = l.length ? h : '<p class="bxe">' + esc(BOX_T.no) + "</p>"; document.getElementById("boxAll").hidden = !l.length;
@@ -5212,7 +5244,7 @@ function boxDraw(got){
 (function(){
   if (CUST) { // 고객이 연 화면: 제안이 제대로 열렸을 때 한 번만 알린다. 설계사 '미리 보기'(&me=1)는 세지 않는다
     var rc = renderCust, me = /[?&]me=1/.test(location.search);
-    renderCust = function(){ var r = rc.apply(this, arguments); if (!SHORT_ID || document.getElementById("cvSeen")) return r;
+    renderCust = function(){ var r = rc.apply(this, arguments); if (SHORT_ID) rpBox(me); setTimeout(cvBig, 0); if (!SHORT_ID || document.getElementById("cvSeen")) return r;
       var ft = document.querySelector("#vCust footer .w"); if (ft) ft.insertAdjacentHTML("beforeend", '<p class="d" id="cvSeen">' + esc(BOX_T.cust) + "</p>");
       try { if (!me && !sessionStorage.getItem("planOpen:" + SHORT_ID)) { sessionStorage.setItem("planOpen:" + SHORT_ID, "1"); fetch(BOX_API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: SHORT_ID, keepalive: true }).catch(function(){}); } } catch (e) {}
       return r; };
@@ -5221,7 +5253,7 @@ function boxDraw(got){
   var st = document.createElement("style");
   st.textContent = ".bxb i{font-style:normal;background:#E0162B;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;margin-left:2px}#pBox{display:block;width:100%;margin:0 0 12px;padding:12px;border:1px solid #D1D5DB;border-radius:12px;background:#fff;font:700 14.5px Pretendard,sans-serif;color:#1A1A1A;cursor:pointer}"
     + "#boxBox .bxr{border:1px solid #E5E7EB;border-radius:14px;padding:14px;margin:0 0 10px}#boxBox .bxn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}#boxBox .bxn b{font-size:16.5px}#boxBox .bxn span{color:#4B5563;font-size:13.5px}#boxBox .bxn em{font-style:normal;font-size:12px;font-weight:700;background:#1A1A1A;color:#fff;border-radius:999px;padding:2px 9px}"
-    + "#boxBox .bxs{margin:6px 0 10px;font-size:14px;color:#4B5563}#boxBox .bxs.on{color:#14532D;font-weight:700}#boxBox .bxs.nw{background:#DCFCE7;border-radius:8px;padding:6px 10px}#boxBox .bxa{display:flex;flex-wrap:wrap;gap:8px}"
+    + "#boxBox .bxs{margin:6px 0 10px;font-size:14px;color:#4B5563}#boxBox .bxs.on{color:#14532D;font-weight:700}#boxBox .bxp{display:block;margin-top:4px;color:#B3122E}#boxBox .bxs.nw{background:#DCFCE7;border-radius:8px;padding:6px 10px}#boxBox .bxa{display:flex;flex-wrap:wrap;gap:8px}"
     + "#boxBox .bxa button,#boxBox .bxt button{min-height:44px;border:1px solid #D1D5DB;background:#fff;border-radius:999px;padding:0 13px;font:700 14px Pretendard,sans-serif;color:#1A1A1A;cursor:pointer}#boxBox .bxa .pri{background:var(--red);border-color:var(--red);color:#fff}#boxBox .bxt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 12px}"
     + "#boxBox .bxe{padding:14px;background:#F3F4F6;border-radius:12px;color:#374151}#boxBox .psafe{margin:12px 0 0}#boxBox .pwin{margin-bottom:80px}@media print{#boxBox{display:none!important}}";
   document.head.appendChild(st);
@@ -5233,7 +5265,7 @@ function boxDraw(got){
   bar.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b === mo) more(!bar.classList.contains("more")); else if (b && b.id !== "bList") more(false); });
   document.body.insertAdjacentHTML("beforeend", '<div class="pbox" id="boxBox" role="dialog" aria-label="' + esc(BOX_T.h) + '"><div class="pwin"><div class="phd"><b>' + esc(BOX_T.b) + '</b><button type="button" id="boxX" aria-label="✕">✕</button></div><div class="bxt"><button type="button" id="boxAdd">' + esc(BOX_T.add) + '</button><button type="button" id="boxAll">' + esc(BOX_T.all) + '</button></div><div id="boxList"></div><div class="psafe">🔒 ' + esc(BOX_T.note) + "</div></div></div>");
   document.getElementById("lOut").insertAdjacentHTML("beforeend", '<p style="margin:10px 0 0;font-size:13.5px;color:#374151">' + esc(BOX_T.link) + "</p>");
-  var sf = document.querySelector("#pdfBox .psafe"); if (sf) { sf.innerHTML = sf.innerHTML.replace(/7(?=\s?(일|天|ngày|дн))/, RS_DAYS); sf.insertAdjacentHTML("beforebegin", '<button type="button" id="pBox" class="bxb"></button>'); } /*4개언어*/
+  var sf = document.querySelector("#pdfBox .psafe"); if (sf) { sf.innerHTML = sf.innerHTML.replace(/7(?=\s?(일|天|ngày|дн))/, RS_DAYS); sf.insertAdjacentHTML("beforebegin", '<button type="button" id="pBox" class="bxb"></button>'); sf.innerHTML = "<details><summary>" + { ko: "🔒 PDF와 사진은 이 기기에서만 읽어요", zh: "🔒 PDF和照片只在本设备读取", vi: "🔒 PDF và ảnh chỉ được đọc trên thiết bị này", ru: "🔒 PDF и фото читаются только на этом устройстве" }[(document.documentElement.lang || "ko").slice(0, 2)] + '<i aria-hidden="true">▾</i></summary><div>' + sf.innerHTML + "</div></details>"; } /*4개언어*/
   var w = document.getElementById("boxBox"), close = function(){ w.classList.remove("open"); };
   document.getElementById("bBox").onclick = boxShow; if (sf) document.getElementById("pBox").onclick = boxShow;
   document.getElementById("boxX").onclick = close; w.onclick = function(e){ if (e.target === w) close(); };
@@ -5248,7 +5280,7 @@ function boxDraw(got){
   };
   if (RS_PENDING) { if (!RS_PENDING.bid) { RS_PENDING.bid = boxId(); try { localStorage.setItem(RS_KEY, JSON.stringify(RS_PENDING)); } catch (e) {} } if (!boxRead().some(function(x){ return x.bid === RS_PENDING.bid; })) boxPut(RS_PENDING); }
   boxBadge();
-  boxAsk(boxRead()).then(function(got){ if (!got) return; BOX_NEW = boxRead().filter(function(x){ return boxSeen(x, got)[0] > (x.seen || 0); }).length; boxBadge(); });
+  boxAsk(boxRead()).then(function(got){ if (!got) return; BOX_NEW = boxRead().filter(function(x){ return Math.max(boxSeen(x, got)[0], boxRep(x, got)[1]) > (x.seen || 0); }).length; boxBadge(); });
 })();
 // ---------- 화면 언어 바꾸기 (캡틴 2026-11-30 "한국어판에 언어 선택 버튼", 1안) ----------
 // 맨 위 버튼줄에 한국어·中文·Tiếng Việt·Русский 버튼. 누르면 그 언어판으로 넘어가고, 쓰던 제안서는 그 판의 '이어서 쓰기' 저장소에 옮겨 바로 이어진다.
