@@ -75,7 +75,7 @@
 <script>
 if (location.hostname === "sytool.bojang-plan.workers.dev") document.getElementById("adm").hidden = false; // 스영툴에서 열면 관리자 메뉴로 돌아갈 수 있게
 var API = location.hostname === "localhost" ? "http://localhost:8768/stats" : "/api/plan-stats", SEQ = 0, LAST = null;
-var VER = { ko: "한국어판(기본)", test: "새 기능 시험판", zh: "중국어판", vi: "베트남어판", ru: "러시아어판", local: "내 컴퓨터(시험)" };
+var VER = { ko: "한국어판(기본)", test: "새 기능 시험판", zh: "중국어판", vi: "베트남어판", ru: "러시아어판", local: "내 컴퓨터(시험)·스영툴 옛 기록" };
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function n(v){ return (+v || 0).toLocaleString("ko-KR"); }
