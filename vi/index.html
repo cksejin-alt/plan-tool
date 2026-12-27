@@ -5677,6 +5677,25 @@ if (CUST) (async function(){
   catch (e) { document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>Không mở được bản đề xuất</h2><p>' + (e && e.message === "gone" ? 'Đã quá thời hạn lưu liên kết (90 ngày). Vui lòng xin tư vấn viên phụ trách liên kết mới.' : 'Liên kết có thể bị cắt giữa chừng, hoặc trình duyệt điện thoại quá cũ. Vui lòng bấm lại đúng liên kết đầy đủ đã nhận, hoặc liên hệ tư vấn viên phụ trách.') + '</p></div></div>'; }
 })();
 renderAll(); buildForm(); pdfBox(true);
+// 뒤로 가기: 나중에 연 창부터 하나씩 닫고, PT형·담보 풀이는 요약형으로. 닫을 것이 없을 때만 밖으로 나간다 (캡틴 2026-12-27)
+// 방문 기록을 창마다 하나씩 쌓는다. ✕로 닫아 남은 기록은 그때 한 번 더 뒤로 가서 두 번 누르지 않게 한다
+if (!CUST) (function(){
+  var D = (history.state && history.state.plany) || 0, st = [], pn = document.getElementById("panel");
+  var bx = [].slice.call(document.querySelectorAll(".pbox:not(#goBox)")).concat(pn || []);
+  var layers = function(){
+    st = st.filter(function(e){ return e.classList.contains("open"); }); bx.forEach(function(e){ if (e.classList.contains("open") && st.indexOf(e) < 0) st.push(e); });
+    return st.length + (VIEW === "sum" ? 0 : 1);
+  };
+  // 만지기 전에 쌓은 기록은 휴대폰 브라우저가 건너뛴다 → 처음 만진 뒤에 쌓는다(처음부터 떠 있는 PDF 창 때문)
+  var sync = function(){ if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; for (var n = layers(); D < n;) history.pushState({ plany: ++D }, ""); };
+  var ob = new MutationObserver(sync); bx.concat(document.getElementById("bPt"), document.getElementById("bAsk")).forEach(function(e){ ob.observe(e, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("popstate", function(e){
+    var was = D, n = layers(); D = (e.state && e.state.plany) || 0; if (D >= was) return;
+    if (n <= D) { history.back(); return; }
+    while (n > D) { if (st.length) st[st.length - 1].classList.remove("open"); else setView("sum"); n = layers(); }
+  });
+  ["click", "touchend", "keyup"].forEach(function(k){ document.addEventListener(k, sync, true); }); sync();
+})();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); }); // 글꼴을 다 불러온 뒤 높이를 다시 재서 빈 곳 채우기
 </script>
 <script>
