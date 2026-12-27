@@ -4280,11 +4280,12 @@ function pdfBuild(keep){
   var chk = M.js.filter(function(x){ return x.steps.some(function(s){ return s.rows.some(function(r){ return !r.ok; }); }); }).length;
   if (chk) h += '<div class="prc bad">⚠️ Примеров лечения с пометкой «уточняется»: ' + chk + '. Страховой суммы комплексной выплаты нет в таблице выплат договора (базовая 40·80·100 млн вон / Ⅱ 40·70·100 млн вон / кровообращение 20·30·50·80·100 млн вон), эта сумма исключена из итога.</div>';
   h += '<div class="prc">Суммы прочитаны из PDF автоматически. Перед показом клиенту сверьте их с предложением ещё раз.</div>'
-     + '<div id="pChk"></div>' + (PDF_IN.ana ? '<div id="pCut"></div>' : '')
+     + '<div id="pMiss"></div><div id="pChk"></div>' + (PDF_IN.ana ? '<div id="pCut"></div>' : '')
      + '<button class="pgo pAfter" onclick="pdfBox(false);setView(\'sum\');window.scrollTo(0,0)">Открыть предложение</button>'
      + '<button class="pgo pAfter" style="background:var(--ink)" onclick="pdfBox(false);linkBox(true)">🔗 Создать ссылку для клиента</button>';
   document.getElementById("pResult").innerHTML = h;
   chkDraw();
+  missSend();
   if (PDF_IN.ana) cutStep();
   cutGate();
 }
@@ -4421,6 +4422,30 @@ async function repDo(r){
   catch (e) { REP.msg = CHK_T.re; }
   repDraw();
 }
+// 해석이 안 된 타사 담보 자동 찾기 (캡틴 2026-12-27 "만들어 주세요"): 약관 조건을 못 찾은 담보를 스영툴 서버에 알려 매일 약관 모으기가 그것부터 찾는다.
+// 보내는 것은 보험사·상품 이름·가입 연월·담보 이름뿐이다. 고객 이름·나이·금액은 보내지 않는다. 메리츠와 비교하지 않는 담보(실손 등)는 뺀다. 같은 기기는 하루에 한 번만 센다
+function missName(s){ // 상품 이름의 판매 연월(2304)만 남기고 긴 숫자는 repName이 지운다
+  var y = /(^|[^\d.,\-])((?:1[5-9]|2\d)\.?(?:0[1-9]|1[0-2]))(?![\d,\-]|\s*(?:억|천|백|십|만|원))/g;
+  return repName(String(s || "").replace(y, function(a, b, c){ return b + c.replace(/\d/g, function(d){ return String.fromCharCode(d.charCodeAt(0) + 0xFEE0); }); })).replace(/[０-９]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); });
+}
+function missList(){
+  var o = {}; ((M.d && (M.d.before || M.d).conList) || []).forEach(function(c){
+    if (c.loose || /메리츠/.test(c.co || "")) return;
+    var k = callOf(c.co || ""), co = k ? k.n : missName(c.co).slice(0, 20), pr = missName(c.prod).slice(0, 80), ym = (/^(\d{4})[.\-](\d{2})/.exec(c.start || "") || []).slice(1).join("."), w = cPack(c) ? 2 : 1;
+    (c.rows || []).forEach(function(r){ if (r.kind === "실손" || !(+r.amt > 0) || !cClass(r.n, r.sig) || cRule(c, r.n)) return; var n = missName(r.n).slice(0, 60); if (co && n) o[[co, pr, ym, n].join("|")] = [co, pr, ym, n, w]; }); });
+  return o;
+}
+function missSend(){
+  if (!PDF_IN.ana || PRAC.on || CUST || !/^sytool\./.test(location.hostname) || cpolWait(missSend)) return;
+  var o = missList(), all = Object.keys(o), day = new Date().toDateString(), s = {}, el = document.getElementById("pMiss"); if (!all.length) return;
+  if (el) { el.className = "prc ok"; el.textContent = MISS_T.replace("{n}", all.length); }
+  try { s = JSON.parse(localStorage.getItem("plany_miss")) || {}; } catch (e) {} if (s.d !== day) s = { d: day, k: {} };
+  var ks = all.filter(function(k){ return !s.k[k]; }).slice(0, 80); if (!ks.length) return;
+  fetch("/api/plan-miss", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ l: ks.map(function(k){ return o[k]; }) }) })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); ks.forEach(function(k){ s.k[k] = 1; }); try { localStorage.setItem("plany_miss", JSON.stringify(s)); } catch (e) {} })
+    .catch(function(){ if (el) { el.className = ""; el.textContent = ""; } }); // 못 보냈으면 보냈다고 하지 않는다. 다음에 PDF를 넣을 때 다시 보낸다
+}
+var MISS_T = { ko: "🔎 약관 조건을 아직 모르는 타사 담보 {n}개를 약관 찾기 목록에 자동으로 올렸어요. 보험사·상품 이름·가입 연월·담보 이름만 보내고, 고객 이름·나이·금액은 보내지 않아요.", zh: "🔎 有 {n} 项其他公司保障尚未找到条款，已自动加入条款查找清单。只发送保险公司、产品名称、投保年月和保障名称，不发送客户姓名、年龄或金额。", vi: "🔎 Đã tự động đưa {n} quyền lợi của công ty khác chưa rõ điều khoản vào danh sách cần tìm. Chỉ gửi tên công ty, tên sản phẩm, tháng năm tham gia và tên quyền lợi, không gửi tên, tuổi khách hàng hay số tiền.", ru: "🔎 Покрытия других компаний, условия которых пока не найдены ({n}), автоматически добавлены в список поиска. Отправляются только страховая компания, название продукта, месяц и год договора и название покрытия — без имени, возраста клиента и сумм." }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
 async function repPost(body){
   try { var r = await fetch(SHORT_BASE + "/e", { method: "POST", headers: { "Content-Type": "text/plain" }, body: body }); if (!r.ok) throw new Error(r.status); }
   catch (e) { if (PUB_HERE === location.href.split(/[?#]/)[0]) throw e; await relayPost({ t: "miss", b: body }); }
