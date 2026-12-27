@@ -3213,7 +3213,7 @@ function renderPt(){
   var top3 = (d.noProp ? M.js.slice().sort(function(a, b){ return b.now - a.now; }) : M.top).slice(0, 3); // 제안이 없으면 지금 보험으로 많이 받는 순
   ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">保障建议</div><div class="cvt">为 ' + esc(d.customer) + ' 准备的<br>保障方案</div>'
-    + '<div class="cvw">' + esc(d.agent) + ' 顾问 · ' + esc(d.branch) + ' · ' + esc(d.date) + '</div></div>' + modeNote()
+    + '<div class="cvw">' + esc(d.agent) + ' 顾问 · ' + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
     + (d.noProp ? '<h3 class="h3">💰 现有保险能领<em>这么多</em></h3>' : '<h3 class="h3">💰 生病时能领的钱会<em>这样</em>变化</h3>') + '<p class="sub">诊断金·治疗金·手术金全部相加的金额 · 投保1年以后的示例 · 金额单位：韩元</p><div class="cards3">'
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">现有 ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 在上级综合医院含 ' + won(x.hp) + '</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>已投保合同</span><b>' + d.contracts + '份</b></div><div class="ar">·</div><div class="hi"><span>现有保障项目</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '项</b></div></div>' : '<div class="pm"><div><span>现有月保费</span><b>' + (M.b ? wonFull(premBA(d).b) : curP(d)) + '</b></div><div class="ar">' + (M.b ? '→' : '+') + '</div><div><span>' + (M.b ? '建议后月保费' : '本次建议') + '</span><b>' + wonFull(M.b ? premBA(d).a : d.premiumAdd) + '</b></div><div class="ar">' + (M.b ? '·' : '→') + '</div><div class="hi">' + upDnKpi() + '</div></div>' + downLine() + outNote())
@@ -4217,13 +4217,20 @@ function pdfErr(e){ // 영어로 나오던 PDF 오류를 쉬운 말로
   if (/worker|Failed to fetch|network/i.test(t)) return "PDF 읽는 프로그램을 받지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
   return t;
 }
+// 보장분석과 가입제안서를 반대 칸에 넣으면 맞는 칸으로 옮긴다 (캡틴 2026-12-26). 자기 칸 방식으로 하나도 못 읽었을 때만 반대로 읽어 본다
+var PDF_MV = "", PDF_MV_T = { ko: { prop: "가입제안서 PDF여서 ②번 칸으로 옮겼어요", ana: "보장분석 PDF여서 ①번 칸으로 옮겼어요" }, zh: { prop: "这是投保设计书PDF，已移到②", ana: "这是保障分析PDF，已移到①" }, vi: { prop: "Đây là PDF bảng thiết kế hợp đồng nên đã chuyển sang ô ②", ana: "Đây là PDF phân tích quyền lợi nên đã chuyển sang ô ①" }, ru: { prop: "Это PDF предложения — перенесли в поле ②", ana: "Это PDF анализа покрытия — перенесли в поле ①" } }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
 async function pdfTake(kind, file){
+  var was = PDF_IN.ana, has = function(k, x){ return (k === "ana" ? x.order : x.riders).length > 0; };
   var el = document.getElementById(kind === "ana" ? "pAnaS" : "pPropS"); document.getElementById("pResult").innerHTML = "";
   if (kind === "ana") { el.innerHTML = "读取中…"; PDF_IN.ana = null; } else el.insertAdjacentHTML("beforeend", '<div class="ppf">' + esc(file.name) + ' 读取中…</div>');
   try {
     var pages = await readPdfPages(await file.arrayBuffer());
     if (pages.every(function(p){ return !p.length; })) throw new Error("这是没有文字的PDF（图片PDF）。请从公司系统重新下载PDF。");
     var r = kind === "ana" ? parseAnalysis(pages) : parseProposal(pages);
+    if (!has(kind, r)) {
+      var o = kind === "ana" ? "prop" : "ana", r2 = o === "ana" ? parseAnalysis(pages) : parseProposal(pages);
+      if (has(o, r2)) { if (kind === "ana") PDF_IN.ana = was; kind = PDF_MV = o; r = r2; }
+    }
     if (kind === "ana" && !r.order.length) throw new Error("未找到保障分析表。请确认是否为保障分析（보장분석）PDF。");
     if (kind === "prop" && !r.riders.length) throw new Error("未找到保障表。请确认是否为投保设计书（가입제안서）PDF。");
     PDF_IN.ok = {}; // 새 파일이면 확인도 처음부터
@@ -4586,7 +4593,8 @@ function cutApply(){
   var dz = document.getElementById(k === "ana" ? "pAna" : "pProp"), inp = dz.querySelector("input");
   dz.onclick = function(e){ if (e.target !== inp) inp.click(); };
   // 설계서는 여러 개를 차례로 읽어 합산, 보장분석은 1개
-  var take = async function(fs){ fs = [].slice.call(fs || []); if (k === "ana") fs = fs.slice(0, 1); for (var i = 0; i < fs.length; i++) await pdfTake(k, fs[i]); };
+  var take = async function(fs){ fs = [].slice.call(fs || []); if (k === "ana") fs = fs.slice(0, 1); PDF_MV = ""; for (var i = 0; i < fs.length; i++) await pdfTake(k, fs[i]);
+    if (PDF_MV) dz.querySelector(".pst").insertAdjacentHTML("beforeend", '<div class="ppf" role="status">↪ ' + esc(PDF_MV_T[PDF_MV]) + "</div>"); };
   inp.onchange = function(){ var fs = inp.files; take(fs).then(function(){ inp.value = ""; }); };
   dz.ondragover = function(e){ e.preventDefault(); dz.classList.add("on"); };
   dz.ondragleave = function(){ dz.classList.remove("on"); };
@@ -4905,7 +4913,7 @@ function renderCust(){
      + (tel ? '<a class="pill red mag" href="tel:' + tel + '"><span><span class="n">' + esc(ph) + '</span> 打电话</span><span class="ic">' + SV_CALL + '</span></a><a class="pill ghost mag" href="sms:' + tel + '">发短信<span class="ic">' + SV_MSG + '</span></a>' : '')
      + (kk ? '<a class="pill kko mag" href="' + esc(kk) + '" target="_blank" rel="noopener">KakaoTalk联系<span class="ic">' + SV_KKO + '</span></a>' : '')
      + '<a class="pill ghost mag" href="#cvJs">再看一次建议<span class="ic">' + SV_RIGHT + '</span></a></div></div></section>';
-  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ' 顾问</b> · ' + esc(d.branch || '') + (ph ? ' · <span class="n">' + esc(ph) + '</span>' : '') + '</p>'
+  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ' 顾问</b> · ' + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
      + '<p class="d">金额为示例，实际给付以条款和审核标准为准。投保前请务必查看投保设计书、产品说明书和条款。</p></div></footer>';
   if (tel || kk) h += '<div class="dock" id="cvDock"><span>有疑问请直接问我</span><span class="dbt">' + (kk ? '<a class="pill kko sm" href="' + esc(kk) + '" target="_blank" rel="noopener">KakaoTalk<span class="ic">' + SV_KKO + '</span></a>' : '') + (tel ? '<a class="pill red sm" href="tel:' + tel + '">打电话<span class="ic">' + SV_CALL + '</span></a>' : '') + '</span></div>';
   h += '</div>';
@@ -5027,7 +5035,12 @@ function linkBox(open){
   });
   var sb = document.getElementById("lShare"); sb.hidden = false; sb.disabled = !navigator.share; sb.title = navigator.share ? "" : "在手机上打开后可以按"; if (!navigator.share) sb.textContent = "📤 分享（在手机上打开后可以按）";
 }
-function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
+(function(){ // 휴대폰: 카톡·문자를 바로 고르는 [공유하기]를 맨 앞 큰 단추로 (캡틴 2026-12-26). PC는 그대로
+  if (!navigator.share || !matchMedia("(hover:none) and (pointer:coarse)").matches) return;
+  var sh = document.getElementById("lShare"), cm = document.getElementById("lCopyMsg"); cm.classList.remove("pri"); sh.className = "one";
+  cm.parentNode.parentNode.insertBefore(sh, cm.parentNode); document.getElementById("lOpen").style.gridColumn = "1/-1";
+})();
+function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.background = bad ? "" : "#ECFDF3"; o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {
     var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok; }

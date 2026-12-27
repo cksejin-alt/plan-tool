@@ -3214,7 +3214,7 @@ function renderPt(){
   var top3 = (d.noProp ? M.js.slice().sort(function(a, b){ return b.now - a.now; }) : M.top).slice(0, 3); // 제안이 없으면 지금 보험으로 많이 받는 순
   ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">Страховое предложение</div><div class="cvt">План защиты<br>для ' + esc(d.customer) + '</div>'
-    + '<div class="cvw">' + esc(d.agent) + ', консультант · ' + esc(d.branch) + ' · ' + esc(d.date) + '</div></div>' + modeNote()
+    + '<div class="cvw">' + esc(d.agent) + ', консультант · ' + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
     + (d.noProp ? '<h3 class="h3">💰 Сколько дают <em>текущие страховки</em></h3>' : '<h3 class="h3">💰 Как <em>изменятся</em> выплаты при болезни</h3>') + '<p class="sub">Сумма выплат при диагнозе, на лечение и за операции · пример после 1-го года · суммы в вонах</p><div class="cards3">'
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">сейчас ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 в т. ч. за больницу высшей категории ' + won(x.hp) + '</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>Взнос сейчас в месяц</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>Договоров</span><b>' + d.contracts + '</b></div><div class="ar">·</div><div class="hi"><span>Покрытий сейчас</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '</b></div></div>' : '<div class="pm"><div><span>Взнос сейчас в месяц</span><b>' + (M.b ? wonFull(premBA(d).b) : curP(d)) + '</b></div><div class="ar">' + (M.b ? '→' : '+') + '</div><div><span>' + (M.b ? 'Взнос после, в месяц' : 'Предложение') + '</span><b>' + wonFull(M.b ? premBA(d).a : d.premiumAdd) + '</b></div><div class="ar">' + (M.b ? '·' : '→') + '</div><div class="hi">' + upDnKpi() + '</div></div>' + downLine() + outNote())
@@ -4220,13 +4220,20 @@ function pdfErr(e){ // 영어로 나오던 PDF 오류를 쉬운 말로
   if (/worker|Failed to fetch|network/i.test(t)) return "PDF 읽는 프로그램을 받지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
   return t;
 }
+// 보장분석과 가입제안서를 반대 칸에 넣으면 맞는 칸으로 옮긴다 (캡틴 2026-12-26). 자기 칸 방식으로 하나도 못 읽었을 때만 반대로 읽어 본다
+var PDF_MV = "", PDF_MV_T = { ko: { prop: "가입제안서 PDF여서 ②번 칸으로 옮겼어요", ana: "보장분석 PDF여서 ①번 칸으로 옮겼어요" }, zh: { prop: "这是投保设计书PDF，已移到②", ana: "这是保障分析PDF，已移到①" }, vi: { prop: "Đây là PDF bảng thiết kế hợp đồng nên đã chuyển sang ô ②", ana: "Đây là PDF phân tích quyền lợi nên đã chuyển sang ô ①" }, ru: { prop: "Это PDF предложения — перенесли в поле ②", ana: "Это PDF анализа покрытия — перенесли в поле ①" } }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
 async function pdfTake(kind, file){
+  var was = PDF_IN.ana, has = function(k, x){ return (k === "ana" ? x.order : x.riders).length > 0; };
   var el = document.getElementById(kind === "ana" ? "pAnaS" : "pPropS"); document.getElementById("pResult").innerHTML = "";
   if (kind === "ana") { el.innerHTML = "Читаем…"; PDF_IN.ana = null; } else el.insertAdjacentHTML("beforeend", '<div class="ppf">' + esc(file.name) + ' — читаем…</div>');
   try {
     var pages = await readPdfPages(await file.arrayBuffer());
     if (pages.every(function(p){ return !p.length; })) throw new Error("В этом PDF нет текста (PDF из картинок). Скачайте PDF заново из системы компании.");
     var r = kind === "ana" ? parseAnalysis(pages) : parseProposal(pages);
+    if (!has(kind, r)) {
+      var o = kind === "ana" ? "prop" : "ana", r2 = o === "ana" ? parseAnalysis(pages) : parseProposal(pages);
+      if (has(o, r2)) { if (kind === "ana") PDF_IN.ana = was; kind = PDF_MV = o; r = r2; }
+    }
     if (kind === "ana" && !r.order.length) throw new Error("Таблица анализа покрытия не найдена. Проверьте, что это PDF анализа покрытия (보장분석).");
     if (kind === "prop" && !r.riders.length) throw new Error("Таблица покрытий не найдена. Проверьте, что это PDF коммерческого предложения (가입제안서).");
     PDF_IN.ok = {}; // 새 파일이면 확인도 처음부터
@@ -4589,7 +4596,8 @@ function cutApply(){
   var dz = document.getElementById(k === "ana" ? "pAna" : "pProp"), inp = dz.querySelector("input");
   dz.onclick = function(e){ if (e.target !== inp) inp.click(); };
   // 설계서는 여러 개를 차례로 읽어 합산, 보장분석은 1개
-  var take = async function(fs){ fs = [].slice.call(fs || []); if (k === "ana") fs = fs.slice(0, 1); for (var i = 0; i < fs.length; i++) await pdfTake(k, fs[i]); };
+  var take = async function(fs){ fs = [].slice.call(fs || []); if (k === "ana") fs = fs.slice(0, 1); PDF_MV = ""; for (var i = 0; i < fs.length; i++) await pdfTake(k, fs[i]);
+    if (PDF_MV) dz.querySelector(".pst").insertAdjacentHTML("beforeend", '<div class="ppf" role="status">↪ ' + esc(PDF_MV_T[PDF_MV]) + "</div>"); };
   inp.onchange = function(){ var fs = inp.files; take(fs).then(function(){ inp.value = ""; }); };
   dz.ondragover = function(e){ e.preventDefault(); dz.classList.add("on"); };
   dz.ondragleave = function(){ dz.classList.remove("on"); };
@@ -4908,7 +4916,7 @@ function renderCust(){
      + (tel ? '<a class="pill red mag" href="tel:' + tel + '"><span><span class="n">' + esc(ph) + '</span> Позвонить</span><span class="ic">' + SV_CALL + '</span></a><a class="pill ghost mag" href="sms:' + tel + '">SMS<span class="ic">' + SV_MSG + '</span></a>' : '')
      + (kk ? '<a class="pill kko mag" href="' + esc(kk) + '" target="_blank" rel="noopener">Написать в KakaoTalk<span class="ic">' + SV_KKO + '</span></a>' : '')
      + '<a class="pill ghost mag" href="#cvJs">Посмотреть снова<span class="ic">' + SV_RIGHT + '</span></a></div></div></section>';
-  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ', консультант</b> · ' + esc(d.branch || '') + (ph ? ' · <span class="n">' + esc(ph) + '</span>' : '') + '</p>'
+  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ', консультант</b> · ' + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
      + '<p class="d">Суммы — примеры, реальная выплата — по договору и правилам проверки. Перед оформлением обязательно прочитайте коммерческое предложение, описание продукта и правила страхования.</p></div></footer>';
   if (tel || kk) h += '<div class="dock" id="cvDock"><span>Вопросы — пишите мне напрямую</span><span class="dbt">' + (kk ? '<a class="pill kko sm" href="' + esc(kk) + '" target="_blank" rel="noopener">KakaoTalk<span class="ic">' + SV_KKO + '</span></a>' : '') + (tel ? '<a class="pill red sm" href="tel:' + tel + '">Позвонить<span class="ic">' + SV_CALL + '</span></a>' : '') + '</span></div>';
   h += '</div>';
@@ -5030,7 +5038,12 @@ function linkBox(open){
   });
   var sb = document.getElementById("lShare"); sb.hidden = false; sb.disabled = !navigator.share; sb.title = navigator.share ? "" : "Работает, если открыть на телефоне"; if (!navigator.share) sb.textContent = "📤 Поделиться (работает на телефоне)";
 }
-function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
+(function(){ // 휴대폰: 카톡·문자를 바로 고르는 [공유하기]를 맨 앞 큰 단추로 (캡틴 2026-12-26). PC는 그대로
+  if (!navigator.share || !matchMedia("(hover:none) and (pointer:coarse)").matches) return;
+  var sh = document.getElementById("lShare"), cm = document.getElementById("lCopyMsg"); cm.classList.remove("pri"); sh.className = "one";
+  cm.parentNode.parentNode.insertBefore(sh, cm.parentNode); document.getElementById("lOpen").style.gridColumn = "1/-1";
+})();
+function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.background = bad ? "" : "#ECFDF3"; o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {
     var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok; }

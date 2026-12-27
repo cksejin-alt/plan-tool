@@ -3248,7 +3248,7 @@ function renderPt(){
   var top3 = (d.noProp ? M.js.slice().sort(function(a, b){ return b.now - a.now; }) : M.top).slice(0, 3); // 제안이 없으면 지금 보험으로 많이 받는 순
   ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">보장 제안</div><div class="cvt">' + esc(d.customer) + ' 님을 위한<br>보장 이야기</div>'
-    + '<div class="cvw">' + esc(d.agent) + ' 컨설턴트 · ' + esc(d.branch) + ' · ' + esc(d.date) + '</div></div>' + modeNote()
+    + '<div class="cvw">' + esc(d.agent) + ' 컨설턴트 · ' + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
     + (d.noProp ? '<h3 class="h3">💰 지금 보험으로 <em>이만큼</em> 받아요</h3>' : '<h3 class="h3">💰 아프면 받는 돈이 <em>이렇게</em> 달라져요</h3>') + '<p class="sub">진단비·치료비·수술비를 한 번에 모두 더한 금액 · 가입 1년 이후 예시</p><div class="cards3">'
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">현재 ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 상급종합병원이면 ' + won(x.hp) + ' 포함</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>가입 계약</span><b>' + d.contracts + '건</b></div><div class="ar">·</div><div class="hi"><span>지금 보장 담보</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '가지</b></div></div>' : '<div class="pm"><div><span>현재 월 보험료</span><b>' + (M.b ? wonFull(premBA(d).b) : curP(d)) + '</b></div><div class="ar">' + (M.b ? '→' : '+') + '</div><div><span>' + (M.b ? '제안 후 월 보험료' : '이번 제안') + '</span><b>' + wonFull(M.b ? premBA(d).a : d.premiumAdd) + '</b></div><div class="ar">' + (M.b ? '·' : '→') + '</div><div class="hi">' + upDnKpi() + '</div></div>' + downLine() + outNote())
@@ -4255,13 +4255,20 @@ function pdfErr(e){ // 영어로 나오던 PDF 오류를 쉬운 말로
   if (/worker|Failed to fetch|network/i.test(t)) return "PDF 읽는 프로그램을 받지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
   return t;
 }
+// 보장분석과 가입제안서를 반대 칸에 넣으면 맞는 칸으로 옮긴다 (캡틴 2026-12-26). 자기 칸 방식으로 하나도 못 읽었을 때만 반대로 읽어 본다
+var PDF_MV = "", PDF_MV_T = { ko: { prop: "가입제안서 PDF여서 ②번 칸으로 옮겼어요", ana: "보장분석 PDF여서 ①번 칸으로 옮겼어요" }, zh: { prop: "这是投保设计书PDF，已移到②", ana: "这是保障分析PDF，已移到①" }, vi: { prop: "Đây là PDF bảng thiết kế hợp đồng nên đã chuyển sang ô ②", ana: "Đây là PDF phân tích quyền lợi nên đã chuyển sang ô ①" }, ru: { prop: "Это PDF предложения — перенесли в поле ②", ana: "Это PDF анализа покрытия — перенесли в поле ①" } }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
 async function pdfTake(kind, file){
+  var was = PDF_IN.ana, has = function(k, x){ return (k === "ana" ? x.order : x.riders).length > 0; };
   var el = document.getElementById(kind === "ana" ? "pAnaS" : "pPropS"); document.getElementById("pResult").innerHTML = "";
   if (kind === "ana") { el.innerHTML = "읽는 중…"; PDF_IN.ana = null; } else el.insertAdjacentHTML("beforeend", '<div class="ppf">' + esc(file.name) + ' 읽는 중…</div>');
   try {
     var pages = await readPdfPages(await file.arrayBuffer());
     if (pages.every(function(p){ return !p.length; })) throw new Error("글자가 없는 PDF(사진으로 된 PDF)예요. 회사 시스템에서 PDF로 다시 내려받아 주세요.");
     var r = kind === "ana" ? parseAnalysis(pages) : parseProposal(pages);
+    if (!has(kind, r)) {
+      var o = kind === "ana" ? "prop" : "ana", r2 = o === "ana" ? parseAnalysis(pages) : parseProposal(pages);
+      if (has(o, r2)) { if (kind === "ana") PDF_IN.ana = was; kind = PDF_MV = o; r = r2; }
+    }
     if (kind === "ana" && !r.order.length) throw new Error("보장분석표를 찾지 못했어요. 보장분석 PDF가 맞는지 확인해 주세요.");
     if (kind === "prop" && !r.riders.length) throw new Error("담보 표를 찾지 못했어요. 가입제안서 PDF가 맞는지 확인해 주세요.");
     PDF_IN.ok = {}; // 새 파일이면 확인도 처음부터
@@ -4623,7 +4630,8 @@ function cutApply(){
   var dz = document.getElementById(k === "ana" ? "pAna" : "pProp"), inp = dz.querySelector("input");
   dz.onclick = function(e){ if (e.target !== inp) inp.click(); };
   // 설계서는 여러 개를 차례로 읽어 합산, 보장분석은 1개
-  var take = async function(fs){ fs = [].slice.call(fs || []); if (k === "ana") fs = fs.slice(0, 1); for (var i = 0; i < fs.length; i++) await pdfTake(k, fs[i]); };
+  var take = async function(fs){ fs = [].slice.call(fs || []); if (k === "ana") fs = fs.slice(0, 1); PDF_MV = ""; for (var i = 0; i < fs.length; i++) await pdfTake(k, fs[i]);
+    if (PDF_MV) dz.querySelector(".pst").insertAdjacentHTML("beforeend", '<div class="ppf" role="status">↪ ' + esc(PDF_MV_T[PDF_MV]) + "</div>"); };
   inp.onchange = function(){ var fs = inp.files; take(fs).then(function(){ inp.value = ""; }); };
   dz.ondragover = function(e){ e.preventDefault(); dz.classList.add("on"); };
   dz.ondragleave = function(){ dz.classList.remove("on"); };
@@ -4943,7 +4951,7 @@ function renderCust(){
      + (tel ? '<a class="pill red mag" href="tel:' + tel + '"><span><span class="n">' + esc(ph) + '</span> 전화하기</span><span class="ic">' + SV_CALL + '</span></a><a class="pill ghost mag" href="sms:' + tel + '">문자 보내기<span class="ic">' + SV_MSG + '</span></a>' : '')
      + (kk ? '<a class="pill kko mag" href="' + esc(kk) + '" target="_blank" rel="noopener">카톡하기<span class="ic">' + SV_KKO + '</span></a>' : '')
      + '<a class="pill ghost mag" href="#cvJs">제안 다시 보기<span class="ic">' + SV_RIGHT + '</span></a></div></div></section>';
-  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ' 컨설턴트</b> · ' + esc(d.branch || '') + (ph ? ' · <span class="n">' + esc(ph) + '</span>' : '') + '</p>'
+  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ' 컨설턴트</b> · ' + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
      + '<p class="d">금액은 예시이며 실제 지급은 약관과 심사 기준을 따릅니다. 가입 전 가입설계서, 상품설명서, 약관을 꼭 확인하세요.</p></div></footer>';
   if (tel || kk) h += '<div class="dock" id="cvDock"><span>궁금한 건 바로 물어보세요</span><span class="dbt">' + (kk ? '<a class="pill kko sm" href="' + esc(kk) + '" target="_blank" rel="noopener">카톡<span class="ic">' + SV_KKO + '</span></a>' : '') + (tel ? '<a class="pill red sm" href="tel:' + tel + '">전화하기<span class="ic">' + SV_CALL + '</span></a>' : '') + '</span></div>';
   h += '</div>';
@@ -5065,7 +5073,12 @@ function linkBox(open){
   });
   var sb = document.getElementById("lShare"); sb.hidden = false; sb.disabled = !navigator.share; sb.title = navigator.share ? "" : "휴대폰에서 열면 눌러져요"; if (!navigator.share) sb.textContent = "📤 공유하기 (휴대폰에서 열면 눌러져요)";
 }
-function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
+(function(){ // 휴대폰: 카톡·문자를 바로 고르는 [공유하기]를 맨 앞 큰 단추로 (캡틴 2026-12-26). PC는 그대로
+  if (!navigator.share || !matchMedia("(hover:none) and (pointer:coarse)").matches) return;
+  var sh = document.getElementById("lShare"), cm = document.getElementById("lCopyMsg"); cm.classList.remove("pri"); sh.className = "one";
+  cm.parentNode.parentNode.insertBefore(sh, cm.parentNode); document.getElementById("lOpen").style.gridColumn = "1/-1";
+})();
+function lSay(t, bad){ var o = document.getElementById("lMsgOk"); o.style.background = bad ? "" : "#ECFDF3"; o.style.color = bad ? "var(--red)" : "#14532D"; o.textContent = t; }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {
     var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok; }
