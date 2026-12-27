@@ -2041,6 +2041,8 @@ function cClass(n, sig){
   var s = cNorm(n), g = cNorm(sig), c = careParse(s);
   if (/실손|의료비|배상|벌금|변호사|처리지원|부상치료|치아|보철|임플|납입면제|납입지원|사망|후유|장해|치매|화상|법률/.test(s.replace(/\([^()]*제외[^()]*\)/g, ""))) return null;
   if (/4대특정질환|양성뇌종양|양성신생물|일과성|통원|합병증|치료후\d*대?질병/.test(s)) return null;
+  if (/재보장(급성|뇌출혈)|재진단암\(간편가입/.test(s)) return null; // 매달 나눠 받는 담보 (이름에는 표시가 없다)
+  if (/특정14대암|웰에이징|저체중아|신생아|선천이상.*입원|^112질병|악안면|암진단후(장애|생식|뇌혈관)/.test(s) || /재건|여성특화암|암진단후/.test(s) && /수술/.test(s)) return null; // 유전자검사 지원, 진단·수술 섞인 담보, 메리츠가 보장하지 않거나 확인되지 않은 병·수술
   if (/간호.?간병통합/.test(s) && !/통합(서비스)?[^)]*제외/.test(s)) return "k_nis";
   var nh = /요양병원/.test(s) && !/요양병원[^)]*제외/.test(s); // 메리츠 입원일당은 요양병원 제외라 요양병원 담보와 짝짓지 않는다
   if (c) return c.kind === "use" ? "k_use" : c.kind === "sup" ? "k_sup" : "k_nis";
@@ -2054,7 +2056,7 @@ function cClass(n, sig){
     if (/입원|통원|일당/.test(s)) return /입원/.test(s) && !nh ? "c_day" : null;
     if (/부종|통증|검사지원|치료지원금|월지급|생활비|생활자금|생활보장형/.test(s)) return null; // 진단 때 한 번 받는 담보가 아니다
     if (/진단/.test(s) || /^(일반|유사|소액|고액)?암(보장)?$/.test(s)) {
-      if (/전이|재진단|통합암|[두세]번|계속|재발암/.test(s)) return "c_meta";
+      if (/전이|재진단|이차암|통합암|[두세]번|계속|재발암/.test(s)) return "c_meta";
       if (cSim(s)) return "c_sim";
       return /양성/.test(s) ? null : "c_dx";
     }
@@ -2102,6 +2104,14 @@ function cRule0(c, n){ var p = cPack(c); if (!p) return null; var s = String(n |
   for (var q = [s, t, "(N)" + s], j = 0; j < q.length; j++) { var m = p.r.filter(function(r){ if (p.sh.indexOf(r.p || 0) < 0) return false; if (!r.rx) r.rx = new RegExp(r.re); return r.rx.test(q[j]); });
     if (m.length) return m.length > 1 && m.some(function(x){ return JSON.stringify(x.ct) !== JSON.stringify(m[0].ct) || x.wt !== m[0].wt; }) ? Object.assign({}, m[0], { amb: 1 }) : m[0]; }
   return null; }
+// 정해진 병·암·사고만 보장하는 담보인지: 메리츠 기준 담보는 병을 정해 두지 않는다. 메리츠 약관에서 빼는 것도 같이 적는다 (약관 2610)
+function cNarrow(k, s){
+  s = s.replace(/\([^()]*(제외|포함)[^()]*\)/g, "");
+  if (/^c_(dx|surg)$/.test(k)) return !/위암|식도|간암|간,|담낭|담도|췌장|대장|소장|항문|폐암|후두|유방|자궁|난소|생식기|전립선|비뇨기관|방광|뇌암|심장암|백혈병|소아암|기관암|고액|중증암|특정암|\d대(특정|주요)?암|여성\S*암|남성\S*암/.test(s) && !(k === "c_surg" && /전이암|전신마취/.test(s)) ? ""
+    : k === "c_dx" ? "지금은 정해진 암만 → 메리츠는 유사암을 뺀 암 전체" : "지금은 정해진 암 수술만 → 메리츠는 유사암을 뺀 암 수술 전체"; /*4개언어*/
+  if (/^[sd]_dis$/.test(k) && /(특정|호흡기\S*|척추|부인과|유발)질(병|환)|\d+대(생활)?질(병|환)(입원|수술)|중대질병|소액질병|비뇨기|희귀난치|식중독|VDT|당뇨|고혈압|독감|감염병/.test(s)) return k === "s_dis" ? "지금은 정해진 병만 → 메리츠는 병을 정해 두지 않아요(치핵·요실금·선천성 질환 등은 제외)" : "지금은 정해진 병만 → 메리츠는 병을 정해 두지 않아요(임신·출산·정신질환 등은 제외)"; /*4개언어*/
+  return k === "d_inj" && /교통|특정상해/.test(s) ? (/교통/.test(s) ? "지금은 교통사고만" : "지금은 정해진 상해만") + " → 메리츠는 다쳐서 입원하면 보장해요" : ""; /*4개언어*/
+}
 function cCutMin(ct){ return !ct ? 0 : ct.length > 2 ? ct[0] * (1 - ct[1]) + (ct[2] - ct[0]) * (1 - ct[3]) : ct[0] * (1 - ct[1]); } // 감액이 클수록 큰 수
 var C_F = { 1: "최초 1회만", 2: "연 1회", 3: "받을 때마다" };
 // 한 담보 비교. good = 메리츠가 나은 점, bad = 지금 보험이 나은 점 (둘 다 그대로 보여 준다)
@@ -2112,6 +2122,7 @@ function cCompare(c, r, k, px){
   // 이름만으로도 확실한 범위 차이
   if (k === "b_dx" && !/뇌혈관|심근/.test(nx)) good.push((/뇌동맥류/.test(nx) ? "지금은 뇌동맥류만" : /뇌출혈/.test(nx) && /뇌경색/.test(nx) ? "지금은 뇌출혈·뇌경색만" : /뇌출혈/.test(nx) ? "지금은 뇌출혈만" : /뇌경색/.test(nx) ? "지금은 뇌경색만" : "지금은 뇌졸중까지만") + " → 메리츠는 뇌혈관질환 전체");
   if (k === "h_dx" && /심근경색/.test(nx) && !/허혈/.test(nx)) good.push("지금은 급성심근경색만 → 메리츠는 협심증 등 허혈성심장질환 전체");
+  var nw = cNarrow(k, s); if (nw) good.push(nw);
   if (z.hosp === 0 && hosp) good.push("지금은 " + (hosp === 2 ? (/암중점/.test(s) ? "상급종합병원·암중점치료기관" : /권역/.test(s) ? "상급종합병원·권역심뇌혈관질환센터" : "상급종합병원") : sx ? "종합병원" : "종합병원 이상") + "에서만 → 메리츠는 병원 조건 없는 담보가 있어요");
   if (z.f && f && f < 9 && f !== z.f && !(f === 3 && /수술/.test(s) && /^(c_treat|circ)$/.test(k))) (f < z.f ? good : bad).push("횟수: 지금 " + (f === 3 && /^s_/.test(k) ? "수술할 때마다" : C_F[f]) + " · 메리츠 " + (k === "c_treat" || k === "circ" ? "항목마다 해마다 다시" : z.ft || (z.f === 3 ? "수술할 때마다" : C_F[z.f])));
   if (k === "h_dx" && /협심증/.test(nx) && !/허혈|심근경색/.test(nx)) good.push("지금은 협심증만 → 메리츠는 심근경색 등 허혈성심장질환 전체");
@@ -2120,6 +2131,9 @@ function cCompare(c, r, k, px){
   if (k !== "s_jong" && /체증|초기집중|\d+년(이)?후\d+배|\d+배보장/.test(s)) bad.push("지금은 시기에 따라 금액이 더 커지는 담보예요");
   if (p && p.f === 3 && /^s_(inj|dis)$/.test(k) && !/같은|동일|한 번의|사고 ?(한 건|당)|한 건/.test(p.w + p.nt)) bad.push("같은 " + (k === "s_inj" ? "상해로" : "병으로") + " 또 수술: 지금 수술마다 · 메리츠 " + (k === "s_inj" ? "1번만" : "365일에 1번"));
   if (p && k === "c_dx" && /따로 최초 1회|각각 최초 1회/.test(p.w)) bad.push("지금은 정해진 암을 따로 한 번 더 보장해요");
+  if (p && k === "c_dx" && /(세부보장|유형|묶음|타입)(마다|별로)|각각 한 번/.test(p.w) && !/하나만/.test(p.nt || "") && !/최대 \d+회/.test(p.w)) bad.push("지금은 종류마다 따로 한 번씩 받아요"); /*4개언어*/
+  if (p && k === "c_dx" && /최대 \d+회|두 번째/.test(p.w)) bad.push("지금은 암이 다시 생겨도 또 받을 수 있어요"); /*4개언어*/
+  if (p && k === "c_dx" && /가입금액의? 2배/.test(p.w)) bad.push("지금은 정해진 암에 가입금액의 2배를 받아요"); /*4개언어*/
   // 유방·자궁·전립선 암은 메리츠도 소액암 감액이 있어 감액을 비교하지 않는다
   var sm = k === "c_dx" && /여성|남성|남녀|유방|자궁|전립선|방광|비뇨|생식기|소액암/.test(s.replace(/\([^)]*제외[^)]*\)?/g, ""));
   // 지금 보험의 면책·감액 기간이 이미 끝났으면 그 조건은 비교하지 않는다
@@ -2133,7 +2147,7 @@ function cCompare(c, r, k, px){
 function cCutTxt(ct){ return !ct ? "없음" : ct.length > 2 ? ct[0] + "일 안 " + Math.round(ct[1] * 100) + "%·" + (ct[2] === 365 ? "1년" : ct[2] + "일") + " 안 " + Math.round(ct[3] * 100) + "%" : (ct[0] % 365 ? ct[0] + "일" : ct[0] / 365 + "년") + " 안 " + Math.round(ct[1] * 100) + "%"; }
 function cHas(s){ return typeof CTD === "undefined" || !/[가-힣]/.test(ct(s)); }
 // 계약별 설명: 그 회사 약관을 읽은 담보면 약관 조건으로
-function cTermOf(c, r){ var p = r.kind === "실손" ? null : cRule(c, r.n); if (!p) return null; var t = cTxt(p); return cHas(t.w) ? [t.w].concat(t.nt.filter(cHas)).map(ct).join(" · ") : null; }
+function cTermOf(c, r){ var p = r.kind === "실손" ? null : cRule(c, r.n); if (!p) return null; var t = cTxt(p, cPast(c, p)); return cHas(t.w) ? [t.w].concat(t.nt.filter(cHas)).map(ct).join(" · ") : null; }
 function cmpData(){
   var by = {};
   ((M.d && (M.d.before || M.d).conList) || []).forEach(function(c){ (c.rows || []).forEach(function(r){
@@ -2769,7 +2783,7 @@ function akCmpData(){
   var by = {}, get = function(a){ var id = a[2] || a[1]; return by[id] = by[id] || { g: a[0], t: a[1], n: a[3], now: [], add: [], why: {}, low: 0 }; };
   AKM.forEach(function(x){ var a = akNow(x.r.n, x.r.sig, x.r.kind), cg = a.cg, b = get(a),
       mz = /메리츠/.test(x.c.co), y = !cg && a[2] && MZ[a[2]] && !mz ? cCompare(x.c, x.r, a[2]) : null;
-    b.now.push({ n: x.r.n, amt: +x.r.amt, co: x.c.co, narrow: !!y && y.good.some(function(t){ return /^지금은 .*만 → 메리츠는 (뇌혈관|심근경색|협심증)/.test(t); }) });
+    b.now.push({ n: x.r.n, amt: +x.r.amt, co: x.c.co, narrow: !!y && y.good.some(function(t){ return /^지금은 .*만 → 메리츠는 (?!병원)/.test(t); }) });
     var say = function(k, t){ var e = b.why[k] = b.why[k] || { t: t, of: [] }; e.of.push(x.r.n); };
     if (cg) { var ct0 = "지금 담보가 간병인을 보내 주는 것인지, 쓴 뒤 돈을 받는 것인지 증권에서 확인하세요"; say("✋ " + ct0, ct0); }
     if (y) { y.good.forEach(function(t){ say("👍 " + t, t); }); y.bad.forEach(function(t){ say("✋ " + t, t); }); } });
