@@ -263,7 +263,7 @@
   @keyframes vbG{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
   @keyframes vbS{0%{left:-60%}55%,100%{left:130%}}
   @media (prefers-reduced-motion:reduce){.bar #bSum,.bar #bPt,.bar #bAsk,.bar #bSum::after,.bar #bPt::after,.bar #bAsk::after{animation:none}}
-  .akm{margin:4px 0 0;padding-left:18px;columns:2;column-gap:18px} .akm li{break-inside:avoid;margin:2px 0} .akw{color:#B3122E;font-weight:800}
+  .akm{margin:4px 0 0;padding-left:18px;columns:2;column-gap:18px} .akm li{break-inside:avoid;margin:2px 0} b.akw{color:#B3122E;font-weight:800}
   @media (max-width:640px){.akm{columns:1}}
   /* ==담보풀이 끝== */
   table.sco{width:100%;border-collapse:collapse;font-size:16px}
@@ -1062,7 +1062,7 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
 </div></div>
 <aside class="panel" id="panel"><div class="hd"><b>숫자 고치기</b><button onclick="panel(false)" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div><div class="bd" id="form"></div></aside>
 
-<script>/*cpol*/ if (!/^#c=/.test(location.hash) && !(/[?&]s=[A-Za-z0-9]{5,12}/.test(location.search) && location.hash.length > 1)) (function(){ window.CPOL_WAIT = []; var s = document.createElement("script"), go = function(){ var w = window.CPOL_WAIT; window.CPOL_WAIT = null; w.forEach(function(f){ f(); }); }; s.src = "cpol.js?v=59390d9e"; s.onload = go; s.onerror = function(){ alert("약관 자료를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요."); go(); }; addEventListener("DOMContentLoaded", function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.head.appendChild(s); }, 0); }); }); })();</script>
+<script>/*cpol*/ if (!/^#c=/.test(location.hash) && !(/[?&]s=[A-Za-z0-9]{5,12}/.test(location.search) && location.hash.length > 1)) (function(){ window.CPOL_WAIT = []; var s = document.createElement("script"), go = function(){ var w = window.CPOL_WAIT; window.CPOL_WAIT = null; w.forEach(function(f){ f(); }); }; s.src = "cpol.js?v=5c50ba3d"; s.onload = go; s.onerror = function(){ alert("약관 자료를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요."); go(); }; addEventListener("DOMContentLoaded", function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.head.appendChild(s); }, 0); }); }); })();</script>
 <script>
 // 고객이 받은 링크(#c=...)로 열면 고객 화면만 보여 준다
 // 짧은 링크 서버 (결재 #067). 비어 있으면 긴 링크(#c=)만 만든다.
@@ -2021,10 +2021,18 @@ function ct(s){
   C_MISS[v.length ? k : s] = 1; C_MISS["=" + s] = 1; return s;
 }
 // 약관 조건 글: 담보 하나의 본문(w)과 덧붙임 조각(nt)
-function cTxt(p){
+// past = cPast 결과. 가입한 지 오래돼 이미 끝난 기간이 있으면 끝에 알려 준다
+var PAST_T = { ko: { a: "✅ 기다리는 기간과 금액이 줄어드는 기간은 이미 끝났어요", w: "✅ 기다리는 기간은 이미 끝났어요", c: "✅ 금액이 줄어드는 기간은 이미 끝났어요", end: "이미 끝났어요", re: "효력을 되살린 계약이면 증권 확인", day: "하루에 받을 금액을 정해서 가입해요" }, zh: { a: "✅ 等待期和减额期均已结束", w: "✅ 等待期已结束", c: "✅ 减额期已结束", end: "已结束", re: "如为复效合同，请查看保单", day: "投保时约定每天领取的金额" }, vi: { a: "✅ Đã qua thời gian chờ và thời gian giảm mức chi trả", w: "✅ Đã qua thời gian chờ", c: "✅ Đã qua thời gian giảm mức chi trả", end: "đã qua", re: "nếu hợp đồng từng được khôi phục, hãy kiểm tra giấy chứng nhận", day: "Khi tham gia, chọn số tiền nhận mỗi ngày" }, ru: { a: "✅ Период ожидания и период сниженных выплат уже прошли", w: "✅ Период ожидания уже прошёл", c: "✅ Период сниженных выплат уже прошёл", end: "уже прошёл", re: "если договор восстанавливали, проверьте полис", day: "При оформлении выбирают сумму выплаты за день" } }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
+function cPast(c, p){ var el = (Date.now() - Date.parse(String(c && c.start || "").replace(/\./g, "-"))) / 864e5; return !p ? "" : (p.wt && el > p.wt ? "w" : "") + (p.ct && !p.amb && el > p.ct[p.ct.length > 2 ? 2 : 0] ? "c" : ""); }
+// 어려운 약관 말을 화면에 보일 때만 쉬운 말로 (한국어판). 조건과 숫자는 그대로 둔다 (캡틴 2026-12-27)
+function cPlain(t){ return typeof CTD !== "undefined" ? t : String(t)
+  .replace("(특약가입금액=1)", "").replace(/감액 및 면책기간 미적용 담보/g, "기다리는 기간 없음·금액이 줄지 않음").replace(/(감액|면책(기간)?|기다리는 기간)·(감액|면책(기간)?|대기기간|기다리는 기간|(90일 )?기다림) 없음/g, "기다리는 기간 없음·금액이 줄지 않음") /*4개언어*/
+  .replace(/(\d+(일|년)) 면책(기간| 기간)?/g, "기다리는 기간 $1").replace(/면책( ?기간)?/g, "기다리는 기간").replace(/감액 없음/g, "금액이 줄지 않음").replace(/감액 (표시|문구|표) 없음/g, "금액이 줄어든다는 표시 없음").replace(/감액(기간)?(?!\))/g, "금액이 줄어드는 기간") /*4개언어*/
+  .replace(/비관혈(적)?( ?수술)?/g, "째지 않는 수술").replace(/관혈(적)?( ?수술)?/g, "째는 수술").replace(/(약관의? ?)?별표 ?(?=\d)/g, "약관 표 ").replace(/(약관의? ?)?별표/g, "약관 표").replace(/ ?보장개시일/g, " 보장 시작일").replace(/계약해당일/g, "계약일이 돌아오는 날").replace(/지급사유/g, "보험금 주는 조건").replace(/받음(?=[.(]|$)/g, "받아요").trim(); } /*4개언어*/
+function cTxt(p, past){
   var pb = p.tb && /가입금액의 ([\d.]+)%/.exec(p.w), nt = p.nt || "";
   if (pb && +pb[1] < 50) nt = nt.replace(/(미만|안) ([\d.]+)%/g, function(a, b, v){ return +v < +pb[1] ? b + " " + Math.round(v / pb[1] * 100) + "%" : a; }); // 1%의 0.5%는 절반이라는 뜻
-  return { w: cEasy(p.w, p.tb).trim(), nt: cEasy(nt, p.tb).split(/ · |\. /).map(function(x){ return x.trim().replace(/\.$/, ""); }).filter(Boolean).concat(p.tb ? ["보험금은 약관 금액표 기준, 증권 확인"] : p.amb ? ["가입 유형에 따라 달라요, 증권 확인"] : []).concat(p.su ? ["상품요약서 기준, 약관 확인"] : []) };
+  return { w: cPlain(cEasy(p.w, p.tb).trim()), nt: cPlain(cEasy(nt, p.tb)).split(/ · |\. /).map(function(x){ return x.trim().replace(/\.$/, ""); }).filter(Boolean).concat(p.tb ? ["보험금은 약관 금액표 기준, 증권 확인"] : p.amb ? ["가입 유형에 따라 달라요, 증권 확인"] : []).concat(p.su ? ["상품요약서 기준, 약관 확인"] : []).concat(past ? [PAST_T[past === "wc" ? "a" : past]] : []) };
 }
 function cNorm(n){ return String(n || "").replace(/\s/g, "").replace(/무배당|특별약관|보장특약|특약|갱신형|비갱신형?|\(무\)|\(N\)|\(건강N\)|\([^()]*(고지|심사|가입)형?\)/g, ""); }
 function cSim(s){ return /유사암|소액암|갑상선|제자리|경계성|기타피부|상피내/.test(s.replace(/\([^)]*제외[^)]*\)?/g, "")); }
@@ -2034,6 +2042,7 @@ function cClass(n, sig){
   if (/실손|의료비|배상|벌금|변호사|처리지원|부상치료|치아|보철|임플|납입면제|납입지원|사망|후유|장해|치매|화상|법률/.test(s.replace(/\([^()]*제외[^()]*\)/g, ""))) return null;
   if (/4대특정질환|양성뇌종양|양성신생물|일과성|통원|합병증|치료후\d*대?질병/.test(s)) return null;
   if (/간호.?간병통합/.test(s) && !/통합(서비스)?[^)]*제외/.test(s)) return "k_nis";
+  var nh = /요양병원/.test(s) && !/요양병원[^)]*제외/.test(s); // 메리츠 입원일당은 요양병원 제외라 요양병원 담보와 짝짓지 않는다
   if (c) return c.kind === "use" ? "k_use" : c.kind === "sup" ? "k_sup" : "k_nis";
   if (/암|종양|항암|표적|양성자|중입자|세기조절|카티|CAR-?T/i.test(s) && !/유사암제외.*(뇌|심장)질환/.test(s)) {
     if (/카티|CAR-?T|산정특례/i.test(s)) return null;
@@ -2042,7 +2051,8 @@ function cClass(n, sig){
     if (/호르몬/.test(s.replace(/호르몬(약물)?(치료)?(제외|일부지급|포함)/g, "")) && !/갑상선암호르몬/.test(s)) return "c_horm";
     if (/주요치료|통합치료|항암|표적|면역|양성자|중입자|세기조절|카티|CAR-?T|치료생활|복합치료|특정치료/i.test(s)) return "c_treat";
     if (/수술/.test(s)) return /양성종양|용종/.test(s) ? "s_n" : cSim(s) ? "c_ssurg" : "c_surg";
-    if (/입원|통원|일당/.test(s)) return /입원/.test(s) ? "c_day" : null;
+    if (/입원|통원|일당/.test(s)) return /입원/.test(s) && !nh ? "c_day" : null;
+    if (/부종|통증|검사지원|치료지원금|월지급|생활비|생활자금|생활보장형/.test(s)) return null; // 진단 때 한 번 받는 담보가 아니다
     if (/진단/.test(s) || /^(일반|유사|소액|고액)?암(보장)?$/.test(s)) {
       if (/전이|재진단|통합암|[두세]번|계속|재발암/.test(s)) return "c_meta";
       if (cSim(s)) return "c_sim";
@@ -2072,7 +2082,7 @@ function cClass(n, sig){
     return /상해/.test(g) ? "s_inj" : /질병/.test(g) || /급여수술|플러스수술/.test(s) ? "s_dis" : null;
   }
   if (/중환자|응급/.test(s)) return null;
-  if (/입원/.test(s)) return /상해|재해/.test(s) && !/질병/.test(s) ? "d_inj" : /질병|입원일당|첫날부터|^입원|^(상급)?종합병원입원/.test(s) ? "d_dis" : null;
+  if (/입원/.test(s)) return nh ? null : /상해|재해/.test(s) && !/질병/.test(s) ? "d_inj" : /질병|입원일당|첫날부터|^입원|^(상급)?종합병원입원/.test(s) ? "d_dis" : null;
   return null;
 }
 // 보험사 + 상품 이름 + 가입일이 모두 맞을 때만 그 약관 조건을 쓴다(같은 회사도 상품마다 감액이 다르다)
@@ -2118,7 +2128,7 @@ function cCompare(c, r, k, px){
     if (!(p.wt && el > p.wt) && !(/^c_(treat|hvy|horm)$/.test(k) && cSim(s)) && z.wt != null && p.wt != null && p.wt !== z.wt) (p.wt > z.wt ? good : bad).push("기다리는 기간: 지금 " + (p.wt ? p.wt + "일" : "없음") + " · 메리츠 " + (z.wt ? z.wt + "일" : "없음"));
     if (!p.amb && !sm && !(p.ct && el > p.ct[p.ct.length > 2 ? 2 : 0]) && zc !== undefined && p.ct !== undefined) { var a = cCutMin(p.ct), b = cCutMin(zc); if (Math.abs(a - b) > 1) (a > b ? good : bad).push("가입 초기 감액: 지금 " + cCutTxt(p.ct) + " · 메리츠 " + (z.zt || cCutTxt(zc))); }
   }
-  return { k: k, z: z, n: r.n, amt: +r.amt || 0, p: p, good: good, bad: bad, v: good.length && bad.length ? "mix" : good.length ? "good" : bad.length ? "keep" : p ? "same" : "chk" };
+  return { k: k, z: z, n: r.n, amt: +r.amt || 0, p: p, past: cPast(c, p), good: good, bad: bad, v: good.length && bad.length ? "mix" : good.length ? "good" : bad.length ? "keep" : p ? "same" : "chk" };
 }
 function cCutTxt(ct){ return !ct ? "없음" : ct.length > 2 ? ct[0] + "일 안 " + Math.round(ct[1] * 100) + "%·" + (ct[2] === 365 ? "1년" : ct[2] + "일") + " 안 " + Math.round(ct[3] * 100) + "%" : (ct[0] % 365 ? ct[0] + "일" : ct[0] / 365 + "년") + " 안 " + Math.round(ct[1] * 100) + "%"; }
 function cHas(s){ return typeof CTD === "undefined" || !/[가-힣]/.test(ct(s)); }
@@ -2130,7 +2140,7 @@ function cmpData(){
     if (r.kind === "실손" || !(+r.amt > 0)) return;
     var k = cClass(r.n, r.sig); if (!k) return; // 메리츠에 비슷한 담보가 없으면 싣지 않는다 (캡틴 2026-12-16)
     if (/메리츠/.test(c.co)) return; // 이미 메리츠 담보면 비교할 것이 없다
-    var x = cCompare(c, r, k), id = k + "|" + cNorm(r.n) + "|" + x.v + "|" + x.good.concat(x.bad).join("/");
+    var x = cCompare(c, r, k), id = k + "|" + cNorm(r.n) + "|" + x.v + x.past + "|" + x.good.concat(x.bad).join("/");
     if (by[id]) by[id].amt = /s_jong|d_|k_/.test(k) ? Math.max(by[id].amt, x.amt) : by[id].amt + x.amt; else by[id] = x;
   }); });
   var rk = { good: 0, mix: 1, same: 2, keep: 3, chk: 4 }, rows = Object.keys(by).map(function(i){ return by[i]; });
@@ -2161,7 +2171,7 @@ function cmpTables(cd, per0, per){
   var mz = function(x){ return '<td class="mz"><b>' + esc(ct(x.z.n)) + '</b>' + (typeof CTD === 'undefined' ? '' : '<small class="ko">' + esc(x.z.n) + '</small>') + (x.add ? ' <em>' + ct('이번 제안') + '</em>' : '') + '<small>' + esc(ct(x.z.w)) + '</small></td></tr>'; };
   cd.rows.forEach(function(x){
     if (!x.good.length) return; // 나머지는 맨 아래에 이름만 모은다
-    var tx = x.p ? cTxt(x.p) : null; if (tx && typeof CTD !== "undefined") tx = { w: cHas(tx.w) ? tx.w : "가입한 때의 약관에 따라 달라요. 증권을 확인해 주세요", nt: tx.nt.filter(cHas) }; var nt = tx ? tx.nt.map(ct).join(" · ") : "", w = tx ? ct(tx.w) : ct(x.good.length + x.bad.length ? "담보 이름에 적힌 내용으로만 비교했어요. 자세한 조건은 증권을 확인해 주세요" : "가입한 때의 약관에 따라 달라요. 증권을 확인해 주세요");
+    var tx = x.p ? cTxt(x.p, x.past) : null; if (tx && typeof CTD !== "undefined") tx = { w: cHas(tx.w) ? tx.w : "가입한 때의 약관에 따라 달라요. 증권을 확인해 주세요", nt: tx.nt.filter(cHas) }; var nt = tx ? tx.nt.map(ct).join(" · ") : "", w = tx ? ct(tx.w) : ct(x.good.length + x.bad.length ? "담보 이름에 적힌 내용으로만 비교했어요. 자세한 조건은 증권을 확인해 주세요" : "가입한 때의 약관에 따라 달라요. 증권을 확인해 주세요");
     var why = x.good.map(function(t){ return '<i class="g">👍 ' + esc(ct(t)) + '</i>'; }).concat(x.bad.map(function(t){ return '<i class="b">' + ct("함께 볼 점") + ' · ' + esc(ct(t)) + '</i>'; })).join("");
     put('<tr><td><b>' + cNm(x.n) + '</b><small>' + won(x.amt) + '</small></td><td>' + (x.p ? esc(w) : '<span class="ck">' + w + '</span>') + (nt ? '<small>' + esc(nt) + '</small>' : '') + '</td>' + mz(x) + (why ? '<tr class="why"><td colspan="3">' + why + '</td></tr>' : ''),
       Math.max(cLn(x.n, 10) + 1, cLn(w, 17) + cLn(nt, 19), 1 + cLn(x.z.w, 22), 2) + (why ? 0.8 + x.good.length * 1.3 + x.bad.length : 0) + 0.7);
@@ -2712,7 +2722,7 @@ function akLoose(){ return AKM[0].c.loose ? '<p class="akh2">⚠️ ' + ct("이 
 function akAll(){
   var T = ct, n = { y: 0, l: 0, q: 0 }, by = {}, ids = [];
   AKM.forEach(function(x, i){
-    var loss = x.r.kind === "실손", p = loss ? null : cRule(x.c, x.r.n), tx = p && cTxt(p), st = p && cHas(tx.w) ? "y" : loss ? "l" : "q", ref = st === "q" ? akRef(x.c.co, x.r.n) : null, sm = st === "q" && !ref ? akSame(x.r.n) : null, rt = ref && cTxt(ref.p), mz = /메리츠/.test(x.c.co);
+    var loss = x.r.kind === "실손", p = loss ? null : cRule(x.c, x.r.n), tx = p && cTxt(p, cPast(x.c, p)), st = p && cHas(tx.w) ? "y" : loss ? "l" : "q", ref = st === "q" ? akRef(x.c.co, x.r.n) : null, sm = st === "q" && !ref ? akSame(x.r.n) : null, rt = ref && cTxt(ref.p), mz = /메리츠/.test(x.c.co);
     n[st]++; if (!by[x.ci]) { by[x.ci] = { c: x.c, y: "", q: "" }; ids.push(x.ci); }
     var nt = st === "y" ? tx.nt.filter(cHas).map(ct).join(" · ") : "", tag = mz ? "div" : "button";
     by[x.ci][st === "q" ? "q" : "y"] += '<' + tag + (mz ? '' : ' type="button" data-m="' + i + '"') + ' class="akq"><span><b>' + cNm(x.n) + '</b><em>' + won(x.r.amt) + '</em></span><span>'
@@ -2798,6 +2808,8 @@ function askList(){
 var AK_MZA = { c_dx: 1, c_sim: 1, c_meta: 1, c_hvy: 1, c_horm: 1, c_surg: 1, c_ssurg: 1, c_robo: 1, b_dx: 1, h_dx: 1, h_etc: 1, b_cv: 1, h_cv: 1, bh_s: 1, s_dis: 1, s_inj: 1, s_fx: 1, c_treat: 2, circ: 2, c_day: 9, k_use: 9, k_sup: 9, k_nis: 9, d_dis: 9, d_inj: 9 };
 function akTk(h){ return /대비|비율/.test(h) ? "r" : /1천만원 기준/.test(h) ? "k" : /만원|원형|억원/.test(h) ? "m" : ""; }
 function akAmt(p, k, amt){
+  // 하루 100만원이 넘거나 "가입금액의 1%"처럼 주는 담보는 적힌 금액이 하루 금액이 아니다(생명보험 입원특약, 2026-12-28)
+  var day = amt && amt <= 100 && !(p && +(/가입금액의 ?([\d.]+)%/.exec(p.w) || [])[1] <= 5);
   var T = ct, A = amt || 1000, base = (amt ? T("가입금액") : T("예시 가입금액")) + ' ' + won(A), a = '', b = '', B = function(v){ return '<b class="akw">' + v + '</b>'; };
   var cut = function(c){ if (!c || !c.length) return ''; var o = [], i; for (i = 0; i < c.length; i += 2) o.push(esc(T(cCutTxt([c[i], c[i + 1]]))) + ' → ' + won(A * c[i + 1])); return '<br><small>' + o.join(' · ') + '</small>'; };
   if (p && p.t) {
@@ -2806,18 +2818,18 @@ function akAmt(p, k, amt){
     var hs = Object.keys(p.t).filter(tk).sort(function(x, y){ return /1년 (안|미만)/.test(x) - /1년 (안|미만)/.test(y); }), h = hs[0];
     if (h) {
       var kd = tk(h), o = p.t[h], ks = Object.keys(o), mul = kd === "r" && !/세부|종별|해당 종|종\)/.test(h);
-      a = '<small>' + esc(T("약관 지급표")) + ' · ' + esc(T(h)) + (kd === "m" ? '' : ' · ' + base) + '</small><ul class="akm">' + ks.slice(0, 8).map(function(x){ var v = o[x]; if (kd === "r" && typeof v === "number" && /%/.test(h)) v = v / 100; // 머리에 %가 있으면 10 = 10%
-        return '<li>' + esc(T(x)) + ' ' + B(typeof v !== "number" ? esc(T(v)) : kd === "r" ? (mul ? won(A * v) + ' <small>(' + Math.round(v * 1000) / 10 + '%)</small>' : Math.round(v * 1000) / 10 + '%') : kd === "k" ? won(v * A / 1000) : won(v)) + '</li>'; }).join("") + '</ul>'
+      a = '<small>' + esc(T("약관 지급표")) + ' · ' + esc(cPlain(T(h))) + (kd === "m" ? '' : ' · ' + base) + '</small><ul class="akm">' + ks.slice(0, 8).map(function(x){ var v = o[x]; if (kd === "r" && typeof v === "number" && /%/.test(h)) v = v / 100; // 머리에 %가 있으면 10 = 10%
+        return '<li>' + esc(cPlain(T(x))) + ' ' + B(typeof v !== "number" ? esc(T(v)) : kd === "r" ? (mul ? won(A * v) + ' <small>(' + Math.round(v * 1000) / 10 + '%)</small>' : Math.round(v * 1000) / 10 + '%') : kd === "k" ? won(v * A / 1000) : won(v)) + '</li>'; }).join("") + '</ul>'
         + (ks.length > 8 ? '<small>' + esc(T("그 밖의 항목은 약관 지급표 참고")) + '</small>' : '');
     }
-  } else if (p && /가입금액/.test(p.w) && !/%|배|비율|×/.test(p.w) && (p.f !== 9 || amt)) a = base + ' → ' + B((p.f === 9 ? T("하루") + ' ' : '') + won(A)) + (p.f === 9 ? '' : cut(p.ct));
+  } else if (p && /가입금액/.test(p.w) && !/%|배|비율|×/.test(p.w) && (p.f !== 9 || day)) a = base + ' → ' + B((p.f === 9 ? T("하루") + ' ' : '') + won(A)) + (p.f === 9 ? '' : cut(p.ct));
   var mk = k && AK_MZA[k];
-  if (mk && (mk !== 9 || amt)) b = esc(T("같은 가입금액이면")) + ' → ' + B((mk === 2 ? T("한 해 합계 최대") + ' ' : mk === 9 ? T("하루") + ' ' : '') + won(A));
+  if (mk === 9 && amt && !day) b = esc(PAST_T.day); else if (mk && (mk !== 9 || amt)) b = esc(T("같은 가입금액이면")) + ' → ' + B((mk === 2 ? T("한 해 합계 최대") + ' ' : mk === 9 ? T("하루") + ' ' : '') + won(A));
   return a || b ? [a || '<span class="ck">' + T("증권 확인") + '</span>', b] : null;
 }
 function askCard(x){
   var T = ct, c = x.c || { co: x.co || "", prod: x.prod || "", start: x.p ? new Date().toLocaleDateString("sv") : "" }, r = x.r || { n: x.n, sig: "", amt: 0 }, loss = r.kind === "실손", p = x.p || (loss ? null : cRule(c, r.n)), k = loss ? null : cClass(r.n, r.sig), m = k ? cCompare(c, r, k, p) : null, z = k && MZ[k];
-  var ref = !p && !loss && !x.typed ? akRef(c.co, r.n) : null, ask = '<span class="ck">' + T("증권 확인") + '</span>', tx = p && cTxt(p), w = tx && cHas(tx.w) ? T(tx.w) : conExplain(r.n, r.sig || "", r.kind);
+  var ref = !p && !loss && !x.typed ? akRef(c.co, r.n) : null, ask = '<span class="ck">' + T("증권 확인") + '</span>', past = x.c ? cPast(c, p) : "", pt = function(k){ return past.indexOf(k) < 0 ? "" : '<br><b>✅ ' + esc(PAST_T.end) + '</b><br><small>' + esc(PAST_T.re) + '</small>'; }, tx = p && cTxt(p), w = tx && cHas(tx.w) ? T(tx.w) : conExplain(r.n, r.sig || "", r.kind);
   var see = function(re){ return re.test(z.w) ? E("위 설명 참고") : '<span class="ck">' + T("메리츠 약관 확인") + '</span>'; }; // 설명에 적혀 있을 때만 위를 보라고 한다
   var tr = function(a, l, g){ return '<tr><th>' + T(a) + '</th><td>' + l + '</td>' + (z ? '<td>' + g + '</td>' : '') + '</tr>'; }, E = function(s){ return esc(T(s)); };
   var h = '<div class="akc"><div class="akn"><small>' + (c.co ? esc(c.co) + (c.prod ? ' · ' + esc(c.prod) : '') + (x.c && c.start ? ' · ' + esc(c.start) + ' ' + T("가입") : '') : x.c ? akHd(c) : T("회사를 고르지 않았어요")) + '</small><h3>' + cNm(r.n) + (+r.amt > 0 ? ' <em>' + won(r.amt) + '</em>' : '') + '</h3>'
@@ -2827,10 +2839,10 @@ function askCard(x){
   var am = loss ? null : akAmt(p, k, +r.amt > 0 ? +r.amt : 0); if (am) h += tr("예상 금액", am[0], z ? (am[1] || '<span class="ck">' + T("메리츠 약관 확인") + '</span>') : '');
   if (tx && tx.nt.filter(cHas).length) h += '<tr><th>' + T("함께 볼 조건") + '</th><td><ul>' + tx.nt.filter(cHas).map(function(t){ return '<li>' + E(t) + '</li>'; }).join("") + '</ul></td>' + (z ? '<td></td>' : '') + '</tr>';
   if (z && z.f || p) { var f = p && p.f; h += tr("몇 번 받나요", f ? E(f === 9 ? "입원·이용한 날마다" : f === 3 && /^s_/.test(k) ? "수술할 때마다" : C_F[f]) : p ? E("위 설명 참고") : ask, z ? (z.f ? E(k === "c_treat" || k === "circ" ? "항목마다 해마다 다시" : z.ft || (z.f === 3 ? "수술할 때마다" : C_F[z.f])) : see(/회|마다|날/)) : ''); }
-  if (z && z.wt != null || p && p.wt != null) h += tr("기다리는 기간", p && p.wt != null ? E(p.wt ? p.wt + "일" : "없음") : ask, z ? (z.wt != null ? E(z.wt ? z.wt + "일" : "없음") : see(/\d+일 뒤/)) : '');
+  if (z && z.wt != null || p && p.wt != null) h += tr("기다리는 기간", p && p.wt != null ? E(p.wt ? p.wt + "일" : "없음") + pt("w") : ask, z ? (z.wt != null ? E(z.wt ? z.wt + "일" : "없음") : see(/\d+일 뒤/)) : '');
   if (z && (z.h !== undefined || z.e !== undefined) || p && p.ct !== undefined) {
     var inj = k === "s_jong" && /상해|재해/.test(r.n) && !/질병/.test(r.n), a = z && (inj || z.h === undefined ? undefined : z.zt || cCutTxt(z.h)), b = z && (inj || z.e === undefined ? undefined : z.zt || cCutTxt(z.e));
-    h += tr("가입 초기 감액", p && p.amb ? E("가입 유형에 따라 달라요, 증권 확인") : p && p.ct !== undefined ? E(cCutTxt(p.ct)) : ask, !z ? '' : inj ? E("없음") : a === undefined && b === undefined ? see(/안 \d+%|감액/) : a === b ? E(a) : [a !== undefined ? E("건강고지형") + ': ' + E(a) : '', b !== undefined ? E("간편형") + ': ' + E(b) : ''].filter(Boolean).join('<br>'));
+    h += tr("가입 초기 감액", p && p.amb ? E("가입 유형에 따라 달라요, 증권 확인") : p && p.ct !== undefined ? E(cCutTxt(p.ct)) + pt("c") : ask, !z ? '' : inj ? E("없음") : a === undefined && b === undefined ? see(/안 \d+%|감액/) : a === b ? E(a) : [a !== undefined ? E("건강고지형") + ': ' + E(a) : '', b !== undefined ? E("간편형") + ': ' + E(b) : ''].filter(Boolean).join('<br>'));
   }
   h += '</table>';
   if (ref) { var rt = cTxt(ref.p); if (cHas(rt.w)) h += '<div class="akr"><b>📎 ' + T(ref.p.su ? "참고: 같은 회사가 지금 파는 상품의 요약서" : "참고: 같은 회사가 지금 파는 약관") + '</b><p>' + [rt.w].concat(rt.nt.filter(cHas)).map(E).join(" · ") + '</p><small>' + esc(ref.d.n) + ' · ' + T("고객이 가입한 때의 약관과 다를 수 있어서 비교에는 쓰지 않았어요.") + '</small></div>'; }
@@ -5169,9 +5181,9 @@ document.querySelectorAll("#lLang button").forEach(function(b){ b.onclick = func
 }; });
 lLangShow();
 async function openShort(id, keyTxt){
-  var r = await fetch(SHORT_BASE + "/d/" + id, { cache: "no-store" });
+  var net = function(){ throw new Error("net"); }, r = await fetch(SHORT_BASE + "/d/" + id, { cache: "no-store" }).catch(net);
   if (!r.ok) throw new Error(r.status === 404 ? "gone" : "net");
-  var all = unb64u(await r.text()), k = await crypto.subtle.importKey("raw", await (function(u){ return u.length === 16 ? u : crypto.subtle.digest("SHA-256", u); })(unb64u(keyTxt)), "AES-GCM", false, ["decrypt"]);
+  var all = unb64u(await r.text().catch(net)), k = await crypto.subtle.importKey("raw", await (function(u){ return u.length === 16 ? u : crypto.subtle.digest("SHA-256", u); })(unb64u(keyTxt)), "AES-GCM", false, ["decrypt"]);
   var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.subarray(0, 12) }, k, all.subarray(12));
   return unpackData(new TextDecoder().decode(pt));
 }
@@ -5743,9 +5755,15 @@ if (window.PLAN_MOVE) (function(){
     if (window.PLAN_SENT || confirm(T.no)) location.href = PLAN_MOVE;
   };
 })();
-if (CUST) (async function(){
+var NET_T = { ko: ["인터넷 연결이 잠시 끊겼어요", "링크는 그대로 있어요. 와이파이나 데이터를 확인하고 다시 눌러 주세요.", "다시 열기"], zh: ["网络连接暂时中断", "链接仍然有效。请检查无线网络或移动数据后重试。", "重新打开"], vi: ["Mất kết nối mạng tạm thời", "Liên kết vẫn còn dùng được. Hãy kiểm tra Wi-Fi hoặc dữ liệu di động rồi bấm lại.", "Mở lại"], ru: ["Нет связи с интернетом", "Ссылка по-прежнему действует. Проверьте Wi-Fi или мобильный интернет и нажмите ещё раз.", "Открыть снова"] }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
+if (CUST) (async function openCust(){
   try { DATA = /^#c=/.test(location.hash) ? await unpackData(location.hash.slice(3)) : await openShort(SHORT_ID, location.hash.slice(1)); renderCust(); window.scrollTo(0, 0); }
-  catch (e) { document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>제안서를 열지 못했어요</h2><p>' + (e && e.message === "gone" ? '링크 보관 기간(90일)이 지났어요. 담당 컨설턴트에게 새 링크를 요청해 주세요.' : '링크가 중간에 잘렸거나 휴대폰 브라우저가 오래됐을 수 있어요. 받은 링크 전체를 다시 눌러 보시거나, 담당 컨설턴트에게 연락해 주세요.') + '</p></div></div>'; }
+  catch (e) {
+    if (e && e.message === "net") {
+      document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>' + esc(NET_T[0]) + '</h2><p>' + esc(NET_T[1]) + '</p><button type="button" id="netGo" style="min-height:56px;margin-top:16px;padding:0 32px;border:0;border-radius:14px;background:#B01226;color:#fff;font:700 19px Pretendard,sans-serif;cursor:pointer">' + esc(NET_T[2]) + '</button></div></div>';
+      document.getElementById("netGo").onclick = function(){ this.disabled = true; this.style.opacity = .5; openCust(); }; return;
+    }
+    document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>제안서를 열지 못했어요</h2><p>' + (e && e.message === "gone" ? '링크 보관 기간(90일)이 지났어요. 담당 컨설턴트에게 새 링크를 요청해 주세요.' : '링크가 중간에 잘렸거나 휴대폰 브라우저가 오래됐을 수 있어요. 받은 링크 전체를 다시 눌러 보시거나, 담당 컨설턴트에게 연락해 주세요.') + '</p></div></div>'; }
 })();
 renderAll(); buildForm(); pdfBox(true);
 // 뒤로 가기: 나중에 연 창부터 하나씩 닫고, PT형·담보 풀이는 요약형으로. 닫을 것이 없을 때만 밖으로 나간다 (캡틴 2026-12-27)
