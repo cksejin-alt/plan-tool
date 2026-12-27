@@ -2506,7 +2506,7 @@ function ordPack(height, room){
   lead.reverse().forEach(function(el){ vs.firstElementChild.querySelector(".ph").after(el); });
 }
 // 빈 곳을 채우는 안내도 뺀 주제의 것은 쓰지 않는다 (1번 큰 병원, 6번 보장 범위)
-function ordFill(a){ var off = function(k){ return ORD.sum.x.indexOf(k) >= 0; }; var had = ordSame("sum") ? [] : [].map.call(document.querySelectorAll("#vSum .fb h4"), function(h){ return h.outerHTML; }); // 순서를 바꿨을 때는 같은 안내를 두 번 넣지 않는다
+function ordFill(a){ var off = function(k){ return ORD.sum.x.indexOf(k) >= 0; }; var had = [].map.call(document.querySelectorAll("#vSum .fb h4"), function(h){ return h.outerHTML; }); // 순서를 바꿨을 때는 같은 안내를 두 번 넣지 않는다
   return a.filter(function(x, i){ return !had.some(function(h){ return x.indexOf(h) >= 0; }) && !(i === 1 && off("hosp") || i === 6 && off("range")); }); }
 
 // ---------- 고르는 창 ----------
@@ -3471,7 +3471,7 @@ function fillers(pt){
     '<div class="fb' + k + '"><h4>🩺 진단비와 치료비, 무엇이 다를까요?</h4><div class="g2"><div><b>진단비</b><span>병이 확정되면 처음 한 번 목돈 — 치료 기간 생활비·소득 공백에</span></div><div><b>치료비</b><span>검사·수술·항암·재활 등 치료받을 때마다 — 길어지는 치료에</span></div></div></div>',
     '<div class="fb' + k + '"><h4>📐 보장 범위 한 줄 요약 (질병코드 수)</h4><div class="g3"><div><b>6 → 10</b><span>뇌졸중 진단비 → 뇌혈관질환 진단비</span></div><div><b>3 → 6</b><span>급성심근경색 진단비 → 허혈성심장질환 진단비</span></div><div><b>52</b><span>특정순환계질환 통합치료비 (뇌·심장·혈관)</span></div></div></div>',
     '<div class="fb' + k + '"><h4>✅ 다음 단계</h4><div class="g4 st4"><div><b>1</b>궁금한 점 질문</div><div><b>2</b>건강 상태 알릴 사항 확인</div><div><b>3</b>가입금액·보험료 최종 조정</div><div><b>4</b>청약 · 보장 시작</div></div><p style="margin-top:8px">' + esc(d.agent) + ' 컨설턴트 · ' + esc(d.branch) + '</p></div>'
-  ];
+  ].map(function(x){ return x.replace(/ · (?=<\/p><\/div>$)/, ""); }); // 지점이 비면 끝에 점만 남지 않게
 }
 // 장 높이를 잴 때 그 장만 펼쳐 두고 잰다(나머지는 잠깐 접어 둠). 2026-12-04 멈춤 현상 고침
 var MEAS_EL = null, FG_END = Infinity;
@@ -3562,7 +3562,7 @@ function fillGapsRun(part){
   if (doS) [].slice.call(document.querySelectorAll('#vSum .page')).forEach(function(pg){
     var sg = pg.querySelector('.sg:not(.sgp)'), cur4 = pg, guard = 0;
     while (sg && contentH0(cur4) > roomS() && sg.children.length > 1 && guard++ < 6) {
-      var np2 = document.createElement('div'); np2.className = 'page';
+      var np2 = document.createElement('div'); np2.className = 'page'; np2.setAttribute('data-more', '');
       np2.innerHTML = cur4.querySelector('.ph').outerHTML + '<div class="st"><h2>🔪 수술 한 번 받으면 이만큼 (이어서)</h2></div><div class="sg"></div>' + cur4.querySelector('.pf').outerHTML;
       cur4.parentNode.insertBefore(np2, cur4.nextSibling);
       var ns2 = np2.querySelector('.sg');
@@ -3570,6 +3570,12 @@ function fillGapsRun(part){
       var nt = cur4.querySelector('.sg + .note'); if (nt && contentH0(cur4) > roomS()) ns2.after(nt);
       cur4 = np2; sg = ns2;
     }
+  });
+  // 넘어온 줄이 조금뿐인 '이어서' 쪽은 다음 쪽 내용이 통째로 들어가면 끌어올려 한 쪽을 줄인다 (캡틴 2026-12-27)
+  if (doS) [].slice.call(document.querySelectorAll('#vSum .page[data-more]')).forEach(function(pg){
+    var nx = pg.nextElementSibling, kk = function(e){ return e.querySelector('.ph').textContent; }; if (!nx || !nx.querySelector('.ph') || nx.querySelector('.hsw') || kk(nx) !== kk(pg)) return;
+    var kids = [].filter.call(nx.children, function(c){ return !c.matches('.ph,.pf'); }), pf = pg.querySelector('.pf'); kids.forEach(function(c){ pg.insertBefore(c, pf); });
+    if (contentH0(pg) <= roomS()) nx.remove(); else { var nf = nx.querySelector('.pf'); kids.forEach(function(c){ nx.insertBefore(c, nf); }); }
   });
   var pages = [].slice.call(document.querySelectorAll('#vSum .page'));
   pages.forEach(function(pg, i){ var s = pg.querySelector('.pf span:last-child'); if (s) s.textContent = (i + 1) + ' / ' + pages.length; });
@@ -3665,8 +3671,9 @@ function fillGapsRun(part){
   function tipFill(els, room, before){
     els.forEach(function(el){ if (el.querySelector('table.cpt')) return; // 비교 장에는 일반 안내를 붙이지 않는다
       var g = 0;
-      while (g++ < (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : (el.classList.contains('hsl') ? 2 : Math.min(6, tips.length)))))))) { // 한 장에 같은 안내가 두 번 들어가지 않게
-        var t = document.createElement('div'); t.className = 'fbm'; t.textContent = tips[ti % tips.length];
+      while (ti < tips.length && g++ < 2) { // 안내마다 전체에서 한 번만, 한 장에 두 줄까지 (캡틴 2026-12-27)
+        // 한 장에 같은 안내가 두 번 들어가지 않게
+        var t = document.createElement('div'); t.className = 'fbm'; t.textContent = tips[ti];
         var ref = before ? el.querySelector(before) : null; ref ? el.insertBefore(t, ref) : el.appendChild(t);
         if (contentH0(el) > room()) { t.remove(); break; } ti++;
       }
@@ -3674,6 +3681,7 @@ function fillGapsRun(part){
   }
   if (doS) tipFill(pages, roomS, '.pf');
   // PT: 지금 볼 장까지만 바로 맞추고 나머지는 한 장씩 뒤에서 맞춘다(순서는 그대로). 2026-12-04 처음 여는 속도
+  ti = 0;
   if (doP) { PTQ = { els: slides, i: 0, step: function(el){ fitOne(el); if (el !== slides[slides.length - 1]) run([el], ptPool, roomP, null); tipFill([el], roomP, null); } }; ptUpto(Math.max(0, Math.min(slides.length - 1, cur))); }
   vs.classList.toggle("on", sOn); vp.classList.toggle("on", pOn);
   showSlide(cur);
@@ -5349,9 +5357,14 @@ async function boxMove(out, file){
     boxBadge(); await boxShow(); say(MV_T.got.replace("$1", l.length));
   } catch (e) { say(MV_T.bad); }
 }
-// 최근 것부터 50명. 저장 칸이 모자라면 오래된 고객의 PDF 읽은 값부터, 그래도 모자라면 오래된 고객부터 뺀다
+// 링크가 열리거나 메모·연락일이 있는 고객은 50명이 넘어도 남기고, 나머지는 최근 것부터 50명까지(지킬 고객이 많아도 10명은) (캡틴 2026-12-27)
+function boxKeep(x){ var k = x.links && x.links[0]; return !!(x.memo || x.due || k && Date.now() - k.t < 90 * 864e5); }
+function boxRoom(l){ return Math.max(10, 50 - l.filter(boxKeep).length); }
+function boxFull(){ var l = boxRead(); return l.filter(function(x){ return !boxKeep(x); }).length >= boxRoom(l) || (localStorage.getItem(BOX_KEY) || "").length > 2300000; }
+// 맨 앞은 가장 최근(지금 쓰는) 고객, 그다음 지킬 고객. 저장 칸이 모자라면 오래된 고객의 PDF 읽은 값부터, 그래도 모자라면 오래된 고객부터 뺀다
 function boxWrite(l){
-  l = l.sort(function(a, b){ return b.t - a.t; }).slice(0, 50);
+  l = l.sort(function(a, b){ return b.t - a.t; }); var room = boxRoom(l), top = l[0], n = 0;
+  l = l.filter(function(x){ return boxKeep(x) || n++ < room; }).sort(function(a, b){ return (b === top) - (a === top) || boxKeep(b) - boxKeep(a) || b.t - a.t; });
   for (;;) {
     var j = JSON.stringify(l);
     if (j.length < 2500000) try { localStorage.setItem(BOX_KEY, j); return; } catch (e) {}
@@ -5452,8 +5465,15 @@ function boxCall(got){ got = BOX_GOT = got || BOX_GOT || { no: 1 }; // 첫 화�
 function boxBadge(){
   var n = boxRead().length; [].forEach.call(document.querySelectorAll(".bxb"), function(b){ b.innerHTML = esc(BOX_T.b) + (n ? " " + n : "") + (BOX_NEW ? ' <i>' + esc(BOX_T.seen) + " " + BOX_NEW + "</i>" : ""); });
 }
+// 이름 찾기, 오늘까지 연락할 고객 먼저. 차례는 창을 열 때 정해서 날짜를 고치는 동안 칸이 움직이지 않는다 (캡틴 2026-12-27)
+var BOX_TOP = {}, FD_T = { ko: ["이름으로 찾기", "그 이름의 고객이 없어요.", "보관함이 거의 찼어요. 새 고객이 들어오면 오래된 고객부터 빠져요. 링크를 보냈거나 메모·연락일이 있는 고객은 마지막까지 남겨요."], zh: ["按姓名查找", "没有这个姓名的客户。", "保管箱快满了。有新客户时，会先移除较早的客户。已发送链接、有备注或联系日的客户会保留到最后。"], vi: ["Tìm theo tên", "Không có khách nào tên này.", "Hộp khách hàng sắp đầy. Khi có khách mới, khách cũ nhất sẽ bị bỏ ra trước. Khách đã được gửi liên kết, có ghi chú hoặc ngày liên hệ được giữ đến cuối cùng."], ru: ["Найти по имени", "Клиента с таким именем нет.", "Список почти заполнен. При добавлении новых клиентов первыми удаляются самые старые. Клиенты со ссылкой, заметкой или датой контакта хранятся до последнего."] }[(document.documentElement.lang || "ko").slice(0, 2)]; /*4개언어*/
+function boxFind(){
+  var i = document.getElementById("boxFind"), r = [].slice.call(document.querySelectorAll("#boxList .bxr")), nm = function(t){ return t.toLowerCase().replace(/\s/g, ""); }, q = nm(i.value), n = 0; i.hidden = r.length < 6 && !q;
+  r.forEach(function(e){ e.hidden = nm(e.querySelector(".bxn b").textContent).indexOf(q) < 0; if (!e.hidden) n++; });
+  document.getElementById("boxNo").textContent = q && !n ? FD_T[1] : ""; document.getElementById("boxFul").textContent = boxFull() ? "⚠️ " + FD_T[2] : "";
+}
 async function boxShow(bid){
-  rsSave(); var w = document.getElementById("boxBox"); w.classList.add("open");
+  rsSave(); var w = document.getElementById("boxBox"); w.classList.add("open"); BOX_TOP = {}; boxRead().forEach(function(x){ if (x.due && x.due <= dayStr(Date.now())) BOX_TOP[x.bid] = 1; }); document.getElementById("boxFind").value = "";
   boxDraw(undefined); var r = typeof bid === "string" && w.querySelector('.bxr[data-b="' + bid + '"]'); if (r) { r.querySelector(".bxm").open = true; r.scrollIntoView({ block: "center" }); }
   var got = await boxAsk(boxRead()), l = boxRead(); boxDraw(got);
   if (got) { l.forEach(function(x){ x.seen = Math.max(x.seen || 0, boxSeen(x, got)[0], boxRep(x, got)[1]); }); boxWrite(l); BOX_NEW = 0; boxBadge(); boxCall(got); }
@@ -5461,7 +5481,7 @@ async function boxShow(bid){
 function boxDraw(got){
   // 다시 그려도 펴 둔 메모와 쓰던 자리를 지킨다
   var bl = document.getElementById("boxList"), open = [].map.call(bl.querySelectorAll(".bxm[open]"), function(e){ return e.closest(".bxr").getAttribute("data-b"); }), ae = document.activeElement, on = ae && bl.contains(ae) && ae.hasAttribute("data-m") ? [ae.closest(".bxr").getAttribute("data-b"), ae.getAttribute("data-m"), ae.selectionStart] : null;
-  var l = boxRead().sort(function(a, b){ return b.t - a.t; }), h = got === null ? '<p class="bxe">' + esc(BOX_T.err) + "</p>" : "";
+  var l = boxRead().sort(function(a, b){ return (BOX_TOP[b.bid] || 0) - (BOX_TOP[a.bid] || 0) || b.t - a.t; }), h = got === null ? '<p class="bxe">' + esc(BOX_T.err) + "</p>" : "";
   l.forEach(function(x){
     var s = boxSeen(x, got), k = x.links[0], rp = boxRep(x, got), nw = Math.max(s[0], rp[1]) > (x.seen || 0), f = x.f || {};
     h += '<div class="bxr" data-b="' + esc(x.bid) + '"><div class="bxn"><b>' + esc(RS_T.who(f.name || x.data.customer)) + '</b><span>' + (+f.age ? esc(f.age) + BOX_T.age + " · " : "") + rsWhen(x.t) + "</span>" + (x.bid === BOX_ID && DATA.fromPdf ? "<em>" + esc(BOX_T.cur) + "</em>" : "") + "</div>"
@@ -5472,6 +5492,7 @@ function boxDraw(got){
   document.getElementById("boxList").innerHTML = l.length ? h : '<p class="bxe">' + esc(BOX_T.no) + "</p>"; document.getElementById("boxAll").hidden = !l.length;
   [].forEach.call(bl.querySelectorAll(".bxr"), function(e){ var b = e.getAttribute("data-b"); if (open.indexOf(b) >= 0) e.querySelector(".bxm").open = true; if (on && on[0] === b) { var i = e.querySelector('[data-m="' + on[1] + '"]'); i.focus(); if (on[1] === "memo") i.setSelectionRange(on[2], on[2]); } });
 }
+boxDraw = (function(f){ return function(){ f.apply(this, arguments); boxFind(); }; })(boxDraw);
 function boxMemo(x){ return (x.due ? "📅 " + (+x.due.slice(5, 7)) + "/" + (+x.due.slice(8)) + " " : "") + esc((x.memo || "").replace(/\s+/g, " ").slice(0, 40)); }
 (function(){
   if (CUST) { // 고객이 연 화면: 제안이 제대로 열렸을 때 한 번만 알린다. 설계사 '미리 보기'(&me=1)는 세지 않는다
@@ -5496,6 +5517,8 @@ function boxMemo(x){ return (x.due ? "📅 " + (+x.due.slice(5, 7)) + "/" + (+x.
   var mo = document.getElementById("bMore"), more = function(on){ bar.classList.toggle("more", on); mo.textContent = (on ? "▴ " : "▾ ") + MR[on ? 1 : 0]; mo.setAttribute("aria-expanded", on ? "true" : "false"); }; more(false);
   bar.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b === mo) more(!bar.classList.contains("more")); else if (b && b.id !== "bList") more(false); });
   document.body.insertAdjacentHTML("beforeend", '<div class="pbox" id="boxBox" role="dialog" aria-label="' + esc(BOX_T.h) + '"><div class="pwin"><div class="phd"><b>' + esc(BOX_T.b) + '</b><button type="button" id="boxX" aria-label="✕">✕</button></div><div class="bxt"><button type="button" id="boxAdd">' + esc(BOX_T.add) + '</button><button type="button" id="boxAll">' + esc(BOX_T.all) + '</button></div><div id="boxList"></div><details id="boxMv"><summary>📲 ' + esc(MV_T.h) + '</summary><p>' + esc(MV_T.p) + '</p><input type="text" id="mvPw" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="' + esc(MV_T.pw) + '" aria-label="' + esc(MV_T.pw) + '"><div class="bxa"><button type="button" class="pri" id="mvOut">' + esc(MV_T.out) + '</button><button type="button" id="mvIn">' + esc(MV_T.inn) + '</button></div><input type="file" id="mvFile" hidden><p id="mvMsg" role="status"></p></details><div class="psafe">🔒 ' + esc(BOX_T.note) + "</div></div></div>");
+  document.getElementById("boxList").insertAdjacentHTML("beforebegin", '<style>#boxFind{width:100%;box-sizing:border-box;min-height:46px;margin:0 0 10px;padding:0 14px;border:1px solid #D1D5DB;border-radius:12px;font:500 16px Pretendard,sans-serif}#boxBox [hidden]{display:none!important}#boxNo:empty,#boxFul:empty{display:none}#boxFul,#boxNo{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#FEF3C7;color:#78350F;font-size:14px;line-height:1.5}#boxNo{background:#F3F4F6;color:#374151}</style><p id="boxFul"></p><input type="search" id="boxFind" maxlength="30" autocomplete="off" placeholder="🔍 ' + esc(FD_T[0]) + '" aria-label="' + esc(FD_T[0]) + '"><p id="boxNo" role="status"></p>');
+  document.getElementById("boxFind").oninput = boxFind;
   document.getElementById("lOut").insertAdjacentHTML("beforeend", '<p style="margin:10px 0 0;font-size:13.5px;color:#374151">' + esc(BOX_T.link) + "</p>");
   document.getElementById("lOut").insertAdjacentHTML("beforeend", '<p style="margin:6px 0 0;font-size:13.5px;color:#374151">' + esc(QR_T.n) + "</p>");
   var sf = document.querySelector("#pdfBox .psafe"); if (sf) { sf.innerHTML = sf.innerHTML.replace(/7(?=\s?(일|天|ngày|дн))/, RS_DAYS) + "<br>" + esc(MV_T.keep); sf.insertAdjacentHTML("beforebegin", '<button type="button" id="pBox" class="bxb"></button>'); sf.innerHTML = "<details><summary>" + { ko: "🔒 PDF와 사진은 이 기기에서만 읽어요", zh: "🔒 PDF和照片只在本设备读取", vi: "🔒 PDF và ảnh chỉ được đọc trên thiết bị này", ru: "🔒 PDF и фото читаются только на этом устройстве" }[(document.documentElement.lang || "ko").slice(0, 2)] + '<i aria-hidden="true">▾</i></summary><div>' + sf.innerHTML + "</div></details>"; } /*4개언어*/
@@ -5517,7 +5540,7 @@ function boxMemo(x){ return (x.due ? "📅 " + (+x.due.slice(5, 7)) + "/" + (+x.
     if (a === "open") { if (bid === BOX_ID && DATA.fromPdf) { close(); pdfBox(false); } else boxOpen(bid); }
     if (a === "done") { boxSet(bid, function(x){ x.due = ""; }); boxDraw(BOX_GOT && !BOX_GOT.no ? BOX_GOT : undefined); boxCall(); }
     if (a === "copy") b.textContent = await copyText(o.links[0].url) ? BOX_T.ok : BOX_T.bad;
-    if (a === "del" && confirm(BOX_T.dq)) { if (bid === BOX_ID || (RS_PENDING && RS_PENDING.bid === bid)) { clearTimeout(rsTimer); RS_OFF = true; boxDrop(bid); location.reload(); } else { boxDrop(bid); b.closest(".bxr").remove(); boxBadge(); } }
+    if (a === "del" && confirm(BOX_T.dq)) { if (bid === BOX_ID || (RS_PENDING && RS_PENDING.bid === bid)) { clearTimeout(rsTimer); RS_OFF = true; boxDrop(bid); location.reload(); } else { boxDrop(bid); b.closest(".bxr").remove(); boxFind(); boxBadge(); } }
   };
   if (RS_PENDING) { if (!RS_PENDING.bid) { RS_PENDING.bid = boxId(); try { localStorage.setItem(RS_KEY, JSON.stringify(RS_PENDING)); } catch (e) {} } if (!boxRead().some(function(x){ return x.bid === RS_PENDING.bid; })) boxPut(RS_PENDING); }
   boxBadge();
