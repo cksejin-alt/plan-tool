@@ -1760,7 +1760,8 @@ function covAxes0(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
+    (it.own === 3 ? ["s5"] : it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (/^[ad]h$/.test(k) && /암|뇌|심장|순환계/.test(it.n) || k === "ah" && INJ_SP.test(it.n.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""))) return; /*4개언어*/
+      if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
@@ -2487,7 +2488,7 @@ function polFindX(g, it){
   if (g.name === "그 밖의 현재 보장" && /^(특정순환계|\d+대(순환계|심장))/.test(polNorm(it.n))) return null; // 회사마다 들어가는 병이 달라 이름만으로 모른다
   return polFind(it.rider || it.n) || (/^그 밖의/.test(g.name) ? xpFind(it.n) : null);
 }
-function paidIn(g, it){ if (it.dx || it.sx && Object.keys(it.sx).length) return true; var p = polFindX(g, it); return !!(p && p.ex && !p.ex.sx); } // 치료 예시 계산에 들어가는 담보인가
+function paidIn(g, it){ if (it.dx || it.jong === 5 || it.sx && Object.keys(it.sx).length) return true; var p = polFindX(g, it); return !!(p && p.ex && !p.ex.sx); } // 치료 예시 계산에 들어가는 담보인가
 // ==해지전 끝==
 // ==순서 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
 // 요약형·PT형의 내용 순서를 바꾸고 뺄 것을 고른다 (캡틴 2026-12-18 "쉽게 빼고 순서를 바꾸고"). 이 기기에만 저장하고 고객 정보는 담지 않는다
@@ -2980,6 +2981,7 @@ function scoreData(){
   return { groups: out.filter(function(x){ return x.rows.length; }), c: c };
 }
 // 표를 per줄씩 나눈다 (분야 제목도 한 줄로 셈). 반환: 표 HTML 목록
+function limNote(it){ var v = it.limSum || M.b && (M.b.byName[it.n] || {}).limSum; return v ? '<small class="nrw">' + "여러 보험에 있어도 실제 쓴 돈 안에서만 나와요 · 합친 한도 {a}".replace("{a}", won(v)) + '</small>' : ''; }
 function scoreTables(sd, per0, per){
   var lines = [];
   sd.groups.forEach(function(x){ lines.push({ g: x.g }); x.rows.forEach(function(r){ lines.push(r); }); });
@@ -2991,7 +2993,7 @@ function scoreTables(sd, per0, per){
     var lim = pages.length ? per : per0; if (cnt >= lim || (l.g && cnt >= lim - 2)) { pages.push(head + cur + '</table>'); cur = ''; cnt = 0; if (!l.g && lastG) { cur += grp(lastG, true); cnt++; } }
     if (l.g) { cur += grp(l.g); lastG = l.g; }
     else { var it = l.it, now = wv(it), aft = aftV(it), sn = l.k === 'x' && simNew(it);
-      cur += '<tr class="' + l.k + '"><td>' + (it.hosp ? '🏥 ' : '') + esc(it.n) + (M.b && it.narrow && now ? '<small class="nrw">' + esc(it.raw[0]) + '만 있어요</small>' : M.b && l.k !== 'n' && +it.add > 0 && +it.now < now && aft >= now ? '<small class="nrw">정리하고 새 보험으로 이어 가요</small>' : '') + '</td><td class="v">' + (now ? won(now) : l.k === 'u' ? '<span class="sm">' + ct('비슷한 담보 있음') + '</span>' : l.k === 'c' ? '<span class="sm">비슷한 담보 정리</span>' : '<span class="no">✕ 없음</span>') + '</td><td class="v a">' + (l.k === 'u' && !now ? '+' : '') + (aft ? won(aft) : '<span class="no">✕ 없음</span>' + (sn ? '<small class="nrw">비슷한 담보를 제안해요</small>' : '')) + '</td><td>' + (l.k === 'u' && !now ? '<span class="sct u">' + ct('더해짐') + '</span>' : tag[l.k]) + '</td></tr>'; }
+      cur += '<tr class="' + l.k + '"><td>' + (it.hosp ? '🏥 ' : '') + esc(it.n) + (M.b && it.narrow && now ? '<small class="nrw">' + esc(it.raw[0]) + '만 있어요</small>' : M.b && l.k !== 'n' && +it.add > 0 && +it.now < now && aft >= now ? '<small class="nrw">정리하고 새 보험으로 이어 가요</small>' : '') + limNote(it) + '</td><td class="v">' + (now ? won(now) : l.k === 'u' ? '<span class="sm">' + ct('비슷한 담보 있음') + '</span>' : l.k === 'c' ? '<span class="sm">비슷한 담보 정리</span>' : '<span class="no">✕ 없음</span>') + '</td><td class="v a">' + (l.k === 'u' && !now ? '+' : '') + (aft ? won(aft) : '<span class="no">✕ 없음</span>' + (sn ? '<small class="nrw">비슷한 담보를 제안해요</small>' : '')) + '</td><td>' + (l.k === 'u' && !now ? '<span class="sct u">' + ct('더해짐') + '</span>' : tag[l.k]) + '</td></tr>'; }
     cnt++;
   });
   if (cur) pages.push(head + cur + '</table>');
@@ -3025,7 +3027,7 @@ function compute0(){
   d.groups.forEach(function(g){ g.items.forEach(function(it){ all.push(it); byName[it.n] = it; }); });
   function payOf(p){
     var it = p.it || byName[p.i]; if (!it) return { now: 0, aft: 0, ok: false, label: p.i + ' (담보 없음)' };
-    var cur = +it.now || 0, tot = cur + (+it.add || 0), hp = !!it.hosp;
+    var cur = Math.max(0, (+it.now || 0) - (p.x || 0)), tot = cur + (+it.add || 0), hp = !!it.hosp; // p.x = 이 암은 빼는 진단비
     if (!tot) return { skip: true }; // 가입하지 않은 담보는 줄을 만들지 않는다
     if (p.v) return { now: p.v, aft: p.v, ok: true, isNew: false, hp: false, label: it.n + (p.s ? '' : ' · ' + POL_W[MJ_LANG].diag) };
     if (p.days) return { now: cur * p.days, aft: tot * p.days, ok: true, isNew: tot > cur, hp: hp, label: it.n + ' · ' + won(tot) + ' × ' + p.days + '일' };
@@ -4215,7 +4217,7 @@ function cycTerm(n){
 var DX_ID = { stomach: "stomach", lung: "lung", colon: "colon", liver: "liver", breast: "breast", prostate: "prostate", cervix: "cervix" };
 function dxSites(c, n){
   var s = String(n || "").replace(/\s/g, ""), u = s.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""), o = []; /*4개언어*/
-  if (/제자리암|상피내암|갑상[선샘]암|기타피부암|삼중음성|진단후|장애|환급|특정질환|재진단|재발암|두번째|전이암|전이통합|전이기타|전이포함4기|[34]기|산정특례|중복암|타입|1[46]대/.test(u)) return []; /*4개언어*/
+  if (/중대한|CI|제자리암|상피내암|갑상[선샘]암|기타피부암|삼중음성|진단후|장애|환급|특정질환|재진단|재발암|두번째|전이암|전이통합|전이기타|전이포함4기|[34]기|산정특례|중복암|타입|1[46]대/.test(u)) return []; /*4개언어*/
   var hvy = /고액|특정|\d대\S*암/.test(u), has = function(x, w){ /*4개언어*/
     var pr = !/전립선암?제외/.test(s); /*4개언어*/
     [["stomach", /(^|[^부])위암|위[,·및]+식도/], ["lung", /폐암|흉곽내|호흡기/], ["colon", /대장/], ["liver", /간암|간[,·및]+담/], ["breast", /유방|여성특정암/], ["prostate", pr ? /전립선|남성생식기|남성특정암/ : /$^/], ["cervix", /자궁|여성생식기|여성특정암/]].forEach(function(q){ if (q[1].test(x) || w && w.indexOf({ stomach: "위", lung: "폐", liver: "간" }[q[0]]) >= 0) o.push(q[0]); }); }; /*4개언어*/
@@ -4224,10 +4226,13 @@ function dxSites(c, n){
   var p = cRule(c, n), w = p ? p.w.split(/으로 |로 처음|로 진단/)[0] : ""; if (w) has(w, w.split(/[·,\/()\s]/)); return o; /*4개언어*/
 }
 // 일부 병·사고 수술만 보장하는 수술비 (2026-12-28: 척추수술비·교통사고수술비가 모든 수술에 더해지던 것)
+// 1~5종 수술비: 수술 한 번에 그 수술의 종 하나만 나온다. 0 = 종수술비 아님, "r" = 1~5종 한 줄, 숫자 = 그 종 (2026-12-28: 다섯 줄이 모두 더해지던 것)
+function jgOf(n){ var s = String(n || "").replace(/\s/g, ""), m; return !/수술/.test(s) ? 0 : /[1-9]종?[-~～,·][1-9]종/.test(s) ? "r" : (m = s.match(/([1-9])종(수술|\)|$)/)) ? +m[1] : 0; } /*4개언어*/
+var INJ_SP = /교통|대중|차량|자동차|탑승|운전중|보행|휴일|주말|레저|여행|항공|선박|뺑소니|무보험|익사|화재|폭발|붕괴|자연재해|천재|범죄|산업재해|산재|특정|골프|등산|스포츠|가스/; /*4개언어*/
 function sxNar(n, sig){ // 1 = 보장분석이 '질병수술비·상해수술비' 칸에 넣었지만 일부 수술만 보장하는 담보 /*4개언어*/
   var g = String(sig || "").replace(/\s/g, ""), s = String(n || "").replace(/\s/g, ""), q; if (g !== "질병수술비" && g !== "상해수술비") return 0; /*4개언어*/
   do { q = s; s = s.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""); } while (q !== s); /*4개언어*/
-  if (g === "상해수술비") return SX_INJ.test(s.replace(/및골절진단/g, "")) ? 1 : 0; /*4개언어*/
+  if (jgOf(s)) return 1; if (g === "상해수술비") return SX_INJ.test(s.replace(/및골절진단/g, "")) ? 1 : 0; /*4개언어*/
   return cNarrow("s_dis", s) || /\d+질병수술|[\dN]대\S*(기관|질환|질병|습관병)|시각|절제수술|적출|모야모야|사시|스텐트|척추|추간판|디스크|관절|치핵|치질|탈장|요실금|백내장|안과|녹내장|이비인|편도|후각|갑상[선샘]|부인과|산과|전립선|생식기|유방|자궁|여성(?!생애)|남성|시니어|어린이|선천|이식|각막|충수|맹장|담석|양성(신생물|뇌종양|종양)|용종|순환계|심장|심근|허혈|뇌|대동맥|관상동맥|5대혈관|장루|인공|기관절개|로봇|전신마취|중대|중증|대상포진|통풍|화상|골절|생활질환|위암|대장암|간암|폐암/.test(s) ? 1 : 0; /*4개언어*/
 }
 // 담보 이름과 그 회사 약관 글에 적힌 병 → 치료·수술 예시. 글에 없으면 그 예시에 더하지 않는다. 값 0.5 = 배·머리를 열지 않는 수술은 절반
@@ -4243,7 +4248,9 @@ function sxSites(c, n, sig){
   if (/비관혈[^·]*50%|(그 밖의|나머지) 수술은? 50%/.test(x)) o.half = 1; return o; /*4개언어*/
 }
 function sxAug(j, steps){ // 예시에서 질병 수술비가 나오는 단계에, 그 병 수술에 나오는 지금 담보를 더한다
-  var k = SX_EX[j.id] || j.id, add = []; if (!SX_K[k]) return steps;
+  var k = SX_EX[j.id] || j.id, add = [], jg = {}; DATA.groups.forEach(function(g){ g.items.forEach(function(it){ if (it.jong && +it.now) (jg[it.jong] = jg[it.jong] || []).push({ i: it.n, it: it, v: +it.now, s: 1 }); }); });
+  steps = steps.map(function(s){ var a = []; s.pays.forEach(function(p){ var m = String(p.i || "").match(/^질병 (\d)종 수술비$/); if (m && jg[m[1]]) a = a.concat(jg[m[1]]); }); return a.length ? Object.assign({}, s, { pays: s.pays.concat(a) }) : s; }); /*4개언어*/
+  if (!SX_K[k]) return steps;
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){ if (it.sx && it.sx[k]) add.push({ i: it.n, it: it, v: (+it.now || 0) * (it.sx.half && SX_SMALL.test(j.id) ? 0.5 : 1), s: 1 }); }); });
   return add.length ? steps.map(function(s){ return s.pays.some(function(p){ return p.i === "질병 수술비"; }) ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s; }) : steps; /*4개언어*/
 }
@@ -4251,7 +4258,8 @@ function sxAug(j, steps){ // 예시에서 질병 수술비가 나오는 단계�
 var UA_K = [/갑상[선샘]암/, /제자리|상피내/, /경계성/, /피부암/]; /*4개언어*/
 function oxSites(n, sig){ // undefined = 큰 칸 그대로, 배열 = 따로 빼고 그 치료 예시에만 더한다(빈 배열 = 어느 예시에도 안 더함)
   var g = String(sig || "").replace(/\s/g, ""), s = String(n || "").replace(/\s/g, ""), u = s.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""); /*4개언어*/
-  if (g === "상해사망") return /교통|대중|차량|자동차|탑승|운전중|보행|휴일|주말|레저|여행|항공|선박|뺑소니|무보험|익사|화재|폭발|붕괴|자연재해|천재|범죄|산업재해|산재|특정|골프|등산|스포츠|가스/.test(u) ? [] : undefined; /*4개언어*/
+  if (g === "교통사고처리지원금") return /6주미만/.test(s) ? [] : undefined; /*4개언어*/
+  if (g === "상해사망") return INJ_SP.test(u) ? [] : undefined; /*4개언어*/
   if (g === "질병사망") return /암|뇌|심장|심근|순환계|특정|질환|\d대|폐렴|중대한|돌연|과로/.test(u) ? [] : undefined; /*4개언어*/
   var hard = /중대한|CI|당뇨플러스|류마티스|재진단|두번째|산정특례|진단후|장애|[34]기|외상|상해|중증|초기/.test(s); /*4개언어*/
   if (g === "유사암진단비") { /*4개언어*/
@@ -4273,8 +4281,15 @@ function oxSites(n, sig){ // undefined = 큰 칸 그대로, 배열 = 따로 빼�
   if (/심근경색/.test(u)) return g === "급성심근경색증진단비" ? undefined : /협심/.test(u) ? ["heart", "angina"] : ["heart"]; /*4개언어*/
   return /협심/.test(u) ? ["angina"] : /부정맥|심방세동/.test(u) ? ["afib"] : /심부전/.test(u) ? ["hf"] : /대동맥류|대동맥박리/.test(u) ? ["aorta"] : /판막|심근병|심근염|염증|심장정지/.test(u) ? [] : undefined; /*4개언어*/
 }
+var NOX = [[/대장암|직장암/, ["colon"]], [/(^|[^부])위암/, ["stomach", "stomach_esd", "stomach_robot"]], [/유방암/, ["breast"]], [/생식기암/, ["cervix", "ovary", "endometrium"]], [/자궁암/, ["cervix", "endometrium"]], [/자궁경부암/, ["cervix"]], [/난소암/, ["ovary"]], [/전립선암/, ["prostate", "prostate_ion", "prostate_robot"]], [/간암/, ["liver"]], [/폐암/, ["lung"]], [/췌장암/, ["pancreas"]], [/신장암/, ["kidney"]], [/혈액암|림프종/, ["lymphoma"]]]; /*4개언어*/
+function noxOf(n){ // '암진단비(대장암제외)': 금액은 일반암 진단비에 두고, 빠지는 암의 예시에서만 뺀다 /*4개언어*/
+  var o = [], w = (String(n || "").replace(/\s/g, "").match(/\([^()]*제외[^()]*\)/g) || []).map(function(x){ return x.split("제외")[0]; }).join(",").replace(/초기[가-힣]*?암|[가-힣]*점막내암|비침습[가-힣]*?암/g, ""); /*4개언어*/
+  NOX.forEach(function(q){ if (q[0].test(w)) o = o.concat(q[1]); }); return o;
+}
 function dxAug(j, steps){ // 예시의 진단 단계에 그 병에 나오는 지금 담보를 더한다
   var add = [], at = 0; if (!steps.length) return steps;
+  var c1 = [].concat.apply([], DATA.groups.map(function(g){ return g.items; })).filter(function(it){ return it.n === "일반암 진단비" && it.no && it.no[j.id]; })[0]; /*4개언어*/
+  if (c1) steps = steps.map(function(s){ return Object.assign({}, s, { pays: s.pays.map(function(p){ return p.i === c1.n ? Object.assign({}, p, { x: c1.no[j.id] }) : p; }) }); });
   if (j.grp !== "암") steps.some(function(s, i){ return s.pays.some(function(p){ return /진단비$/.test(p.i || ""); }) && (at = i, true); }); /*4개언어*/
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){ var v = it.dx && it.dx[DX_ID[j.id] || j.id]; if (v) add.push({ i: it.n, it: it, v: v }); }); });
   return add.length ? steps.map(function(s, i){ return i === at ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s; }) : steps;
@@ -4287,7 +4302,7 @@ function buildFromPdf(ana, prop, who){
   var skip = ana.skip || {}, del = ana.del || {}, red = ana.red || {}, cut = {}, am = function(x, i){ return red[i] != null ? red[i] : x.amt; };
   ana.extra.forEach(function(x, i){ if (skip[x.ci] || del[i] || red[i] != null) { var s = x.sig.replace(/\s/g, ""); cut[s] = (cut[s] || 0) + (skip[x.ci] || del[i] ? x.amt : x.amt - red[i]); } });
   // 일부 암만 보장하는 담보는 '일반암 진단비'에서 빼고 '그 밖의 현재 보장'에 제 이름으로 둔다
-  var dxs = ana.extra.map(function(x){ var sg = String(x.sig || "").replace(/\s/g, ""); return !/암\S*진단|진단\S*암/.test(String(x.co).replace(/\s/g, "")) || /유사암|소액암/.test(sg) || /수술|치료|일당|생검|동결|재건|부종|납입|지원|생활|유사암진단|소액암진단|뇌|심근|심장질환/.test(String(x.co).replace(/\s|\([^()]*\)/g, "").replace(/뇌암|뇌·?및?중추|뇌,/g, "")) ? undefined : dxSites((ana.list || [])[x.ci] || {}, x.co); }); /*4개언어*/
+  var dxs = ana.extra.map(function(x){ var sg = String(x.sig || "").replace(/\s/g, ""); return !/암\S*진단|진단\S*암|중대한\S*암|CI암/.test(String(x.co).replace(/\s/g, "")) || /유사암|소액암/.test(sg) || /수술|치료|일당|생검|동결|재건|부종|납입|지원|생활|유사암진단|소액암진단|뇌|심근|심장질환/.test(String(x.co).replace(/\s|\([^()]*\)/g, "").replace(/뇌암|뇌·?및?중추|뇌,/g, "")) ? undefined : dxSites((ana.list || [])[x.ci] || {}, x.co); }); /*4개언어*/
   // 유사암을 네 가지(갑상선암·제자리암·경계성종양·기타피부암) 줄로 나눠 적은 계약은 넷 다 있으면 가장 작은 금액을 유사암 진단비로 세고, 더 큰 만큼만 따로 둔다
   var uaBy = {}, oxs = ana.extra.map(function(x, i){
     var o = oxSites(x.co, x.sig); if (!o) return o;
@@ -4308,11 +4323,19 @@ function buildFromPdf(ana, prop, who){
       if (nm === '뇌졸중 진단비') { var bd = 0, bo = 0, isB = function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); }; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && !dxOut(x, i) && isB(x.co)) { bd += am(x, i); if (!sxDup[i]) bo += am(x, i); } });
         if (bd) { byN[nm].now = Math.max(0, byN[nm].now - bd); byN[nm].narrow = false; byN[nm].raw = rw.filter(function(x){ return !isB(x); }); if (bo) { var bg = D.groups.filter(function(g){ return g.items.indexOf(byN[nm]) >= 0; })[0]; bg.items.splice(bg.items.indexOf(byN[nm]) + 1, 0, byN['뇌출혈 진단비'] = { n: '뇌출혈 진단비', now: bo, rec: 0, add: 0, cat: '뇌졸중진단비' }); } } } }
   });
+  ana.extra.forEach(function(x, i){ var c1 = byN["일반암 진단비"]; if (!c1 || x.sig.replace(/\s/g, "") !== "일반암진단비" || skip[x.ci] || del[i] || dxOut(x, i)) return; noxOf(x.co).filter(function(k, n, a){ return a.indexOf(k) === n; }).forEach(function(k){ c1.no = c1.no || {}; c1.no[k] = (c1.no[k] || 0) + am(x, i); }); }); /*4개언어*/
+  // 실손·벌금·변호사 비용·배상책임은 여러 계약에 있어도 실제 쓴 돈 안에서만 나온다 → 가장 큰 계약 하나만 세고, 합친 한도(limSum)는 표에 작은 글로 적는다
+  ["질병입원", "질병통원", "상해입원", "상해통원", "교통사고처리지원금", "변호사선임비용", "벌금(대인)", "일상생활배상책임"].forEach(function(k){ /*4개언어*/
+    var it = byN[ANA_MAP[k] || ANA_NEW[k][1]], c = {}; if (!it) return;
+    ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && !dxOut(x, i)) c[x.ci] = (c[x.ci] || 0) + am(x, i); });
+    var v = Object.keys(c).map(function(q){ return c[q]; }), sum = v.reduce(function(a, b){ return a + b; }, 0); if (v.length < 2 || Math.abs(sum - it.now) > 0.5) return;
+    it.limSum = sum; it.now = Math.max.apply(null, v);
+  });
   // 5세대 실손(2026~): 입통원 담보 하나가 급여·비급여(중증·비중증)로 여러 줄 → 보장분석 현황표는 줄을 더해 1억1천으로 보인다.
   // 실손은 한도 안에서 실제 쓴 돈만 나오므로 가장 큰 줄 하나만 센다. 입통원은 입원·통원이 한 한도라 통원 칸도 같은 금액(캡틴 2026-12-23)
   ["상해", "질병"].forEach(function(p){
     var top = 0; ana.extra.forEach(function(x, i){ if (x.kind === "실손" && !skip[x.ci] && !del[i] && x.co.replace(/\s/g, "").indexOf(p + "입통원") === 0) top = Math.max(top, am(x, i)); });
-    if (top) [p + " 입원 (실손)", p + " 통원 (실손)"].forEach(function(nm){ if (byN[nm]) byN[nm].now = top; });
+    if (top) [p + " 입원 (실손)", p + " 통원 (실손)"].forEach(function(nm){ if (byN[nm]) { byN[nm].now = top; delete byN[nm].limSum; } });
   });
   // 현황표에 없는 현재 보장(수술비·특정질병 등)은 회사담보명 그대로 '그 밖의 현재 보장'에 모은다
   var other = {}, covKeys = {};
@@ -4344,7 +4367,11 @@ function buildFromPdf(ana, prop, who){
   });
   ana.extra.forEach(function(x, i){
     if (!sxs[i] || sxDup[i] || skip[x.ci] || del[i]) return; var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (!it) return;
-    it.own = 1; if (!paidIn({ name: "그 밖의 현재 보장" }, it) || it.sx) it.sx = Object.assign(it.sx || {}, sxSites((ana.list || [])[x.ci] || {}, x.co, x.sig)); /*4개언어*/
+    it.own = jgOf(x.co) ? 3 : 1; if (it.own !== 3 && (!paidIn({ name: "그 밖의 현재 보장" }, it) || it.sx)) it.sx = Object.assign(it.sx || {}, sxSites((ana.list || [])[x.ci] || {}, x.co, x.sig)); /*4개언어*/
+  });
+  ana.extra.forEach(function(x, i){ // 병 종수술비는 그 종으로 정해진 치료 예시에 더한다
+    var s = String(x.co).replace(/\s/g, ""), g = jgOf(s); if (!(+g > 0 && g < 6) || skip[x.ci] || del[i] || !/질병/.test(s) || /상해|재해|암|이식|로봇|특정|\d+대|비뇨|부인|여성|남성|치아|골절|화상|뇌|심장|허혈|순환/.test(s)) return; /*4개언어*/
+    var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (it) it.jong = g;
   });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
@@ -4386,7 +4413,7 @@ function buildFromPdf(ana, prop, who){
   D.agent = who.agent || prop.agent || ana.agent || ""; D.branch = who.branch || (prop.branch || ana.branch ? "메리츠화재 " + (prop.branch || ana.branch) : "");
   var gone = (ana.list || []).filter(function(x, i){ return skip[i]; });
   D.skipped = gone.map(function(x){ return x.co + " " + x.prod; });
-  D.conList = (ana.list || []).map(function(x, i){ return { co: x.co, prod: x.prod, prem: x.prem, paid: !!x.paid, pay: x.pay || "", start: x.start || "", rows: skip[i] ? null : ana.extra.filter(function(r, ri){ return r.ci === i && !del[ri]; }).map(function(r){ var ri = ana.extra.indexOf(r), o = { n: r.co, sig: r.sig, amt: am(r, ri), kind: r.kind }; if (sxs[ri] && !sxDup[ri]) o.sx = sxSites(x, r.co, r.sig); return o; }) }; }).filter(function(x){ return x.rows; });
+  D.conList = (ana.list || []).map(function(x, i){ return { co: x.co, prod: x.prod, prem: x.prem, paid: !!x.paid, pay: x.pay || "", start: x.start || "", rows: skip[i] ? null : ana.extra.filter(function(r, ri){ return r.ci === i && !del[ri]; }).map(function(r){ var ri = ana.extra.indexOf(r), o = { n: r.co, sig: r.sig, amt: am(r, ri), kind: r.kind }; if (sxs[ri] && !sxDup[ri]) o.sx = jgOf(r.co) ? {} : sxSites(x, r.co, r.sig); return o; }) }; }).filter(function(x){ return x.rows; });
   // 2023년 이전에 가입한 변호사 선임비용: 대부분 구속·기소된 경우만 보장(경찰 조사 단계는 2022년 말~2023년 상품부터)
   D.lawyerOld = D.conList.filter(function(c){ return c.start && c.start < "2023" && c.rows.some(function(r){ return /변호사/.test(r.n + r.sig); }); }).map(function(c){ return { co: c.co, start: c.start }; });
   D.contracts = ana.contracts - gone.length; D.premiumAdd = prop.total;
