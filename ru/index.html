@@ -5970,6 +5970,163 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
   box.onclick = function(e){ if (e.target === box) close(); };
   b.onclick = function(){ document.getElementById("jsFind").value = ""; draw(); box.classList.add("open"); };
 })();
+// ==말로 바꾸기 시작== 채팅으로 화면 구성만 바꾼다 (캡틴 2026-12-28 "화면만 바꾸는거로"). 금액·보험료·약관 풀이는 여기서 바꿀 길이 없다
+// 자주 쓰는 말은 이 기기에서 바로 알아듣고(sayRead), 못 알아들은 말만 스영툴 AI(/api/plan-chat)에 묻는다. 보내는 것은 적은 문장(이름·전화 가림)과 메뉴 이름뿐
+var SAY_T = {
+  ko: { b: "말로 바꾸기", hi: "화면을 어떻게 바꿀까요? 편하게 적어 주세요.", ph: "예: PT형 첫 화면에 부정맥 넣어줘", go: "바꾸기", un: "되돌리기", x: "닫기", top: "맨 앞 {n}번 칸: {x}", untop: "맨 앞에서 뺐어요: {x}", on: "예시에 넣었어요: {x}", off: "예시에서 뺐어요: {x}", only: "치료 예시는 이것만 보여요: {x}", show: "보이게 했어요: {x}", hide: "뺐어요: {x}", move: "옮겼어요: {x}", list1: "담보 목록을 켰어요", list0: "담보 목록을 껐어요", view: "{x} 화면이에요", undo: "되돌렸어요", undo0: "되돌릴 것이 없어요", reset: "처음 구성으로 돌렸어요", keep: "순서와 뺀 것은 다음 고객에게도 이대로 나와요.", money: "금액·보험료·해지는 여기서 바꾸지 않아요. 화면 구성만 바꿔요.", none: "이 고객 제안서에는 없는 내용이에요: {x}", min: "예시는 1개 이상 남아야 해요.", no: "잘 못 알아들었어요. 아래처럼 적어 보세요.", wait: "무슨 뜻인지 살펴보는 중이에요…", ex: ["PT형 첫 화면에 부정맥 넣어줘", "심장 예시만 보여줘", "보장 범위를 맨 앞으로 옮겨줘", "병원 지도 빼줘"] }, /*4개언어*/
+  zh: { b: "用文字修改", hi: "想怎样调整画面？请随意输入。", ph: "例：把首页换成房颤", go: "修改", un: "撤销", x: "关闭", top: "首页第{n}格：{x}", untop: "已从首页移除：{x}", on: "已加入示例：{x}", off: "已移除示例：{x}", only: "治疗示例只显示：{x}", show: "已显示：{x}", hide: "已移除：{x}", move: "已移动：{x}", list1: "已打开保障项目列表", list0: "已关闭保障项目列表", view: "当前画面：{x}", undo: "已撤销", undo0: "没有可撤销的内容", reset: "已恢复初始设置", keep: "顺序和移除的内容对下一位客户同样生效。", money: "这里不能修改金额、保费或解约，只能调整画面。", none: "这份建议书中没有：{x}", min: "示例至少要保留1个。", no: "没有听懂。请参考下面的写法。", wait: "正在理解…", ex: ["PT형 첫 화면에 부정맥 넣어줘", "병원 지도 빼줘"] }, /*4개언어*/
+  vi: { b: "Đổi bằng lời", hi: "Bạn muốn đổi màn hình thế nào? Cứ viết tự nhiên.", ph: "Ví dụ: đưa rung nhĩ lên trang đầu", go: "Đổi", un: "Hoàn tác", x: "Đóng", top: "Trang đầu, ô {n}: {x}", untop: "Đã bỏ khỏi trang đầu: {x}", on: "Đã thêm ví dụ: {x}", off: "Đã bỏ ví dụ: {x}", only: "Chỉ hiển thị ví dụ: {x}", show: "Đã hiện: {x}", hide: "Đã bỏ: {x}", move: "Đã chuyển: {x}", list1: "Đã bật danh sách quyền lợi", list0: "Đã tắt danh sách quyền lợi", view: "Màn hình: {x}", undo: "Đã hoàn tác", undo0: "Không có gì để hoàn tác", reset: "Đã về mặc định", keep: "Thứ tự và phần đã bỏ cũng áp dụng cho khách sau.", money: "Ở đây không đổi số tiền, phí hay việc hủy hợp đồng, chỉ đổi cách hiển thị.", none: "Bản đề xuất này không có: {x}", min: "Phải giữ ít nhất 1 ví dụ.", no: "Chưa hiểu. Hãy thử viết như dưới đây.", wait: "Đang tìm hiểu…", ex: ["PT형 첫 화면에 부정맥 넣어줘", "병원 지도 빼줘"] }, /*4개언어*/
+  ru: { b: "Изменить словами", hi: "Как изменить экран? Пишите своими словами.", ph: "Например: аритмию на обложку", go: "Изменить", un: "Отменить", x: "Закрыть", top: "Обложка, карточка {n}: {x}", untop: "Убрано с обложки: {x}", on: "Добавлен пример: {x}", off: "Убран пример: {x}", only: "Показаны только примеры: {x}", show: "Показано: {x}", hide: "Убрано: {x}", move: "Перемещено: {x}", list1: "Список покрытий включён", list0: "Список покрытий выключен", view: "Экран: {x}", undo: "Отменено", undo0: "Нечего отменять", reset: "Возвращено исходное", keep: "Порядок и скрытые разделы сохранятся и для следующего клиента.", money: "Суммы, взносы и расторжение здесь не меняются, только вид экрана.", none: "В этом предложении нет: {x}", min: "Нужен хотя бы 1 пример.", no: "Не удалось понять. Попробуйте написать так.", wait: "Разбираюсь…", ex: ["PT형 첫 화면에 부정맥 넣어줘", "병원 지도 빼줘"] } /*4개언어*/
+}[(document.documentElement.lang || "ko").slice(0, 2)];
+// [번호, 부르는 말]. 묶음(암·뇌·심장)은 번호가 여러 개
+var SAY_EX = [["afib", /부정맥|심방\s?세동/], ["heart", /(급성\s?)?심근\s?경색(증)?/], ["angina", /협심증/], ["stroke", /뇌경색|뇌졸중/], ["ich", /뇌출혈/], ["aneurysm", /뇌동맥류/], ["aorta", /대동맥(류)?/], ["hf", /심부전/], ["prostate", /전립선\s?암/], ["lung", /폐암/], ["stomach", /위암/], ["colon", /대장암|직장암/], ["liver", /간암/], ["breast", /유방암/], ["thyroid", /갑상선\s?암/], ["heart angina afib aorta hf", /심장(병|질환)?/], ["stroke ich aneurysm", /뇌(혈관)?(병|질환)?(?!\S*심장\S*담보)/], ["prostate lung stomach colon liver breast thyroid", /암(?!호|\S*담보)/]]; /*4개언어*/
+var SAY_SEC = [["conA", /회사별(\s?담보)?/], ["cmp", /(지금\s?보험과\s?)?(메리츠\s?)?비교(표)?/], ["found", /암[·\s]?뇌[·\s]?심장\s?담보/], ["range", /보장\s?범위/], ["mine", /내\s?보험(\s?한눈에)?/], ["score", /(보장\s?)?성적표/], ["surg", /수술비|수술\s?(사례|예시)/], ["con", /(지금\s?)?가입한\s?보험|기존\s?보험/], ["cov", /(담보군별\s?)?(보장\s?)?그래프/], ["care", /간병(인|비)?/], ["adm", /입원\s?(치료비|비)?/], ["why", /(보험이\s?)?필요한\s?이유/], ["hosp", /(병원\s?)?지도/], ["ba", /(컨설팅\s?)?전\s?[·,]?\s?후(\s?한눈에|\s?비교)?/], ["stat", /(공식\s?)?통계/], ["inj", /상해([·\s]?골절)?|골절/], ["cards", /(제안\s?)?담보\s?하나씩(\s?보기)?/], ["kpi", /보험료[·\s]*보장\s?요약|보장\s?요약/], ["money", /아프면\s?받는\s?돈/], ["cover", /표지/]]; /*4개언어*/
+var SAY_V = { hide: /빼|뺀|없애|지워|지우|숨기|숨겨|안\s?(보이|나오)\S*|보이지\s?않\S*|제외|삭제|꺼|끄/, show: /넣|추가|보여|보이|나오|나와|들어가|들어오|켜|포함|올려|바꿔|바꾸|바꿀|교체|열어/, move: /옮겨|옮기|이동|보내/ }; /*4개언어*/
+var SAY_TOP = /(제일|맨|가장)?\s?(첫|처음)\s?(번째\s?)?(화면|장|페이지|쪽|칸)|(제일|맨|가장)\s?(앞|처음|위)(쪽|으로|에|장|\s?화면|\s?칸)*/; /*4개언어*/
+var SAY_REST = /(으로|로|에서|에다|에게|에|을|를|은|는|이랑|랑|하고|이|가|도|만|과|와|의|좀|제발|이제|그냥|다시|전부|모두|다|그리고|근데|고객님?|제안서|플래니|화면|장|페이지|쪽|칸|부분|내용|항목|메뉴|예시|사례|치료|수술|시술|담보|순서|있게|수|되게|하게|게|해|하|줘요?|주세요|줄래요?|주실래요|주|세요|봐|고|요|형|판|말|어|싶어|싶|음|지|기|면|좋겠|될까|돼|되|나|서|순|[·,.!?~\s]|게끔|들)/g; /*4개언어*/
+var SAY_UNDO = [];
+function sayName(id){ var p = id.split(":"), o = (p[0] === "s" ? sxAll() : jsAll()).filter(function(x){ return x.id === p[1]; })[0]; return o ? o.short || o.title || o.t : ""; }
+// 문장 → 할 일 목록. 한 군데라도 확실하지 않으면 null (AI에 묻는다)
+function sayRead(q){
+  var acts = [], ctx = "", hold = "", bad = false;
+  if (/^\s*(방금\s?거\s?)?(되돌려|되돌리|취소|원래대로)\S*(\s?줘|\s?주세요)?\s*[.!]?$/.test(q)) return [{ a: "undo" }]; /*4개언어*/
+  if (/처음\s?(대로|상태)|기본값|초기화/.test(q)) return [{ a: "reset" }]; /*4개언어*/
+  if (/가입\s?금액|\d\s*(천만|백만|만|억|천)|감액|해지|보험료(를|가|는|도)?\s?\S*(바꿔|바꾸|낮|올려|올리|줄여|줄이|고쳐|깎|맞춰)/.test(q)) return [{ a: "money" }]; /*4개언어*/
+  q.replace(/(빼|넣|옮기|바꾸|보이|주|없애|지우|추가하|제외하|켜|끄|숨기)고/g, "$1고\u0001").split(/[\u0001,.\n]/).forEach(function(c){ /*4개언어*/
+    c = (hold + " " + c).trim(); hold = ""; if (!c || bad) return;
+    var s = c, g = [], k = [], m, n = 0, all = jsAll().map(function(j){ return j.id; });
+    var cut = function(re){ var r = s.match(re); if (!r) return null; s = s.slice(0, r.index) + " " + s.slice(r.index + r[0].length); r.at = c.indexOf(r[0]); return r; };
+    var lang = cut(/(한국|중국|베트남|러시아)(어|말)?(판|버전)?/), v = cut(/PT\s?형?|피티\s?형?|발표(용)?|프레젠테이션/i) ? "pt" : cut(/요약\s?형|요약본/) ? "sum" : cut(/담보\s?풀이/) ? "ask" : ""; /*4개언어*/
+    if (v) ctx = v; v = v || ctx;
+    var list = cut(/(제안\s?)?담보\s?목록/); /*4개언어*/
+    if (m = cut(/([1-3])\s?번(째)?\s?(칸|자리)?|(첫|두|세)\s?번째\s?(칸|자리)/)) n = +m[1] || { "첫": 1, "두": 2, "세": 3 }[m[4]]; /*4개언어*/
+    var nTop = n && m[3] || m && m[5], top = cut(SAY_TOP);
+    SAY_SEC.forEach(function(a){ while (m = cut(a[1])) k.push([a[0], m.at, m[0].length]); });
+    SAY_EX.forEach(function(a, i){ if (i > 14 && (g.length || k.length && !/예시|사례|치료/.test(s))) return; while (m = cut(a[1])) g.push([a[0], m.at]); }); /*4개언어*/
+    g.sort(function(a, b){ return a[1] - b[1]; }); k.sort(function(a, b){ return a[1] - b[1]; });
+    var ids = [].concat.apply([], g.map(function(x){ return x[0].split(" "); })).filter(function(x, i, z){ return all.indexOf(x) >= 0 && z.indexOf(x) === i; }).map(function(x){ return "j:" + x; });
+    if (!ids.length && k.every(function(x){ return x[0] === "surg"; })) sxAll().forEach(function(e){ if (e.t.split(/[\s·,()]+/).some(function(w){ return w.length > 1 && !/^(수술|시술|절제|내시경|관절경|질환|골절|없이|양성|조기|혹|큰|절개|제거|등)$/.test(w) && c.indexOf(w) >= 0 && (s = s.split(w).join(" "), 1); })) ids.push("s:" + e.id); }); /*4개언어*/
+    if (ids.length && ids[0][0] === "s") k = [];
+    var only = /만(?=\s|$)/.test(s) && !/하지만|그만/.test(s), hide = cut(SAY_V.hide), move = cut(SAY_V.move), show = cut(SAY_V.show); /*4개언어*/
+    var dir = cut(/(맨|제일|가장)\s?(뒤|끝|마지막|아래)(쪽|으로|에)*|마지막(으로|에)/) ? "last" : cut(/(뒤|다음)(쪽|으로|에|로)*/) ? "after" : cut(/앞(쪽|으로|에|로)*/) ? "before" : ""; /*4개언어*/
+    var left = s.replace(SAY_REST, "");
+    if (!ids.length && !k.length && !list && !lang && !v && !hide && !show && !move) { if (left) bad = true; return; }
+    if (left.length > 1) { bad = true; return; }
+    if (!hide && !show && !move && !only && !dir && !top && !lang && !/(해|하)\S*(줘|주세요|요|게)/.test(c) && (ids.length || k.length || list)) { hold = c; return; } /*4개언어*/
+    if (lang) { acts.push({ a: "lang", l: { "한국": "ko", "중국": "zh", "베트남": "vi", "러시아": "ru" }[lang[1]] }); return; } /*4개언어*/
+    if (list) { acts.push({ a: "list", on: !hide }); return; }
+    if (ids.length) {
+      if ((top || nTop) && !k.filter(function(x){ return x[0] !== "cover"; }).length || k.length === 1 && k[0][0] === "cover") {
+        if (ids.length > 3 || ids[0][0] === "s") { bad = true; return; }
+        ids.forEach(function(x, i){ acts.push(hide ? { a: "untop", id: x } : { a: "top", id: x, n: n ? n + i : 0 }); }); return;
+      }
+      if (k.length) { bad = true; return; }
+      acts.push(only && !hide ? { a: "only", ids: ids } : { a: hide ? "off" : "on", ids: ids, v: v }); return;
+    }
+    if (k.length) {
+      if (k.length === 2 && dir && dir !== "last" && !top) { acts.push({ a: dir, k: k[0][0], ref: k[1][0], v: v }); return; }
+      k.forEach(function(x){ acts.push(hide ? { a: "hide", k: x[0], v: v } : { a: top ? "first" : dir === "last" ? "last" : dir === "before" ? "up" : dir === "after" ? "down" : "show", k: x[0], v: v }); }); return;
+    }
+    if (v && !hide && !top && !dir) acts.push({ a: "view", v: v }); else bad = true;
+  });
+  return bad || hold || !acts.length ? null : acts;
+}
+// 할 일 목록 → 화면. 정해진 일만 하고 모르는 것은 버린다(AI가 이상한 답을 줘도 금액은 건드릴 수 없다)
+function sayDo(acts){
+  var out = [], sv = VIEW, say = function(t, x, n){ out.push(SAY_T[t].replace("{x}", x || "").replace("{n}", n || "")); }, go = "", view = VIEW, lang = "", ord = false, dirty = false;
+  var before = JSON.stringify({ j: DATA.jsSel, t: DATA.topSel, s: DATA.sxSel, o: ORD, v: VIEW, l: SHOW_LIST });
+  var has = function(id){ return typeof id === "string" && !!sayName(id); }, names = function(a){ return a.map(sayName).join(", "); };
+  var sel = function(k){ return (k === "s" ? sxSel() : jsList().map(function(j){ return j.id; })).slice(); };
+  var put = function(k, a){ if (k === "s") DATA.sxSel = a; else { DATA.jsSel = a; delete DATA.jsOff; if (DATA.topSel) DATA.topSel = DATA.topSel.map(function(x){ return a.indexOf(x) >= 0 ? x : ""; }); } dirty = true; };
+  var restore = function(s){ ["jsSel", "topSel", "sxSel"].forEach(function(k, i){ var x = s["jts"[i]]; if (x) DATA[k] = x; else delete DATA[k]; }); ORD = s.o; SHOW_LIST = s.l; view = s.v; ord = dirty = true; };
+  (Array.isArray(acts) ? acts : []).slice(0, 12).forEach(function(c){
+    if (!c) return; var a = c.a, ids = (c.ids || [c.id]).filter(has), v = c.v === "pt" || c.v === "sum" ? c.v : view === "ask" ? "sum" : view;
+    if (a === "undo") { var u = SAY_UNDO.pop(); if (!u) return say("undo0"); restore(JSON.parse(u)); before = ""; return say("undo"); }
+    if (a === "reset") { delete DATA.jsSel; delete DATA.jsOff; delete DATA.sxSel; delete DATA.topSel; ORD = { sum: ordFix("sum", null), pt: ordFix("pt", null) }; ord = dirty = true; return say("reset"); }
+    if (a === "money") return say("money");
+    if (a === "lang" && /^(ko|zh|vi|ru)$/.test(c.l)) { lang = c.l; return; }
+    if (a === "view" && /^(pt|sum|ask)$/.test(c.v)) { view = c.v; go = ""; return say("view", document.getElementById({ pt: "bPt", sum: "bSum", ask: "bAsk" }[view]).textContent.trim()); }
+    if (a === "list") { SHOW_LIST = !!c.on; dirty = true; try { localStorage.setItem("planShowList", SHOW_LIST ? "1" : "0"); } catch (e) {} listBtn(); return say(SHOW_LIST ? "list1" : "list0"); }
+    if (a === "top" && ids[0] && ids[0][0] === "j") {
+      var id = ids[0].slice(2), t = [0, 1, 2].map(function(i){ var x = (DATA.topSel || [])[i]; return x && x !== id ? x : ""; }), n = c.n >= 1 && c.n <= 3 ? c.n - 1 : t.indexOf("") < 0 ? 2 : t.indexOf("");
+      if (sel("j").indexOf(id) < 0) put("j", sel("j").concat(id)); t[n] = id; DATA.topSel = t; dirty = true; view = "pt"; go = "cover";
+      if (ORD.pt.x.indexOf("cover") >= 0) { ORD.pt.x = ORD.pt.x.filter(function(x){ return x !== "cover"; }); ord = true; } return say("top", sayName(ids[0]), n + 1);
+    }
+    if (a === "untop" && ids[0]) { DATA.topSel = [0, 1, 2].map(function(i){ var x = (DATA.topSel || [])[i]; return x && "j:" + x !== ids[0] ? x : ""; }); dirty = true; view = "pt"; go = "cover"; return say("untop", sayName(ids[0])); }
+    if ((a === "on" || a === "off" || a === "only") && ids.length) {
+      ["j", "s"].forEach(function(k){
+        var mine = ids.filter(function(x){ return x[0] === k; }).map(function(x){ return x.slice(2); }), s = sel(k), z; if (!mine.length) return;
+        z = a === "only" ? mine : a === "on" ? s.concat(mine.filter(function(x){ return s.indexOf(x) < 0; })) : s.filter(function(x){ return mine.indexOf(x) < 0; });
+        if (!z.length) return say("min"); put(k, z); say(a, names(mine.map(function(x){ return k + ":" + x; })));
+        go = k === "s" ? "surg" : v === "pt" ? (jsAll().filter(function(j){ return j.id === z[a === "on" ? z.length - 1 : 0]; }).some(jsIsBase) ? "brain" : "cancer") : "money";
+      }); view = v; return;
+    }
+    if (/^(show|hide|first|last|up|down|before|after)$/.test(a)) {
+      var ok = function(w){ return ordKeys(w).indexOf(c.k) >= 0; }; if (!ok(v)) v = v === "pt" ? "sum" : "pt"; if (!ok(v)) return;
+      if (!ORD_HAS[v].length) { STALE[v] = true; setView(v); }
+      var nm = ordName(v, c.k), o = ORD[v].o.filter(function(x){ return x !== c.k; }), x = ORD[v].x.filter(function(y){ return y !== c.k; }), vis = ordOn(v).filter(function(y){ return y !== c.k; }), at = ordOn(v).indexOf(c.k), i;
+      if (ORD_HAS[v].indexOf(c.k) < 0) return say("none", nm);
+      view = v; ord = true;
+      if (a === "hide") { if (!vis.length) { ord = false; return say("min"); } ORD[v] = { o: ORD[v].o, x: x.concat(c.k) }; go = vis[Math.max(0, at - 1)]; return say("hide", nm); }
+      go = c.k; if (a === "show") { ORD[v] = { o: ORD[v].o, x: x }; return say("show", nm); }
+      i = a === "first" ? (vis[0] === "cover" ? 1 : 0) : a === "last" ? vis.length : a === "up" ? Math.max(0, at - 1) : a === "down" ? at + 1 : vis.indexOf(c.ref) + (a === "after" ? 1 : 0);
+      if ((a === "before" || a === "after") && vis.indexOf(c.ref) < 0) { ord = false; return say("none", ordKeys(v).indexOf(c.ref) >= 0 ? ordName(v, c.ref) : ""); }
+      o.splice(i < vis.length ? o.indexOf(vis[i]) : o.indexOf(vis[vis.length - 1]) + 1, 0, c.k); ORD[v] = { o: o, x: x }; return say("move", nm);
+    }
+  });
+  if (!out.length && !lang) return null;
+  if (before && (dirty || ord || view !== sv)) { SAY_UNDO.push(before); if (SAY_UNDO.length > 20) SAY_UNDO.shift(); }
+  if (ord) { if (!PRAC.on) try { localStorage.setItem("planOrder", JSON.stringify(ORD)); } catch (e) {} if (before) say("keep"); }
+  if (dirty) { compute(); listBtn(); rsLater(); }
+  if (dirty || ord) STALE.sum = STALE.pt = true;
+  if (dirty || ord || VIEW !== view) setView(view);
+  if (go) ordGo(go);
+  if (lang) { var lb = document.getElementById("vl" + lang); if (lb) setTimeout(function(){ lb.click(); }, 300); }
+  return out;
+}
+// AI에 보내기 전에 고객 이름·전화·긴 숫자를 가린다
+function sayMask(q){
+  [DATA && DATA.customer, document.getElementById("pName").value].forEach(function(n){ n = String(n || "").trim(); if (n.length > 1) q = q.split(n).join("○○"); });
+  return q.replace(/[가-힣]{2,4}(?=\s?(고객|님))/g, "○○").replace(/\d[\d\s-]{4,}/g, "○"); /*4개언어*/
+}
+(function(){
+  if (CUST || !SAY_T) return;
+  document.getElementById("bOrd").insertAdjacentHTML("afterend", '<button type="button" id="bSay" aria-expanded="false" aria-controls="sayBox" aria-label="' + esc(SAY_T.b) + '">💬<b> ' + esc(SAY_T.b) + '</b></button>');
+  document.body.insertAdjacentHTML("beforeend", '<aside id="sayBox" hidden aria-label="' + esc(SAY_T.b) + '"><div class="sh"><b>💬 ' + esc(SAY_T.b) + '</b><button type="button" id="sayX" aria-label="' + esc(SAY_T.x) + '">✕</button></div><div id="sayL" role="log" aria-live="polite"></div><div id="sayE"></div><form id="sayF"><input id="sayQ" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="' + esc(SAY_T.hi) + '" placeholder="' + esc(SAY_T.ph) + '"><button type="submit">' + esc(SAY_T.go) + '</button></form></aside>');
+  var st = document.createElement("style");
+  st.textContent = ".bar #bSay{background:#1E3A5F;color:#fff}.bar #bSay b{font:inherit}.bar #bSay[aria-expanded=true]{outline:3px solid #FACC15;outline-offset:2px}body:has(#vAsk.on) #bSay{display:none}@media(max-width:760px){body .bar #bSay{min-height:42px;flex:none}body .bar #bSay b{display:none}}"
+    + "#sayBox{position:fixed;top:0;right:0;width:340px;height:100vh;height:100dvh;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:31;display:flex;flex-direction:column;font:500 15px/1.5 Pretendard,sans-serif;word-break:keep-all;color:var(--ink)}#sayBox[hidden]{display:none}#sayBox .sh{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 16px;border-bottom:1px solid #E5E7EB;font-size:17px}#sayBox button{font:700 14px Pretendard,sans-serif;border:0;border-radius:10px;min-height:42px;padding:6px 14px;cursor:pointer;background:#F1F2F4;color:var(--ink)}#sayBox :focus-visible{outline:3px solid #1769AA;outline-offset:1px}"
+    + "#sayL{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}#sayL p{margin:0;padding:9px 13px;border-radius:14px;max-width:88%;white-space:pre-line;overflow-wrap:anywhere}#sayL .me{align-self:flex-end;background:#1E3A5F;color:#fff}#sayL .ai{align-self:flex-start;background:#F1F2F4}#sayL button{align-self:flex-start;min-height:38px;background:#fff;border:1px solid #D1D5DB}#sayE{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}#sayE button{background:#fff;border:1px solid #D1D5DB;border-radius:999px;font-weight:600;font-size:13px;min-height:38px;padding:4px 12px}#sayF{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #E5E7EB}#sayQ{flex:1;min-width:0;min-height:46px;border:1px solid #9CA3AF;border-radius:12px;padding:0 12px;font:500 16px Pretendard,sans-serif;color:var(--ink)}#sayF button{background:var(--red);color:#fff}"
+    + "@media(max-width:899px){#sayBox{top:auto;bottom:0;width:100%;height:50vh;height:50dvh;box-shadow:0 -8px 30px rgba(0,0,0,.2);border-radius:16px 16px 0 0}#sayE{flex-wrap:nowrap;overflow-x:auto}#sayE button{flex:none}}html.meas #sayBox{visibility:hidden}@media print{#sayBox{display:none!important}}";
+  document.head.appendChild(st);
+  var $ = function(i){ return document.getElementById(i); }, box = $("sayBox"), busy = false;
+  function add(cls, t){ var p = document.createElement("p"); p.className = cls; p.textContent = t; $("sayL").appendChild(p); $("sayL").scrollTop = 1e6; return p; }
+  function show(open){
+    if (open) { if (!$("ordBox").hidden) ordBox(false); panel(false); if (!$("sayL").children.length) add("ai", SAY_T.hi); }
+    box.hidden = !open; document.documentElement.classList.toggle("ordOn", open); $("bSay").setAttribute("aria-expanded", open ? "true" : "false"); fit(); $("sayL").scrollTop = 1e6; $(open ? "sayQ" : "bSay").focus({ preventScroll: true });
+  }
+  function done(el, acts){
+    var r = acts && sayDo(acts); if (!r) { el.textContent = SAY_T.no; return false; }
+    el.textContent = r.join("\n"); [].forEach.call($("sayL").querySelectorAll("button"), function(b){ b.remove(); });
+    if (SAY_UNDO.length && acts[0].a !== "undo") { var b = document.createElement("button"); b.type = "button"; b.textContent = "↶ " + SAY_T.un; b.onclick = function(){ done(add("ai", ""), [{ a: "undo" }]); }; $("sayL").appendChild(b); }
+    $("sayL").scrollTop = 1e6; if (VIEW === "ask") show(false); return true;
+  }
+  async function send(q){
+    q = q.normalize("NFKC").trim(); if (!q || busy) return; add("me", q); var a = sayRead(q); if (a) return done(add("ai", ""), a);
+    busy = true; var el = add("ai", SAY_T.wait), sec = function(v){ return ordKeys(v).map(function(k){ return [k, ordName(v, k)]; }); };
+    try {
+      var r = await fetch("/api/plan-chat", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(25000), body: JSON.stringify({ q: sayMask(q), v: VIEW, ex: jsAll().map(function(j){ return ["j:" + j.id, j.short || j.title]; }).concat(sxAll().map(function(e){ return ["s:" + e.id, e.t]; })), sum: sec("sum"), pt: sec("pt") }) });
+      var o = await r.json(); done(el, o.ok ? o.acts : null);
+    } catch (e) { done(el, null); }
+    busy = false;
+  }
+  SAY_T.ex.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.textContent = x; b.onclick = function(){ send(x); }; $("sayE").appendChild(b); });
+  $("bSay").onclick = function(){ show(box.hidden); }; $("sayX").onclick = function(){ show(false); };
+  $("sayF").onsubmit = function(e){ e.preventDefault(); var q = $("sayQ").value; if (busy) return; $("sayQ").value = ""; send(q); };
+  box.addEventListener("keydown", function(e){ e.stopPropagation(); if (e.key === "Escape") show(false); }); // 화살표·스페이스가 뒤의 장을 넘기지 않게
+  ["bOrd", "bAsk", "bEdit"].forEach(function(i){ $(i).addEventListener("click", function(){ if (!box.hidden) { box.hidden = true; $("bSay").setAttribute("aria-expanded", "false"); document.documentElement.classList.toggle("ordOn", !$("ordBox").hidden); fit(); } }); });
+})();
+// ==말로 바꾸기 끝==
 // 공개 주소에 고객 보관함이 있는 설계사: 파일로 옮긴 뒤 스영툴로 (내보내기 칸은 고객 보관함의 것을 그대로 옮겨 쓴다)
 if (window.PLAN_MOVE) (function(){
   var n = boxRead().length; if (!n) { location.replace(PLAN_MOVE); return; }
