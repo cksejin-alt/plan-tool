@@ -1692,7 +1692,7 @@ function covAxes0(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
+    (it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
   var total = function(x, f){
@@ -1783,7 +1783,7 @@ var HX_T = {
 function hxData0(){
   var g = function(n){ var it = M.all.filter(function(x){ return x.n === n; })[0] || {}; return { now: +it.now || 0, add: +it.add || 0, aft: (+it.now || 0) + (+it.add || 0) }; };
   var d = g(HX_N.d), a = g(HX_N.a), dn = M.d.dayNow || {};
-  return { d: d, a: a, day: Math.max(+dn.d || 0, +dn.a || 0), top: Math.max(d.aft, a.aft), has: d.now + a.now > 0 };
+  return { d: d, a: a, day: Math.max(+dn.d || 0, +dn.a || 0), top: Math.max(d.aft, a.aft), has: d.now + a.now > 0, o: dn.o };
 }
 var HX_EX = [["Nhồi máu não·nhồi máu cơ tim cấp·nhiễm trùng huyết·viêm túi mật·suy thận cấp", "Chấn thương nội sọ (chấn động não…)·gãy xương đùi·gãy xương cẳng chân·mắt cá"], ["Viêm phổi·đau thắt ngực·viêm tụy cấp·tắc ruột·viêm thận bể thận·ung thư tuyến giáp", "Gãy xương sườn·gãy cột sống thắt lưng·xương chậu·gãy vai·cánh tay"], ["Viêm ruột·zona·tiểu đường·cao huyết áp·đau nửa đầu·đục thủy tinh thể", "Gãy xương cổ tay·bàn tay·bong gân đầu gối·mắt cá·vết rách ở đầu"]]; // 약관 별표102~107에서 고른 예시(질병, 상해)
 function hxRates(amt){
@@ -1804,7 +1804,7 @@ function hxBox(pt){
   h += '<table class="hxt"><tr><th>' + T.th[0] + '</th><th>' + T.th[1] + '</th>' + (np ? '' : '<th>' + T.th[2] + '</th>') + '</tr>'
     + [[T.row[0], x.d], [T.row[1], x.a]].map(function(r){ return '<tr><th>' + r[0] + '</th><td>' + cell(r[1].now, 1) + '</td>' + (np ? '' : '<td><b>' + cell(r[1].aft) + '</b></td>') + '</tr>'; }).join('') + '</table>';
   var msg = na ? '' : x.has ? T.msgHas : x.day ? T.msgSwitch(won(x.day * 2), won(amt)) : T.msgNone(won(amt));
-  if (msg) h += '<div class="hxm">' + msg + '</div>';
+  if (msg) h += '<div class="hxm">' + msg + (x.o && !x.has ? '<br>' + "Trợ cấp nằm viện chỉ chi trả cho trường hợp nhất định (như ung thư, tai nạn giao thông) không được tính ở đây." : '') + '</div>';
   h += hxRates(amt) + '<div class="hxn">' + T.note + '</div></div>';
   return pt ? h : '<div class="hxw">' + st + h + '</div>'; // 제목과 상자가 다른 쪽으로 갈라지지 않게 한 덩어리
 }
@@ -2317,7 +2317,7 @@ function compute(){
 }
 function covAxesData(){ var by = covAxes0(); if (M.b) Object.keys(by).forEach(function(k){ by[k].now = M.b.cov[k].now; by[k].hyNow = M.b.cov[k].hyNow; }); return by; }
 function surgRows(){ var r = surgRows0(); if (M.b) r.forEach(function(x, i){ x.now = M.b.surg[i].now; }); return r; }
-function hxData(){ var x = hxData0(), b = M.b && M.b.hx; if (b) { x.d.now = b.d.now; x.a.now = b.a.now; x.day = b.day; x.has = b.has; } return x; }
+function hxData(){ var x = hxData0(), b = M.b && M.b.hx; if (b) { x.d.now = b.d.now; x.a.now = b.a.now; x.day = b.day; x.has = b.has; x.o = b.o; } return x; }
 // 보험료: 전 = 지금 내는 전부, 후 = 유지하는 보험 + 이번 제안
 function premBA(d){ var sw = function(a){ return (a || []).reduce(function(s, x){ return s + (+x.w || 0); }, 0); }, n = +d.premiumNow || 0; return { b: n + sw(d.cutList), k: n - sw(d.cutMan), a: n - sw(d.cutMan) + (+d.premiumAdd || 0), cut: sw(d.cutList) + sw(d.cutMan) }; }
 // 담보가 어떻게 바뀌나: n 새로 생김, c 정리한 비슷한 담보 대신, u 늘어남, s 그대로, d 줄어듦, x 없어짐, "" 해당 없음
@@ -4223,10 +4223,37 @@ function sxAug(j, steps){ // 예시에서 질병 수술비가 나오는 단계�
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){ if (it.sx && it.sx[k]) add.push({ i: it.n, it: it, v: (+it.now || 0) * (it.sx.half && SX_SMALL.test(j.id) ? 0.5 : 1), s: 1 }); }); });
   return add.length ? steps.map(function(s){ return s.pays.some(function(p){ return p.i === "질병 수술비"; }) ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s; }) : steps; /*4개언어*/
 }
-function dxAug(j, steps){ // 예시 첫 단계(진단)에 그 암에 나오는 지금 담보를 더한다
-  var add = []; if (j.grp !== "암" || !steps.length) return steps; /*4개언어*/
-  DATA.groups.forEach(function(g){ g.items.forEach(function(it){ var v = it.dx && it.dx[DX_ID[j.id]]; if (v) add.push({ i: it.n, it: it, v: v }); }); });
-  return add.length ? [Object.assign({}, steps[0], { pays: steps[0].pays.concat(add) })].concat(steps.slice(1)) : steps;
+// 뇌·심장·유사암 진단비와 사망: 보장분석이 큰 칸에 합쳤지만 일부 병·사고만 보장하는 담보 (2026-12-28: 협심증 진단비가 심근경색 예시에, 교통사고 사망이 상해 사망에 더해지던 것)
+var UA_K = [/갑상[선샘]암/, /제자리|상피내/, /경계성/, /피부암/]; /*4개언어*/
+function oxSites(n, sig){ // undefined = 큰 칸 그대로, 배열 = 따로 빼고 그 치료 예시에만 더한다(빈 배열 = 어느 예시에도 안 더함)
+  var g = String(sig || "").replace(/\s/g, ""), s = String(n || "").replace(/\s/g, ""), u = s.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""); /*4개언어*/
+  if (g === "상해사망") return /교통|대중|차량|자동차|탑승|운전중|보행|휴일|주말|레저|여행|항공|선박|뺑소니|무보험|익사|화재|폭발|붕괴|자연재해|천재|범죄|산업재해|산재|특정|골프|등산|스포츠|가스/.test(u) ? [] : undefined; /*4개언어*/
+  if (g === "질병사망") return /암|뇌|심장|심근|순환계|특정|질환|\d대|폐렴|중대한|돌연|과로/.test(u) ? [] : undefined; /*4개언어*/
+  var hard = /중대한|CI|당뇨플러스|류마티스|재진단|두번째|산정특례|진단후|장애|[34]기|외상|상해|중증|초기/.test(s); /*4개언어*/
+  if (g === "유사암진단비") { /*4개언어*/
+    var k = UA_K.filter(function(r){ return r.test(u); }).length, o = u.replace(/\([^()]*\)/g, ""), all = /유사암|소액암/.test(o) && !(k && !UA_K.some(function(r){ return r.test(o); })); /*4개언어*/
+    return hard ? [] : !k || k > 2 || all ? undefined : UA_K[0].test(u) ? ["thyroid"] : [];
+  }
+  if (g === "뇌혈관질환진단비" || g === "뇌졸중진단비") { /*4개언어*/
+    if (hard) return [];
+    if (/뇌졸중\(?뇌출혈제외/.test(s)) return ["stroke"]; if (/뇌졸중제외|뇌출혈\S*제외/.test(s)) return ["aneurysm"]; /*4개언어*/
+    if (/뇌혈관/.test(u)) return undefined; /*4개언어*/
+    if (/뇌졸중|뇌출혈\S*뇌경색|뇌경색\S*뇌출혈/.test(u)) return g === "뇌졸중진단비" ? undefined : ["stroke", "ich"]; /*4개언어*/
+    if (/뇌출혈/.test(u)) return g === "뇌졸중진단비" ? undefined : ["ich"]; /*4개언어*/
+    return /뇌경색/.test(u) ? ["stroke"] : /뇌동맥류/.test(u) ? ["aneurysm"] : /일과성|뇌전증|뇌진탕|뇌종양|모야모야|파킨슨/.test(u) ? [] : undefined; /*4개언어*/
+  }
+  if (g !== "허혈성심장질환진단비" && g !== "급성심근경색증진단비") return undefined; /*4개언어*/
+  if (hard) return [];
+  if (/심근경색증?제외/.test(s)) return ["angina"]; /*4개언어*/
+  if (/허혈/.test(u)) return undefined; /*4개언어*/
+  if (/심근경색/.test(u)) return g === "급성심근경색증진단비" ? undefined : /협심/.test(u) ? ["heart", "angina"] : ["heart"]; /*4개언어*/
+  return /협심/.test(u) ? ["angina"] : /부정맥|심방세동/.test(u) ? ["afib"] : /심부전/.test(u) ? ["hf"] : /대동맥류|대동맥박리/.test(u) ? ["aorta"] : /판막|심근병|심근염|염증|심장정지/.test(u) ? [] : undefined; /*4개언어*/
+}
+function dxAug(j, steps){ // 예시의 진단 단계에 그 병에 나오는 지금 담보를 더한다
+  var add = [], at = 0; if (!steps.length) return steps;
+  if (j.grp !== "암") steps.some(function(s, i){ return s.pays.some(function(p){ return /진단비$/.test(p.i || ""); }) && (at = i, true); }); /*4개언어*/
+  DATA.groups.forEach(function(g){ g.items.forEach(function(it){ var v = it.dx && it.dx[DX_ID[j.id] || j.id]; if (v) add.push({ i: it.n, it: it, v: v }); }); });
+  return add.length ? steps.map(function(s, i){ return i === at ? Object.assign({}, s, { pays: s.pays.concat(add) }) : s; }) : steps;
 }
 function buildFromPdf(ana, prop, who){
   var D = JSON.parse(TEMPLATE), byN = {};
@@ -4237,17 +4264,25 @@ function buildFromPdf(ana, prop, who){
   ana.extra.forEach(function(x, i){ if (skip[x.ci] || del[i] || red[i] != null) { var s = x.sig.replace(/\s/g, ""); cut[s] = (cut[s] || 0) + (skip[x.ci] || del[i] ? x.amt : x.amt - red[i]); } });
   // 일부 암만 보장하는 담보는 '일반암 진단비'에서 빼고 '그 밖의 현재 보장'에 제 이름으로 둔다
   var dxs = ana.extra.map(function(x){ var sg = String(x.sig || "").replace(/\s/g, ""); return !/암\S*진단|진단\S*암/.test(String(x.co).replace(/\s/g, "")) || /유사암|소액암/.test(sg) || /수술|치료|일당|생검|동결|재건|부종|납입|지원|생활|유사암진단|소액암진단|뇌|심근|심장질환/.test(String(x.co).replace(/\s|\([^()]*\)/g, "").replace(/뇌암|뇌·?및?중추|뇌,/g, "")) ? undefined : dxSites((ana.list || [])[x.ci] || {}, x.co); }); /*4개언어*/
-  var sxSeen = {}, sxDup = {}, sxs = ana.extra.map(function(x, i){ var o = sxNar(x.co, x.sig), id = x.ci + "|" + x.co + "|" + x.amt; if (sxSeen[id] && sxSeen[id].g !== x.sig && (o || sxSeen[id].o)) sxDup[i] = 1; else sxSeen[id] = { g: x.sig, o: o }; return o; }); // 한 담보가 질병·상해 두 칸에 적힌 것은 한 번만
-  var dxOut = function(x, i){ return x.sig.replace(/\s/g, "") === "일반암진단비" && Array.isArray(dxs[i]) || !!sxs[i]; }; /*4개언어*/
-  ana.extra.forEach(function(x, i){ if (dxOut(x, i) && !skip[x.ci] && !del[i]) { var k = x.sig.replace(/\s/g, ""); cut[k] = (cut[k] || 0) + am(x, i); } });
+  // 유사암을 네 가지(갑상선암·제자리암·경계성종양·기타피부암) 줄로 나눠 적은 계약은 넷 다 있으면 가장 작은 금액을 유사암 진단비로 세고, 더 큰 만큼만 따로 둔다
+  var uaBy = {}, oxs = ana.extra.map(function(x, i){
+    var o = oxSites(x.co, x.sig); if (!o) return o;
+    if (/유사암/.test(x.sig) && !skip[x.ci] && !del[i] && !/재진단|두번째|산정특례|진단후|[34]기|중증|초기/.test(String(x.co).replace(/\s/g, ""))) UA_K.forEach(function(r, k){ if (r.test(x.co.replace(/\s/g, ""))) { var b = uaBy[x.ci] = uaBy[x.ci] || []; if (b[k] == null) b[k] = i; } }); /*4개언어*/
+    return o; }), uaMin = {};
+  Object.keys(uaBy).forEach(function(c){ var b = uaBy[c], v = [0, 1, 2, 3].map(function(k){ return b[k] == null ? 0 : am(ana.extra[b[k]], b[k]); }), m = Math.min.apply(null, v); if (m > 0) b.forEach(function(i, k){ uaMin[i] = { m: m, one: i === b[0] }; }); });
+  var ow = function(x, i){ return am(x, i) - (uaMin[i] ? uaMin[i].m : 0); }; // 따로 두는 금액
+  var sxSeen = {}, sxDup = {}, sxs = ana.extra.map(function(x, i){ var o = sxNar(x.co, x.sig) || (oxs[i] ? 1 : 0), id = x.ci + "|" + x.co + "|" + x.amt; if (sxSeen[id] && sxSeen[id].g !== x.sig && (o || sxSeen[id].o)) sxDup[i] = 1; else sxSeen[id] = { g: x.sig, o: o }; return o; }); // 한 담보가 질병·상해 두 칸에 적힌 것은 한 번만
+  sxs = sxs.map(function(o, i){ return oxs[i] ? 0 : o; });
+  var dxOut = function(x, i){ return x.sig.replace(/\s/g, "") === "일반암진단비" && Array.isArray(dxs[i]) || !!sxs[i] || !!oxs[i]; }; /*4개언어*/
+  ana.extra.forEach(function(x, i){ if (dxOut(x, i) && !skip[x.ci] && !del[i]) { var k = x.sig.replace(/\s/g, ""); cut[k] = (cut[k] || 0) + (uaMin[i] && uaMin[i].one ? ow(x, i) : am(x, i)); } });
   ana.order.forEach(function(k){
     var c = ana.cov[k], nm = ANA_MAP[k], nw = ANA_NEW[k];
     if (!nm && !nw) return;
     if (!nm) { nm = nw[1]; if (!byN[nm]) { byN[nm] = { n: nm, now: 0, rec: 0, add: 0 }; D.groups[nw[0]].items.push(byN[nm]); } }
     byN[nm].now = Math.max(0, c.now - (cut[k] || 0)); byN[nm].rec = c.rec;
-    if (cfGroup(nm)) { var rw = {}; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && !dxOut(x, i)) rw[x.co] = 1; }); rw = Object.keys(rw); if (rw.length) byN[nm].raw = rw; byN[nm].narrow = nm === '뇌졸중 진단비' && rw.length > 0 && rw.every(function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); });
-      if (nm === '뇌졸중 진단비') { var bd = 0, isB = function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); }; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && isB(x.co)) bd += am(x, i); });
-        if (bd) { byN[nm].now = Math.max(0, byN[nm].now - bd); byN[nm].narrow = false; byN[nm].raw = rw.filter(function(x){ return !isB(x); }); var bg = D.groups.filter(function(g){ return g.items.indexOf(byN[nm]) >= 0; })[0]; bg.items.splice(bg.items.indexOf(byN[nm]) + 1, 0, byN['뇌출혈 진단비'] = { n: '뇌출혈 진단비', now: bd, rec: 0, add: 0, cat: '뇌졸중진단비' }); } } }
+    if (cfGroup(nm)) { var rw = {}; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && (!dxOut(x, i) || uaMin[i])) rw[x.co] = 1; }); rw = Object.keys(rw); if (rw.length) byN[nm].raw = rw; byN[nm].narrow = nm === '뇌졸중 진단비' && rw.length > 0 && rw.every(function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); });
+      if (nm === '뇌졸중 진단비') { var bd = 0, bo = 0, isB = function(x){ return /뇌출혈/.test(x) && !/뇌졸중|뇌경색/.test(x); }; ana.extra.forEach(function(x, i){ if (x.sig.replace(/\s/g, "") === k && !skip[x.ci] && !del[i] && !dxOut(x, i) && isB(x.co)) { bd += am(x, i); if (!sxDup[i]) bo += am(x, i); } });
+        if (bd) { byN[nm].now = Math.max(0, byN[nm].now - bd); byN[nm].narrow = false; byN[nm].raw = rw.filter(function(x){ return !isB(x); }); if (bo) { var bg = D.groups.filter(function(g){ return g.items.indexOf(byN[nm]) >= 0; })[0]; bg.items.splice(bg.items.indexOf(byN[nm]) + 1, 0, byN['뇌출혈 진단비'] = { n: '뇌출혈 진단비', now: bo, rec: 0, add: 0, cat: '뇌졸중진단비' }); } } } }
   });
   // 5세대 실손(2026~): 입통원 담보 하나가 급여·비급여(중증·비중증)로 여러 줄 → 보장분석 현황표는 줄을 더해 1억1천으로 보인다.
   // 실손은 한도 안에서 실제 쓴 돈만 나오므로 가장 큰 줄 하나만 센다. 입통원은 입원·통원이 한 한도라 통원 칸도 같은 금액(캡틴 2026-12-23)
@@ -4258,16 +4293,17 @@ function buildFromPdf(ana, prop, who){
   // 현황표에 없는 현재 보장(수술비·특정질병 등)은 회사담보명 그대로 '그 밖의 현재 보장'에 모은다
   var other = {}, covKeys = {};
   Object.keys(ANA_MAP).concat(Object.keys(ANA_NEW)).forEach(function(k){ covKeys[k] = 1; });
-  var day = { d: 0, a: 0 }, hxIn = {};
+  var day = { d: 0, a: 0 }, hxIn = {}; // 암·교통사고처럼 정해진 경우만 나오는 입원일당은 하루 금액에 더하지 않는다(day.o = 뺀 것이 있음)
+  var dyN = function(x, r){ var n = x.co.replace(/\s|\([^()]*(제외|포함)[^()]*\)/g, ""); if (!r.test(n)) return 0; day.o = 1; return 1; }; /*4개언어*/
   ana.extra.forEach(function(x, i){
     if (skip[x.ci] || del[i]) return;
     var c = (x.co + "|" + x.sig).replace(/\s/g, ""), sg = x.sig.replace(/\s/g, "");
-    if (/^질병입원일당/.test(sg)) day.d += am(x, i); else if (/^상해입원일당/.test(sg)) day.a += am(x, i);
+    if (/^질병입원일당/.test(sg)) day.d += dyN(x, /암|뇌|심장|심근|허혈|순환계|특정|중대|희귀|질환|\d대|여성|남성|부인과|중환자|1인실|간병|간호|요양병원|181일/) ? 0 : am(x, i); else if (/^상해입원일당/.test(sg)) day.a += dyN(x, /교통|자동차|특정|중대|골절|화상|레저|중환자|1인실|간병|간호|요양병원|181일/) ? 0 : am(x, i); /*4개언어*/
     if (!covKeys[x.sig] && /입원치료비/.test(c) && !/암|간병|실손/.test(c)) { var hi = byN[/상해/.test(c) ? "상해 입원치료비 (2일 이상)" : "질병 입원치료비 (2일 이상)"]; hi.now = (+hi.now || 0) + am(x, i); hxIn[i] = 1; }
   });
   D.dayNow = day;
   var ocat = {};
-  ana.extra.forEach(function(x, i){ if ((!covKeys[x.sig] || dxOut(x, i)) && !skip[x.ci] && !del[i] && !hxIn[i] && !sxDup[i]) { other[x.co] = (other[x.co] || 0) + am(x, i); if (!ocat[x.co] || /^기타$/.test(ocat[x.co])) ocat[x.co] = String(x.sig || "").replace(/\s/g, ""); } });
+  ana.extra.forEach(function(x, i){ if ((!covKeys[x.sig] || dxOut(x, i)) && !skip[x.ci] && !del[i] && !hxIn[i] && !sxDup[i] && ow(x, i) > 0) { other[x.co] = (other[x.co] || 0) + ow(x, i); if (!ocat[x.co] || /^기타$/.test(ocat[x.co])) ocat[x.co] = String(x.sig || "").replace(/\s/g, ""); } });
   var oi = Object.keys(other).map(function(k){ return { n: k, now: other[k], rec: 0, add: 0, cat: ocat[k] || "" }; });
   // 통합암은 부위마다 줄이 나뉘어도 한 번에 한 부위만 나온다. 같은 계약에 같은 이름이 여러 줄이면 가장 큰 금액 하나만 센다
   var dxSeen = {};
@@ -4276,6 +4312,11 @@ function buildFromPdf(ana, prop, who){
     var it = all ? byN["통합암 진단비"] : oi.filter(function(o){ return o.n === x.co; })[0], p = all ? null : cRule((ana.list || [])[x.ci] || {}, x.co), v = am(x, i) * (p && /가입금액의 2배/.test(p.w) ? 2 : 1); /*4개언어*/
     if (!it || !all && (paidIn({ name: "그 밖의 현재 보장" }, it))) return; /*4개언어*/
     (L || Object.keys(DX_ID)).forEach(function(k){ var id = x.ci + "|" + x.co + "|" + k, old = all ? dxSeen[id] || 0 : 0; if (v <= old) return; dxSeen[id] = v; it.dx = it.dx || {}; it.dx[k] = (it.dx[k] || 0) + v - old; });
+  });
+  ana.extra.forEach(function(x, i){
+    if (!oxs[i] || skip[x.ci] || del[i]) return; var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (!it) return;
+    it.own = 2; if (!it.dx && paidIn({ name: "그 밖의 현재 보장" }, it)) return; /*4개언어*/
+    oxs[i].forEach(function(k){ var id = x.ci + "|" + x.co + "|" + k; if (sxDup[i] && dxSeen[id]) return; dxSeen[id] = 1; it.dx = it.dx || {}; it.dx[k] = (it.dx[k] || 0) + ow(x, i); });
   });
   ana.extra.forEach(function(x, i){
     if (!sxs[i] || sxDup[i] || skip[x.ci] || del[i]) return; var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (!it) return;
