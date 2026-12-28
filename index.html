@@ -182,6 +182,7 @@
   .cmh span{word-break:keep-all} .page table.cpt{font-size:11.5px} .page table.cpt small{font-size:10.5px} .page table.cpt tr.why i{font-size:10.5px} .page table.cpt th{font-size:11px} .page .cmh b{font-size:24px} .page .cmh span{font-size:11.5px} .page table.cpt .ctag{font-size:10.5px}
   /* ==담보찾기 시작== */
   .ck3 table.ck2 th{white-space:nowrap;padding:9px 8px}
+  .ckp{font-size:12px;line-height:1.4;color:#B3122E;font-weight:700;margin-top:2px}
   .cfn{font-size:12px;line-height:1.4;color:#1D4ED8;font-weight:700;margin-top:2px}
   table.cfT{width:100%;border-collapse:collapse;font-size:16px;margin-top:14px;background:#fff}
   table.cfT th{background:#1F2328;color:#fff;padding:9px 12px;text-align:right;white-space:nowrap;font-size:14px} table.cfT th:first-child{text-align:left}
@@ -1500,18 +1501,20 @@ var JOURNEYS_MORE = [
     notes: ["관을 넣는 이 시술이 순환계 통합치료비의 '수술'로 인정되는지는 아직 확인 중이라 그 금액은 넣지 않았어요(확인되면 더 나와요).", "터지지 않은 뇌동맥류는 뇌졸중 진단비 대상이 아니고, 범위가 넓은 뇌혈관질환 진단비에서 나와요.",
             "스텐트처럼 관을 넣는 시술도 '수술'로 봐요(MeAI 안내). 코일 시술도 같은 기준으로 넣었고, 실제 지급은 심사 기준을 따라요.",
             "상급종합병원·권역심뇌혈관질환센터가 아니면 순환계 통합치료비는 하나만 나와요."] },
-  { id: "angina", grp: "뇌·심장", sex: null, icon: "🫀", title: "협심증 → 스텐트 시술", case: "협심증 · 상급종합병원 · 첫해", short: "협심증 스텐트",
+  { id: "angina", grp: "뇌·심장", sex: null, icon: "🫀", title: "협심증 → 스텐트 시술 → 중환자실", case: "협심증 · 상급종합병원 · 첫해", short: "협심증 스텐트",
     steps: [
       { ic: "🩺", t: "심장 혈관 CT로 진단", d: "좁아진 심장 혈관을 찾아요", pays: [{ i: "허혈성심장질환 진단비" }, { i: R274, k: { ct: 1 } }, { i: R275, k: { ct: 1 } }] },
-      { ic: "🩹", t: "스텐트 시술 · 입원 3일", d: "관을 넣어 혈관을 넓혀요", pays: [{ i: R274, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: R275, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] } ],
-    notes: ["협심증은 급성심근경색 진단비 대상이 아니고, 범위가 넓은 허혈성심장질환 진단비에서 나와요.",
+      { ic: "🩹", t: "스텐트 시술 · 입원 3일", d: "관을 넣어 혈관을 넓혀요", pays: [{ i: R274, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: R275, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] },
+      { ic: "🚑", t: "중환자실 치료", d: "수술 뒤 집중 치료", pays: [{ i: R274, k: { icu: 1 } }, { i: R275, k: { icu: 1 } }] } ],
+    notes: ["중환자실 금액은 종합병원 이상의 중환자실에서 치료받았을 때 나와요. 중환자실에 가지 않으면 그 금액만큼 줄어요.", "협심증은 급성심근경색 진단비 대상이 아니고, 범위가 넓은 허혈성심장질환 진단비에서 나와요.",
             "스텐트처럼 관을 넣는 시술도 '수술'로 봐요(MeAI 안내). 특정혈전치료비는 혈전용해와 제거술을 둘 다 받을 때만 나와 이 예시엔 넣지 않았어요.",
             "허혈성심장질환 진단비는 가입 90일 안 10%, 1년 안 50%, 그 뒤 100%예요."] },
-  { id: "afib", grp: "뇌·심장", sex: null, icon: "💓", title: "심방세동(부정맥) → 전극도자 절제술", case: "심방세동 · 상급종합병원 · 첫해", short: "심방세동 시술",
+  { id: "afib", grp: "뇌·심장", sex: null, icon: "💓", title: "심방세동(부정맥) → 전극도자 절제술 → 중환자실", case: "심방세동 · 상급종합병원 · 첫해", short: "심방세동 시술",
     steps: [
       { ic: "🩺", t: "심장 CT로 시술 준비", d: "심장 모양을 미리 살펴요", pays: [{ i: R274, k: { ct: 1 } }, { i: R275, k: { ct: 1 } }] },
-      { ic: "🩹", t: "전극도자 절제술 · 입원 3일", d: "가는 관을 넣어 잘못된 전기 신호가 나오는 곳을 없애요", pays: [{ i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] } ],
-    notes: ["관을 넣는 이 시술이 순환계 통합치료비의 '수술'로 인정되는지는 아직 확인 중이라 그 금액은 넣지 않았어요(확인되면 더 나와요).", "심방세동 같은 부정맥은 뇌혈관·허혈성심장질환 진단비 대상이 아니에요. 특정순환계질환 통합치료비(52개 질병코드)가 이 빈자리를 맡아요.",
+      { ic: "🩹", t: "전극도자 절제술 · 입원 3일", d: "가는 관을 넣어 잘못된 전기 신호가 나오는 곳을 없애요", pays: [{ i: R274, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: R275, k: { surg: 1 }, why: "수술(관 시술 포함)" }, { i: "질병 수술비" }, { i: "상급종합병원 질병수술비" }, { i: "상급종합 2-3인실 입원일당", days: 3 }] },
+      { ic: "🚑", t: "중환자실 치료", d: "수술 뒤 집중 치료", pays: [{ i: R274, k: { icu: 1 } }, { i: R275, k: { icu: 1 } }] } ],
+    notes: ["중환자실 금액은 종합병원 이상의 중환자실에서 치료받았을 때 나와요. 중환자실에 가지 않으면 그 금액만큼 줄어요.", "심방세동 같은 부정맥은 뇌혈관·허혈성심장질환 진단비 대상이 아니에요. 특정순환계질환 통합치료비(52개 질병코드)가 이 빈자리를 맡아요.",
             "스텐트처럼 관을 넣는 시술도 '수술'로 봐요(MeAI 안내). 전극도자 절제술도 같은 기준으로 넣었고, 실제 지급은 심사 기준을 따라요.",
             "약만 먹는 치료는 통합치료비의 수술·중환자실 항목에 해당하지 않아요."] },
   { id: "aorta", grp: "뇌·심장", sex: null, icon: "🫀", title: "대동맥류·대동맥박리 → 인조혈관 수술 → 중환자실", case: "대동맥류 · 상급종합병원 · 첫해", short: "대동맥 수술",
@@ -1712,7 +1715,8 @@ var COV_PANELS = [
     { k: "b3", n: "뇌출혈 진단", s: "뇌출혈", b: 2000, opt: 1 }, { k: "h1", n: "허혈성심장 진단", s: "허혈성", b: 3000, table: 1 }, { k: "h2", n: "급성심근경색 진단", s: "심근경색", b: 2000, table: 1 } ]},
   { t: "실손의료비·수술·입원", axes: [
     { k: "m1", n: "질병 입원(실손)", s: "질병입원", b: 5000, table: 1 }, { k: "m2", n: "질병 통원(실손)", s: "질병통원", b: 30, table: 1 }, { k: "m3", n: "상해 입원(실손)", s: "상해입원", b: 5000, table: 1 }, { k: "m4", n: "상해 통원(실손)", s: "상해통원", b: 30, table: 1 },
-    { k: "sd", n: "질병 수술비", s: "질병수술", b: 1000 }, { k: "sa", n: "상해 수술비", s: "상해수술", b: 1000 }, { k: "s5", n: "1~5종 수술비", s: "1~5종 수술", b: 1000, opt: 1, max: 1 }, { k: "sn", n: "N대 수술비 (130대 등)", s: "N대 수술", b: 1000, opt: 1, max: 1 }, { k: "dy", n: "입원일당(하루)", s: "입원일당", b: 10, max: 1 }, { k: "hx", n: "입원치료비(2일 이상)", s: "입원치료비", b: 100, max: 1 } ]},
+    { k: "sd", n: "질병 수술비", s: "질병수술", b: 1000 }, { k: "sa", n: "상해 수술비", s: "상해수술", b: 1000 }, { k: "s5", n: "1~5종 수술비", s: "1~5종 수술", b: 1000, opt: 1, max: 1 }, { k: "sn", n: "N대 수술비 (130대 등)", s: "N대 수술", b: 1000, opt: 1, max: 1 }, { k: "dy", n: "입원일당(하루)", s: "입원일당", b: 10, max: 1 },
+    { k: "dr", n: "1인실 등 병실 입원일당(하루)", s: "병실 일당", b: 20, max: 1, opt: 1 }, { k: "dc", n: "암·중환자실 등 입원일당(하루)", s: "암·중환자 일당", b: 10, max: 1, opt: 1 }, { k: "hx", n: "입원치료비(2일 이상)", s: "입원치료비", b: 100, max: 1 } ]},
   { t: "운전자·기타 비용", axes: [
     { k: "t1", n: "교통사고 처리지원금", s: "처리지원", b: 20000 }, { k: "t2", n: "변호사 선임비용", s: "변호사", b: 5000 }, { k: "t3", n: "벌금", s: "벌금", b: 3000 }, { k: "t4", n: "자동차사고 부상치료비", s: "부상치료", b: 30 }, { k: "l1", n: "일상생활 배상책임", s: "배상책임", b: 10000 }, { k: "o1", n: "치아 치료비", s: "치아", b: 150 }, { k: "o2", n: "골절·화상", s: "골절·화상", b: 100 }, { k: "o9", n: "그 밖의 담보", s: "기타", b: 5000, opt: 1 } ]}
 ];
@@ -1722,6 +1726,7 @@ function covAxis(n){
   if (careParse(n)) return [];
   if (/후유/.test(s)) return /상해질병|질병상해/.test(s) ? ["dh", "ah"] : /질병/.test(s) ? ["dh"] : ["ah"];
   if (/사망/.test(s)) return /질병/.test(s) ? ["dd"] : ["ad"];
+  if (/일당/.test(s) || /입원(보장|급여금|특약|비)?(특약)?$/.test(s) && !/치료비|의료비/.test(s)) { if (/요양병원|통원/.test(s)) return ["o9"]; return /1인실|2[-~·]?3인실|상급병실/.test(s) ? ["dr"] : /암|중환자|뇌|심장|심근|허혈|순환계|\d대/.test(s) ? ["dc"] : ["dy"]; } /*4개언어*/
   if (/실손|의료비|처방조제/.test(s)) return /통원|처방/.test(s) ? [/^상해통원/.test(s) ? "m4" : "m2"] : [/^상해입원/.test(s) ? "m3" : "m1"];
   if (/진단/.test(s)) {
     if (/일과성/.test(s)) return ["o9"]; // 일과성뇌허혈발작의 '허혈'이 심장 칸에 걸리던 것 /*4개언어*/
@@ -1768,7 +1773,7 @@ function covAxes0(){
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (it.own === 3 ? ["s5"] : it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n).map(function(k){ return other[it.n] ? k : axNar(it.n, k); })).forEach(function(k){ var x = by[k]; if (!x || /^[ad]h$/.test(k) && /암|뇌|심장|순환계/.test(it.n) || k === "ah" && INJ_SP.test(it.n.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""))) return; /*4개언어*/
+    (it.own === 3 ? ["s5"] : it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : /일당/.test(it.cat) ? covAxis(/일당|입원/.test(it.n) ? it.n : it.cat) : covAxis(it.cat)) : covAxis(it.n).map(function(k){ return other[it.n] ? k : axNar(it.n, k); })).forEach(function(k){ var x = by[k]; if (!x || /^[ad]h$/.test(k) && /암|뇌|심장|순환계/.test(it.n) || k === "ah" && INJ_SP.test(it.n.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""))) return; /*4개언어*/
       if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
@@ -2279,6 +2284,12 @@ function cfLine(i){
   if (!h.length || (M.d.noAna || ok(false)) && (M.d.noProp || ok(true))) return ""; // 두 칸 다 ⭕면 덧붙이지 않는다
   return '<div class="cfn">📄 ' + h.slice(0, 2).map(function(it){ return cfNm(it) + [["now", "지금", " "], ["add", "이번 제안", " +"]].map(function(k){ var v = k[0] === "now" ? wv(it) : +it.add || 0; return v > 0 ? " · " + ct(k[1]) + k[2] + won(v) : ""; }).join(""); }).join("<br>📄 ") + cfMore(h.length - 2) + "</div>";
 }
+// 이 병으로 수술·중환자실 치료를 받으면 특정순환계질환 통합치료비에서 나오는 금액 (캡틴 2026-12-28)
+function ckPay(c){
+  if (c.by.indexOf(R274) < 0) return "";
+  var a = utFor(R274, M.byName[R274]), b = utFor(R275, M.byName[R275]), sum = function(k){ return won((a ? a[k] : 0) + (b ? b[k] : 0)); };
+  return a || b ? '<div class="ckp">' + esc((b ? "🏥 상급종합병원에서 수술하면 {s} · 중환자실 {i}" : "수술하면 {s} · 중환자실 {i}").replace("{s}", sum("surg")).replace("{i}", sum("icu"))) + '</div>' : "";
+}
 function cfV(n, k){ var it = M.byName[n]; if (!it || !(wv(it) || +it.add)) it = n === R274 ? M.byName[R275] : null; if (k === "now" && M.b) it = it && M.b.byName[it.n]; return it && !(k === "now" && it.narrow) ? +it[k] || 0 : 0; }
 // 암 종류마다 줄이 따로 나오는 통합암은 한 담보로 묶는다. 종류마다 금액이 같으면 그 금액, 다르면 가장 큰 금액과 종류별 금액을 함께 적는다
 function cfMerge(list, nm, amt, renew){
@@ -2492,12 +2503,53 @@ var XP = [
   [/^중증질환자\(?심장질환\)?산정특례대상진단비/, { at: { heart: 1, angina: 1, afib: 1 } }],
   [/^암수술비(\((최초1회한?|매회|매회지급|수술1회당)\))*$/, { mode: "each", keys: ["surg", "dv"] }]
 ];
+// ---------- 지금 보험 담보 이름이 조금씩 달라도 치료 예시에 잇는다 (캡틴 2026-12-28 "세 가지 다") ----------
+// 이름이 딱 그 치료만 뜻할 때만. 약관에서 가입금액 전부가 나오지 않거나, 이름에 다른 조건이 붙거나, '…특약'인데 약관이 없으면 넣지 않는다
+var NX_R = ["rad", "imrt", "pro", "ion"], NX_D = ["chemo", "tgt", "imm", "dt"], NX = [
+  [/^뇌혈관질환수술$/, { at: { stroke: 2, ich: 1, aneurysm: 1 } }], [/^뇌졸중수술$/, { at: { stroke: 2, ich: 1 } }], [/^뇌출혈수술$/, { at: { ich: 1 } }], [/^뇌경색증?수술$/, { at: { stroke: 2 } }], /*4개언어*/
+  [/^(허혈성?)?심장질환수술$/, { at: { heart: 1, angina: 1 } }], [/^급성심근경색증?수술$/, { at: { heart: 1 } }], [/^(뇌졸중|뇌경색증?|뇌혈관질환)?혈전용해치료$/, { at: { stroke: 1 } }], /*4개언어*/
+  [/^암(직접치료)?수술$/, { mode: "each", keys: ["surg", "dv"] }], [/^(암(다빈치|레보아이|다빈치·레보아이)로봇|(다빈치|레보아이|다빈치·레보아이)?로봇암)수술$/, { mode: "first", keys: ["dv"] }], /*4개언어*/
+  [/^암?항암(방사선·?약물|약물·?방사선)치료$/, { mode: "first", keys: NX_R.concat(NX_D) }], [/^암?항암방사선치료$/, { mode: "first", keys: NX_R }], [/^암?항암약물치료$/, { mode: "first", keys: NX_D }], /*4개언어*/
+  [/^항암중입자방사선치료$/, { mode: "first", keys: ["ion"] }], [/^항암양성자방사선치료$/, { mode: "first", keys: ["pro"] }], [/^항암(방사선치료)?세기조절(방사선)?(치료)?$/, { mode: "first", keys: ["imrt"] }], /*4개언어*/
+  [/^표적항암약물허가치료$/, { mode: "first", keys: ["tgt", "imm"] }], [/^특정면역항암약물허가치료$/, { mode: "first", keys: ["imm"] }] /*4개언어*/
+];
+function nowKey(n){ return n.replace(/\([^()]*\)|\[[^\[\]]*\]/g, "").replace(/^[^가-힣]+/, "").replace(/^(무배당|무|갱신형|비갱신형|계속받는|계속받을수있는|신)+(?=뇌|심장|허혈|급성|혈전|암|항암|표적|특정|다빈|레보|로봇)/, "").replace(/([ⅠⅡⅢⅣⅤ]|[A-Za-z\d]+|특별약관|특약|보장|담보|갱신형)+$/, "").replace(/(치료|수술)(비용|비|자금|급여금|보험금|금)?(특별약관|특약|보장|담보|[ⅠⅡⅢⅣⅤ])*[A-Za-z]?$/, "$1").replace(/및|,|\//g, "·"); } /*4개언어*/
+function nxFull(p){ // 약관에 적힌 금액이 가입금액 그대로인가 (작은 암·두 번째부터는 따로 줄어도 된다)
+  var sm = /유사|소액|작은 암|갑상선|피부|제자리|상피내|경계|점막|비침습|두 번째|2회|1년|90일|미만|감액/, w = String(p.w || ""); /*4개언어*/
+  if (/수술 30%|비관혈|만원/.test(w) || (w.match(/[^.·,]*\d+%/g) || []).some(function(x){ return !/100%$/.test(x) && !sm.test(x); })) return false; /*4개언어*/
+  return !p.t || Object.keys(p.t).every(function(h){
+    if (/1년 (안|미만)|1년안|90일/.test(h) && !/1년 (이상|이후)/.test(h)) return true; /*4개언어*/
+    var b = +((h.match(/([\d,]+)만원/) || [])[1] || "1").replace(/,/g, ""); /*4개언어*/
+    return Object.keys(p.t[h]).every(function(k){ return p.t[h][k] === b || sm.test(k.replace(/\([^()]*제외[^()]*\)/g, "")); }); /*4개언어*/
+  });
+}
+function nowEx(n, c){
+  var s = String(n || "").replace(/\s/g, ""), h, p, o, no, pr = (s.match(/\([^()]*\)|\[[^\[\]]*\]/g) || []).filter(function(x){ return !/제외\)$|유사암포함|^\((최초|연간?\d|매회|매회지급|수술\d회당|치료당|회당|각|\d+회(한|지급)|간편|건강|통합간편|고지통합|간편고지|간편N|N|무|갱신형?|비갱신형?|무배당|다빈치|레보아이|급성뇌심|면책없음|감액없음|토모테라피|급여)/.test(x); }); /*4개언어*/
+  h = NX.filter(function(r){ return r[0].test(nowKey(s)); })[0]; if (!h || pr.length || /체증|\d대/.test(s) || /\(급여\)/.test(s) && !/약물치료|방사선치료|수술/.test(s)) return null; /*4개언어*/
+  p = cRule(c || {}, n); if (p ? !nxFull(p) : /특약/.test(s)) return null; /*4개언어*/
+  no = noxOf(n, c); if (/특정암제외/.test(s)) no = no.concat(["prostate", "prostate_ion", "prostate_robot"]); /*4개언어*/
+  o = JSON.parse(JSON.stringify(h[1])); if (o.mode === "each" && /최초|연간?1회|1회지급|\(1회한/.test(s)) o.mode = "first"; /*4개언어*/
+  if (no.length) o.no = no; if (/상급종합/.test(s)) o.hosp = 1; return o; /*4개언어*/
+}
+// 타사 암 주요치료비가 치료마다 나뉘어 있으면(수술시·항암방사선치료시·항암약물치료시·중환자실) 그 치료에만 넣는다. 나뉘지 않은 것은 null
+function mjOf(n){
+  var s = String(n || "").replace(/\s/g, ""), z = s.replace(/\([^()]*제외[^()]*\)/g, ""), k = [], o; if (!/주요치료/.test(s)) return null; /*4개언어*/
+  o = { mode: "first", keys: k }; if (/상급종합|암센터|암전문/.test(z)) o.hosp = 1; /*4개언어*/
+  if (/유사암|소액암|갑상선암|기타피부암/.test(z) && !/포함/.test(z)) { o.thy = "only"; } /*4개언어*/
+  var q = z.replace(/^.*?주요치료비?/, ""); /*4개언어*/
+  if (/중환자|입원/.test(q)) { o.keys = []; return o; } /*4개언어*/
+  if (/수술/.test(q)) k.push("surg", "dv"); if (/방사선/.test(q)) k.push.apply(k, NX_R); if (/약물/.test(q)) k.push.apply(k, NX_D); /*4개언어*/
+  if (k.length >= 10) k.length = 0; // 세 가지 다 적혀 있으면 나뉘지 않은 것
+  if (/^비급여|\(비급여\)/.test(z) && !k.length) k.push("tgt", "imm", "pro", "ion"); /*4개언어*/
+  if (!k.length) { if (!o.thy) return null; k.push("surg", "dv", "surgS", "dvS"); k.push.apply(k, NX_R.concat(NX_D)); }
+  return o;
+}
 function xpFind(n){ var s = polNorm(n), x = XP.filter(function(r){ return r[0].test(s); })[0]; return x ? { n: n, ex: x[1] } : null; }
 function polFindX(g, it){
   if (g.name === "그 밖의 현재 보장" && /^(특정순환계|\d+대(순환계|심장))/.test(polNorm(it.n))) return null; // 회사마다 들어가는 병이 달라 이름만으로 모른다
-  return polFind(it.rider || it.n) || (/^그 밖의/.test(g.name) ? xpFind(it.n) : null);
+  return it.mj ? { n: it.n, ex: it.mj, hosp: it.mj.hosp } : polFind(it.rider || it.n) || (/^그 밖의/.test(g.name) ? xpFind(it.n) || (it.xp ? { n: it.n, ex: it.xp, hosp: it.xp.hosp } : null) : null);
 }
-function paidIn(g, it){ if (it.dx || it.jong === 5 || it.sx && Object.keys(it.sx).length) return true; var p = polFindX(g, it); return !!(p && p.ex && !p.ex.sx); } // 치료 예시 계산에 들어가는 담보인가
+function paidIn(g, it){ if (it.dx || it.jong === 5 || it.sx && Object.keys(it.sx).length) return true; var p = polFindX(g, it); return !!(p && p.ex && !p.ex.sx && !(p.ex.keys && !p.ex.keys.length)); } // 치료 예시 계산에 들어가는 담보인가
 // ==해지전 끝==
 // ==순서 시작== 만드는 도구: 02_자료/담보풀이 (이 구간은 도구가 다시 쓴다)
 // 요약형·PT형의 내용 순서를 바꾸고 뺄 것을 고른다 (캡틴 2026-12-18 "쉽게 빼고 순서를 바꾸고"). 이 기기에만 저장하고 고객 정보는 담지 않는다
@@ -3333,7 +3385,7 @@ function renderPt(){
   }
 
   // 1. 표지 + 핵심 3 + 보험료
-  var top3 = (d.noProp ? M.js.slice().sort(function(a, b){ return b.now - a.now; }) : M.top).slice(0, 3); // 제안이 없으면 지금 보험으로 많이 받는 순
+  var top3 = topPick(); // 제안이 없으면 지금 보험으로 많이 받는 순
   ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">보장 제안</div><div class="cvt">' + esc(d.customer) + ' 님을 위한<br>보장 이야기</div>'
     + '<div class="cvw">' + esc(d.agent) + ' 컨설턴트 · ' + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
@@ -3400,11 +3452,11 @@ function renderPt(){
     rg += '<div><div class="rgt">' + g.title + '</div>' + inner + '</div>';
   });
   var rows = RANGES.checks.map(function(c, ci){ var a = c.by.some(function(n){ return M.has(n, false); }), b = c.by.some(function(n){ return M.has(n, true); });
-    var lost = M.b && a && !b && !cfHit(ci, true).length; return '<tr class="' + (!a && b && !cfHit(ci).length ? 'gain' : lost ? 'lost' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small>' + (lost ? ' <i class="pst px">해지로 없어짐</i>' : '') + cfLine(ci) + '</td><td class="c">' + (M.d.noAna ? '–' : a ? (M.hpOnly(c, false) ? '⭕🏥' : '⭕') : cfHit(ci).length ? '📄' : '❌') + '</td><td class="c">' + (b ? (M.hpOnly(c, true) ? '⭕🏥' : '⭕') : cfHit(ci, true).length ? '📄' : '❌') + '</td></tr>'; });
+    var lost = M.b && a && !b && !cfHit(ci, true).length; return '<tr class="' + (!a && b && !cfHit(ci).length ? 'gain' : lost ? 'lost' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small>' + (lost ? ' <i class="pst px">해지로 없어짐</i>' : '') + ckPay(c) + cfLine(ci) + '</td><td class="c">' + (M.d.noAna ? '–' : a ? (M.hpOnly(c, false) ? '⭕🏥' : '⭕') : cfHit(ci).length ? '📄' : '❌') + '</td><td class="c">' + (b ? (M.hpOnly(c, true) ? '⭕🏥' : '⭕') : cfHit(ci, true).length ? '📄' : '❌') + '</td></tr>'; });
   var half = Math.ceil(rows.length / 2);
   var sRange = ('<div class="slide">' + kick('보장 범위') + '<h2>좁은 담보를 <em>넓은 담보</em>가 감싸요</h2><p class="sub">회색 = 현재 가진 담보 · 빨강·보라 = 이번 제안</p><div class="rg3">' + rg + '</div>'
     + (d.noProp ? '<h3 class="h3">이런 병이면 받을 수 있나요? 지금 보험으로 <em>' + M.nNow + '가지</em></h3>' : '<h3 class="h3">이런 병이면 받을 수 있나요? 현재 <em style="color:var(--sub)">' + curN('가지') + '</em> → 제안 후 <em>' + M.nAft + '가지</em></h3>')
-    + '<div class="ck3"><table class="ck2"><tr><th>병</th><th>현재</th><th>제안</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>병</th><th>현재</th><th>제안</th></tr>' + rows.slice(half).join('') + '</table></div>' + '<p class="cfk">' + esc("⭕ = 이 병에 해당하는 담보가 있어요 · ❌ = 없어요" + (M.b ? " · 현재 = 해지·삭제하기 전 보험 전부" : "")) + '</p>' + (RANGES.checks.some(function(c, ci){ return cfHit(ci, true).length; }) ? '<p class="cfn" style="font-size:13px;margin:8px 0 0">' + esc("📄 = 보장분석·가입설계서에 이름이 있는 담보예요. 어떤 경우에 나오는지는 그 담보 약관으로 확인해요 (위 가지 수에는 안 넣었어요)") + '</p>' : '') + (RANGES.checks.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:8px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 표시 병은 상급종합병원·권역심뇌혈관질환센터에서 치료할 때만 보상돼요 (일반 특정순환계질환 통합치료비 없이 상급종합·권역센터 담보만 가입)")+'</p>' : '')
+    + '<div class="ck3"><table class="ck2"><tr><th>병</th><th>현재</th><th>제안</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>병</th><th>현재</th><th>제안</th></tr>' + rows.slice(half).join('') + '</table></div>' + '<p class="cfk">' + esc("⭕ = 이 병에 해당하는 담보가 있어요 · ❌ = 없어요" + (M.b ? " · 현재 = 해지·삭제하기 전 보험 전부" : "")) + '</p>' + (RANGES.checks.some(ckPay) ? '<p class="ckp" style="font-size:13px;margin:8px 0 0">' + esc("수술·중환자실 금액은 특정순환계질환 통합치료비에서 나와요. 수술은 1번 할 때마다, 중환자실(종합병원 이상)은 한 해 1번이고 가입 1년 안에는 절반이에요.") + '</p>' : '') + (RANGES.checks.some(function(c, ci){ return cfHit(ci, true).length; }) ? '<p class="cfn" style="font-size:13px;margin:8px 0 0">' + esc("📄 = 보장분석·가입설계서에 이름이 있는 담보예요. 어떤 경우에 나오는지는 그 담보 약관으로 확인해요 (위 가지 수에는 안 넣었어요)") + '</p>' : '') + (RANGES.checks.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:8px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 표시 병은 상급종합병원·권역심뇌혈관질환센터에서 치료할 때만 보상돼요 (일반 특정순환계질환 통합치료비 없이 상급종합·권역센터 담보만 가입)")+'</p>' : '')
     + src('메리츠 약관 질병코드 기준 · 다른 회사 뇌졸중·급성심근경색 진단비는 범위가 조금 다를 수 있어요') + '</div>');
 
   // 4. 담보별 설명: 설계서에 제안한(add > 0) 담보를 분야 순서대로 모두. 12개씩 한 장 (풀담보면 장이 늘어남)
@@ -4004,7 +4056,7 @@ function polAug(j, steps){
   var M17T = { surg: "surgS", dv: "surgS", surgS: "surgS", dvS: "surgS", rad: "radT", pro: "radT", radT: "radT", chemo: "chemoT", tgt: "chemoT", imm: "chemoT", chemoT: "chemoT" };
   return steps.map(function(s, si){
     var ks = {}, add = [];
-    s.pays.forEach(function(q){ if (q.k) Object.keys(q.k).forEach(function(k){ ks[k] = Math.max(ks[k] || 0, q.k[k]); }); });
+    s.pays.forEach(function(q){ if (q.k) Object.keys(q.k).forEach(function(k){ ks[k] = Math.max(ks[k] || 0, q.k[k]); }); if (q.i === "항암중입자방사선치료비") ks.ion = 1; if (q.i === "항암약물치료비") ks.dt = 1; }); /*4개언어*/
     L.forEach(function(o){
       var e = o.p.ex, nm = o.it.n;
       if (e.mode === "diag") { if (si === 0 && !thy) add.push({ i: nm, it: o.it, why: W.diag, r: o.it.mix || 1 }); return; }
@@ -4020,7 +4072,7 @@ function polAug(j, steps){
         if (Object.keys(k2).length) add.push({ i: nm, k: k2 });
         return;
       }
-      if (e.thy === "only" ? !thy : (thy && !e.tr)) return;
+      if ((e.thy === "only" ? !thy : (thy && !e.tr)) || e.no && e.no.indexOf(j.id) >= 0) return;
       var keys = e.keys.slice();
       if (thy) keys = keys.concat(keys.map(function(k){ return { rad: "radT", chemo: "chemoT", imrt: "radT" }[k]; }).filter(Boolean));
       var hit = keys.filter(function(k){ return ks[k]; }); if (!hit.length) return;
@@ -4335,7 +4387,8 @@ function buildFromPdf(ana, prop, who){
   var ow = function(x, i){ return am(x, i) - (uaMin[i] ? uaMin[i].m : 0); }; // 따로 두는 금액
   var sxSeen = {}, sxDup = {}, sxs = ana.extra.map(function(x, i){ var o = sxNar(x.co, x.sig) || (oxs[i] ? 1 : 0), id = x.ci + "|" + x.co + "|" + x.amt; if (sxSeen[id] && sxSeen[id].g !== x.sig && (o || sxSeen[id].o)) sxDup[i] = 1; else sxSeen[id] = { g: x.sig, o: o }; return o; }); // 한 담보가 질병·상해 두 칸에 적힌 것은 한 번만
   sxs = sxs.map(function(o, i){ return oxs[i] ? 0 : o; });
-  var dxOut = function(x, i){ return x.sig.replace(/\s/g, "") === "일반암진단비" && Array.isArray(dxs[i]) || !!sxs[i] || !!oxs[i]; }; /*4개언어*/
+  var mjs = ana.extra.map(function(x){ return String(x.sig || "").replace(/\s/g, "") === "암주요치료비" ? mjOf(x.co) : null; }); /*4개언어*/
+  var dxOut = function(x, i){ return !!mjs[i] || x.sig.replace(/\s/g, "") === "일반암진단비" && Array.isArray(dxs[i]) || !!sxs[i] || !!oxs[i]; }; /*4개언어*/
   ana.extra.forEach(function(x, i){ if (dxOut(x, i) && !skip[x.ci] && !del[i]) { var k = x.sig.replace(/\s/g, ""); cut[k] = (cut[k] || 0) + (uaMin[i] && uaMin[i].one ? ow(x, i) : am(x, i)); } });
   ana.order.forEach(function(k){
     var c = ana.cov[k], nm = ANA_MAP[k], nw = ANA_NEW[k];
@@ -4395,6 +4448,10 @@ function buildFromPdf(ana, prop, who){
   ana.extra.forEach(function(x, i){ // 병 종수술비는 그 종으로 정해진 치료 예시에 더한다
     var s = String(x.co).replace(/\s/g, ""), g = jgOf(s); if (!(+g > 0 && g < 6) || skip[x.ci] || del[i] || !/질병/.test(s) || /상해|재해|암|이식|로봇|특정|\d+대|비뇨|부인|여성|남성|치아|골절|화상|뇌|심장|허혈|순환/.test(s)) return; /*4개언어*/
     var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (it) it.jong = g;
+  });
+  ana.extra.forEach(function(x, i){
+    if (skip[x.ci] || del[i]) return; var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (!it || it.mj) return;
+    if (mjs[i]) it.mj = mjs[i]; else if (!it.xq && !it.dx && !it.jong && !Object.keys(it.sx || {}).length && !paidIn({ name: "그 밖의 현재 보장" }, it)) { it.xp = nowEx(x.co, (ana.list || [])[x.ci]); if (!it.xp) it.xq = 1; } else if (it.xp && !nowEx(x.co, (ana.list || [])[x.ci])) { delete it.xp; it.xq = 1; } /*4개언어*/
   });
   var extraNew = [], careNew = [], s130 = {}, plus = { "상해": {}, "질병": {} }, matched = 0;
   prop.riders.forEach(function(x){
@@ -5863,6 +5920,12 @@ function jsDef(){ var d = DATA || {}; if (!JOURNEYS_TOP.length) { var off = Arra
 function jsSel(){ var d = DATA || {}; return Array.isArray(d.jsSel) ? d.jsSel : jsDef(); }
 function sxSel(){ var d = DATA || {}; return Array.isArray(d.sxSel) ? d.sxSel : SX_ID; }
 function jsList(){ var s = jsSel(), l = jsAll().filter(function(j){ return s.indexOf(j.id) >= 0; }); if (l.length) return l; var df = jsDef(); return jsAll().filter(function(j){ return df.indexOf(j.id) >= 0; }); }
+// 표지 세 칸: 고른 것(DATA.topSel)을 앞에 두고 남는 칸은 많이 늘어나는 순서로 채운다 (캡틴 2026-12-28)
+function topPick(){
+  var a = DATA.noProp ? M.js.slice().sort(function(x, y){ return y.now - x.now; }) : M.top;
+  var s = (Array.isArray(DATA.topSel) ? DATA.topSel : []).map(function(id){ return M.js.filter(function(x){ return x.j.id === id; })[0]; }).filter(Boolean);
+  return s.concat(a.filter(function(x){ return s.indexOf(x) < 0; })).slice(0, 3);
+}
 function sxList(){ var s = sxSel(), l = sxAll().filter(function(e){ return s.indexOf(e.id) >= 0; }); return l.length ? l : SURG_EX; }
 function jsIsBase(j){ return j.grp === "뇌·심장" || JOURNEYS_BASE.indexOf(j) >= 0; }
 var JP_T = {
@@ -5878,6 +5941,12 @@ var JP_X = {
   vi: { cM: "5 ung thư hàng đầu ở nam", cF: "5 ung thư hàng đầu ở nữ", rkf: "Hạng {n}", src: "Nguồn xếp hạng: Thống kê đăng ký ung thư quốc gia Hàn Quốc 2023 (Bộ Y tế – Phúc lợi, Trung tâm Ung thư Quốc gia, công bố 1/2026) · theo số ca mới", cnt: "Bật {a} / {b}", note: "Ví dụ ung thư là các ca điều trị chi phí cao của 5 loại ung thư hàng đầu ở nam và nữ (Thống kê đăng ký ung thư quốc gia Hàn Quốc 2023). Mặc định bật 5 loại theo giới tính của khách và các ví dụ não · tim. Ví dụ đã chọn áp dụng cho bản tóm tắt · PT · in · liên kết gửi khách. Chọn càng nhiều, bản đề xuất càng dài." },
   ru: { cM: "Топ-5 видов рака у мужчин", cF: "Топ-5 видов рака у женщин", rkf: "{n}-е место", src: "Источник рейтинга: Национальная статистика рака Кореи 2023 (Минздрав, Национальный онкоцентр, январь 2026) · по числу новых случаев", cnt: "Вкл. {a} из {b}", note: "Примеры по раку — дорогостоящие курсы лечения для 5 самых частых видов рака у мужчин и женщин (Национальная статистика рака Кореи, 2023). По умолчанию включены 5 видов по полу клиента и примеры по мозгу и сердцу. Выбор действует в кратком виде, PT, печати и ссылке для клиента. Чем больше выбрано, тем длиннее предложение." }
 }[(document.documentElement.lang || "ko").slice(0, 2)];
+var JP_C = {
+  ko: { on: "맨 앞 {n}", off: "맨 앞에", bar: "맨 앞 세 칸", auto: "자동", full: "맨 앞에는 세 개까지 넣을 수 있어요. 먼저 하나를 빼 주세요." }, /*4개언어*/
+  zh: { on: "首页 {n}", off: "放首页", bar: "首页三格", auto: "自动", full: "首页最多放3个。请先取消一个。" },
+  vi: { on: "Trang đầu {n}", off: "Lên trang đầu", bar: "Ba ô trang đầu", auto: "tự động", full: "Trang đầu chỉ để được 3 ví dụ. Hãy bỏ bớt một ví dụ trước." },
+  ru: { on: "Обложка {n}", off: "На обложку", bar: "Три карточки на обложке", auto: "авто", full: "На обложке не больше 3 примеров. Сначала уберите один." }
+}[(document.documentElement.lang || "ko").slice(0, 2)];
 if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[jpk];
 (function(){
   if (CUST || !JP_T) return;
@@ -5885,7 +5954,7 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
   var b = document.createElement("button"); b.id = "bJs"; b.type = "button"; b.textContent = JP_T.btn; b.title = JP_T.h;
   anchor.insertAdjacentElement("afterend", b);
   var box = document.createElement("div"); box.className = "pbox"; box.id = "jsBox";
-  box.innerHTML = '<div class="pwin lk jsw"><div class="phd"><b></b><button type="button" class="jx">✕</button></div><div class="psafe"></div><input type="search" id="jsFind" autocomplete="off"><div id="jsTabs"></div><div id="jsList"></div><div class="msg" id="jsMsg" role="status"></div><div class="row"><button type="button" id="jsReset"></button><button type="button" class="pri" id="jsOk"></button></div></div>';
+  box.innerHTML = '<div class="pwin lk jsw"><div class="phd"><b></b><button type="button" class="jx">✕</button></div><div class="psafe"></div><input type="search" id="jsFind" autocomplete="off"><div id="jsTop"></div><div id="jsTabs"></div><div id="jsList"></div><div class="msg" id="jsMsg" role="status"></div><div class="row"><button type="button" id="jsReset"></button><button type="button" class="pri" id="jsOk"></button></div></div>';
   document.body.appendChild(box);
   box.querySelector(".phd b").textContent = JP_T.h; box.querySelector(".psafe").textContent = JP_T.note;
   box.querySelector("#jsFind").placeholder = JP_T.find;
@@ -5897,6 +5966,7 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
     + "#jsList label{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:14px;font-weight:600}"
     + "#jsList label.on{border-color:var(--red);background:#FFF5F5}#jsList input{width:18px;height:18px;accent-color:var(--red);flex:none}#jsList small{display:block;font-weight:500;color:var(--sub);font-size:12px}"
     + "#jsList label:not(.on) span{color:#4B5563;font-weight:500}#jsList label:not(.on) small{color:#9CA3AF}#jsList em.jt{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:3px 9px;white-space:nowrap}"
+    + "#jsList .jtop{flex:none;margin-left:auto;border:1px solid #D1D5DB;background:#fff;color:#4B5563;border-radius:999px;padding:8px 11px;font:700 12.5px Pretendard,sans-serif;cursor:pointer;white-space:nowrap}#jsList em.jt+.jtop{margin-left:0}#jsList .jtop.on{background:var(--red);border-color:var(--red);color:#fff}#jsTop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;margin:6px 0 2px}#jsTop span{background:#F3F4F6;color:#4B5563;border-radius:8px;padding:5px 9px;font-weight:600}#jsTop span.on{background:#FFF1F2;color:var(--red);font-weight:800}"
     + "#jsList .jsrc{font-size:11.5px;color:var(--sub);margin:-2px 0 8px;line-height:1.45}#jsList b.jrk{display:inline-block;min-width:34px;color:var(--red);font-weight:800}#jsList .jnone{font-size:13px;color:var(--sub);padding:12px 0}#jsMsg:empty{display:none}@media print{#bJs{display:none!important}}";
   document.head.appendChild(st);
   var JS_DIRTY = false;
@@ -5905,7 +5975,10 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
   window.addEventListener("beforeprint", function(){ flush(); ptPrint(); qrPrint(); });
   function jcnt(a, b){ return JP_T.cnt ? JP_T.cnt.replace("{a}", a).replace("{b}", b) : a + " / " + b; }
   function tag(j){ var s = DATA.sex === "여" ? "여" : "남"; return j.sex && j.sex !== s ? '<em class="jt">' + esc(j.sex === "여" ? JP_T.tagF : JP_T.tagM) + '</em>' : ''; }
-  function row(kind, id, on, title, sub, tg){ return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-' + kind + '="' + esc(id) + '"' + (on ? " checked" : "") + '><span>' + title + '<small>' + esc(sub) + '</small></span>' + tg + '</label>'; }
+  function row(kind, id, on, title, sub, tg){ return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-' + kind + '="' + esc(id) + '"' + (on ? " checked" : "") + '><span>' + title + '<small>' + esc(sub) + '</small></span>' + tg + (kind === "js" ? topBtn(id) : "") + '</label>'; }
+  function tops(){ return (Array.isArray(DATA.topSel) ? DATA.topSel : []).filter(function(x){ return jsSel().indexOf(x) >= 0; }); }
+  function topBtn(id){ var n = tops().indexOf(id) + 1; return '<button type="button" class="jtop' + (n ? " on" : "") + '" data-top="' + esc(id) + '" aria-pressed="' + !!n + '">' + (n ? "★ " + esc(JP_C.on.replace("{n}", n)) : "☆ " + esc(JP_C.off)) + '</button>'; }
+  function topBar(){ var s = tops(), all = jsAll(); return '<b>' + esc(JP_C.bar) + '</b>' + [0, 1, 2].map(function(i){ var j = s[i] && all.filter(function(x){ return x.id === s[i]; })[0]; return '<span class="' + (j ? "on" : "") + '">' + (i + 1) + ' ' + esc(j ? j.short || j.title : JP_C.auto) + '</span>'; }).join(""); }
   function draw(){
     var q = (document.getElementById("jsFind").value || "").trim().toLowerCase(), js = jsSel(), sx = sxSel(), h = "", hit = 0;
     var match = function(s){ return !q || s.toLowerCase().indexOf(q) >= 0; };
@@ -5923,9 +5996,18 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
       h += '<div class="jg" data-g="' + esc(g[0]) + '"><span>' + esc(g[0]) + '</span><em>' + jcnt(g[1].filter(function(e){ return sx.indexOf(e.id) >= 0; }).length, g[1].length) + '</em></div>';
       list.forEach(function(e){ hit++; h += row("sx", e.id, sx.indexOf(e.id) >= 0, '🔪 ' + esc(e.t), (e.ex || "") + (e.jong ? " · " + e.jong + "종" : ""), e.sex ? tag(e) : ""); });
     });
+    document.getElementById("jsTop").innerHTML = topBar();
     document.getElementById("jsList").innerHTML = hit ? h : '<div class="jnone">' + esc(JP_T.none) + '</div>';
   }
   document.getElementById("jsFind").oninput = draw;
+  document.getElementById("jsList").onclick = function(e){ // 맨 앞(표지) 세 칸에 넣고 빼기
+    var t = e.target.closest("[data-top]"); if (!t) return; e.preventDefault();
+    var id = t.dataset.top, s = tops(), at = s.indexOf(id), msg = document.getElementById("jsMsg");
+    if (at < 0 && s.length >= 3) { msg.textContent = JP_C.full; return; }
+    if (at >= 0) s.splice(at, 1); else { s.push(id); if (jsSel().indexOf(id) < 0) { DATA.jsSel = jsSel().concat(id); delete DATA.jsOff; } }
+    DATA.topSel = s; msg.textContent = ""; JS_DIRTY = true; draw(); rsLater();
+    var f = document.querySelector('#jsList [data-top="' + id + '"]'); if (f) f.focus({ preventScroll: true });
+  };
   document.getElementById("jsList").onchange = function(e){
     var cb = e.target, kind = cb.dataset.js ? "js" : cb.dataset.sx ? "sx" : ""; if (!kind) return;
     var cur = (kind === "js" ? jsSel() : sxSel()).slice(), id = cb.dataset[kind], at = cur.indexOf(id);
@@ -5933,11 +6015,11 @@ if (JP_T && JP_X && JOURNEYS_TOP.length) for (var jpk in JP_X) JP_T[jpk] = JP_X[
     var valid = (kind === "js" ? jsAll() : sxAll()).map(function(x){ return x.id; });
     cur = cur.filter(function(x){ return valid.indexOf(x) >= 0; });
     if (!cur.length) { cb.checked = true; document.getElementById("jsMsg").textContent = JP_T.min; return; }
-    if (kind === "js") { DATA.jsSel = cur; delete DATA.jsOff; } else DATA.sxSel = cur;
+    if (kind === "js") { DATA.jsSel = cur; delete DATA.jsOff; if (DATA.topSel) DATA.topSel = tops(); } else DATA.sxSel = cur;
     document.getElementById("jsMsg").textContent = "";
     JS_DIRTY = true; draw(); rsLater(); // 제안서 다시 그리기는 창을 닫을 때 한 번만
   };
-  document.getElementById("jsReset").onclick = function(){ delete DATA.jsSel; delete DATA.jsOff; delete DATA.sxSel; document.getElementById("jsFind").value = ""; document.getElementById("jsMsg").textContent = ""; JS_DIRTY = true; draw(); rsLater(); };
+  document.getElementById("jsReset").onclick = function(){ delete DATA.jsSel; delete DATA.jsOff; delete DATA.sxSel; delete DATA.topSel; document.getElementById("jsFind").value = ""; document.getElementById("jsMsg").textContent = ""; JS_DIRTY = true; draw(); rsLater(); };
   document.getElementById("jsOk").onclick = close; box.querySelector(".jx").onclick = close;
   box.onclick = function(e){ if (e.target === box) close(); };
   b.onclick = function(){ document.getElementById("jsFind").value = ""; draw(); box.classList.add("open"); };
