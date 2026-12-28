@@ -1654,6 +1654,7 @@ function covAxis(n){
   if (/사망/.test(s)) return /질병/.test(s) ? ["dd"] : ["ad"];
   if (/실손|의료비|처방조제/.test(s)) return /통원|처방/.test(s) ? [/^상해통원/.test(s) ? "m4" : "m2"] : [/^상해입원/.test(s) ? "m3" : "m1"];
   if (/진단/.test(s)) {
+    if (/일과성/.test(s)) return ["o9"]; // 일과성뇌허혈발작의 '허혈'이 심장 칸에 걸리던 것 /*4개언어*/
     if (/전이암/.test(s) && /갑상선|기타피부암/.test(s)) return ["o9"]; // 갑상선암 전이 때만 나오는 담보 → 유사암 진단 칸에 더하지 않는다
     if (/일반암|^암진단|재진단|통합암/.test(s)) return ["c1"]; // 통합암(특정소액암 묶음 포함)은 유사암이 아니다
     if (/유사암|소액암|갑상선|대장점막/.test(s)) return ["c2"];
@@ -1684,13 +1685,20 @@ function covAxis(n){
   if (/골절|화상/.test(s)) return ["o2"];
   return ["o9"];
 }
+// 제안 담보도 지금 보험과 같은 기준: 일부 병·사고만 보장하는 담보는 그래프의 큰 칸에 더하지 않는다 (2026-12-28)
+var AX_SIG = { ad: "상해사망", dd: "질병사망", c2: "유사암진단비", b1: "뇌혈관질환진단비", b2: "뇌졸중진단비", h1: "허혈성심장질환진단비", h2: "급성심근경색증진단비" }; /*4개언어*/
+function axNar(n, k){
+  if (k === "sd" || k === "sa") return sxNar(n, k === "sd" ? "질병수술비" : "상해수술비") ? "o9" : k; /*4개언어*/
+  if (/통합|재진단/.test(n) && !/4기/.test(n)) return k; /*4개언어*/
+  return k === "c1" ? (Array.isArray(dxSites({}, n)) ? "" : k) : AX_SIG[k] && oxSites(n, AX_SIG[k]) ? "" : k;
+}
 function covAxes0(){
   var other = {}, by = {};
   M.d.groups.forEach(function(g){ if (/그 밖의 현재 보장/.test(g.name)) g.items.forEach(function(it){ other[it.n] = 1; }); });
   COV_PANELS.forEach(function(p){ p.axes.forEach(function(a){ by[a.k] = { a: a, items: [] }; }); });
   M.all.forEach(function(it){
     if (!(+it.now > 0 || +it.add > 0)) return;
-    (it.own === 3 ? ["s5"] : it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n)).forEach(function(k){ var x = by[k]; if (/^[ad]h$/.test(k) && /암|뇌|심장|순환계/.test(it.n) || k === "ah" && INJ_SP.test(it.n.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""))) return; /*4개언어*/
+    (it.own === 3 ? ["s5"] : it.own === 2 ? covAxis(it.n).filter(function(k){ return k === "b3"; }) : it.own ? covAxis(it.n).map(function(k){ return /^s[da]$/.test(k) ? "o9" : k; }) : other[it.n] && it.cat && !/s5|sn/.test(covAxis(it.n)[0]) ? (careParse(it.n) ? [] : it.cat === "기타" ? (/^(dh|ah|o2)$/.test(covAxis(it.n)[0]) || /^s_(inj|dis)$/.test(cClass(it.n, "")) ? covAxis(it.n) : ["o9"]) : covAxis(it.cat)) : covAxis(it.n).map(function(k){ return other[it.n] ? k : axNar(it.n, k); })).forEach(function(k){ var x = by[k]; if (!x || /^[ad]h$/.test(k) && /암|뇌|심장|순환계/.test(it.n) || k === "ah" && INJ_SP.test(it.n.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""))) return; /*4개언어*/
       if (other[it.n] && x.a.table && !/재진단/.test(it.n)) return; x.items.push(it); });
   });
   // 1~5종 수술비는 수술 한 번에 하나만 해당하므로 가장 큰 금액만, 입원일당도 가장 큰 하루 금액만 센다
@@ -2358,10 +2366,11 @@ function outNote(){
 }
 // 제안서를 만든 뒤 설계사에게만 보이는 알림
 function cutAlert(){
-  if (!M.b) return ""; var f = function(k){ return M.all.filter(function(it){ return chgOf(it) === k; }).sort(function(a, b){ return wv(b) - wv(a); }); }, x = f("x"), d = f("d"); if (!x.length && !d.length) return '<div class="prc ok">✅ 解约后也没有减少或消失的保障。</div>';
+  if (!M.b) return ""; var f = function(k){ return M.all.filter(function(it){ return chgOf(it) === k; }).sort(function(a, b){ return wv(b) - wv(a); }); }, x = f("x"), d = f("d"), l = M.all.filter(function(it){ var v = limOf(it); return v && v[1] > 0 && v[1] < v[0]; }); if (!x.length && !d.length && !l.length) return '<div class="prc ok">✅ 解约后也没有减少或消失的保障。</div>';
   return '<div class="prc bad">⚠️ 见客户前请确认。此内容也会原样出现在建议书中。'
     + (x.length ? "<br><b>消失的保障 " + x.length + "项</b>：" + x.map(function(it){ return esc(zt(it.n)) + " " + won(wv(it)); }).join(", ") : "")
-    + (d.length ? "<br><b>减少的保障 " + d.length + "项</b>：" + d.map(function(it){ return esc(zt(it.n)) + " " + won(wv(it)) + " → " + won(aftV(it)); }).join(", ") : "") + "</div>";
+    + (d.length ? "<br><b>减少的保障 " + d.length + "项</b>：" + d.map(function(it){ return esc(zt(it.n)) + " " + won(wv(it)) + " → " + won(aftV(it)); }).join(", ") : "")
+    + (l.length ? "<br><b>" + "多份保险合计限额减少的保障" + "</b>: " + l.map(function(it){ var v = limOf(it); return esc(it.n) + " " + won(v[0]) + " → " + won(v[1]); }).join(", ") : "") + "</div>";
 }
 
 // ---------- 내 보험 한눈에 · 회사별 담보 ----------
@@ -2941,7 +2950,10 @@ function scoreData(){
   return { groups: out.filter(function(x){ return x.rows.length; }), c: c };
 }
 // 표를 per줄씩 나눈다 (분야 제목도 한 줄로 셈). 반환: 표 HTML 목록
-function limNote(it){ var v = it.limSum || M.b && (M.b.byName[it.n] || {}).limSum; return v ? '<small class="nrw">' + "即使多份保险都有，也只在实际花费范围内赔付 · 合计限额 {a}".replace("{a}", won(v)) + '</small>' : ''; }
+function limOf(it){ // 여러 보험에 겹친 실손·배상 담보의 합친 한도 [정리 전, 정리 후]
+  var b = M.b && M.b.byName[it.n], v = it.limSum ? it.limSum + (+it.add || 0) : aftV(it), w = b ? b.limSum || wv(it) : v; return it.limSum || b && b.limSum ? [w, v] : null;
+}
+function limNote(it){ var v = limOf(it); return v ? '<small class="nrw">' + "即使多份保险都有，也只在实际花费范围内赔付 · 合计限额 {a}".replace("{a}", won(v[0]) + (v[0] !== v[1] ? " → " + won(v[1]) : "")) + '</small>' : ''; }
 function scoreTables(sd, per0, per){
   var lines = [];
   sd.groups.forEach(function(x){ lines.push({ g: x.g }); x.rows.forEach(function(r){ lines.push(r); }); });
@@ -4195,7 +4207,7 @@ function sxNar(n, sig){ // 1 = 보장분석이 '질병수술비·상해수술비
   var g = String(sig || "").replace(/\s/g, ""), s = String(n || "").replace(/\s/g, ""), q; if (g !== "질병수술비" && g !== "상해수술비") return 0; /*4개언어*/
   do { q = s; s = s.replace(/\([^()]*(제외|포함)[^()]*\)/g, ""); } while (q !== s); /*4개언어*/
   if (jgOf(s)) return 1; if (g === "상해수술비") return SX_INJ.test(s.replace(/및골절진단/g, "")) ? 1 : 0; /*4개언어*/
-  return cNarrow("s_dis", s) || /\d+질병수술|[\dN]대\S*(기관|질환|질병|습관병)|시각|절제수술|적출|모야모야|사시|스텐트|척추|추간판|디스크|관절|치핵|치질|탈장|요실금|백내장|안과|녹내장|이비인|편도|후각|갑상[선샘]|부인과|산과|전립선|생식기|유방|자궁|여성(?!생애)|남성|시니어|어린이|선천|이식|각막|충수|맹장|담석|양성(신생물|뇌종양|종양)|용종|순환계|심장|심근|허혈|뇌|대동맥|관상동맥|5대혈관|장루|인공|기관절개|로봇|전신마취|중대|중증|대상포진|통풍|화상|골절|생활질환|위암|대장암|간암|폐암/.test(s) ? 1 : 0; /*4개언어*/
+  return cNarrow("s_dis", s) || /\d+질병수술|[\dN]대\S*(기관|질환|질병|습관병)|시각|절제수술|적출|모야모야|사시|스텐트|척추|추간판|디스크|관절|치핵|치질|탈장|요실금|백내장|안과|녹내장|이비인|편도|후각|갑상[선샘]|부인과|산과|전립선|생식기|유방|자궁|여성(?!생애)|남성|시니어|어린이|선천|이식|각막|충수|맹장|담석|양성(신생물|뇌종양|종양)|용종|순환계|심장|부정맥|심근|허혈|뇌|대동맥|관상동맥|5대혈관|장루|인공|기관절개|로봇|전신마취|중대|중증|대상포진|통풍|화상|골절|생활질환|위암|대장암|간암|폐암/.test(s) ? 1 : 0; /*4개언어*/
 }
 // 담보 이름과 그 회사 약관 글에 적힌 병 → 치료·수술 예시. 글에 없으면 그 예시에 더하지 않는다. 값 0.5 = 배·머리를 열지 않는 수술은 절반
 var SX_K = { disc: /척추(?!측만|상해|손상)|추간판|디스크/, stenosis: /척추(?!측만|상해|손상)|협착/, knee: /관절염|연골/, joint: /인공관절|관절염|관절증/, gallbladder: /담석|담낭/, appendix: /충수|맹장/, hernia: /탈장/, hemorrhoid: /치핵|치질/, colon_polyp: /용종|대장종양/, varicose: /하지정맥류/, glaucoma: /녹내장/, retina: /망막/, cataract: /백내장/, sinus: /축농증|부비동/, tonsil: /편도/, myoma: /자궁근종/, bph: /전립선비대/, thy: /갑상[선샘](?!암)/, liverd: /간질환|·간·/, angina: /허혈|협심증|관상동맥|심장/, afib: /부정맥|심장/, ich: /뇌혈관|뇌출혈|뇌졸중/, aneurysm: /뇌혈관|뇌동맥류/, aorta: /대동맥/, spinei: /척추/, cruciate: /십자인대/, headi: /뇌출혈|뇌[,·]?내장/, stomach: /(^|[^부])위암/, colon: /대장암/, liver: /간암/, breast: /유방암/ }; /*4개언어*/
