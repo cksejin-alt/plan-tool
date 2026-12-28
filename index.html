@@ -3086,12 +3086,20 @@ function hbar(sh){
 }
 
 // 수술 한 번에 나오는 수술비 합산 (질병별·상해별·다빈도). 상급종합병원에서 수술한 경우 기준.
+// 정해진 뼈·사고만 보장하는 골절 진단비가 이 수술 예시에 나오나. 약관 분류표: 5대 = 머리 으깸·목·흉추·요추골반·대퇴골, 10대 = 5대 + 쇄골 등 일부, 척추 = 척추·골반
+// 손목·발목·어깨·손가락 예시는 10대 분류표에도 일부만 들어 있어 더하지 않는다 (2026-12-28: 손가락 골절에 5대골절까지 더해지던 것)
+function fxPays(n, e){
+  var s = String(n).replace(/\s/g, "").replace(/\([^()]*(제외|포함)[^()]*\)/g, ""), femur = e.id === "femur_fx", spine = e.jong === 3; /*4개언어*/
+  if (INJ_SP.test(s) || /안면|두개골|성장판|중대/.test(s)) return false; /*4개언어*/
+  if (/골반대퇴|(^|\D)(5|10)대골절/.test(s)) return femur || spine; /*4개언어*/
+  return /척추/.test(s) ? spine : !/\d대골절/.test(s); /*4개언어*/
+}
 function surgRows0(){
   var tv = function(n){ var it = M.byName[n]; return it ? (+it.now || 0) + (+it.add || 0) : 0; };
   var tn = function(n){ var it = M.byName[n]; return it ? (+it.now || 0) : 0; };
   var has130 = tv("130대 질병수술비 (11가지)") > 0;
   // 골절 진단비(1사고당 정액)와 신골절치료비(가입금액 × 부위별 지급률)는 담보 이름으로 찾는다
-  var fracDx = function(f){ return M.all.filter(function(it){ return /골절/.test(it.n) && /진단/.test(it.n) && !/신골절/.test(it.n); }).reduce(function(s, it){ return s + f(it.n); }, 0); };
+  var fracDx = function(e, aft){ return M.all.filter(function(it){ return /골절/.test(it.n) && /진단/.test(it.n) && !/신골절/.test(it.n) && fxPays(it.n, e); }).reduce(function(s, it){ return s + (+it.now || 0) + (aft ? +it.add || 0 : 0); }, 0); };
   var newFrac = function(f){ return M.all.filter(function(it){ return /신골절/.test(it.n); }).reduce(function(s, it){ return s + f(it.n); }, 0); };
   // 보장분석에 있는 다른 보험의 수술비: 일반 1~5종(1~7종) 수술비, 그 병에 맞는 뇌혈관·심장 수술비만 더한다.
   // 현황표 합계(질병수술비·상해수술비)에 이미 들어간 담보와 특정질병·암·이식 수술비는 빼서 두 번 세지 않는다.
@@ -3150,7 +3158,7 @@ function surgRows0(){
     var parts = e.k === "질병"
       ? [[e.jong + "종 수술비", tv("질병 " + e.jong + "종 수술비"), tn("질병 " + e.jong + "종 수술비")], ["130대(" + e.c130 + ")", has130 ? (DATA.surg130 || SURG130)[e.c130] || 0 : 0, 0], ["질병수술비", tv("질병 수술비") - (e.ex56 ? +(M.byName["질병 수술비"] || {}).ex56 || 0 : 0), tn("질병 수술비")], ["🏥 상급종합 수술비", tv("상급종합병원 질병수술비"), tn("상급종합병원 질병수술비"), 1]]
       : (e.jong ? [[e.jong + "종 수술비", tv("상해 " + e.jong + "종 수술비"), tn("상해 " + e.jong + "종 수술비")], ["상해수술비", tv("상해 수술비"), tn("상해 수술비")], ["🏥 상급종합 수술비", tv("상급종합병원 상해수술비"), tn("상급종합병원 상해수술비"), 1]] : [])
-        .concat(e.frac ? [["골절 진단비", fracDx(tv), fracDx(tn)]] : [])
+        .concat(e.frac ? [["골절 진단비", fracDx(e, 1), fracDx(e)]] : [])
         .concat(e.nf ? [["신골절치료비 " + e.nf + "%", newFrac(tv) * e.nf / 100, newFrac(tn) * e.nf / 100]] : []);
     // 심장·뇌혈관 수술이면 특정순환계질환 통합치료비의 '수술' 항목도 나온다(가입금액별 지급표, 수술 1회당). 상급종합·권역센터 담보는 상급종합 수술이라 함께.
     if (e.k === "질병" && /심장질환|뇌혈관질환/.test(e.c130)) [[R274, "순환계 통합치료비(수술)", 0], [R275, "🏥 상급종합·권역센터 순환계 통합치료비(수술)", 1]].forEach(function(q){
