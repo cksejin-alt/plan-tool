@@ -4076,6 +4076,7 @@ function polAug(j, steps){
   var thy = /thyroid|갑상선|甲状腺|giáp|щитовид/.test((j.id || "") + (j.title || "")), L = [], W = POL_W[MJ_LANG];
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){
     var p = polFindX(g, it); if (!p || !p.ex || p.ex.at || p.ex.sx || !((+it.now || 0) + (+it.add || 0))) return;
+    if (steps.some(function(s){ return s.pays.some(function(q){ return !q.k && q.i === it.n; }); })) return; // 예시에 이미 적힌 담보(다빈치 로봇 암수술비·항암약물치료비)는 한 번만 센다
     if (p.tb) { UT[it.n] = p.tb; it.cap = true; } if (p.hosp) it.hosp = true;
     L.push({ it: it, p: p, done: {} });
   }); });
@@ -6652,6 +6653,6 @@ async function shotAdd(files){
   function f(){ r.setProperty('--vvx',v.offsetLeft+'px'); r.setProperty('--vvy',v.offsetTop+'px'); r.setProperty('--vvw',v.width+'px'); r.setProperty('--vvh',v.height+'px'); }
   f(); v.addEventListener('resize',f); v.addEventListener('scroll',f); window.addEventListener('scroll',f,{passive:true}); })();
 </script>
-<script src="start.js?v=1"></script>
+<script src="start.js?v=2"></script>
 </body>
 </html>

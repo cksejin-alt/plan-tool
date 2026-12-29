@@ -60,7 +60,7 @@
   arrange(); startCard();
   var h = make("p", "", ""); h.id = "plHint"; h.setAttribute("role", "status"); $("#pGo").insertAdjacentElement("afterend", h);
   pdfStatus = (function(f){ return function(){ var r = f.apply(this, arguments); hint(); return r; }; })(pdfStatus);
-  renderAll = (function(f){ return function(){ var r = f.apply(this, arguments); empty(); return r; }; })(renderAll);
+  renderAll = (function(f){ return function(){ root.classList.remove("plEmpty"); var r = f.apply(this, arguments); empty(); return r; }; })(renderAll); // 숨긴 채 그리면 쪽 높이가 0이라 채움 카드가 1쪽에 몰린다
   ["#pName", "#pAge"].forEach(function(s){ $(s).addEventListener("input", hint); });
   new MutationObserver(empty).observe($("#panel"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(hint).observe($("#pShotR"), { childList: true });
