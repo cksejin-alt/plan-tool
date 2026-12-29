@@ -237,6 +237,36 @@
   html.meas #ordBox{visibility:hidden}
   @media print{ #ordBox{display:none!important} html.ordOn .view{margin:0;padding:0} }
   /* ==순서 끝== */
+  /* ==진단·추천 시작== */
+  .dzk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0} .dzk>div{border-radius:14px;padding:10px 16px;display:flex;align-items:baseline;gap:10px} .dzk b{font-size:32px;font-weight:900;line-height:1.1} .dzk span{font-size:14px;font-weight:700}
+  .dzk .ok{background:#DCFCE7;color:#14532D} .dzk .low{background:#FEF3C7;color:#78350F} .dzk .none{background:var(--red);color:#fff}
+  .dzm{border:1.5px solid var(--pink2);background:var(--pink);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 10px} .dzm b{color:var(--red)}
+  .dzg{display:grid;grid-template-columns:1fr 1fr;gap:10px} .dzc{border:1px solid var(--line);border-radius:14px;padding:12px 14px} .dzc h3{margin:0 0 4px;font-size:15px;font-weight:800}
+  .dzc{color:var(--ink)} .dzr{color:var(--ink);display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;font-weight:700} .dzr em{font-style:normal;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;align-self:start;white-space:nowrap}
+  .dzr.ok em{background:#DCFCE7;color:#14532D} .dzr.low em,.dzr.nar em{background:#FEF3C7;color:#78350F} .dzr.none em{background:var(--pink);color:var(--red)}
+  .dzr i{grid-column:1/-1;height:7px;border-radius:9px;background:#EEF0F3;overflow:hidden} .dzr u{display:block;height:100%;border-radius:9px;background:#16A34A} .dzr.low u{background:#F59E0B} .dzr small{grid-column:1/-1;font-size:11.5px;font-weight:600;color:#4B5563;display:flex;justify-content:space-between} .dzr s{text-decoration:none;color:var(--sub);font-weight:500}
+  .dzt{width:100%;border-collapse:collapse;font-size:12.5px} .dzt th{background:var(--ink);color:#fff;text-align:left;padding:6px 9px;font-size:11.5px} .dzt th:nth-child(n+2),.dzt td:nth-child(n+2){text-align:right} .dzt td{border-bottom:1px solid var(--line);padding:6px 9px;vertical-align:middle} .dzt td:nth-child(2) b{color:var(--red);font-size:13.5px} .dzt small{display:block;color:#4B5563;font-size:11px;line-height:1.4} .dzt td:first-child{width:54%} .dzt td:nth-child(n+2){white-space:nowrap} .dzt td b small{font-weight:600}
+  .dzp{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0} .dzp span{font-size:13px;font-weight:700} .dzp b{font-size:20px;font-weight:900} .dzp small{grid-column:1/-1;font-size:11.5px;color:#D1D5DB}
+  .dzb0 h4{margin:8px 0 5px;font-size:12.5px} .dzb0>div{display:flex;gap:8px} .dzb0 span{flex:1;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700} .dzb0 .me{border:2px solid var(--red);background:var(--pink)} .dzb0 b{display:block;font-size:13px} .dzb0 small{color:var(--sub);font-size:11px;font-weight:500}
+  .dzb{margin-left:auto;border:1px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:7px 14px;font:700 12.5px Pretendard,sans-serif;cursor:pointer} @media print{.dzb,#rcDlg{display:none!important}}
+  .dzr ul{grid-column:1/-1;list-style:none;margin:2px 0 0;padding:0} .dzr li{display:flex;justify-content:space-between;gap:8px;padding:3.5px 0;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600} .dzr li:first-child{border:0} .dzr li b{white-space:nowrap;font-weight:800} .dzr li.no b{color:var(--red)}
+  .dzx{display:grid;gap:12px} .dzx table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed} .dzx th{background:var(--ink);color:#fff;text-align:left;padding:8px 12px;font-size:13.5px} .dzx th:first-child{width:46%} .dzx th:nth-child(n+2),.dzx td:nth-child(n+2){text-align:right} .dzx td{border-bottom:1px solid var(--line);padding:7.5px 12px;font-weight:700} .dzx td:nth-child(2){color:var(--sub);font-weight:600} .dzx td:nth-child(3){font-size:16px;font-weight:900} .dzx .up{color:var(--red);background:var(--pink)} .dzx + .dzm{margin-top:12px} .dzx td:nth-child(n+2){white-space:nowrap} .dzt small,.dzx td{word-break:keep-all}
+  .dzt .gh td{background:var(--pink);color:var(--red);font-weight:900;font-size:13px;padding:5px 9px;text-align:left} .dzy td small{color:var(--sub);font-weight:600} .dzy td{padding:5px 12px}
+  .dzt .ut{color:var(--ink);margin-top:2px} .dzt .ut b{color:var(--red);font-weight:800;font-size:inherit!important}
+  .dzs{word-break:keep-all} .dzs .sub{font-size:21px} .dzs .note{font-size:16px;line-height:1.5}
+  .dzs .dzk>div{padding:18px 22px} .dzs .dzk b{font-size:60px} .dzs .dzk span{font-size:23px} .dzs .dzm{font-size:22px;padding:15px 20px} .dzs .dzc h3{font-size:23px} .dzs .dzr{font-size:18.5px;padding:10px 0} .dzs .dzr em{font-size:16px} .dzs .dzr small{font-size:16px} .dzs .dzr i{height:10px} .dzs .dzr li{font-size:17px;padding:4px 0}
+  .dzs .dzx{gap:14px;margin:12px 0} .dzs .dzx table{font-size:19px} .dzs .dzx th{font-size:18px;padding:9px 14px} .dzs .dzx td{padding:7.5px 14px} .dzs .dzx td:nth-child(3){font-size:22px}
+  .dzs .dzy td{padding:5.5px 14px} .dzs .dzy td small{font-size:15px} .dzs .dzt .gh td{font-size:18px;padding:7px 10px}
+  .dzs .dzt{font-size:20px;margin-top:14px} .dzs .dzt th{font-size:16px;padding:10px 12px} .dzs .dzt td{padding:12px 10px} .dzs .dzt td:nth-child(2) b{font-size:21px} .dzs .dzt td:nth-child(3){font-size:18px} .dzs .dzt small{font-size:15.5px} .dzs .dzp{padding:16px 20px} .dzs .dzp span{font-size:20px} .dzs .dzp b{font-size:32px} .dzs .dzp small{font-size:16px} .dzs .dzb0 h4{font-size:18px} .dzs .dzb0 span{font-size:18px} .dzs .dzb0 b{font-size:20px} .dzs .dzb0 small{font-size:16px}
+  @media (max-width:767px){.dzs .sub,.dzs .dzm,.dzs .dzp span{font-size:15px}.dzs .note,.dzs .dzr small,.dzs .dzr em,.dzs .dzt small,.dzs .dzp small,.dzs .dzb0 small,.dzs .dzt th{font-size:12px}.dzs .dzk{gap:6px}.dzs .dzk>div{padding:10px;flex-direction:column;gap:2px}.dzs .dzk b{font-size:30px}.dzs .dzk span,.dzs .dzr,.dzs .dzt,.dzs .dzt td:nth-child(3),.dzs .dzb0 span,.dzs .dzb0 b,.dzs .dzb0 h4{font-size:14px}.dzs .dzc h3{font-size:17px}.dzs .dzg{grid-template-columns:1fr}.dzs .dzp b{font-size:21px}.dzs .dzt td{padding:8px 5px}.dzs .dzt td:nth-child(2) b{font-size:14.5px}.dzs .dzt td:nth-child(n+2){white-space:normal}.dzs .dzb0>div{flex-direction:column}}
+  #rcDlg{border:0;border-radius:18px;padding:20px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;max-height:88vh;overflow:auto;color:var(--ink);font-family:Pretendard,sans-serif;word-break:keep-all} #rcDlg::backdrop{background:rgba(15,23,42,.5)} #rcDlg h3{margin:0;font-size:19px} #rcDlg p{margin:4px 0 10px;font-size:13.5px;color:#4B5563}
+  .dzl{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)} .dzl input{width:20px;height:20px;accent-color:var(--red)} .dzl b{display:block;font-size:14.5px} .dzl small{font-size:12px;color:#4B5563} .dzl select{border:1px solid #D9DBE0;border-radius:9px;padding:9px;font:600 14px Pretendard,sans-serif;max-width:170px;background:#fff}
+  @media (max-width:767px){.dzg{grid-template-columns:1fr}.dzk{gap:6px}.dzk>div{padding:10px 12px;flex-direction:column;gap:2px}.dzx table,.dzs .dzx table{font-size:13px}.dzx th:first-child{width:44%}.dzx th,.dzx td,.dzs .dzx th,.dzs .dzx td{padding:7px 6px}.dzs .dzx th{font-size:13px}.dzs .dzx td:nth-child(3),.dzx td:nth-child(3){font-size:14.5px}.dzs .dzr li{font-size:14px}.dzt tr{display:grid;grid-template-columns:1fr 1fr;padding:9px 2px;border-bottom:1px solid var(--line)}.dzt tr:first-child{display:none}.dzt td,.dzs .dzt td{border:0;padding:2px 4px}.dzt td:first-child{grid-column:1/-1;width:auto}.dzs .dzt .gh td{font-size:14px}.dzt td:nth-child(2){text-align:left}.dzp{grid-template-columns:1fr}.dzl select{max-width:130px}}
+  .pgo.rcgo{position:relative;overflow:hidden;padding:16px;font-size:18px;box-shadow:0 6px 18px rgba(179,18,46,.32)} .pgo.rcgo:not(:disabled)::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:vbS 2.6s ease-in-out infinite;pointer-events:none} @media (prefers-reduced-motion:reduce){.pgo.rcgo::after{animation:none!important;display:none}}
+  .pwin:has(#pResult .rcv) #pGo{background:#fff;color:#4B5563;box-shadow:inset 0 0 0 1px #D1D5DB;padding:10px;font-size:14px} .pwin:has(#pResult .rcv) #pGo::after,.pwin:has(#pResult .rcv) #pGoN{display:none} .pwin:has(#pResult .rcv) #pResult{margin-top:10px}
+  #pGoN{margin:7px 0 0;word-break:keep-all;text-align:center;font-size:13px;font-weight:600;color:#4B5563} #pGoN:empty{display:none} .pdz .pno{display:block;margin-top:5px;color:var(--red);font-weight:700} .pgo.rcv{margin:0 0 10px}
+  .dzn{margin-top:12px;border:1.5px solid var(--pink2);background:var(--pink);border-radius:14px;padding:12px 14px;text-align:center} .dzn p{word-break:keep-all;margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink)} @media print{.dzn{display:none!important}}
+  /* ==진단·추천 끝== */
   /* ==담보풀이 시작== */
   .akw{max-width:1180px;margin:0 auto;padding:22px 16px 110px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere} .akh h2{margin:0;font-size:26px;font-weight:900} .akh p{margin:6px 0 2px;font-size:15.5px} .akh small{color:var(--sub);font-size:13px}
   .akg{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start} .akL{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);position:sticky;top:var(--bt)} .akf{display:grid;gap:8px} .akf select,.akf input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:600 16px Pretendard,sans-serif;background:#fff;color:var(--ink)}
@@ -1057,7 +1087,7 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
   <div class="shr" id="pShotR"></div>
   <datalist id="shotCatL"></datalist>
   <div id="pCon"></div>
-  <button class="pgo" id="pGo" disabled>生成建议书</button>
+  <button class="pgo" id="pGo" disabled>生成建议书</button><p id="pGoN" role="status"></p>
   <div id="pResult"></div>
 </div></div>
 <aside class="panel" id="panel"><div class="hd"><b>修改数字</b><button onclick="panel(false)" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div><div class="bd" id="form"></div></aside>
@@ -2525,8 +2555,8 @@ function paidIn(g, it){ if (it.dx || it.jong === 5 || it.sx && Object.keys(it.sx
 Object.assign(CTD, {"보험료·보장 요약":"保费·保障摘要","아프면 받는 돈":"生病时能领的钱","보장 범위":"保障范围","수술비":"手术金","제안 담보 목록":"建议保障列表","지금 가입한 보험":"现有保险","담보군별 보장 그래프":"各类保障图表","간병인":"护工","입원치료비":"住院治疗金","보험이 필요한 이유":"投保的理由","병원 지도":"医院地图","표지 · 아프면 받는 돈":"封面 · 生病时能领的钱","컨설팅 전 · 후 한눈에":"咨询前后一览","암 치료 예시":"癌症治疗示例","공식 통계":"官方统计","뇌·심장 치료 예시":"脑·心脏治疗示例","상해·골절":"意外·骨折","함께 확인할 점":"一起确认的事项","제안 담보 하나씩 보기":"逐项查看建议保障","순서·빼기":"顺序·隐藏","PT형 순서·빼기":"演示版 顺序·隐藏","요약형 순서·빼기":"摘要版 顺序·隐藏","닫기":"关闭","되돌리기":"撤销","처음대로":"恢复默认","끌거나 ▲▼로 옮겨요.":"拖动或用▲▼移动。","다음 고객에게도 이대로 나와요":"对下一位客户也会保持此设置","다시 넣기":"重新显示","뺀 내용이 있어요":"有已隐藏的内容","N장":"N页","앞으로":"前移","뒤로":"后移","빼기":"隐藏","뺀 것 (고객에게 안 보여요)":"已隐藏（客户看不到）","되돌렸어요":"已撤销","처음 순서로 돌렸어요":"已恢复默认顺序","다시 넣었어요":"已重新显示","뺐어요":"已隐藏"});
 // 요약형·PT형의 내용 순서를 바꾸고 뺄 것을 고른다 (캡틴 2026-12-18 "쉽게 빼고 순서를 바꾸고"). 이 기기에만 저장하고 고객 정보는 담지 않는다
 var ORD_DEF = {
-  sum: [["kpi", "보험료·보장 요약"], ["money", "아프면 받는 돈"], ["range", "보장 범위"], ["mine", "내 보험 한눈에"], ["conA", "회사별 담보"], ["score", "보장 성적표"], ["cmp", "지금 보험과 메리츠 비교"], ["surg", "수술비"], ["list", "제안 담보 목록"], ["con", "지금 가입한 보험"], ["cov", "담보군별 보장 그래프"], ["care", "간병인"], ["adm", "입원치료비"], ["why", "보험이 필요한 이유"], ["hosp", "병원 지도"]],
-  pt: [["cover", "표지 · 아프면 받는 돈"], ["mine", "내 보험 한눈에"], ["conA", "회사별 담보"], ["ba", "컨설팅 전 · 후 한눈에"], ["score", "보장 성적표"], ["cmp", "지금 보험과 메리츠 비교"], ["cancer", "암 치료 예시"], ["stat", "공식 통계"], ["range", "보장 범위"], ["found", "암·뇌·심장 담보"], ["brain", "뇌·심장 치료 예시"], ["surg", "수술비"], ["inj", "상해·골절"], ["adm", "입원치료비"], ["care", "간병인 · 함께 확인할 점"], ["con", "지금 가입한 보험"], ["hosp", "병원 지도"], ["cards", "제안 담보 하나씩 보기"], ["why", "보험이 필요한 이유"]]
+  sum: [["diag", "保障诊断"], ["reco", "推荐保障"], ["kpi", "보험료·보장 요약"], ["money", "아프면 받는 돈"], ["range", "보장 범위"], ["mine", "내 보험 한눈에"], ["conA", "회사별 담보"], ["score", "보장 성적표"], ["cmp", "지금 보험과 메리츠 비교"], ["surg", "수술비"], ["list", "제안 담보 목록"], ["con", "지금 가입한 보험"], ["cov", "담보군별 보장 그래프"], ["care", "간병인"], ["adm", "입원치료비"], ["why", "보험이 필요한 이유"], ["hosp", "병원 지도"]],
+  pt: [["cover", "표지 · 아프면 받는 돈"], ["diag", "保障诊断"], ["reco", "推荐保障"], ["mine", "내 보험 한눈에"], ["conA", "회사별 담보"], ["ba", "컨설팅 전 · 후 한눈에"], ["score", "보장 성적표"], ["cmp", "지금 보험과 메리츠 비교"], ["cancer", "암 치료 예시"], ["stat", "공식 통계"], ["range", "보장 범위"], ["found", "암·뇌·심장 담보"], ["brain", "뇌·심장 치료 예시"], ["surg", "수술비"], ["inj", "상해·골절"], ["adm", "입원치료비"], ["care", "간병인 · 함께 확인할 점"], ["con", "지금 가입한 보험"], ["hosp", "병원 지도"], ["cards", "제안 담보 하나씩 보기"], ["why", "보험이 필요한 이유"]]
 };
 var ORD = { sum: { o: [], x: [] }, pt: { o: [], x: [] } }, ORD_HAS = { sum: [], pt: [] }, ORD_K = [""], ORD_UNDO = [], ORD_OUT = {};
 function ordKeys(v){ return ORD_DEF[v].map(function(a){ return a[0]; }); }
@@ -3082,7 +3112,7 @@ function compute0(){
     var why = p.why || (ks.length > 1 ? ks.map(function(k){ return UL[k] + ' ' + tb[k].toLocaleString("ko-KR"); }).join(' + ') : p.k[ks[0]] > 1 ? UL[ks[0]] + ' ' + mn(tb[ks[0]]) + ' × ' + p.k[ks[0]] + '次' : UL[ks[0]]);
     return { now: aN, aft: a, ok: true, hp: hp, label: zt(it.n) + ' · ' + why + (cur && !tbN ? '（现有部分给付表待确认）' : ''), isNew: cur === 0 };
   }
-  var JL = jsList(); // 보상 예시 고르기 (캡틴 2026-11-29): 고른 치료 사례만
+  var JL = TXJ || jsList(); // 보상 예시 고르기 (캡틴 2026-11-29): 고른 치료 사례만
   var js = JL.map(function(j){
     var used = {}, usedN = {}, lastAt = {}, steps = sxAug(j, dxAug(j, polAug(j, jsAug(j)))).map(function(s){
       var rows = s.pays.map(function(p){ var r = payOf(p); r.i = p.i; if (p.k && r.ok) { used[p.i] = (used[p.i] || 0) + r.aft; usedN[p.i] = (usedN[p.i] || 0) + r.now; lastAt[p.i] = s; } return r; }).filter(function(r){ return !r.skip; });
@@ -3251,6 +3281,7 @@ function renderSum(){
     + '<div class="ag"><b>' + esc(d.agent) + ' 顾问</b>' + esc(d.branch) + '</div></div>'; };
   var foot = function(n){ return '<div class="pf"><span>以上为示例金额，实际给付以条款·审核标准为准。合同内容请查看条款和投保设计书。</span><span>' + n + ' / 3</span></div>'; };
 
+  h += rcPages(head, foot);
   // 2쪽
   h += '<div class="page">' + head('') + modeNote();
   var nowMax = Math.max.apply(null, M.js.map(function(x){ return x.now; }).concat(0)), nowCnt = M.all.filter(function(it){ return +it.now > 0; }).length;
@@ -3336,6 +3367,258 @@ function renderSum(){
   ordSum();
 }
 
+var RC_TX = {
+  ko: { goT: "부족한 보장과 추천 담보 보기", goY: "가입제안서가 없어도 돼요 · 지금 보험 진단과 추천 담보가 나와요", noP: "없으면 비워 두세요. ①만 넣어도 추천 담보가 나와요", pv: "추천 레포트 보기", nx: "가입제안서 넣고 진짜 제안서 만들기", nxS: "추천이 마음에 들면, 가입제안서 금액으로 제안서를 만들어요", /*4개언어*/
+    h4: "수술받으면 이만큼 달라져요", i5n: "상해 1~5종 수술비", inj: "다쳐서", sg: ["남성 질환 · 남성에게 많은 수술", "여성 질환 · 여성에게 많은 수술", "다빈도 수술", "무릎 · 어깨 · 허리 수술"], fg: ["진단비", "암 치료비", "뇌 · 심장 치료비", "수술비", "입원 · 간병", "사망 · 장해 · 생활"], sxn: "수술을 한 번 받을 때 나오는 수술비예요. 상급종합병원에서 가입 1년 뒤에 수술받은 예시예요. 같은 수술도 방법에 따라 종이 달라져 금액이 바뀔 수 있어요. 골절 수술에는 골절 진단비도 더했어요.", txh: "치료받으면 지금 받는 돈", chk: "치료비 담보 $a이 있어요. 치료별 금액은 증권으로 확인해요.", tg: ["암 치료", "뇌 치료", "심장 치료"], txn: "치료를 한 번 받을 때 나오는 돈이에요. 진단비와 입원일당은 뺐어요. 상급종합병원(뇌·심장은 권역심뇌혈관센터 포함)에서 가입 1년 뒤에 치료받은 예시예요. 처음 한 번만 나오는 담보가 있고, 같은 해에 여러 치료를 받으면 통합치료비는 가입금액까지만 나와요. 지급 조건을 모르는 담보는 빠졌을 수 있어요.", /*4개언어*/
+    tx: { surg: "암 수술 (급여)", dv: "다빈치 로봇수술 (비급여)", chemo: "항암약물 (급여)", tgt: "표적항암제 (비급여)", imm: "면역항암제 (비급여)", rad: "방사선 (급여)", pro: "양성자 (비급여)", ion: "중입자 (비급여)", lysis: "혈전용해제 주사", clot: "혈전제거술", coil: "뇌동맥류 코일 시술", open: "머리 여는 수술", icu: "중환자실 치료", rehab: "재활 15회", mi: "심근경색 스텐트", ang: "협심증 스텐트", af: "부정맥 시술", aorta: "대동맥 수술", hrehab: "심장 재활 10회" }, t1: "保障诊断", t2: "推荐保障", h1: "지금 보험, 한눈에 볼게요", h2: "치료받으면 이만큼 달라져요", h3: "추천 풀담보와 예상 보험료", sub1: "가입한 보험 $n건 · 월 $p", sub2: "추천 담보를 모두 넣었을 때 · 한 번에 받는 돈 예시", gr: ["암", "뇌·심장", "병원비·간병", "가족·생활"], st: { ok: "충분해요", low: "부족해요", nar: "좁아요", none: "없어요" }, base: "기준", first: "먼저 볼 곳", w14: "뇌·심장 병 14가지 중 받는 병", care: "간병인 일당", nb: "뇌졸중까지만 있어요", nb3: "뇌출혈까지만 있어요", nh: "급성심근경색까지만 있어요", dn: "가입금액을 더해 참고 기준과 견준 결과예요. 알맞은 금액은 나이·소득·가족에 따라 달라요. 일부 병이나 사고만 보장하는 담보는 빠졌을 수 있어요.", now: "지금", aft: "추천 후", n14: "뇌·심장 병 $c가지 중 받을 수 있는 병이 <b>$a가지 → $b가지</b>로 늘어요", h: ["담보", "추천 금액", "예상 월 보험료"], has: "지금 $a", no: "지금 없음", s5n: "질병 1~5종 수술비", jong: "1~5종", rn: "갱신형", ask: "가입설계서로 확인", about: "약", sum: "예상 월 보험료 ($t가지 중 $n가지)", src: "$a세 설계서 $n건 기준", ty: { h: "건강체", e: "간편" }, band: "나이대별 예상 월 보험료 (같은 담보 $n가지)", dec: "$a대", cnt: "설계서 $n건", rn0: "지금 가입하는 메리츠 담보 기준이에요. 예상 보험료는 확정 금액이 아니며 나이·직업·건강 상태에 따라 달라져요. 담보마다 가입 한도가 있고 함께 넣을 수 없는 담보도 있어, 정확한 금액과 가입 여부는 가입설계서로 확인해요. 암은 90일 뒤부터 보장하고, 가입 1년 안에는 절반만 나오는 담보가 있어요.", srcp: "예시 금액 · 실제 지급은 약관과 심사 기준", ed: "추천 담보·금액 바꾸기", mine: "보관함에서 나이가 비슷한 설계서 $n건을 참고했어요.", mine0: "보관함에 나이가 비슷한 설계서가 없어요. 가입제안서를 넣어 제안서를 만들면 예상 보험료가 나와요.", hit: "설계서 $n건 중 $a건에 있어요", go: "이대로 보기", /*4개언어*/
+    w: { cr: "항암 방사선이나 항암 약물 치료를 처음 받으면 한 번 받아요", dv: "다빈치 로봇으로 암 수술을 처음 받으면 한 번 받아요 (갑상선암·전립선암 제외)", tg: "비급여 표적항암제를 한 해에 2가지 이상 쓰면 받아요", ch: "항암 약물 치료를 처음 받으면 한 번 받아요", bh: "상급종합병원·권역심뇌혈관센터에서 치료받으면 더 받아요", bm: "고혈압·판막질환·정맥류 같은 병과 머리·심장 손상 치료를 해마다 보장해요", bc: "뇌혈관 병으로 한 해에 혈전용해제와 혈전제거술을 둘 다 받으면 받아요", hc: "심장 혈관 병으로 한 해에 혈전용해제와 혈전제거술을 둘 다 받으면 받아요", sd: "병으로 수술받으면 받아요", su: "상급종합병원에서 병으로 수술받으면 더 받아요", sm: "백내장·치핵·갑상선 같은 130가지 병 수술에 병마다 정해진 돈을 받아요", sp: "한 해에 병 수술을 2번 이상 받으면 받아요", i5: "다쳐서 수술받을 때마다 수술 종류에 따라 받아요", id: "다쳐서 수술받으면 받아요", iu: "상급종합병원에서 다쳐서 수술받으면 더 받아요", hi: "다쳐서 2일 이상 입원하면 받아요", r1: "상급종합병원 1인실에 입원하면 하루마다 받아요 (10일까지)", r2: "상급종합병원 2·3인실에 입원하면 하루마다 받아요 (30일까지)", r3: "종합병원 1인실에 입원하면 하루마다 받아요 (30일까지)", r4: "종합병원 2·3인실에 입원하면 하루마다 받아요 (30일까지)", da: "다쳐서 사망하면 가족이 받아요", d8: "다쳐서 80% 이상 장해가 남으면 받아요", fx: "뼈가 부러졌다고 진단받으면 받아요", c1: "암 진단을 받으면 한 번에 받는 목돈이에요", b1: "뇌출혈·뇌경색은 물론 뇌동맥류까지 뇌혈관 병을 넓게 보장해요", h1: "급성심근경색은 물론 협심증까지 보장해요", bt: "부정맥·심부전까지 넓은 뇌·심장 병 치료를 해마다 보장해요", ct: "건강보험이 안 되는 비싼 암 치료를 해마다 보장해요", cb: "암 수술·항암·방사선을 해마다 보장해요. 급여 치료도 나와요", s5: "병으로 수술받을 때마다 수술 종류에 따라 받아요", hx: "병으로 2일 이상 입원하면 받아요", cj: "중입자 치료를 받으면 처음 한 번 받아요", care: "입원해서 간병인을 쓰면 하루마다 받아요", c2: "갑상선암·제자리암 같은 유사암일 때 받아요", l1: "가족이 실수로 남에게 준 피해를 물어 줄 때 도와줘요", t1: "운전하는 분께 · 사고로 형사합의할 때 합의금을 보장해요", dh: "병으로 장해가 남으면 정도에 따라 받아요" } }, /*4개언어*/
+  zh: { goT: "查看保障缺口和推荐保障", goY: "没有投保设计书也可以 · 会显示现有保险诊断和推荐保障", noP: "没有就留空。只放①也会显示推荐保障", pv: "查看推荐报告", nx: "放入投保设计书，制作正式建议书", nxS: "满意推荐内容的话，就用设计书上的金额制作建议书", /*4개언어*/
+    h4: "接受手术时会有这样的变化", i5n: "意外1~5类手术费", inj: "意外", sg: ["男性疾病 · 男性多见的手术", "女性疾病 · 女性多见的手术", "常见手术", "膝 · 肩 · 腰部手术"], fg: ["诊断金", "癌症治疗费", "脑 · 心脏治疗费", "手术费", "住院 · 看护", "身故 · 伤残 · 生活"], sxn: "这是接受一次手术时可领取的手术费。以投保1年后在上级综合医院手术为例。同一种手术因方法不同，类别和金额可能不同。骨折手术已加上骨折诊断金。", txh: "接受治疗时现在可领取", chk: "有治疗费保障$a，各项治疗金额请以保单为准。", tg: ["癌症治疗", "脑部治疗", "心脏治疗"], txn: "这是接受一次治疗时的金额，不含诊断金和住院日额。以投保1年后在上级综合医院（脑·心脏含区域心脑血管中心）治疗为例。有些保障只赔首次；同一年接受多种治疗时，综合治疗费以保额为上限。赔付条件不明的保障可能未计入。",
+    tx: { surg: "癌症手术（医保）", dv: "达芬奇机器人手术（自费）", chemo: "抗癌药物（医保）", tgt: "靶向药（自费）", imm: "免疫药（自费）", rad: "放疗（医保）", pro: "质子治疗（自费）", ion: "重离子治疗（自费）", lysis: "溶栓药注射", clot: "取栓术", coil: "脑动脉瘤栓塞术", open: "开颅手术", icu: "重症监护治疗", rehab: "康复15次", mi: "心肌梗死支架", ang: "心绞痛支架", af: "心律失常手术", aorta: "主动脉手术", hrehab: "心脏康复10次" }, t1: "保障诊断", t2: "推荐保障", h1: "一眼看清现有保险", h2: "接受治疗时会有这样的变化", h3: "推荐保障与预计保费", sub1: "已投保 $n份 · 每月 $p", sub2: "加入全部推荐保障后 · 每次治疗的赔付示例", gr: ["癌症", "脑·心脏", "医疗费·看护", "家庭·生活"], st: { ok: "充足", low: "不足", nar: "范围窄", none: "没有" }, base: "参考", first: "优先查看", w14: "14种脑·心脏疾病中可赔付", care: "看护人日额", nb: "只保到脑卒中", nb3: "只保到脑出血", nh: "只保到急性心肌梗死", dn: "这是把保额相加后与参考标准比较的结果。合适的金额因年龄、收入和家庭而异。只保部分疾病或事故的保障可能未计入。", now: "现在", aft: "推荐后", n14: "$c种脑·心脏疾病中，可赔付的疾病由<b>$a种 → $b种</b>", h: ["保障", "推荐金额", "预计每月保费"], has: "现在 $a", no: "现在没有", s5n: "疾病1~5类手术费", jong: "1~5类", rn: "续保型", ask: "以投保设计书为准", about: "约", sum: "预计每月保费（$t项中$n项）", src: "依据$a岁设计书$n份", ty: { h: "健康体", e: "简易告知" }, band: "各年龄段预计每月保费（相同保障$n项）", dec: "$a多岁", cnt: "设计书$n份", rn0: "以目前可投保的Meritz保障为准。预计保费并非确定金额，会因年龄、职业和健康状况而不同。准确金额及能否投保以投保设计书为准。癌症自90天后开始保障，部分保障在投保1年内只赔一半。", srcp: "示例金额 · 实际赔付以条款和审核标准为准", ed: "更改推荐保障·金额", mine: "参考了客户保管箱中年龄相近的$n份设计书。", mine0: "客户保管箱中没有年龄相近的设计书。放入投保设计书并制作方案后，就会显示预计保费。", hit: "$n份设计书中有$a份包含", go: "就这样查看", /*4개언어*/
+    w: { cr: "首次接受抗癌放疗或药物治疗时赔付一次", dv: "首次用达芬奇机器人做癌症手术时赔付一次（甲状腺癌、前列腺癌除外）", tg: "一年内使用2种以上自费靶向药时赔付", ch: "首次接受抗癌药物治疗时赔付一次", bh: "在上级综合医院、区域心脑血管中心治疗时额外赔付", bm: "每年保障高血压、瓣膜病、静脉曲张等疾病及头部、心脏损伤的治疗", bc: "因脑血管疾病一年内同时接受溶栓和取栓时赔付", hc: "因心脏血管疾病一年内同时接受溶栓和取栓时赔付", sd: "因病手术时赔付", su: "在上级综合医院因病手术时额外赔付", sm: "白内障、痔疮、甲状腺等130种疾病手术，按疾病赔付约定金额", sp: "一年内因病手术2次以上时赔付", i5: "因意外手术时，每次按手术类别赔付", id: "因意外手术时赔付", iu: "在上级综合医院因意外手术时额外赔付", hi: "因意外住院2天以上时赔付", r1: "住上级综合医院单人间，按天赔付（最多10天）", r2: "住上级综合医院2~3人间，按天赔付（最多30天）", r3: "住综合医院单人间，按天赔付（最多30天）", r4: "住综合医院2~3人间，按天赔付（最多30天）", da: "因意外身故时由家人领取", d8: "因意外留下80%以上伤残时赔付", fx: "确诊骨折时赔付", c1: "确诊癌症时一次性领取的一笔钱", b1: "不仅脑出血、脑梗死，连脑动脉瘤等脑血管疾病也广泛保障", h1: "不仅急性心肌梗死，连心绞痛也保障", bt: "包括心律失常、心力衰竭在内，每年保障多种脑·心脏疾病治疗", ct: "每年保障健康保险不报销的昂贵癌症治疗", cb: "每年保障癌症手术、抗癌药和放疗，医保治疗也可赔付", s5: "每次因病手术，按手术类别领取", hx: "因病住院2天以上即可领取", cj: "接受重离子治疗时首次领取一次", care: "住院使用看护人时按天领取", c2: "确诊甲状腺癌、原位癌等类似癌时领取", l1: "家人不慎给他人造成损失需要赔偿时提供帮助", t1: "适合开车的人 · 因事故进行刑事和解时保障和解金", dh: "因病留下残疾时按程度领取" } }, /*4개언어*/
+  vi: { goT: "Xem phần còn thiếu và quyền lợi đề xuất", goY: "Không cần bảng thiết kế · Có chẩn đoán bảo hiểm hiện tại và quyền lợi đề xuất", noP: "Nếu chưa có thì để trống. Chỉ cần ① vẫn có quyền lợi đề xuất", pv: "Xem báo cáo đề xuất", nx: "Thêm bảng thiết kế để tạo bản đề xuất chính thức", nxS: "Nếu ưng ý, hãy tạo bản đề xuất theo số tiền trong bảng thiết kế", /*4개언어*/
+    h4: "Khi phẫu thuật sẽ khác thế này", i5n: "Phẫu thuật do tai nạn loại 1~5", inj: "tai nạn", sg: ["Bệnh nam giới · phẫu thuật nam hay gặp", "Bệnh phụ nữ · phẫu thuật nữ hay gặp", "Phẫu thuật thường gặp", "Phẫu thuật gối · vai · lưng"], fg: ["Tiền chẩn đoán", "Điều trị ung thư", "Điều trị não · tim", "Phẫu thuật", "Nằm viện · chăm sóc", "Tử vong · thương tật · đời sống"], sxn: "Số tiền phẫu thuật nhận cho một lần mổ. Ví dụ mổ tại bệnh viện tuyến cao nhất sau 1 năm tham gia. Cùng một phẫu thuật nhưng cách mổ khác thì loại và số tiền có thể khác. Phẫu thuật gãy xương đã cộng tiền chẩn đoán gãy xương.", txh: "Số tiền hiện nhận khi điều trị", chk: "Có quyền lợi điều trị $a. Số tiền từng điều trị cần xem trên hợp đồng.", tg: ["Điều trị ung thư", "Điều trị não", "Điều trị tim"], txn: "Số tiền cho một lần điều trị, không gồm tiền chẩn đoán và tiền nằm viện theo ngày. Ví dụ điều trị sau 1 năm tham gia tại bệnh viện tuyến cao nhất (não · tim gồm cả trung tâm tim mạch não khu vực). Có quyền lợi chỉ trả lần đầu; nếu điều trị nhiều loại trong cùng năm, chi phí điều trị tổng hợp chỉ trả tối đa bằng số tiền tham gia. Quyền lợi chưa rõ điều kiện có thể chưa được tính.",
+    tx: { surg: "Phẫu thuật ung thư (BHYT)", dv: "Mổ robot Da Vinci (tự trả)", chemo: "Thuốc chống ung thư (BHYT)", tgt: "Thuốc nhắm đích (tự trả)", imm: "Thuốc miễn dịch (tự trả)", rad: "Xạ trị (BHYT)", pro: "Xạ trị proton (tự trả)", ion: "Xạ trị ion nặng (tự trả)", lysis: "Tiêm thuốc tan huyết khối", clot: "Lấy huyết khối", coil: "Đặt coil phình mạch não", open: "Mổ mở hộp sọ", icu: "Điều trị hồi sức (ICU)", rehab: "Phục hồi 15 lần", mi: "Stent nhồi máu cơ tim", ang: "Stent đau thắt ngực", af: "Thủ thuật rối loạn nhịp", aorta: "Mổ động mạch chủ", hrehab: "Phục hồi tim 10 lần" }, t1: "Đánh giá bảo vệ", t2: "Quyền lợi đề xuất", h1: "Nhìn nhanh bảo hiểm hiện có", h2: "Khi điều trị sẽ khác thế này", h3: "Quyền lợi đề xuất và phí dự kiến", sub1: "Đang có $n hợp đồng · mỗi tháng $p", sub2: "Khi thêm tất cả quyền lợi đề xuất · ví dụ cho một lần điều trị", gr: ["Ung thư", "Não · tim", "Viện phí · chăm sóc", "Gia đình · đời sống"], st: { ok: "Đủ", low: "Còn thiếu", nar: "Phạm vi hẹp", none: "Chưa có" }, base: "Tham chiếu", first: "Nên xem trước", w14: "Số bệnh được chi trả trong 14 bệnh não · tim", care: "Tiền ngày thuê người chăm sóc", nb: "Chỉ đến đột quỵ não", nb3: "Chỉ đến xuất huyết não", nh: "Chỉ đến nhồi máu cơ tim cấp", dn: "Kết quả so tổng số tiền bảo hiểm với mức tham chiếu. Số tiền phù hợp khác nhau theo tuổi, thu nhập và gia đình. Quyền lợi chỉ bảo vệ một số bệnh hoặc tai nạn có thể chưa được tính.", now: "Hiện tại", aft: "Sau đề xuất", n14: "Trong $c bệnh não · tim, số bệnh được chi trả tăng <b>$a → $b</b>", h: ["Quyền lợi", "Số tiền đề xuất", "Phí dự kiến/tháng"], has: "Hiện có $a", no: "Hiện chưa có", s5n: "Tiền phẫu thuật bệnh loại 1~5", jong: "Loại 1~5", rn: "Loại tái tục", ask: "Xem trên bản thiết kế", about: "Khoảng", sum: "Phí dự kiến mỗi tháng ($n trong $t quyền lợi)", src: "Theo $n bản thiết kế, $a tuổi", ty: { h: "Sức khỏe chuẩn", e: "Khai báo đơn giản" }, band: "Phí dự kiến theo độ tuổi (cùng $n quyền lợi)", dec: "Tuổi $a+", cnt: "$n bản thiết kế", rn0: "Theo quyền lợi của Meritz hiện đang nhận tham gia. Phí dự kiến không phải số tiền chính thức và thay đổi theo tuổi, nghề nghiệp, tình trạng sức khỏe. Số tiền chính xác và khả năng tham gia được xác nhận bằng bản thiết kế. Ung thư được bảo vệ sau 90 ngày; một số quyền lợi chỉ trả một nửa trong 1 năm đầu.", srcp: "Số tiền ví dụ · chi trả thực tế theo điều khoản và thẩm định", ed: "Đổi quyền lợi · số tiền đề xuất", mine: "Đã tham khảo $n bản thiết kế có tuổi gần giống trong hộp khách hàng.", mine0: "Hộp khách hàng chưa có bản thiết kế nào có tuổi gần giống. Khi đưa bản thiết kế vào và tạo đề xuất, phí dự kiến sẽ hiện ra.", hit: "Có trong $a/$n bản thiết kế", go: "Xem như thế này", /*4개언어*/
+    w: { cr: "Nhận một lần khi lần đầu xạ trị hoặc dùng thuốc chống ung thư", dv: "Nhận một lần khi lần đầu mổ ung thư bằng robot Da Vinci (trừ ung thư tuyến giáp, tuyến tiền liệt)", tg: "Nhận khi dùng từ 2 loại thuốc nhắm đích tự trả trong một năm", ch: "Nhận một lần khi lần đầu dùng thuốc chống ung thư", bh: "Nhận thêm khi điều trị tại bệnh viện tuyến cao nhất, trung tâm tim mạch não khu vực", bm: "Bảo vệ hằng năm điều trị cao huyết áp, bệnh van tim, giãn tĩnh mạch và chấn thương đầu, tim", bc: "Nhận khi trong một năm vừa tiêu huyết khối vừa lấy huyết khối do bệnh mạch não", hc: "Nhận khi trong một năm vừa tiêu huyết khối vừa lấy huyết khối do bệnh mạch tim", sd: "Nhận khi phẫu thuật do bệnh", su: "Nhận thêm khi phẫu thuật do bệnh tại bệnh viện tuyến cao nhất", sm: "Phẫu thuật 130 bệnh như đục thủy tinh thể, trĩ, tuyến giáp, mỗi bệnh một mức tiền", sp: "Nhận khi phẫu thuật do bệnh từ 2 lần trong một năm", i5: "Mỗi lần phẫu thuật do tai nạn, nhận theo loại phẫu thuật", id: "Nhận khi phẫu thuật do tai nạn", iu: "Nhận thêm khi phẫu thuật do tai nạn tại bệnh viện tuyến cao nhất", hi: "Nhận khi nằm viện từ 2 ngày do tai nạn", r1: "Nhận theo ngày khi nằm phòng 1 người, bệnh viện tuyến cao nhất (tối đa 10 ngày)", r2: "Nhận theo ngày khi nằm phòng 2~3 người, bệnh viện tuyến cao nhất (tối đa 30 ngày)", r3: "Nhận theo ngày khi nằm phòng 1 người, bệnh viện đa khoa (tối đa 30 ngày)", r4: "Nhận theo ngày khi nằm phòng 2~3 người, bệnh viện đa khoa (tối đa 30 ngày)", da: "Gia đình nhận khi tử vong do tai nạn", d8: "Nhận khi còn thương tật từ 80% do tai nạn", fx: "Nhận khi được chẩn đoán gãy xương", c1: "Khoản tiền nhận một lần khi được chẩn đoán ung thư", b1: "Bảo vệ rộng các bệnh mạch máu não, không chỉ xuất huyết não, nhồi máu não mà cả phình động mạch não", h1: "Bảo vệ cả đau thắt ngực, không chỉ nhồi máu cơ tim cấp", bt: "Bảo vệ hằng năm việc điều trị nhiều bệnh não · tim, gồm cả rối loạn nhịp tim, suy tim", ct: "Bảo vệ hằng năm các điều trị ung thư đắt tiền ngoài bảo hiểm y tế", cb: "Bảo vệ hằng năm phẫu thuật, thuốc và xạ trị ung thư, gồm cả điều trị trong BHYT", s5: "Nhận theo loại phẫu thuật mỗi lần mổ vì bệnh", hx: "Nhận khi nằm viện vì bệnh từ 2 ngày trở lên", cj: "Nhận một lần đầu khi xạ trị ion nặng", care: "Nhận theo ngày khi nằm viện và thuê người chăm sóc", c2: "Nhận khi mắc ung thư tương tự như ung thư tuyến giáp, ung thư tại chỗ", l1: "Hỗ trợ bồi thường khi người nhà vô ý gây thiệt hại cho người khác", t1: "Cho người lái xe · bảo vệ tiền hòa giải hình sự khi có tai nạn", dh: "Nhận theo mức độ khi bệnh để lại thương tật" } }, /*4개언어*/
+  ru: { goT: "Чего не хватает и что рекомендуем", goY: "Расчёт не обязателен · Покажем разбор текущей страховки и рекомендации", noP: "Если нет, оставьте пустым. Рекомендации появятся и по одному ①", pv: "Открыть отчёт с рекомендациями", nx: "Добавить расчёт и создать предложение", nxS: "Если рекомендации подходят, создайте предложение по суммам из расчёта", /*4개언어*/
+    h4: "Как изменятся выплаты при операции", i5n: "Операции после травмы, классы 1~5", inj: "травма", sg: ["Мужские болезни · частые операции у мужчин", "Женские болезни · частые операции у женщин", "Частые операции", "Колено · плечо · спина"], fg: ["Выплаты за диагноз", "Лечение рака", "Лечение мозга · сердца", "Операции", "Больница · уход", "Смерть · инвалидность · быт"], sxn: "Выплата за одну операцию. Пример: операция в больнице высшего уровня через год после оформления. Для одной и той же операции класс и сумма могут зависеть от метода. К операциям при переломе добавлена выплата за диагноз перелома.", txh: "Выплата при лечении сейчас", chk: "Есть покрытие лечения $a. Суммы по видам лечения смотрите в полисе.", tg: ["Лечение рака", "Лечение мозга", "Лечение сердца"], txn: "Сумма за одно лечение, без выплат за диагноз и за дни в больнице. Пример: лечение через год после оформления в больнице высшего уровня (мозг и сердце — включая региональный центр). Некоторые покрытия платят только в первый раз; при нескольких видах лечения за год комплексная выплата ограничена страховой суммой. Покрытия с неясными условиями могли не войти.",
+    tx: { surg: "Операция при раке (ОМС)", dv: "Робот da Vinci (платно)", chemo: "Химиотерапия (ОМС)", tgt: "Таргетный препарат (платно)", imm: "Иммунный препарат (платно)", rad: "Лучевая терапия (ОМС)", pro: "Протонная терапия (платно)", ion: "Тяжёлые ионы (платно)", lysis: "Растворение тромба", clot: "Удаление тромба", coil: "Спираль при аневризме мозга", open: "Операция на открытом мозге", icu: "Реанимация", rehab: "Реабилитация, 15 раз", mi: "Стент при инфаркте", ang: "Стент при стенокардии", af: "Процедура при аритмии", aorta: "Операция на аорте", hrehab: "Реабилитация сердца, 10 раз" }, t1: "Оценка защиты", t2: "Рекомендуем", h1: "Ваши полисы с одного взгляда", h2: "Как изменятся выплаты при лечении", h3: "Рекомендации и примерный взнос", sub1: "Полисов: $n · в месяц $p", sub2: "Если добавить все рекомендации · пример за одно лечение", gr: ["Рак", "Мозг · сердце", "Больница · уход", "Семья · быт"], st: { ok: "Достаточно", low: "Мало", nar: "Узко", none: "Нет" }, base: "Ориентир", first: "Сначала обратите внимание", w14: "Болезни мозга и сердца с выплатой (из 14)", care: "Сиделка, в день", nb: "Только до инсульта", nb3: "Только до кровоизлияния в мозг", nh: "Только до острого инфаркта", dn: "Сумма покрытий сравнивается с ориентиром. Подходящая сумма зависит от возраста, дохода и семьи. Покрытия только для отдельных болезней или несчастных случаев могли не войти.", now: "Сейчас", aft: "После", n14: "Из $c болезней мозга и сердца выплата будет при <b>$a → $b</b>", h: ["Покрытие", "Сумма", "Примерный взнос в месяц"], has: "Сейчас $a", no: "Сейчас нет", s5n: "Операции по болезни, виды 1~5", jong: "Виды 1~5", rn: "С продлением", ask: "По расчёту полиса", about: "Около", sum: "Примерный взнос в месяц ($n из $t покрытий)", src: "По расчётам: $n, возраст $a", ty: { h: "Стандартное здоровье", e: "Упрощённая анкета" }, band: "Примерный взнос по возрасту (одинаковые покрытия: $n)", dec: "$a+ лет", cnt: "Расчётов: $n", rn0: "По покрытиям Meritz, доступным сейчас. Примерный взнос не является окончательным и зависит от возраста, профессии и здоровья. Точная сумма и возможность оформления — по расчёту полиса. Рак покрывается через 90 дней; по некоторым покрытиям в первый год платят половину.", srcp: "Пример · фактическая выплата по условиям и результатам проверки", ed: "Изменить рекомендации и суммы", mine: "Учтены расчёты клиентов близкого возраста из архива: $n.", mine0: "В архиве нет расчётов для близкого возраста. Загрузите расчёт полиса и создайте предложение, тогда появится примерный взнос.", hit: "Есть в $a из $n расчётов", go: "Показать так", /*4개언어*/
+    w: { cr: "Один раз при первой лучевой или лекарственной терапии рака", dv: "Один раз при первой операции рака роботом da Vinci (кроме рака щитовидной и предстательной железы)", tg: "Если за год применяют 2 и более платных таргетных препарата", ch: "Один раз при первой лекарственной терапии рака", bh: "Дополнительно при лечении в больнице высшего уровня или региональном центре", bm: "Каждый год покрывает лечение гипертонии, болезней клапанов, варикоза и травм головы и сердца", bc: "Если при болезни сосудов мозга за год проведены и растворение, и удаление тромба", hc: "Если при болезни сосудов сердца за год проведены и растворение, и удаление тромба", sd: "При операции по болезни", su: "Дополнительно при операции по болезни в больнице высшего уровня", sm: "Операции при 130 болезнях (катаракта, геморрой, щитовидная железа), сумма зависит от болезни", sp: "Если за год 2 и более операции по болезни", i5: "При каждой операции после травмы, по классу операции", id: "При операции после травмы", iu: "Дополнительно при операции после травмы в больнице высшего уровня", hi: "При госпитализации от 2 дней после травмы", r1: "За день в одноместной палате больницы высшего уровня (до 10 дней)", r2: "За день в палате на 2~3 места больницы высшего уровня (до 30 дней)", r3: "За день в одноместной палате больницы общего профиля (до 30 дней)", r4: "За день в палате на 2~3 места больницы общего профиля (до 30 дней)", da: "Получает семья при смерти от травмы", d8: "При инвалидности от 80% после травмы", fx: "При диагнозе перелома", c1: "Крупная сумма один раз при диагнозе «рак»", b1: "Широко покрывает болезни сосудов мозга: не только инсульт, но и аневризму", h1: "Покрывает не только острый инфаркт, но и стенокардию", bt: "Каждый год покрывает лечение многих болезней мозга и сердца, включая аритмию и сердечную недостаточность", ct: "Каждый год покрывает дорогое лечение рака вне медстраховки", cb: "Каждый год покрывает операцию, препараты и лучевую терапию, включая лечение по ОМС", s5: "Выплата за каждую операцию по болезни, по её виду", hx: "Выплата при госпитализации по болезни от 2 дней", cj: "Выплата один раз при первой терапии тяжёлыми ионами", care: "Выплата за каждый день сиделки в больнице", c2: "Выплата при раке щитовидной железы, раке in situ и подобных", l1: "Помогает возместить ущерб, который семья случайно причинила другим", t1: "Для водителей · покрывает мировое соглашение по уголовному делу после аварии", dh: "Выплата по степени инвалидности после болезни" } } /*4개언어*/
+};
+// ---------- 보장분석만 넣었을 때: 한눈에 진단 + 추천 담보 (캡틴 2026-12-29) ----------
+// 받는 돈은 추천 담보를 설계서처럼 넣어 같은 계산기로 다시 셈한다. 예상 보험료는 이 기기 보관함에 있는 설계서의 담보별 보험료로만 낸다(어디로도 보내지 않음).
+// k 이름표, ax 그래프 칸, r 설계서 담보 이름, px 설계서에서 같은 담보 찾기, o 고를 금액(만원), d 기본 금액(없으면 기준까지 모자란 만큼), lin 0 = 금액이 다르면 보험료를 비례로 셈하지 않음
+var RC_L = [
+  { k: "c1", g: 0, ax: "c1", r: ["암진단비(유사암제외)"], px: /^암진단비\(유사암제외\)|^암진단및치료비Ⅱ?\[암진단비\(유사암제외\)\]/, o: [1000, 2000, 3000, 5000, 7000, 10000], lin: 1 }, /*4개언어*/
+  { k: "b1", g: 0, ax: "b1", r: ["뇌혈관질환진단비Ⅱ"], px: /^뇌혈관질환진단비|^뇌혈관질환진단및치료비Ⅱ?\[뇌혈관질환진단비/, o: [1000, 2000, 3000, 5000], lin: 1 }, /*4개언어*/
+  { k: "h1", g: 0, ax: "h1", r: ["허혈성심장질환진단비Ⅱ"], px: /^허혈성심장질환진단비|^허혈성심장질환진단및치료비Ⅱ?\[허혈성심장질환진단비/, o: [1000, 2000, 3000, 5000], lin: 1 }, /*4개언어*/
+  { k: "bt", g: 2, ax: "bt", r: ["특정순환계질환통합치료비"], px: /^특정순환계질환통합치료비$/, o: [2000, 3000, 5000, 8000, 10000], d: 5000 }, /*4개언어*/
+  { k: "ct", g: 1, ax: "ct", r: ["암통합치료비Ⅱ(비급여(전액본인부담포함))"], px: /^암통합치료비Ⅱ\(비급여/, o: [4000, 7000, 10000], d: 10000 }, /*4개언어*/
+  { k: "cb", g: 1, ax: "ct", r: ["암통합치료비(기본형)(암중점치료기관(상급종합병원포함))"], px: /^암통합치료비\(기본형\)\(암중점/, o: [4000, 8000, 10000], d: 4000 }, /*4개언어*/
+  { k: "s5", g: 3, ax: "s5", r: ["수술비Ⅱ(1-5종)[질병1종]", "수술비Ⅱ(1-5종)[질병2종]", "수술비Ⅱ(1-5종)[질병3종]", "수술비Ⅱ(1-5종)[질병4종]", "수술비Ⅱ(1-5종)[질병5종]"], px: /^수술비Ⅱ\(1-5종\)\[질병([1-5])종\]/, o: ["20/30/100/500/500", "20/50/100/500/1000", "10/30/50/300/500"], d: "20/30/100/500/500", j: ["1", "2", "3", "4", "5"] }, /*4개언어*/
+  { k: "hx", g: 4, ax: "hx", r: ["질병입원치료비(2일이상,연간1회한)"], px: /^질병입원치료비/, o: [50, 100], d: 100, lin: 1 }, /*4개언어*/
+  { k: "cj", g: 1, ax: "cj", r: ["항암중입자방사선치료비"], px: /^항암중입자방사선치료비/, o: [1000, 3000, 5000], d: 5000, lin: 1 }, /*4개언어*/
+  { k: "care", g: 4, ax: "", r: ["간병인사용질병입원일당(요양병원제외,1일이상180일한도)"], px: /^간병인사용질병입원일당\((?!요양병원\))(?!.*181일)/, o: [5, 7, 10, 15, 20], d: 10, lin: 1 }, /*4개언어*/
+  { k: "c2", g: 0, ax: "c2", r: ["유사암진단비"], px: /^유사암진단비/, o: [200, 400, 600, 1000, 2000], d: 600, half: 1, lin: 1 }, /*4개언어*/
+  { k: "l1", g: 5, ax: "l1", r: ["가족일상생활중배상책임"], px: /^가족일상생활중배상책임/, o: [10000], d: 10000 }, /*4개언어*/
+  { k: "t1", g: 5, ax: "t1", r: ["교통사고처리지원금(Ⅸ)(비탑승중포함)"], px: /^교통사고처리지원금\(Ⅸ\)\(비탑승중포함\)/, o: [10000, 20000], d: 20000, half: 1 }, /*4개언어*/
+  { k: "dh", g: 5, ax: "dh", r: ["질병후유장해(3-100%)"], px: /^질병후유장해\(3-100%\)/, o: [1000, 2000, 3000, 5000], d: 1000, half: 1, lin: 1 }, /*4개언어*/
+  // 풀담보: 설계서에 자주 넣는 나머지 담보. 금액은 이 파일의 견본 설계서 금액 (캡틴 2026-12-29 "추천담보를 풀담보로")
+  { k: "cr", g: 1, ax: "", f: 1, r: ["항암방사선약물치료비"], px: /^항암방사선약물치료비/, o: [100, 300, 500, 1000], d: 100, lin: 1 }, /*4개언어*/
+  { k: "dv", g: 1, ax: "", f: 1, r: ["다빈치로봇암수술비(암(특정암제외))"], px: /^(?:갱신형)?다빈치로봇암수술비[\[(]암\(특정암제외\)/, o: [500, 1000], d: 1000, lin: 1 }, /*4개언어*/
+  { k: "tg", g: 1, ax: "", f: 1, r: ["암진단및치료비Ⅱ[표적항암약물허가치료비(비급여)(연간1회한)(2종및3종이상)]"], px: /\[표적항암약물허가치료비/, o: [3000, 5000, 7000], d: 7000 }, /*4개언어*/
+  { k: "ch", g: 1, ax: "", f: 1, r: ["암진단및치료비Ⅱ[항암약물치료비]"], px: /\[항암약물치료비\]/, o: [10, 100, 300], d: 10, lin: 1 }, /*4개언어*/
+  { k: "bh", g: 2, ax: "", f: 1, r: ["상급종합병원,권역심뇌혈관질환센터특정순환계질환통합치료비"], px: /^상급종합병원,?권역심뇌혈관질환센터특정순환계질환통합치료비/, o: [2000, 3000, 5000, 8000, 10000], d: 5000 }, /*4개언어*/
+  { k: "bm", g: 2, ax: "", f: 1, r: ["특정순환계질환(주요손상및질환)통합치료비"], px: /^특정순환계질환\(주요손상및질환\)통합치료비/, o: [3000], d: 3000 }, /*4개언어*/
+  { k: "bc", g: 2, ax: "", f: 1, r: ["뇌혈관질환진단및치료비Ⅱ[뇌혈관질환특정혈전치료비(연간1회한)]"], px: /뇌혈관질환특정혈전치료비/, o: [1000, 2000, 3000], d: 3000, lin: 1 }, /*4개언어*/
+  { k: "hc", g: 2, ax: "", f: 1, r: ["허혈성심장질환진단및치료비Ⅱ[허혈성심장질환특정혈전치료비(연간1회한)]"], px: /허혈성심장질환특정혈전치료비/, o: [1000, 2000, 3000], d: 3000, lin: 1 }, /*4개언어*/
+  { k: "sd", g: 3, ax: "", f: 1, r: ["질병수술비"], px: /^질병수술비/, o: [10, 20, 30, 50], d: 20, lin: 1 }, /*4개언어*/
+  { k: "su", g: 3, ax: "", f: 1, r: ["상급종합병원질병수술비"], px: /^상급종합병원질병수술비/, o: [50, 100], d: 100, lin: 1 }, /*4개언어*/
+  { k: "sm", g: 3, ax: "", f: 1, r: ["130대질병수술비[특정31대질병]", "130대질병수술비[심장질환]", "130대질병수술비[뇌혈관질환]", "130대질병수술비[다빈도61대질병]", "130대질병수술비[편도염]", "130대질병수술비[백내장]", "130대질병수술비[관절염,생식기질환]", "130대질병수술비[후각특정질환]", "130대질병수술비[치핵]", "130대질병수술비[특정다빈도29대질병]", "130대질병수술비[유방의장애]"], px: /^130대질병수술비\[(.+?)\]/, o: ["500/100/100/50/50/30/30/30/20/20/10"], d: "500/100/100/50/50/30/30/30/20/20/10", j: ["특정31대질병", "심장질환", "뇌혈관질환", "다빈도61대질병", "편도염", "백내장", "관절염,생식기질환", "후각특정질환", "치핵", "특정다빈도29대질병", "유방의장애"] }, /*4개언어*/
+  { k: "sp", g: 3, ax: "", f: 1, r: ["질병1-5종수술비(plus)(연간2회이상)(1종)", "질병1-5종수술비(plus)(연간2회이상)(2종)", "질병1-5종수술비(plus)(연간2회이상)(3종)", "질병1-5종수술비(plus)(연간2회이상)(4종)", "질병1-5종수술비(plus)(연간2회이상)(5종)"], px: /^질병1-5종수술비\(plus\).*\((\d)종/, o: ["10/30/50/200/300"], d: "10/30/50/200/300", j: ["1", "2", "3", "4", "5"] }, /*4개언어*/
+  { k: "i5", g: 3, ax: "", f: 1, r: ["수술비Ⅱ(1-5종)[상해1종]", "수술비Ⅱ(1-5종)[상해2종]", "수술비Ⅱ(1-5종)[상해3종]", "수술비Ⅱ(1-5종)[상해4종]", "수술비Ⅱ(1-5종)[상해5종]"], px: /^수술비Ⅱ\(1-5종\)\[상해([1-5])종\]/, o: ["20/30/100/500/1000", "10/30/50/300/500"], d: "20/30/100/500/1000", j: ["1", "2", "3", "4", "5"] }, /*4개언어*/
+  { k: "id", g: 3, ax: "", f: 1, r: ["상해수술비"], px: /^상해수술비/, o: [20, 50, 100], d: 50, lin: 1 }, /*4개언어*/
+  { k: "iu", g: 3, ax: "", f: 1, r: ["상급종합병원상해수술비"], px: /^상급종합병원상해수술비/, o: [50, 100], d: 100, lin: 1 }, /*4개언어*/
+  { k: "hi", g: 4, ax: "", f: 1, r: ["일반상해입원치료비(2일이상,연간1회한)"], px: /^일반상해입원치료비/, o: [50, 100], d: 100, lin: 1 }, /*4개언어*/
+  { k: "r1", g: 4, ax: "", f: 1, r: ["상급병실(1인실)상급종합병원질병입원일당(1일이상10일한도)"], px: /^상급병실\(1인실\)상급종합병원질병입원일당/, o: [10, 20, 30], d: 10, lin: 1 }, /*4개언어*/
+  { k: "r2", g: 4, ax: "", f: 1, r: ["2-3인실상급종합병원질병입원일당(1일이상30일한도)"], px: /^2-3인실상급종합병원질병입원일당/, o: [3, 5, 10], d: 3, lin: 1 }, /*4개언어*/
+  { k: "r3", g: 4, ax: "", f: 1, r: ["상급병실(1인실)종합병원질병입원일당(1일이상30일한도)"], px: /^상급병실\(1인실\)종합병원질병입원일당/, o: [10, 20], d: 10, lin: 1 }, /*4개언어*/
+  { k: "r4", g: 4, ax: "", f: 1, r: ["2-3인실종합병원질병입원일당(1일이상30일한도)"], px: /^2-3인실종합병원질병입원일당/, o: [3, 5], d: 3, lin: 1 }, /*4개언어*/
+  { k: "da", g: 5, ax: "", f: 1, r: ["일반상해사망"], px: /^일반상해사망/, o: [100, 1000, 5000, 10000], d: 100, lin: 1 }, /*4개언어*/
+  { k: "d8", g: 5, ax: "", f: 1, r: ["일반상해80%이상후유장해"], px: /^일반상해80%이상후유장해/, o: [100, 1000, 5000, 10000], d: 100, lin: 1 }, /*4개언어*/
+  { k: "fx", g: 5, ax: "", f: 1, r: ["골절진단비Ⅱ"], px: /^골절진단비/, o: [10, 20, 30, 50], d: 20, lin: 1 } /*4개언어*/
+];
+var RC_T = RC_TX[(document.documentElement.lang || "ko").slice(0, 2)] || RC_TX.ko;
+function rcF(s, o){ return s.replace(/\$(\w)/g, function(a, k){ return o[k]; }); }
+function rcAmt(k, a){ // 종마다 금액이 다른 담보는 다 적고, 병마다 다른 담보는 가장 적은 것~많은 것
+  if (!/\//.test(a)) return "+" + won(a); var v = a.split("/"), s = v.map(Number).sort(function(p, q){ return p - q; });
+  return k === "sm" ? s[0] + "~" + won(s[s.length - 1]) : "<small>" + RC_T.jong + "</small>" + v.slice(0, 4).join("·") + "·" + won(+v[4]);
+}
+// 추천 담보(rows)를 설계서처럼 읽어 이 언어판의 담보 이름·지급표에 맞춘 묶음을 얻는다
+function rcBuild(rows, all){
+  var rd = []; rows.forEach(function(x){ var a = String(x.a).split("/"); x.L.r.forEach(function(n, i){ rd.push({ no: "1", name: n, amt: +a[i], prem: 0, sup: false }); }); });
+  return buildFromPdf({ cov: {}, order: [], extra: [], list: [], premium: 0, contracts: 0, odd: 0 }, { riders: rd, total: 0, agent: "", branch: "" }, { name: "", age: M.d.age, sex: M.d.sex, date: M.d.date }).data[all ? "surg130" : "groups"];
+}
+var RC_N = null; // 이름표 → 이 언어판의 담보 이름
+function rcName(k){
+  if (!RC_N) { RC_N = {}; RC_L.forEach(function(L){ rcBuild([{ L: L, a: L.d || L.o[0] }]).forEach(function(g){ g.items.forEach(function(it){ if (+it.add > 0 && !RC_N[L.k]) RC_N[L.k] = it.n; }); }); }); }
+  return RC_N[k];
+}
+function rcSim(rows){
+  var keep = DATA, real = M, gs = JSON.parse(JSON.stringify(M.d.groups));
+  rcBuild(rows).forEach(function(g){ g.items.forEach(function(it){
+    if (!(+it.add > 0)) return; var t = null, home = null;
+    gs.forEach(function(x){ if (x.name === g.name) home = x; x.items.forEach(function(y){ if (y.n === it.n) t = y; }); });
+    if (!t) { if (!home) gs.push(home = { icon: g.icon, name: g.name, items: [] }); home.items.push(t = JSON.parse(JSON.stringify(it))); t.now = 0; }
+    t.add = it.add; ["rider", "hosp", "cap", "unv", "renew", "parts", "ex56", "inc"].forEach(function(k){ if (it[k] != null) t[k] = it[k]; });
+  }); });
+  try { DATA = Object.assign({}, keep, { groups: gs, before: null, noProp: false, surg130: rcBuild(rows, 1) }); compute0(); return { js: M.js, n: M.nAft, tx: rcTx(), sx: rcSx() }; } finally { DATA = keep; M = real; }
+}
+// ---- 치료 한 번에 얼마 (캡틴 2026-12-29 "수술시 얼마, 다빈치 수술시 얼마") ----
+// 보상 예시에 있는 치료 단계를 하나씩 떼어 같은 계산기로 셈한다. 진단비와 입원일당은 뺀다
+var TXJ = null;
+function rcTxJ(){
+  var all = JOURNEYS_TOP.concat(JOURNEYS_BASE, JOURNEYS_MORE), J = function(id){ return all.filter(function(j){ return j.id === id; })[0]; };
+  var P = function(id, i){ return J(id).steps[i].pays.filter(function(p){ return !p.days && !/특정혈전치료비/.test(p.i); }).map(function(p){ return Object.assign({}, p); }); }; /*4개언어*/
+  var K = function(ps, a, b){ return ps.filter(function(p){ return !p.k || (p.i === C14 ? a : b); }).map(function(p){ return p.k ? { i: p.i, k: p.i === C14 ? a : b } : p; }); };
+  var ch = P("stomach", 1), ra = P("prostate", 1).filter(function(p, i){ return i > 0; }), out = [];
+  var ca = function(t, ps){ out.push({ g: 0, t: t, id: "tx_" + t, grp: "암", i: 1, pays: ps }); }, ht = function(g, t, id, i){ out.push({ g: g, t: t, id: id, grp: J(id).grp, i: i, pays: P(id, i) }); }; /*4개언어*/
+  ca("surg", P("liver", 1)); ca("dv", P("stomach", 2)); ca("chemo", K(ch, { chemo: 1 }, null)); ca("tgt", K(ch, { chemo: 1, tgt: 1 }, { chemo: 1, tgt: 1 })); ca("imm", K(ch, { chemo: 1, tgt: 1, imm: 1 }, { chemo: 1, tgt: 1, imm: 1 }));
+  ca("rad", K(ra, { rad: 1 }, null)); ca("pro", K(ra, { rad: 1, pro: 1 }, { rad: 1, pro: 1 })); ca("ion", P("prostate", 1));
+  ht(1, "lysis", "stroke", 1); ht(1, "clot", "stroke", 2); ht(1, "coil", "aneurysm", 1); ht(1, "open", "ich", 1); ht(1, "icu", "stroke", 3); ht(1, "rehab", "stroke", 4);
+  ht(2, "mi", "heart", 1); ht(2, "ang", "angina", 1); ht(2, "af", "afib", 1); ht(2, "aorta", "aorta", 1); ht(2, "icu", "heart", 2); ht(2, "hrehab", "hf", 1);
+  return out.map(function(o){ var st = []; for (var i = 0; i <= o.i; i++) st.push({ t: "", pays: i === o.i ? o.pays : [], tx: i === o.i }); return { id: o.id, grp: o.grp, title: "", icon: "", steps: st, g: o.g, t: o.t }; });
+}
+function rcTx(){ // 지금 DATA로 셈한 치료별 [지금, 넣은 뒤]
+  var real = M;
+  try { TXJ = rcTxJ(); compute0(); return M.js.map(function(x){ var s = x.steps.filter(function(q){ return q.s.tx; })[0], f = function(k){ return s ? s.rows.reduce(function(v, w){ return v + w[k]; }, 0) : 0; }; return { g: x.j.g, t: x.j.t, now: f("now"), aft: f("aft") }; }); } finally { TXJ = null; M = real; }
+}
+// ---- 수술 한 번에 얼마: 있던 수술 예시를 같은 셈(surgRows)으로. 첫 묶음은 성별에 따라 바뀐다 (캡틴 2026-12-29) ----
+function rcSxL(){
+  var a = M.d.sex === "여" ? ["myoma", "ovary_cyst", "cervix_cone", "breast_benign", "thyroid", "varicose"] : ["bph", "hernia", "stent", "afib_ablation"]; /*4개언어*/
+  var b = ["cataract", "colon_polyp", "stomach_polyp", "gallbladder", "appendix", "hemorrhoid", "hernia", "tonsil", "sinus", "varicose", "thyroid"].filter(function(x){ return a.indexOf(x) < 0; }).slice(0, 9);
+  return [a, b, ["knee_scope", "meniscus_inj", "joint_replace", "ligament", "rotator", "clavicle_fx", "disc_endo", "disc_open", "stenosis"]];
+}
+function rcSx(){ // 지금 DATA로 셈한 { 수술: [지금, 넣은 뒤] }
+  var keep = DATA, o = {}; try { DATA = Object.assign({}, keep, { sxSel: [].concat.apply([], rcSxL()) }); surgRows().forEach(function(x){ o[x.e.id] = [x.now, x.tot, x.e]; }); } finally { DATA = keep; } return o;
+}
+// ---- 설계서로 내는 예상 보험료 ----
+function rcRecs(){ // 보관함의 고객마다: 나이·성별·가입 유형·납기/만기·추천 담보 줄. 이름은 쓰지 않는다
+  if (CUST || typeof boxRead !== "function") return [];
+  return boxRead().map(function(x){
+    var f = x.f || {}, ps = x.pdf && x.pdf.props || [], o = { a: +(f.age || x.data.age), x: f.sex || x.data.sex, r: {}, n: 0 }, ty = {}, tm = {}, top = function(c){ return Object.keys(c).sort(function(p, q){ return c[q] - c[p]; })[0] || ""; };
+    ps.forEach(function(p){ (p.r.riders || []).forEach(function(q){
+      var s = String(q.name).replace(/\s/g, ""), t = /건강가입/.test(s) ? "h" : /간편/.test(s) ? "e" : "", c = cleanRider(s).replace(/\(건강가입\)/g, ""), v = /갱신형|\d+년갱신/.test(s) ? 1 : 0; /*4개언어*/
+      if (q.ref || !(q.prem > 0) || !(q.amt > 0)) return; if (t) ty[t] = (ty[t] || 0) + 1; if (q.y) tm[q.y] = (tm[q.y] || 0) + 1;
+      RC_L.forEach(function(L){ var m = c.match(L.px); if (!m) return; var w = o.r[L.k] = o.r[L.k] || { a: 0, p: 0, v: v }; w.p += q.prem;
+        if (L.j) { w.j = w.j || {}; w.j[m[1]] = q.amt; w.a = L.j.map(function(i){ return w.j[i] || 0; }).join("/"); } else w.a += q.amt; }); }); });
+    o.g = top(ty) + "|" + top(tm); o.n = Object.keys(o.r).length; return o;
+  }).filter(function(o){ return o.a > 0 && o.n; });
+}
+function rcOne(rs, x){ // 한 담보의 예상 보험료 범위
+  var v = rs.map(function(r){ var w = r.r[x.L.k]; return !w ? null : { v: w.v, p: String(w.a) === String(x.a) ? w.p : x.L.lin ? w.p / w.a * x.a : 0 }; }).filter(function(w){ return w && w.p > 0; });
+  if (!v.length) return null; var rn = v.filter(function(w){ return w.v; }).length * 2 > v.length ? 1 : 0; v = v.filter(function(w){ return w.v === rn; }).map(function(w){ return w.p; });
+  return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), v: rn };
+}
+function rcPrice(rows){
+  var all = rcRecs().filter(function(r){ return r.x === M.d.sex; }), age = +M.d.age, by = {}, best = null;
+  all.forEach(function(r){ if (Math.abs(r.a - age) <= 5) (by[r.g] = by[r.g] || []).push(r); });
+  Object.keys(by).forEach(function(g){ var p = rows.map(function(x){ return rcOne(by[g], x); }), n = p.filter(Boolean).length; if (n && (!best || n > best.n || n === best.n && by[g].length > best.rs.length)) best = { g: g, rs: by[g], p: p, n: n }; });
+  var o = { p: best ? best.p : rows.map(function(){ return null; }), n: best ? best.n : 0, rs: best ? best.rs : [], g: best ? best.g : "", band: [] };
+  if (!best) return o;
+  o.lo = o.p.reduce(function(s, q){ return s + (q ? q.lo : 0); }, 0); o.hi = o.p.reduce(function(s, q){ return s + (q ? q.hi : 0); }, 0);
+  // 나이대 비교: 두 나이대 이상에 모두 있는 담보만 더해서 견준다
+  var bd = {}; all.forEach(function(r){ if (r.g === best.g) { var k = Math.floor(r.a / 10) * 10; (bd[k] = bd[k] || []).push(r); } });
+  var ks = Object.keys(bd), me = String(Math.floor(age / 10) * 10), ok = rows.filter(function(x){ return ks.every(function(k){ var q = rcOne(bd[k], x), b = rcOne(best.rs, x); return q && b && q.v === b.v; }); });
+  if (ks.length > 1 && ok.length > 1) o.band = ks.map(function(k){ var s = [0, 0]; ok.forEach(function(x){ var q = rcOne(bd[k], x); s[0] += q.lo; s[1] += q.hi; }); return { k: k, n: bd[k].length, lo: s[0], hi: s[1], me: k === me, c: ok.length }; });
+  return o;
+}
+function rcWon(q){ var r = function(v){ return Math.max(100, Math.round(v / 100) * 100); }, a = r(q.lo), b = r(q.hi); return RC_T.about + " " + (a === b ? wonFull(a) : a.toLocaleString("ko-KR") + "~" + wonFull(b)); }
+function rcSrc(p){ var a = p.rs.map(function(r){ return r.a; }), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a), g = p.g.split("|"); return rcF(RC_T.src, { a: lo === hi ? lo : lo + "~" + hi, n: p.rs.length }) + (g[0] ? " · " + RC_T.ty[g[0]] : "") + (g[1] ? " · " + ct(g[1]) : ""); }
+// ---- 무엇을 추천하나 ----
+function rcAll(){
+  var by = covAxesData(), st = M.d.reco || {}, near = rcRecs().filter(function(r){ return r.x === M.d.sex && Math.abs(r.a - M.d.age) <= 10; }), out = [];
+  RC_L.forEach(function(L, i){
+    var x = by[L.ax], nm = rcName(L.k), it = M.byName[nm], now = L.k === "care" ? rcCare() : x ? x.now : L.j ? 0 : it && +it.now || 0, b = x ? x.a.b : L.d;
+    if (!nm || !L.f && (now >= (L.half ? b / 2 : b) || L.k === "care" && now > 0 || /^(bt|ct|cb|cj|s5)$/.test(L.k) && (it && +it.now > 0 || L.k === "s5" && now > 0))) return;
+    var c = {}, a = L.d; near.forEach(function(r){ var w = r.r[L.k]; if (w) c[w.a] = (c[w.a] || 0) + 1; });
+    var md = Object.keys(c).sort(function(p, q){ return c[q] - c[p]; })[0], hit = near.filter(function(r){ return r.r[L.k]; }).length;
+    if (!a) a = L.o.filter(function(v){ return v >= b - now; })[0] || L.o[L.o.length - 1];
+    if (hit > 1) a = L.j ? md : +md; // 비슷한 나이 설계서 두 건 이상에 있으면 그중 가장 많이 넣은 금액
+    if (st.a && st.a[L.k] != null) a = st.a[L.k];
+    out.push({ L: L, k: L.k, n: L.k === "s5" ? RC_T.s5n : L.k === "i5" ? RC_T.i5n : nm, a: a, now: now, pri: L.g * 100 + i, hit: hit, near: near.length });
+  });
+  out.sort(function(p, q){ return p.pri - q.pri; });
+  out.forEach(function(x, i){ x.on = st.s && st.s[x.k] != null ? st.s[x.k] : true; }); return out;
+}
+function rcCare(){ return M.all.reduce(function(m, it){ var c = careParse(it.n); return c && c.kind !== "nis" && +it.now > 0 ? Math.max(m, +it.now) : m; }, 0); }
+function rcRows(){
+  var by = covAxesData(), v = function(k){ return by[k].now; }, R = function(k, n, now, b, nar, t){ return { k: k, n: n, now: now, b: b, s: now >= b ? "ok" : now > 0 ? "low" : nar ? "nar" : "none", t: now > 0 ? t || won(now) : nar || "" }; }, A = function(k, nar){ return R(k, by[k].a.n, v(k), by[k].a.b, nar); };
+  var tx = rcTx(), T = function(k, g){ var l = tx.filter(function(x){ return g ? x.g : !x.g; }), n = l.filter(function(x){ return x.now > 0; }).length, r = A(k); r.s = !n && !r.now ? "none" : n === l.length && r.now >= r.b ? "ok" : "low"; r.tx = l; r.chk = !n && r.now > 0 ? rcF(RC_T.chk, { a: won(r.now) }) : ""; return r; };
+  var sx = Math.max(v("sd"), v("s5"), v("sn")), cr = rcCare();
+  return [["🎗️", [A("c1"), A("c2"), T("ct", 0)]], ["🫀", [A("b1", rcNar("b1")), A("h1", rcNar("h1")), T("bt", 1), R("w14", RC_T.w14, M.nNow, RANGES.checks.length, "", M.nNow + " / " + RANGES.checks.length)]],
+    ["🏥", [A("m1"), R("sd", by.sd.a.n, sx, by.sd.a.b), A("hx"), R("care", RC_T.care, cr, 1)]], ["👨‍👩‍👧", [A("dd"), A("ah"), A("t1"), A("l1")]]];
+}
+function rcOn(){ return !CUST && M.d.noProp && !M.d.noAna; }
+function rcDiag(){
+  var g = rcRows(), c = { ok: 0, low: 0, nar: 0, none: 0 }, all = []; g.forEach(function(x){ x[1].forEach(function(r){ c[r.s]++; all.push(r); }); });
+  var bad = all.filter(function(r){ return r.s === "none" || r.s === "nar" || r.tx && !r.now; }).map(function(r){ return esc(r.n); });
+  return '<div class="dzk"><div class="ok"><b>' + c.ok + '</b><span>' + RC_T.st.ok + '</span></div><div class="low"><b>' + (c.low + c.nar) + '</b><span>' + RC_T.st.low + '</span></div><div class="none"><b>' + c.none + '</b><span>' + RC_T.st.none + '</span></div></div>'
+    + (bad.length ? '<div class="dzm">' + RC_T.first + ' <b>' + bad.slice(0, 3).join(" · ") + '</b></div>' : '') + '<div class="dzg">' + g.map(function(x, i){
+      return '<div class="dzc"><h3>' + x[0] + ' ' + RC_T.gr[i] + '</h3>' + x[1].map(function(r){ return r.tx ? rcTxBox(r) : '<div class="dzr ' + r.s + '"><span>' + esc(r.n) + '</span><em>' + RC_T.st[r.s] + '</em><i><u style="width:' + Math.max(r.now > 0 ? 6 : 0, Math.min(100, r.now / r.b * 100)) + '%"></u></i><small>' + (r.t || "-") + (r.k === "care" ? "" : r.k === "w14" ? "" : ' <s>' + RC_T.base + ' ' + won(r.b) + '</s>') + '</small></div>'; }).join("") + '</div>'; }).join("") + '</div>'
+    + '<div class="note">' + RC_T.dn + '</div>';
+}
+function rcTxBox(r){
+  return '<div class="dzr tx ' + r.s + '"><span>' + RC_T.txh + '</span><em>' + RC_T.st[r.s] + '</em>' + (r.chk ? '<small>' + r.chk + '</small>' : "") + '<ul>' + r.tx.filter(function(x){ return !/rehab/.test(x.t) && !(x.g === 2 && x.t === "icu"); }).map(function(x){ return '<li' + (x.now ? '' : ' class="no"') + '><span>' + RC_T.tx[x.t] + '</span><b>' + (x.now ? won(x.now) : RC_T.st.none) + '</b></li>'; }).join("") + '</ul></div>';
+}
+function rcTb(h, l){ // l = [이름, 지금, 추천 후]
+  return '<table><tr><th>' + h + '</th><th>' + RC_T.now + '</th><th>' + RC_T.aft + '</th></tr>' + l.map(function(x){ return '<tr><td>' + x[0] + '</td><td>' + (x[1] ? won(x[1]) : RC_T.st.none) + '</td><td' + (x[2] > x[1] ? ' class="up"' : '') + '>' + (x[2] ? won(x[2]) : RC_T.st.none) + '</td></tr>'; }).join("") + '</table>';
+}
+function rcEff(rows, S){ // 치료마다 지금 → 추천 후
+  var now = rcTx();
+  return '<div class="dzx">' + RC_T.tg.map(function(h, g){ return rcTb(["🎗️", "🧠", "🫀"][g] + ' ' + h, S.tx.map(function(x, i){ return [RC_T.tx[x.t], now[i].now, x.aft, x.g]; }).filter(function(x){ return x[3] === g; })); }).join("") + '</div>'
+    + (S.n > M.nNow ? '<div class="dzm">' + rcF(RC_T.n14, { a: M.nNow, b: S.n, c: RANGES.checks.length }) + '</div>' : '') + '<div class="note">' + RC_T.txn + '</div>';
+}
+function rcSurg(S){ // 수술마다 지금 → 추천 후
+  var now = rcSx(), f = M.d.sex === "여"; /*4개언어*/
+  return '<div class="dzx dzy">' + rcSxL().map(function(l, g){ return rcTb([f ? "👩" : "👨", "🏥", "🦵"][g] + ' ' + (g ? RC_T.sg[g + 1] : RC_T.sg[f ? 1 : 0]), l.filter(function(k){ return S.sx[k]; }).map(function(k){ var e = S.sx[k][2]; return [esc(e.t) + (e.k === "상해" ? ' <small>' + RC_T.inj + '</small>' : ''), now[k][1], S.sx[k][1]]; })); }).join("") + '</div><div class="note">' + RC_T.sxn + '</div>'; /*4개언어*/
+}
+function rcNar(k){ var b = covAxesData(), v = function(n){ return b[n].now > 0; }; return k === "b1" ? (v("b2") ? RC_T.nb : v("b3") ? RC_T.nb3 : "") : k === "h1" && v("h2") ? RC_T.nh : ""; }
+function rcUt(x){
+  var u = { ct: [C17, ["surg", "dv", "chemo", "rad", "tgt", "imm", "pro"]], cb: [C14, ["surg", "dv", "chemo", "rad", "tgt", "imm", "pro"]], bt: [R274, ["thrombo", "surg", "icu"]] }[x.k], t = u && UT[u[0]][x.a], m = []; if (!t) return "";
+  u[1].forEach(function(k){ var g = m.filter(function(q){ return q[0] === t[k]; })[0]; if (g) g[1].push(UL[k]); else m.push([t[k], [UL[k]]]); }); return '<small class="ut">' + m.map(function(q){ return q[1].join("·") + " <b>" + won(q[0]) + "</b>"; }).join(" / ") + '</small>';
+}
+function rcNm(n){ return typeof zb === "function" ? zb(n) : esc(n); } // 외국어판: 번역 이름 + 작은 한국어
+function rcTable(rows, n){ // n줄씩 나눈 쪽들. 보험료 합계는 마지막 쪽
+  var p = rcPrice(rows), out = [], cur = [], g = -1, no = 0, line = 0;
+  var flush = function(){ if (cur.length) out.push('<table class="dzt"><tr><th>' + RC_T.h[0] + '</th><th>' + RC_T.h[1] + '</th><th>' + RC_T.h[2] + '</th></tr>' + cur.join("") + '</table>'); cur = []; line = 0; };
+  rows.forEach(function(x, i){ var q = p.p[i], u = rcUt(x), h = u ? 1.4 : 1; if (line + h > n) { flush(); g = -1; }
+    if (x.L.g !== g) { g = x.L.g; cur.push('<tr class="gh"><td colspan="3">' + RC_T.fg[g] + '</td></tr>'); line += 0.6; } line += h;
+    cur.push('<tr><td><b>' + (++no) + '. ' + rcNm(x.n) + '</b><small>' + (x.now > 0 ? rcF(RC_T.has, { a: won(x.now) }) + ' · ' : rcNar(x.k) ? rcNar(x.k) + ' · ' : '') + RC_T.w[x.k] + '</small>' + u + '</td><td><b>' + rcAmt(x.k, x.a) + '</b></td><td>' + (q ? rcWon(q) + (q.v ? '<small>' + RC_T.rn + '</small>' : '') : '<small>' + RC_T.ask + '</small>') + '</td></tr>'); });
+  var end = (p.n ? '<div class="dzp"><span>' + rcF(RC_T.sum, { n: p.n, t: rows.length }) + '</span><b>' + rcWon(p) + '</b><small>' + rcSrc(p) + '</small></div>' : '')
+    + (p.band.length ? '<div class="dzb0"><h4>' + rcF(RC_T.band, { n: p.band[0].c }) + '</h4><div>' + p.band.map(function(b){ return '<span' + (b.me ? ' class="me"' : '') + '>' + rcF(RC_T.dec, { a: b.k }) + '<b>' + rcWon(b) + '</b><small>' + rcF(RC_T.cnt, { n: b.n }) + '</small></span>'; }).join("") + '</div></div>' : '') + '<div class="note">' + RC_T.rn0 + '</div>';
+  if (line + 4 > n) { flush(); out.push(end); } else { flush(); out[out.length - 1] += end; }
+  return out;
+}
+// 보장분석만 넣었을 때 레포트로 이끄는 단추 (캡틴 2026-12-29 "세 가지 다"). 통계는 누른 횟수만 센다
+function rcNx(){ return '<div class="dzn"><p>' + RC_T.nxS + '</p><button type="button" class="pgo" data-k="레포트: 가입제안서 넣기" onclick="rcNext()">📄 ' + RC_T.nx + '</button></div>'; } /*4개언어*/
+function rcNext(){ pdfBox(true); var e = document.getElementById("pProp"); e.scrollIntoView({ block: "center" }); e.classList.add("on"); setTimeout(function(){ e.classList.remove("on"); }, 2500); }
+function rcView(){ pdfBox(false); setView("sum"); window.scrollTo(0, 0); }
+function rcGo(){ // 넣은 PDF에 맞춰 만들기 단추의 이름과 아래 한 줄을 바꾼다
+  var b = document.getElementById("pGo"), n = document.getElementById("pGoN"), on = !!PDF_IN.ana && !PDF_IN.prop;
+  if (!b.dataset.t) b.dataset.t = b.textContent;
+  b.textContent = on ? "✨ " + RC_T.goT : b.dataset.t; b.classList.toggle("rcgo", on); n.textContent = on && !b.disabled ? RC_T.goY : "";
+  if (on) b.setAttribute("data-k", "레포트: 추천 담보 보기"); else b.removeAttribute("data-k"); /*4개언어*/
+}
+var RC_WAS = false; // 레포트를 만든 뒤 가입제안서까지 넣었는지
+function rcStat(){ if (PRAC.on) return; if (rcOn()) RC_WAS = true; else if (RC_WAS && !M.d.noProp) { RC_WAS = false; track("레포트: 제안서까지 만듦"); } } /*4개언어*/
+function rcPages(head, foot){
+  if (!rcOn()) return ""; var all = rcAll(), rows = all.filter(function(x){ return x.on; }), S = rows.length && rcSim(rows), ed = '<button type="button" class="dzb" onclick="rcBox()">✏️ ' + RC_T.ed + '</button>';
+  var pg = function(k, t, h, side, b){ return OB(k) + '<div class="page">' + head(t) + '<div class="st"><h2>' + h + '</h2>' + side + '</div>' + b + foot(1) + '</div>'; }, sub = '<small>' + RC_T.sub2 + '</small>';
+  return pg("diag", RC_T.t1, '🔎 ' + RC_T.h1, '<small>' + rcF(RC_T.sub1, { n: M.d.contracts, p: curP(M.d) }) + '</small>', rcDiag())
+    + (S ? pg("reco", RC_T.t2, '💊 ' + RC_T.h2, sub, rcEff(rows, S)) + pg("reco", RC_T.t2, '🔪 ' + RC_T.h4, sub, rcSurg(S)) + rcTable(rows, typeof zb === "function" ? 13 : 17).map(function(b, i, a){ return pg("reco", RC_T.t2, '✨ ' + RC_T.h3, i ? '' : ed, b + (i === a.length - 1 ? rcNx() : '')); }).join("") : all.length ? pg("reco", RC_T.t2, '✨ ' + RC_T.h3, ed, "") : "");
+}
+function rcSlides(P, kick, src){
+  if (!rcOn()) return; var rows = rcAll().filter(function(x){ return x.on; }), S = rows.length && rcSim(rows);
+  var sl = function(t, h, sub, b){ P.push('<div class="slide dzs">' + kick(t) + '<h2>' + h + '</h2>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + b + src(RC_T.srcp) + '</div>'); };
+  ORD_K = ["diag"]; sl(RC_T.t1, RC_T.h1, rcF(RC_T.sub1, { n: M.d.contracts, p: curP(M.d) }), rcDiag());
+  if (!S) return; ORD_K = ["reco"]; sl(RC_T.t2, RC_T.h2, RC_T.sub2, rcEff(rows, S)); sl(RC_T.t2, RC_T.h4, RC_T.sub2, rcSurg(S));
+  rcTable(rows, typeof zb === "function" ? 9 : 12).forEach(function(b){ sl(RC_T.t2, RC_T.h3, "", b); });
+}
+// 설계사가 추천 담보와 금액을 고르는 창
+function rcBox(){
+  var g = document.getElementById("rcDlg"), l = rcAll(), st;
+  if (!g) { g = document.createElement("dialog"); g.id = "rcDlg"; document.body.appendChild(g); g.addEventListener("close", function(){ renderAll(); rsLater(); }); }
+  st = { s: {}, a: {} }; l.forEach(function(x){ st.s[x.k] = x.on; }); st.s = Object.assign({}, M.d.reco && M.d.reco.s, st.s); st.a = Object.assign({}, M.d.reco && M.d.reco.a);
+  var p = rcPrice(l), on = l.filter(function(x){ return x.on; }), s = on.length ? rcPrice(on) : { n: 0 };
+  g.innerHTML = '<h3>✏️ ' + RC_T.ed + '</h3><p>' + (l[0] && l[0].near ? rcF(RC_T.mine, { n: l[0].near }) : RC_T.mine0) + '</p>' + l.map(function(x, i){ var o = x.L.o.slice(); if (!o.some(function(v){ return String(v) === String(x.a); })) o.push(x.a);
+      return '<label class="dzl"><input type="checkbox" data-k="' + x.k + '"' + (x.on ? " checked" : "") + '><span><b>' + rcNm(x.n) + '</b><small>' + (x.hit ? rcF(RC_T.hit, { n: x.near, a: x.hit }) + " · " : "") + (p.p[i] ? rcWon(p.p[i]) : RC_T.ask) + '</small></span><select data-k="' + x.k + '" aria-label="' + esc(typeof zt === "function" ? zt(x.n) : x.n) + '">' + o.map(function(v){ return '<option value="' + v + '"' + (String(v) === String(x.a) ? " selected" : "") + '>' + (/\//.test(v) ? x.k === "sm" ? rcAmt("sm", v) : v : won(v)) + '</option>'; }).join("") + '</select></label>'; }).join("")
+    + (s.n ? '<div class="dzp"><span>' + rcF(RC_T.sum, { n: s.n, t: on.length }) + '</span><b>' + rcWon(s) + '</b><small>' + rcSrc(s) + '</small></div>' : '') + '<button type="button" class="pgo">' + RC_T.go + '</button>';
+  g.querySelector(".pgo").onclick = function(){ g.close(); };
+  [].forEach.call(g.querySelectorAll("input,select"), function(e){ e.onchange = function(){ if (e.type === "checkbox") st.s[e.dataset.k] = e.checked; else st.a[e.dataset.k] = /\//.test(e.value) ? e.value : +e.value; DATA.reco = st; rcBox(); }; });
+  if (!g.open) g.showModal();
+}
+
 // ---------- ② PT형 ----------
 var SL = [], cur = 0;
 // 범위 그림: 이름은 달라도 그 병을 보장하는 통합2대질환진단비 (제외하는 병이 이름에 적혀 있어 담보 이름을 그대로 보여 준다)
@@ -3377,6 +3660,7 @@ function renderPt(){
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>现有月保费</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>已投保合同</span><b>' + d.contracts + '份</b></div><div class="ar">·</div><div class="hi"><span>现有保障项目</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '项</b></div></div>' : '<div class="pm"><div><span>现有月保费</span><b>' + (M.b ? wonFull(premBA(d).b) : curP(d)) + '</b></div><div class="ar">' + (M.b ? '→' : '+') + '</div><div><span>' + (M.b ? '建议后月保费' : '本次建议') + '</span><b>' + wonFull(M.b ? premBA(d).a : d.premiumAdd) + '</b></div><div class="ar">' + (M.b ? '·' : '→') + '</div><div class="hi">' + upDnKpi() + '</div></div>' + downLine() + outNote())
     + src('实际给付以条款为准') + '</div>');
 
+  rcSlides(P, kick, src);
 
   if (d.pols && d.pols.length) {
     ORD_K = ["mine"]; polSlides(kick, src).forEach(function(x){ P.push(x); });
@@ -4261,7 +4545,7 @@ function parseProposal(pages){
       for (var i = 0; i < head.length; i++) { m = head[i].match(/^(?:[가-힣\/\s]*\s)?(\d{1,4})(?:\s+(.*))?$/); if (m) { no = m[1]; name = head.slice(i + 1).join(""); if (m[2]) name = m[2] + name; break; } }
       if (no === null) return;
       if (!name.replace(/\s/g, "")) name = lines.filter(function(o, oi){ return oi !== li && o.x < 400 && Math.abs(o.y - l.y) <= (o.x < 95 ? 10 : 7) && (o.x >= 95 || /^[가-힣·\/\s]{2,12}\|\s*\D/.test(o.t)); }).map(function(o){ return o.t.split("|")[o.x < 95 ? 1 : 0]; }).join("");
-      r.riders.push({ no: no, name: name.replace(/\s/g, ""), amt: ref ? 0 : amtMan(cells[ai]), prem: +cells[ai + 1].replace(/[\s,]/g, ""), sup: sup, ref: ref });
+      r.riders.push({ no: no, name: name.replace(/\s/g, ""), amt: ref ? 0 : amtMan(cells[ai]), prem: +cells[ai + 1].replace(/[\s,]/g, ""), sup: sup, ref: ref, y: (cells.slice(ai + 2).join("").replace(/\s/g, "").match(/^\d+[년세]\/\d+[년세]$/) || [""])[0] }); /*4개언어*/
     });
   });
   return r;
@@ -4534,7 +4818,7 @@ function conList(){
 }
 function pdfStatus(){
   var a = PDF_IN.ana, p = PDF_IN.prop, nm = document.getElementById("pName").value.trim(), ag = document.getElementById("pAge").value;
-  document.getElementById("pGo").disabled = !((a || p) && nm && +ag > 0);
+  document.getElementById("pGo").disabled = !((a || p) && nm && +ag > 0); rcGo();
   conList();
   document.getElementById("pAnaS").innerHTML = a && !a.shots ? '✅ 已读取 保障' + a.order.length + '项 · 合同' + a.contracts + '份' : '';
   var ps = document.getElementById("pPropS");
@@ -4605,8 +4889,10 @@ function pdfBuild(keep){
      + '<div id="pMiss"></div><div id="pChk"></div>' + (PDF_IN.ana ? '<div id="pCut"></div>' : '')
      + '<button class="pgo pAfter" onclick="pdfBox(false);setView(\'sum\');window.scrollTo(0,0)">查看建议书</button>'
      + '<button class="pgo pAfter" style="background:var(--ink)" onclick="pdfBox(false);linkBox(true)">🔗 生成发给客户的链接</button>';
+  if (rcOn()) h = '<button type="button" class="pgo rcgo rcv" data-k="레포트: 추천 레포트 열기" onclick="rcView()">✨ ' + RC_T.pv + '</button>' + h.replace(/^<div class="prc ok">.*?<\/div>/, ''); /*4개언어*/
+  rcStat();
   document.getElementById("pResult").innerHTML = h;
-  chkDraw();
+  chkDraw(); if (rcOn() && keep !== true) document.querySelector("#pResult .rcv").scrollIntoView({ block: "center" });
   missSend();
   if (PDF_IN.ana) cutStep();
   cutGate();
@@ -4959,7 +5245,7 @@ function cutApply(){
   dz.ondragleave = function(){ dz.classList.remove("on"); };
   dz.ondrop = function(e){ e.preventDefault(); dz.classList.remove("on"); take(e.dataTransfer.files); };
 });
-document.getElementById("pName").oninput = document.getElementById("pAge").oninput = pdfStatus;
+document.querySelector("#pProp input").insertAdjacentHTML("beforebegin", "<span class=pno>" + RC_T.noP + "</span>"); document.getElementById("pName").oninput = document.getElementById("pAge").oninput = pdfStatus;
 document.getElementById("pGo").onclick = function pGoRun(){
   if (cpolWait(pGoRun)) { document.getElementById("pResult").innerHTML = '<div class="prc">⏳ ' + esc(MV_T.wait) + "</div>"; return; }
   try { pdfBuild(); } catch (e) { // 멈추지 않고 무엇이 문제인지 보여 준다
@@ -5018,7 +5304,7 @@ function slimData(withName){
     if (!(+it.now) && !(+it.add) && !(+it.was > 0)) return { n: it.n };
     delete it.rec; delete it.s; if (!(+it.add > 0)) delete it.rider; return it; }); });
   d.cut = (d.skipped || []).length;
-  ["cutList", "cutMan"].forEach(function(k){ d[k] = (d[k] || []).map(function(x){ return { t: x.t, w: x.w }; }); }); delete d.fromPdf; delete d.cutOk; // 고객 링크에는 줄 이름·금액만
+  ["cutList", "cutMan"].forEach(function(k){ d[k] = (d[k] || []).map(function(x){ return { t: x.t, w: x.w }; }); }); delete d.fromPdf; delete d.cutOk; delete d.reco; // 고객 링크에는 줄 이름·금액만
   delete d.skipped; delete d.paidList; slimBefore(d);
   d.conList = (d.conList || []).map(function(c){ return { co: c.co, rows: (c.rows || []).filter(function(r){ return /수술|순환계|변호사/.test(r.n + "|" + r.sig); }) }; });
   if (!withName) { d.customer = ""; d.age = 0; }
@@ -6591,6 +6877,6 @@ async function shotAdd(files){
   function f(){ r.setProperty('--vvx',v.offsetLeft+'px'); r.setProperty('--vvy',v.offsetTop+'px'); r.setProperty('--vvw',v.width+'px'); r.setProperty('--vvh',v.height+'px'); }
   f(); v.addEventListener('resize',f); v.addEventListener('scroll',f); window.addEventListener('scroll',f,{passive:true}); })();
 </script>
-<script src="../start.js?v=2"></script>
+<script src="../start.js?v=3"></script>
 </body>
 </html>

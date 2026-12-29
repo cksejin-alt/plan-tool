@@ -1,21 +1,25 @@
 /* 플래니 첫 화면 쉽게 하기: 4개 언어 화면이 함께 쓴다. 만들기 창의 순서와 안내만 맡고, 읽기·계산은 index.html 이 한다.
- * 1) 서류 넣기를 맨 앞으로  2) 만들기 단추가 안 눌릴 때 남은 일을 알림  3) 창을 닫으면 0원뿐인 빈 제안서 대신 시작 안내 */
+ * 1) 서류 넣기를 맨 앞으로  2) 만들기 단추가 안 눌릴 때 남은 일을 알림  3) 처음 열면 예시와 보장분석 넣는 곳 */
 (function(){
   "use strict";
   if (CUST) return;
   var T = {
     ko: { doc: "서류 넣기", who: "고객 정보", ana: "고객이 지금 든 보험", prop: "새로 권할 보험", prac: "🎓 연습해 보기",
       need: "서류를 하나 넣으면 만들 수 있어요", name: "이제 고객 이름을 적어 주세요", age: "이제 고객 나이를 적어 주세요",
-      h: "아직 만든 제안서가 없어요", p: "보장분석이나 가입제안서 가운데 하나만 있으면 만들 수 있어요. PDF를 넣으면 되고, 보장분석은 화면 캡처 사진도 돼요.", go: "서류 넣고 만들기", try: "서류 없이 연습해 보기" },
+      h: "보장분석 PDF 하나면<br><b>이렇게 나와요</b>", p: "가입제안서가 없어도 돼요. 부족한 보장과 추천 담보를 바로 보여 드려요.", ex: "예시 · 43세 남성 가상 고객", now: "지금", aft: "추천 후", none: "없어요", u: "$만원", r: ["다빈치 로봇 암수술", "면역항암제 치료", "뇌혈관 혈전제거술", "심근경색 스텐트", "무릎 인공관절 수술"], c: ["🔎 보장 진단", "💊 치료별 받는 돈", "🔪 남녀 맞춤 수술비", "✨ 추천 담보와 예상 보험료"], n: "추천 담보를 모두 넣었을 때의 예시예요. 실제 금액은 약관과 가입설계서를 따라요.", dz: "보장분석 PDF 넣기", dzP: "여기로 끌어다 놓거나 눌러서 고르세요", dzM: "눌러서 고르세요", safe: "🔒 PDF는 이 기기에서만 읽어요", go: "가입제안서·캡처 사진 넣기",
+      try: "서류 없이 연습해 보기" },
     zh: { doc: "放入文件", who: "客户信息", ana: "客户现有的保险", prop: "准备推荐的保险", prac: "🎓 练习一下",
       need: "放入一份文件即可生成", name: "请填写客户姓名", age: "请填写客户年龄",
-      h: "还没有做好的建议书", p: "保障分析（보장분석）或投保设计书（가입제안서）有一份就能生成。PDF可以，保障分析的截图也可以。", go: "放入文件并生成", try: "没有文件，先练习" },
+      h: "只要一份保障分析PDF<br><b>就能得到这样的报告</b>", p: "没有投保设计书也可以。马上显示保障缺口和推荐保障。", ex: "示例 · 43岁男性虚拟客户", now: "现在", aft: "推荐后", none: "没有", u: "$万韩元", r: ["达芬奇机器人癌症手术", "免疫抗癌药治疗", "脑血管取栓术", "心肌梗死支架", "膝关节置换手术"], c: ["🔎 保障诊断", "💊 各项治疗可得金额", "🔪 按性别显示手术费", "✨ 推荐保障和预计保费"], n: "这是加入全部推荐保障时的示例。实际金额以条款和投保设计书为准。", dz: "放入保障分析PDF", dzP: "拖到这里或点击选择", dzM: "点击选择", safe: "🔒 PDF只在本设备上读取", go: "放入投保设计书或截图",
+      try: "没有文件，先练习" },
     vi: { doc: "Đưa tài liệu vào", who: "Thông tin khách hàng", ana: "Bảo hiểm khách đang có", prop: "Bảo hiểm sẽ đề xuất", prac: "🎓 Luyện tập",
       need: "Chỉ cần đưa vào một tài liệu là làm được", name: "Hãy nhập tên khách hàng", age: "Hãy nhập tuổi khách hàng",
-      h: "Chưa có bản đề xuất nào", p: "Chỉ cần một trong hai: phân tích quyền lợi (보장분석) hoặc bảng thiết kế hợp đồng (가입제안서). Dùng PDF, hoặc ảnh chụp màn hình phân tích quyền lợi.", go: "Đưa tài liệu và tạo", try: "Luyện tập không cần tài liệu" },
+      h: "Chỉ cần một PDF phân tích quyền lợi<br><b>là có báo cáo như thế này</b>", p: "Không cần bảng thiết kế. Xem ngay phần còn thiếu và quyền lợi đề xuất.", ex: "Ví dụ · Khách hàng giả định, nam 43 tuổi", now: "Hiện tại", aft: "Sau đề xuất", none: "Không có", u: "$ man won", r: ["Phẫu thuật ung thư bằng robot da Vinci", "Điều trị thuốc miễn dịch ung thư", "Lấy huyết khối mạch máu não", "Đặt stent nhồi máu cơ tim", "Thay khớp gối"], c: ["🔎 Chẩn đoán quyền lợi", "💊 Số tiền theo điều trị", "🔪 Phẫu thuật theo giới tính", "✨ Quyền lợi đề xuất và phí dự kiến"], n: "Ví dụ khi thêm tất cả quyền lợi đề xuất. Số tiền thực tế theo điều khoản và bảng thiết kế.", dz: "Thêm PDF phân tích quyền lợi", dzP: "Kéo thả vào đây hoặc bấm để chọn", dzM: "Bấm để chọn", safe: "🔒 PDF chỉ được đọc trên thiết bị này", go: "Thêm bảng thiết kế hoặc ảnh chụp",
+      try: "Luyện tập không cần tài liệu" },
     ru: { doc: "Добавьте документы", who: "Данные клиента", ana: "Что уже есть у клиента", prop: "Что вы предлагаете", prac: "🎓 Тренировка",
       need: "Достаточно добавить один документ", name: "Теперь укажите имя клиента", age: "Теперь укажите возраст клиента",
-      h: "Готовых предложений пока нет", p: "Достаточно одного документа: анализ покрытия (보장분석) или коммерческое предложение (가입제안서). Подойдёт PDF, а для анализа покрытия и снимок экрана.", go: "Добавить и создать", try: "Попробовать без документов" }
+      h: "Достаточно одного PDF с анализом покрытия<br><b>и отчёт готов</b>", p: "Расчёт не обязателен. Сразу покажем, чего не хватает и что рекомендуем.", ex: "Пример · вымышленный клиент, мужчина, 43 года", now: "Сейчас", aft: "После", none: "Нет", u: "$ ман вон", r: ["Операция при раке роботом da Vinci", "Иммунотерапия рака", "Удаление тромба в сосудах мозга", "Стент при инфаркте", "Замена коленного сустава"], c: ["🔎 Разбор покрытия", "💊 Выплаты по лечению", "🔪 Операции с учётом пола", "✨ Рекомендации и примерный взнос"], n: "Пример со всеми рекомендованными покрытиями. Фактические суммы зависят от условий и расчёта.", dz: "Добавить PDF с анализом покрытия", dzP: "Перетащите сюда или нажмите, чтобы выбрать", dzM: "Нажмите, чтобы выбрать", safe: "🔒 PDF читается только на этом устройстве", go: "Добавить расчёт или снимок экрана",
+      try: "Попробовать без документов" }
   }[(document.documentElement.lang || "ko").slice(0, 2)];
   var $ = function(s){ return document.querySelector(s); }, root = document.documentElement;
 
@@ -41,10 +45,20 @@
   /* 3) 창을 닫았을 때: 아무것도 넣지 않은 처음 상태면 시작 안내를 보인다. 숫자를 직접 고치는 중이면 제안서를 그대로 둔다 */
   var blank = JSON.stringify(DATA);
   function empty(){ root.classList.toggle("plEmpty", !DATA.fromPdf && !PRAC.on && !$("#panel").classList.contains("open") && JSON.stringify(DATA) === blank); }
+  /* 예시 금액은 연습용 가상 고객(43세 남)에게 추천 담보를 모두 넣은 값. 추천 담보의 기본 금액을 바꾸면 함께 바꾼다(첫화면시험.js가 견준다) */
+  var EX = [[30, 4150], [0, 9610], [30, 2250], [30, 2350], [30, 210]], jump = false;
   function startCard(){
-    var c = make("section", "", ""), go = make("button", "plGo", T.go), pr = make("button", "plTry", T.try); c.id = "plStart"; go.type = pr.type = "button";
-    c.appendChild(make("h2", "", T.h)); c.appendChild(make("p", "", T.p)); c.appendChild(go); c.appendChild(pr);
-    go.onclick = function(){ pdfBox(true); }; pr.onclick = pracStart;
+    var c = make("section", "", ""), won = function(v){ return v ? T.u.replace("$", v.toLocaleString("en-US")) : T.none; }; c.id = "plStart";
+    c.innerHTML = '<div class="plA"><h2>' + T.h + '</h2><p>' + T.p + '</p><div class="plX"><div class="plT"><span>' + T.ex + '</span></div><table><tr><th></th><th>' + T.now + '</th><th>' + T.aft + '</th></tr>'
+      + EX.map(function(x, i){ return '<tr><td>' + T.r[i] + '</td><td>' + won(x[0]) + '</td><td>' + won(x[1]) + '</td></tr>'; }).join("") + '</table><ul>' + T.c.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul></div><small>' + T.n + '</small></div>'
+      + '<div class="plB"><button type="button" class="plD" data-k="레포트: 첫 화면에서 넣기"><i aria-hidden="true">📄</i><b>' + T.dz + '</b><span class="tPc">' + T.dzP + '</span><span class="tMb">' + T.dzM + '</span></button><input type="file" accept="application/pdf" hidden><p class="plS">' + T.safe + '</p><button type="button" class="plGo">' + T.go + '</button><button type="button" class="plTry">' + T.try + '</button></div>';
+    var q = function(s){ return c.querySelector(s); }, dz = q(".plD"), inp = q("input");
+    // 읽는 일은 만들기 창의 ①번 칸에 그대로 맡긴다
+    var give = function(fs){ if (!fs || !fs.length) return; jump = true; pdfBox(true); $("#pAna").ondrop({ preventDefault: function(){}, dataTransfer: { files: [].slice.call(fs) } }); };
+    dz.onclick = function(){ inp.click(); }; inp.onchange = function(){ give(inp.files); inp.value = ""; };
+    dz.ondragover = function(e){ e.preventDefault(); dz.classList.add("on"); }; dz.ondragleave = function(){ dz.classList.remove("on"); };
+    dz.ondrop = function(e){ e.preventDefault(); dz.classList.remove("on"); give(e.dataTransfer.files); };
+    q(".plGo").onclick = function(){ pdfBox(true); }; q(".plTry").onclick = pracStart;
     $("#vAsk").insertAdjacentElement("afterend", c);
   }
 
@@ -53,16 +67,24 @@
     + "#pdfBox .plRow{display:flex;gap:8px;margin:0 0 14px}#pdfBox .plRow>*{flex:1 1 0;min-width:0;margin:0}#pdfBox .plRow #pPrac small{display:none}#pdfBox .plRow button{width:100%;height:100%;min-height:44px;margin:0;padding:8px 10px;border:1px solid #D1D5DB;border-radius:12px;background:#fff;color:#1A1A1A;font:700 14px Pretendard,sans-serif}"
     + "#pdfBox .plH{margin:4px 0 8px;font:800 16px Pretendard,sans-serif;color:var(--ink)}#pdfBox .plW{display:block;margin:0 0 2px;font:700 13px Pretendard,sans-serif;color:var(--red)}#pdfBox .pd2 .pdz{border-color:#9CA3AF}#pdfBox .psafe{margin:14px 0 0}"
     + "#plHint{margin:8px 0 0;text-align:center;font:600 14px Pretendard,sans-serif;color:#4B5563}#plHint:empty{display:none}"
-    + "#plStart{display:none;max-width:560px;margin:clamp(40px,12vh,120px) auto;padding:0 24px;text-align:center;word-break:keep-all}html.plEmpty:not(.ordOn) #plStart{display:block}html.plEmpty:not(.ordOn) :is(#vSum,#vPt,#sumJ),#vAsk.on~#plStart{display:none!important}"
-    + "#plStart h2{margin:0 0 10px;font:800 26px/1.35 Pretendard,sans-serif;color:var(--ink)}#plStart p{margin:0 0 24px;font:500 16px/1.6 Pretendard,sans-serif;color:#4B5563}#plStart button{display:block;width:100%;max-width:340px;min-height:52px;margin:0 auto 10px;border-radius:999px;cursor:pointer;font:700 16px Pretendard,sans-serif}#plStart .plGo{border:0;background:var(--red);color:#fff}#plStart .plTry{border:1px solid #D1D5DB;background:#fff;color:#1A1A1A}"
+    + "#plStart{display:none;max-width:1000px;margin:clamp(16px,4vh,44px) auto 110px;padding:0 20px;word-break:keep-all;color:var(--ink)}html.plEmpty:not(.ordOn) #plStart{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}html.plEmpty:not(.ordOn) :is(#vSum,#vPt,#sumJ),#vAsk.on~#plStart{display:none!important}"
+    + "#plStart h2{margin:0 0 10px;font:800 32px/1.3 Pretendard,sans-serif}#plStart h2 b{color:var(--red);font-weight:900}#plStart p{margin:0 0 16px;font:500 16px/1.55 Pretendard,sans-serif;color:#4B5563}#plStart small{display:block;margin-top:9px;font:500 12.5px/1.5 Pretendard,sans-serif;color:#4B5563}"
+    + "#plStart .plX{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(15,23,42,.1)}#plStart .plT span{display:inline-block;padding:4px 11px;border-radius:999px;background:#FEF3C7;color:#78350F;font:700 12.5px Pretendard,sans-serif}"
+    + "#plStart table{width:100%;border-collapse:collapse;margin:8px 0 12px;font:700 15px/1.35 Pretendard,sans-serif}#plStart th{padding:4px 0;font-size:12.5px;color:#4B5563;text-align:right}#plStart td{padding:8px 0;border-top:1px solid var(--line);text-align:right;white-space:nowrap}#plStart td:first-child{text-align:left;overflow-wrap:anywhere;white-space:normal;padding-right:8px}#plStart td:nth-child(2){color:#4B5563;font-weight:600}#plStart td:nth-child(3){padding-left:14px;color:var(--red);font-size:19px;font-weight:900}"
+    + "#plStart ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}#plStart li{padding:6px 11px;border-radius:999px;background:#F3F4F6;font:700 12.5px Pretendard,sans-serif}"
+    + "#plStart .plB{text-align:center}#plStart .plD{position:relative;overflow:hidden;display:block;width:100%;padding:34px 16px;border:0;border-radius:22px;background:var(--red);color:#fff;box-shadow:0 12px 30px rgba(179,18,46,.32);cursor:pointer;font-family:Pretendard,sans-serif}#plStart .plD i{display:block;margin-bottom:8px;font:400 44px/1 sans-serif}#plStart .plD b{display:block;font-size:23px;font-weight:800;line-height:1.3}#plStart .plD span{margin-top:6px;font-size:14.5px;font-weight:600}#plStart .plD.on{outline:4px dashed #FACC15;outline-offset:4px}#plStart .plD:focus-visible{outline:4px solid #FACC15;outline-offset:3px}"
+    + "#plStart .plD::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:vbS 2.6s ease-in-out infinite;pointer-events:none}@media(prefers-reduced-motion:reduce){#plStart .plD::after{display:none}}"
+    + "#plStart .plS{margin:12px 0 16px;font-size:14px}#plStart :is(.plGo,.plTry){display:block;width:100%;min-height:48px;margin:0 0 9px;border:1px solid #D1D5DB;border-radius:999px;background:#fff;color:#1A1A1A;font:700 15px Pretendard,sans-serif;cursor:pointer}"
+    + "@media(max-width:760px){html.plEmpty:not(.ordOn) #plStart{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 14px}#plStart h2{font-size:25px;margin-bottom:6px}#plStart p{font-size:14.5px;margin-bottom:10px}#plStart .plX{padding:12px 14px}#plStart table{font-size:14px;margin:4px 0 8px}#plStart td{padding:5px 0}#plStart td:nth-child(3){font-size:17px;padding-left:8px}#plStart li{padding:5px 9px;font-size:12px}#plStart .plD{padding:18px 14px}#plStart .plD i{display:none}#plStart .plD b{font-size:21px}}"
     + "@media(max-width:760px){body:has(#pdfBox.open) #syNav{display:none!important}}@media print{#plStart{display:none!important}}";
   document.head.appendChild(css);
   arrange(); startCard();
   var h = make("p", "", ""); h.id = "plHint"; h.setAttribute("role", "status"); $("#pGo").insertAdjacentElement("afterend", h);
-  pdfStatus = (function(f){ return function(){ var r = f.apply(this, arguments); hint(); return r; }; })(pdfStatus);
+  pdfStatus = (function(f){ return function(){ var r = f.apply(this, arguments); hint(); if (jump && (PDF_IN.ana || PDF_IN.prop)) { jump = false; $("#pName").focus({ preventScroll: true }); $("#pName").scrollIntoView({ block: "center" }); } return r; }; })(pdfStatus);
   renderAll = (function(f){ return function(){ root.classList.remove("plEmpty"); var r = f.apply(this, arguments); empty(); return r; }; })(renderAll); // 숨긴 채 그리면 쪽 높이가 0이라 채움 카드가 1쪽에 몰린다
   ["#pName", "#pAge"].forEach(function(s){ $(s).addEventListener("input", hint); });
   new MutationObserver(empty).observe($("#panel"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(hint).observe($("#pShotR"), { childList: true });
   hint(); empty();
+  if (!RS_PENDING && root.classList.contains("plEmpty")) pdfBox(false); // 이어서 쓸 고객이 없으면 예시부터 보인다 (캡틴 2026-12-29)
 })();
