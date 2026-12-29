@@ -329,7 +329,7 @@
   .bars .bt{height:30px;background:#F1F2F4;border-radius:9px;overflow:hidden} .bars .bt i{display:block;height:100%;border-radius:9px} .bars .bv{font-size:22px;font-weight:900;text-align:right}
   .rg3{display:grid;grid-template-columns:1fr 1fr;gap:16px} .rgt{font-size:20px;font-weight:900;margin-bottom:6px}
   .rg3 .ring{border-radius:16px;padding:10px 12px;border:3px solid} .rg3 .ring .ring{margin-top:8px}
-  .rg3 .new{border-color:var(--red);background:#FFF5F6} .rg3 .cur{border-color:var(--gray);background:#F3F4F6} .rg3 .lv0.new{border-color:var(--pur);background:var(--purbg)}
+  .rg3 .new{border-color:var(--red);background:#FFF5F6} .rg3 .cur{border-color:var(--gray);background:#F3F4F6} .rg3 .lv0.new{border-color:var(--pur);background:var(--purbg)} .rg3 .non{border:2px dashed #C4C8CF;background:#fff}
   .rg3 .rh{font-size:15px} .rg3 .rh span{display:block;font-size:12px;color:var(--sub);font-weight:700} .rg3 .rx{font-size:12.5px;color:#374151;margin-top:3px}
   .ck3{display:grid;grid-template-columns:1fr 1fr;gap:14px} .ck3 table.ck2{font-size:15px} .ck3 table.ck2 td{padding:6px 10px} .ck3 table.ck2 td.c{font-size:16px}
   .jb{border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:12px 0 20px}
@@ -3420,13 +3420,13 @@ function renderPt(){
   RANGES.rings.forEach(function(g){
     var inner = '';
     for (var k = g.rows.length - 1; k >= 0; k--) { var r = g.rows[k], c1 = M.has(r.n, false), a1 = M.has(r.n, true);
-      inner = '<div class="ring ' + (c1 ? 'cur' : a1 ? 'new' : '') + ' lv' + k + '"><div class="rh"><b>' + zb(r.n) + (M.hpOnly({ by: [r.n] }, true) ? ' 🏥' : '') + '</b><span>' + esc(r.c) + (cfV(r.n, 'now') ? ' · 现有 ' + won(cfV(r.n, 'now')) : '') + (cfV(r.n, 'add') ? ' · 建议 +' + won(cfV(r.n, 'add')) : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
+      inner = '<div class="ring ' + (a1 ? 'new' : c1 ? 'cur' : 'non') + ' lv' + k + '"><div class="rh"><b>' + zb(r.n) + (M.hpOnly({ by: [r.n] }, true) ? ' 🏥' : '') + '</b><span>' + esc(r.c) + (cfV(r.n, 'now') ? ' · 现有 ' + won(cfV(r.n, 'now')) : '') + (cfV(r.n, 'add') ? ' · 建议 +' + won(cfV(r.n, 'add')) : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
     rg += '<div><div class="rgt">' + g.title + '</div>' + inner + '</div>';
   });
   var rows = RANGES.checks.map(function(c, ci){ var a = c.by.some(function(n){ return M.has(n, false); }), b = c.by.some(function(n){ return M.has(n, true); });
     var lost = M.b && a && !b && !cfHit(ci, true).length; return '<tr class="' + (!a && b && !cfHit(ci).length ? 'gain' : lost ? 'lost' : '') + '"><td>' + esc(c.d) + '<small>' + esc(c.k) + '</small>' + (lost ? ' <i class="pst px">因解约消失</i>' : '') + ckPay(c) + cfLine(ci) + '</td><td class="c">' + (M.d.noAna ? '–' : a ? (M.hpOnly(c, false) ? '⭕🏥' : '⭕') : cfHit(ci).length ? '📄' : '❌') + '</td><td class="c">' + (b ? (M.hpOnly(c, true) ? '⭕🏥' : '⭕') : cfHit(ci, true).length ? '📄' : '❌') + '</td></tr>'; });
   var half = Math.ceil(rows.length / 2);
-  var sRange = ('<div class="slide">' + kick('保障范围') + '<h2>范围<em>广的保障</em>包住范围窄的保障</h2><p class="sub">灰色 = 现有保障 · 红色·紫色 = 本次建议</p><div class="rg3">' + rg + '</div>'
+  var sRange = ('<div class="slide">' + kick('保障范围') + '<h2>范围<em>广的保障</em>包住范围窄的保障</h2><p class="sub">' + esc("彩色框 = 已有或本次建议的保障 · 虚线框 = 没有同名保障" + (M.b ? " · 灰色框 = 解约后会失去的保障" : "")) + '</p><div class="rg3">' + rg + '</div>'
     + (d.noProp ? '<h3 class="h3">得了这些病能领吗？现有保险覆盖 <em>' + M.nNow + '种</em></h3>' : '<h3 class="h3">得了这些病能领吗？现有 <em style="color:var(--sub)">' + curN('种') + '</em> → 建议后 <em>' + M.nAft + '种</em></h3>')
     + '<div class="ck3"><table class="ck2"><tr><th>疾病</th><th>现有</th><th>建议</th></tr>' + rows.slice(0, half).join('') + '</table><table class="ck2"><tr><th>疾病</th><th>现有</th><th>建议</th></tr>' + rows.slice(half).join('') + '</table></div>' + '<p class="cfk">' + esc("⭕ = 有对应该疾病的保障 · ❌ = 没有" + (M.b ? " · 现有 = 解约·删除前的全部保险" : "")) + '</p>' + (RANGES.checks.some(ckPay) ? '<p class="ckp" style="font-size:13px;margin:8px 0 0">' + esc("手术·重症监护室金额由特定循环系统疾病综合治疗金给付。手术按每次给付，重症监护室（综合医院以上）每年1次，投保1年内减半。") + '</p>' : '') + (RANGES.checks.some(function(c, ci){ return cfHit(ci, true).length; }) ? '<p class="cfn" style="font-size:13px;margin:8px 0 0">' + esc("📄 = 保障分析·投保设计书中有该名称的险种。具体赔付情形请以该险种条款为准（未计入上方数量）") + '</p>' : '') + (RANGES.checks.some(function(c){ return M.hpOnly(c, true); }) ? '<p class="hpNote" style="margin:8px 0 0;font-size:13px;font-weight:700;color:#B3122E">'+esc("🏥 标记的疾病仅在上级综合医院·区域心脑血管疾病中心治疗时才赔付（未投保一般特定循环系统疾病综合治疗费，仅投保上级综合·区域中心险种）")+'</p>' : '')
     + src('以Meritz条款疾病代码为准 · 其他公司的脑卒中·急性心肌梗死诊断金范围可能略有不同') + '</div>');
