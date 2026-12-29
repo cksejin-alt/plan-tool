@@ -268,6 +268,8 @@
   .pgo.rcgo{position:relative;overflow:hidden;padding:16px;font-size:18px;box-shadow:0 6px 18px rgba(179,18,46,.32)} .pgo.rcgo:not(:disabled)::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:vbS 2.6s ease-in-out infinite;pointer-events:none} @media (prefers-reduced-motion:reduce){.pgo.rcgo::after{animation:none!important;display:none}}
   .pwin:has(#pResult .rcv) #pGo{background:#fff;color:#4B5563;box-shadow:inset 0 0 0 1px #D1D5DB;padding:10px;font-size:14px} .pwin:has(#pResult .rcv) #pGo::after,.pwin:has(#pResult .rcv) #pGoN{display:none} .pwin:has(#pResult .rcv) #pResult{margin-top:10px}
   #pGoN{margin:7px 0 0;word-break:keep-all;text-align:center;font-size:13px;font-weight:600;color:#4B5563} #pGoN:empty{display:none} .pdz .pno{display:block;margin-top:5px;color:var(--red);font-weight:700} .pgo.rcv{margin:0 0 10px}
+  .dzq{display:flex;width:max-content;max-width:100%;margin:0 0 8px;padding:3px;border-radius:999px;background:#F1F2F4} .dzq button{border:0;background:none;border-radius:999px;padding:7px 18px;font:700 13.5px Pretendard,sans-serif;color:#4B5563;cursor:pointer} .dzq button[aria-pressed="true"]{background:var(--red);color:#fff} @media (max-width:767px){.dzq button{min-height:44px}} @media print{.dzq{display:none!important}}
+  .rcm summary{cursor:pointer;font-weight:700} .rcm ul{margin:8px 0;padding-left:18px} .rcm li{margin:4px 0} .rcm>small{display:block;margin-top:4px} .rcm .dzb{margin:0} #nxt .nx2{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end} #nxt .nx2 .s{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
   .dzn{margin-top:12px;border:1.5px solid var(--pink2);background:var(--pink);border-radius:14px;padding:12px 14px;text-align:center} .dzn p{word-break:keep-all;margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink)} @media print{.dzn{display:none!important}}
   /* ==진단·추천 끝== */
   /* ==담보풀이 시작== */
@@ -3436,13 +3438,17 @@ var RC_L = [
 ];
 // 확인 전 금액·나이 맞춤·담보 복사·레포트만 보기·이름 없이 모으는 보험료 (캡틴 2026-12-29 "다섯 가지 모두")
 var RC_TX2 = {
-  ko: { chkS: "확인 필요", hold: "PDF에서 확인할 담보가 $n개 있어요. 확인을 마치면 결과가 달라질 수 있어요.", holdB: "확인하기", cp: "추천 담보 복사", cpY: "복사했어요", cpN: "복사가 안 됐어요", more: "나머지 제안서 $n쪽도 보기", less: "추천 레포트만 보기", ageN: "가입할 수 있는 나이인지 먼저 확인해 주세요. 나이별 가입 조건은 아직 반영하지 않은 추천이에요.", mineN: "우리 설계사들이 넣은 비슷한 나이 설계서 $n건을 참고했어요.", sent: "이 설계서의 담보별 보험료를 예상 보험료 자료에 이름 없이 보탰어요. 나이대·성별·가입 유형·담보·금액·보험료만 보냈어요.", /*4개언어*/
+  ko: { mdC: "핵심만", mdF: "풀담보", mdS: "추천 담보 고르기", h3C: "추천 핵심 담보와 예상 보험료", h3M: "고른 담보와 예상 보험료", rpG: "레포트가 준비됐어요. 인쇄하거나 가입제안서를 넣으세요", rpP: "인쇄 · PDF 저장", rpN: "가입제안서 넣기", cmO: "추천한 담보가 설계에 모두 있어요", cmH: "추천과 다른 담보 $n개", cmS: "설계사만 보는 칸이에요. 고객 화면과 링크에는 나오지 않아요.", cmC: "레포트 추천을 만들지 않아 핵심 담보와 견줬어요.", cmX: "설계에 없어요", cmL: "추천 $r → 설계 $a", cmB: "빠진 담보 복사", /*4개언어*/
+    chkS: "확인 필요", hold: "PDF에서 확인할 담보가 $n개 있어요. 확인을 마치면 결과가 달라질 수 있어요.", holdB: "확인하기", cp: "추천 담보 복사", cpY: "복사했어요", cpN: "복사가 안 됐어요", more: "나머지 제안서 $n쪽도 보기", less: "추천 레포트만 보기", ageN: "가입할 수 있는 나이인지 먼저 확인해 주세요. 나이별 가입 조건은 아직 반영하지 않은 추천이에요.", mineN: "우리 설계사들이 넣은 비슷한 나이 설계서 $n건을 참고했어요.", sent: "이 설계서의 담보별 보험료를 예상 보험료 자료에 이름 없이 보탰어요. 나이대·성별·가입 유형·담보·금액·보험료만 보냈어요.", /*4개언어*/
     safe: "🔒 PDF와 사진 파일은 이 브라우저 안에서만 읽고 어디로도 보내지 않아요. 만든 제안서는 이어서 쓸 수 있게 이 기기에만 7일 동안 저장돼요. 고객 이름은 PDF에서 읽지 않아요(캡처 사진에 이름이 있으면 이름 칸에 채워요).<br>💰 가입제안서를 넣으면 예상 보험료를 셈하는 데 쓰려고 나이대·성별·가입 유형과 담보별 금액·보험료만 모아요. 고객 이름과 보낸 사람은 남기지 않아요.<br>📊 도구를 더 좋게 만들려고 어떤 버튼을 몇 번 눌렀는지도 익명으로 세요." }, /*4개언어*/
-  zh: { chkS: "需确认", hold: "PDF中有$n项保障需要确认。确认后结果可能会变化。", holdB: "去确认", cp: "复制推荐保障", cpY: "已复制", cpN: "复制失败", more: "查看其余$n页建议书", less: "只看推荐报告", ageN: "请先确认该年龄能否投保。此推荐尚未反映各年龄的投保条件。", mineN: "参考了我们顾问放入的年龄相近的$n份设计书。", sent: "已将本设计书各保障的保费匿名加入预计保费资料。只发送年龄段、性别、投保类型、保障、保额和保费。", /*4개언어*/
+  zh: { mdC: "只看核心", mdF: "全部保障", mdS: "选择推荐保障", h3C: "推荐核心保障与预计保费", h3M: "已选保障与预计保费", rpG: "报告已准备好。请打印或放入投保设计书", rpP: "打印 · 保存PDF", rpN: "放入投保设计书", cmO: "推荐的保障已全部包含在设计中", cmH: "与推荐不同的保障：$n项", cmS: "此栏只有顾问可见，不会出现在客户页面和链接中。", cmC: "尚未制作推荐报告，因此与核心保障作了比较。", cmX: "设计中没有", cmL: "推荐$r → 设计$a", cmB: "复制缺少的保障", /*4개언어*/
+    chkS: "需确认", hold: "PDF中有$n项保障需要确认。确认后结果可能会变化。", holdB: "去确认", cp: "复制推荐保障", cpY: "已复制", cpN: "复制失败", more: "查看其余$n页建议书", less: "只看推荐报告", ageN: "请先确认该年龄能否投保。此推荐尚未反映各年龄的投保条件。", mineN: "参考了我们顾问放入的年龄相近的$n份设计书。", sent: "已将本设计书各保障的保费匿名加入预计保费资料。只发送年龄段、性别、投保类型、保障、保额和保费。", /*4개언어*/
     safe: "🔒 PDF文件只在本浏览器内读取，不会发送到任何地方。做好的建议书只保存在本设备7天，方便继续编辑。不会从PDF读取客户姓名。<br>💰 放入投保设计书时，为计算预计保费，只收集年龄段、性别、投保类型以及各保障的保额和保费。不保留客户姓名和发送人。<br>📊 为了改进工具，也匿名统计各按钮被点了几次。" }, /*4개언어*/
-  vi: { chkS: "Cần kiểm tra", hold: "Có $n quyền lợi trong PDF cần kiểm tra. Sau khi kiểm tra, kết quả có thể thay đổi.", holdB: "Kiểm tra", cp: "Sao chép quyền lợi đề xuất", cpY: "Đã sao chép", cpN: "Không sao chép được", more: "Xem thêm $n trang đề xuất", less: "Chỉ xem báo cáo đề xuất", ageN: "Hãy kiểm tra trước xem độ tuổi này có tham gia được không. Đề xuất này chưa tính điều kiện tham gia theo tuổi.", mineN: "Đã tham khảo $n bản thiết kế có tuổi gần giống do tư vấn viên của chúng ta đưa vào.", sent: "Đã thêm phí từng quyền lợi của bản thiết kế này vào dữ liệu phí dự kiến, không kèm tên. Chỉ gửi nhóm tuổi, giới tính, loại hình, quyền lợi, số tiền và phí.", /*4개언어*/
+  vi: { mdC: "Chỉ phần chính", mdF: "Đầy đủ", mdS: "Chọn quyền lợi đề xuất", h3C: "Quyền lợi chính đề xuất và phí dự kiến", h3M: "Quyền lợi đã chọn và phí dự kiến", rpG: "Báo cáo đã sẵn sàng. Hãy in hoặc đưa bản thiết kế vào", rpP: "In · Lưu PDF", rpN: "Đưa bản thiết kế vào", cmO: "Bản thiết kế đã có đủ các quyền lợi đề xuất", cmH: "$n quyền lợi khác với đề xuất", cmS: "Chỉ tư vấn viên thấy phần này. Không hiện trên màn hình và liên kết của khách.", cmC: "Chưa làm báo cáo đề xuất nên đã so với các quyền lợi chính.", cmX: "Không có trong bản thiết kế", cmL: "Đề xuất $r → thiết kế $a", cmB: "Sao chép quyền lợi còn thiếu", /*4개언어*/
+    chkS: "Cần kiểm tra", hold: "Có $n quyền lợi trong PDF cần kiểm tra. Sau khi kiểm tra, kết quả có thể thay đổi.", holdB: "Kiểm tra", cp: "Sao chép quyền lợi đề xuất", cpY: "Đã sao chép", cpN: "Không sao chép được", more: "Xem thêm $n trang đề xuất", less: "Chỉ xem báo cáo đề xuất", ageN: "Hãy kiểm tra trước xem độ tuổi này có tham gia được không. Đề xuất này chưa tính điều kiện tham gia theo tuổi.", mineN: "Đã tham khảo $n bản thiết kế có tuổi gần giống do tư vấn viên của chúng ta đưa vào.", sent: "Đã thêm phí từng quyền lợi của bản thiết kế này vào dữ liệu phí dự kiến, không kèm tên. Chỉ gửi nhóm tuổi, giới tính, loại hình, quyền lợi, số tiền và phí.", /*4개언어*/
     safe: "🔒 Tệp PDF và ảnh chỉ được đọc trong trình duyệt này, không gửi đi đâu cả. Bản đề xuất đã làm được lưu trên thiết bị này 7 ngày để làm tiếp. Không đọc tên khách hàng từ PDF (nếu ảnh chụp màn hình có tên thì sẽ điền vào ô tên).<br>💰 Khi đưa bản thiết kế vào, để tính phí dự kiến, chúng tôi chỉ thu thập nhóm tuổi, giới tính, loại hình cùng số tiền và phí của từng quyền lợi. Không lưu tên khách hàng và người gửi.<br>📊 Để cải thiện công cụ, chúng tôi cũng đếm ẩn danh số lần bấm từng nút." }, /*4개언어*/
-  ru: { chkS: "Проверить", hold: "В PDF нужно проверить покрытия: $n. После проверки результат может измениться.", holdB: "Проверить", cp: "Скопировать покрытия", cpY: "Скопировано", cpN: "Не удалось скопировать", more: "Показать остальные страницы: $n", less: "Только отчёт", ageN: "Сначала проверьте, можно ли оформить в этом возрасте. Возрастные условия здесь пока не учтены.", mineN: "Учтены расчёты наших консультантов для близкого возраста: $n.", sent: "Взносы по покрытиям этого расчёта добавлены в данные без имени. Отправлены только возрастная группа, пол, тип, покрытия, суммы и взносы.", /*4개언어*/
+  ru: { mdC: "Только главное", mdF: "Все покрытия", mdS: "Выбор покрытий", h3C: "Главные покрытия и примерный взнос", h3M: "Выбранные покрытия и примерный взнос", rpG: "Отчёт готов. Распечатайте его или загрузите расчёт полиса", rpP: "Печать · PDF", rpN: "Загрузить расчёт", cmO: "Все рекомендованные покрытия есть в расчёте", cmH: "Отличия от рекомендации: $n", cmS: "Этот блок видит только консультант. На экране и в ссылке клиента его нет.", cmC: "Отчёт ещё не создавался, поэтому сравнили с главными покрытиями.", cmX: "Нет в расчёте", cmL: "Рекомендация $r → расчёт $a", cmB: "Скопировать недостающие", /*4개언어*/
+    chkS: "Проверить", hold: "В PDF нужно проверить покрытия: $n. После проверки результат может измениться.", holdB: "Проверить", cp: "Скопировать покрытия", cpY: "Скопировано", cpN: "Не удалось скопировать", more: "Показать остальные страницы: $n", less: "Только отчёт", ageN: "Сначала проверьте, можно ли оформить в этом возрасте. Возрастные условия здесь пока не учтены.", mineN: "Учтены расчёты наших консультантов для близкого возраста: $n.", sent: "Взносы по покрытиям этого расчёта добавлены в данные без имени. Отправлены только возрастная группа, пол, тип, покрытия, суммы и взносы.", /*4개언어*/
     safe: "🔒 Файлы PDF и фото читаются только внутри этого браузера и никуда не отправляются. Готовое предложение хранится на этом устройстве 7 дней, чтобы можно было продолжить. Имя клиента из PDF не считывается (если имя есть на снимке экрана, оно попадёт в поле имени).<br>💰 При загрузке расчёта полиса для примерного взноса собираются только возрастная группа, пол, тип, а также суммы и взносы по покрытиям. Имя клиента и отправитель не сохраняются.<br>📊 Чтобы улучшить инструмент, мы также анонимно считаем нажатия кнопок." } /*4개언어*/
 };
 var RC_LG = (document.documentElement.lang || "ko").slice(0, 2), RC_T = Object.assign({}, RC_TX[RC_LG] || RC_TX.ko, RC_TX2[RC_LG] || RC_TX2.ko); RC_T.st = Object.assign({ hold: RC_T.chkS }, RC_T.st);
@@ -3558,8 +3564,29 @@ function rcPrice(rows){
 function rcWon(q){ var r = function(v){ return Math.max(100, Math.round(v / 100) * 100); }, a = r(q.lo), b = r(q.hi); return RC_T.about + " " + (a === b ? wonFull(a) : a.toLocaleString("ko-KR") + "~" + wonFull(b)); }
 function rcSrc(p){ var lo = Math.min.apply(null, p.rs.map(function(r){ return r.net ? r.lo : r.a; })), hi = Math.max.apply(null, p.rs.map(function(r){ return r.net ? r.hi : r.a; })), g = p.g.split("|"); return rcF(RC_T.src, { a: lo === hi ? lo : lo + "~" + hi, n: rcCnt(p.rs) }) + (g[0] ? " · " + RC_T.ty[g[0]] : "") + (g[1] ? " · " + ct(g[1]) : ""); }
 // ---- 무엇을 추천하나 ----
-function rcAll(){
-  var by = covAxesData(), st = M.d.reco || {}, near = rcRecs().filter(function(r){ return r.x === M.d.sex && Math.abs(r.a - M.d.age) <= 10; }), out = [];
+var RC_CORE = /^(c1|b1|h1|ct|bt|s5|sd|sm|hx)$/; // "핵심만"에 남기는 담보: 진단비·치료비·수술비·입원치료비 (캡틴 2026-12-29) /*4개언어*/
+function rcSet(m){ var s = {}; RC_L.forEach(function(L){ s[L.k] = m === "f" || RC_CORE.test(L.k); }); return s; }
+function rcMode(l){ return l.every(function(x){ return x.on; }) ? "f" : l.every(function(x){ return x.on === RC_CORE.test(x.k); }) ? "c" : "m"; }
+function rcMd(l){ var m = rcMode(l); return '<div class="dzq" role="group" aria-label="' + RC_T.mdS + '">' + [["c", RC_T.mdC], ["f", RC_T.mdF]].map(function(x){ return '<button type="button" data-m="' + x[0] + '" data-k="레포트: ' + (x[0] === "c" ? "핵심만" : "풀담보") + '" aria-pressed="' + (m === x[0]) + '" onclick="rcPick(this)">' + x[1] + '</button>'; }).join("") + '</div>'; } /*4개언어*/
+function rcPick(b){ // 금액은 두고 담보만 켜고 끈다
+  var m = b.dataset.m, g = document.getElementById("rcDlg"), dl = !!g && g.open; DATA.reco = { s: rcSet(m), a: Object.assign({}, DATA.reco && DATA.reco.a) };
+  if (dl) rcBox(); else { renderAll(); rsLater(); } var n = document.querySelector((dl ? "#rcDlg" : "#vSum") + ' .dzq [data-m="' + m + '"]'); if (n) n.focus();
+}
+function rcH3(l){ return RC_T[{ f: "h3", c: "h3C", m: "h3M" }[rcMode(l)]]; }
+var RC_SEEN = null; // 레포트를 만들었던 보장분석과 그때 고른 추천
+function rcCmp(){ // 추천과 실제 설계 견주기: 없는 담보와 금액이 적은 담보
+  var seen = RC_SEEN && RC_SEEN.ana === PDF_IN.ana, l = rcAll(seen ? RC_SEEN.reco || {} : { s: rcSet("c") }).filter(function(x){ return x.on; }), ps = PDF_IN.props.map(function(o){ return { r: { riders: o.r.riders.map(function(q){ return Object.assign({}, q, { prem: q.prem || 1 }); }) } }; }), q = rcRec({ age: M.d.age, sex: M.d.sex }, ps, M.d), by = covAxesData(), out = [];
+  l.forEach(function(x){ var w = q && q.r[x.k], X = by[x.L.ax]; if (!w) { if (!(x.L.ax && X && X.items.some(function(it){ return +it.add > 0; })) && !(x.k === "care" && M.all.some(function(it){ return +it.add > 0 && careParse(it.n); }))) out.push({ x: x }); } else if (!x.L.j && w.a < x.a) out.push({ x: x, a: w.a }); });
+  return { l: out, seen: seen };
+}
+function rcCmpDraw(){
+  var b = document.getElementById("pRcm"); if (!b) return; var c = rcCmp(), no = c.l.filter(function(o){ return o.a == null; });
+  if (!c.l.length) { b.innerHTML = '<div class="prc ok">✅ ' + RC_T.cmO + '</div>'; return; }
+  b.innerHTML = '<details class="prc rcm"' + (c.seen ? " open" : "") + '><summary data-k="레포트: 추천과 설계 비교">💡 ' + rcF(RC_T.cmH, { n: c.l.length }) + '</summary><small>' + RC_T.cmS + (c.seen ? "" : " " + RC_T.cmC) + '</small><ul>' + c.l.map(function(o){ return '<li><b>' + rcNm(o.x.n) + '</b> <span>' + (o.a == null ? RC_T.cmX + " · " + rcAmt(o.x.k, o.x.a) : rcF(RC_T.cmL, { r: won(o.x.a), a: won(o.a) })) + '</span></li>'; }).join("") + '</ul>' + (no.length ? '<button type="button" class="dzb" data-k="레포트: 빠진 담보 복사">📋 ' + RC_T.cmB + '</button>' : '') + '</details>'; /*4개언어*/
+  var t = b.querySelector(".dzb"); if (t) t.onclick = function(){ rcCopy(t, no.map(function(o){ return o.x; })); };
+}
+function rcAll(reco){
+  var by = covAxesData(), st = reco || M.d.reco || {}, near = rcRecs().filter(function(r){ return r.x === M.d.sex && Math.abs(r.a - M.d.age) <= 10; }), out = [];
   RC_L.forEach(function(L, i){
     var x = by[L.ax], nm = rcName(L.k), it = M.byName[nm], now = L.k === "care" ? rcCare() : x ? x.now : L.j ? 0 : it && +it.now || 0, b = x ? x.a.b : L.d;
     if (rcAgeX(L.k)) return;
@@ -3582,9 +3609,9 @@ function rcHold(){ // PDF에서 아직 확인하지 않은 보장분석 담보�
   if (h.s5 || h.sn) h.sd = 1; return { h: h, n: n };
 }
 function rcChk(){ pdfBox(true); var b = document.getElementById("pChk"); if (b) b.scrollIntoView({ block: "center" }); }
-function rcCopy(b){ // 설계 프로그램에 옮겨 적을 담보 이름과 금액. 담보 이름은 어느 언어판이든 설계서 그대로
+function rcCopy(b, l0){ // 설계 프로그램에 옮겨 적을 담보 이름과 금액. 담보 이름은 어느 언어판이든 설계서 그대로
   var w = function(v){ return v % 10000 ? v.toLocaleString("ko-KR") + "만원" : v / 10000 + "억원"; }, l = []; /*4개언어*/
-  rcAll().forEach(function(x){ if (x.on) { var a = String(x.a).split("/"); x.L.r.forEach(function(n, i){ if (+a[i] > 0) l.push(n + "\t" + w(+a[i])); }); } });
+  (l0 || rcAll()).forEach(function(x){ if (x.on) { var a = String(x.a).split("/"); x.L.r.forEach(function(n, i){ if (+a[i] > 0) l.push(n + "\t" + w(+a[i])); }); } });
   copyText(l.join("\n")).then(function(ok){ var t = b.textContent; b.textContent = (ok ? "✅ " + RC_T.cpY : "⚠️ " + RC_T.cpN); setTimeout(function(){ b.textContent = t; }, 2000); });
 }
 function rcCpB(){ return '<button type="button" class="dzb" data-k="레포트: 추천 담보 복사" onclick="rcCopy(this)">📋 ' + RC_T.cp + '</button>'; } /*4개언어*/
@@ -3659,17 +3686,17 @@ function rcGo(){ // 넣은 PDF에 맞춰 만들기 단추의 이름과 아래 �
 var RC_WAS = false; // 레포트를 만든 뒤 가입제안서까지 넣었는지
 function rcStat(){ if (PRAC.on) return; if (rcOn()) RC_WAS = true; else if (RC_WAS && !M.d.noProp) { RC_WAS = false; track("레포트: 제안서까지 만듦"); } } /*4개언어*/
 function rcPages(head, foot){
-  if (!rcOn()) return ""; rcNet(); var all = rcAll(), rows = all.filter(function(x){ return x.on; }), S = rows.length && rcSim(rows), ed = '<button type="button" class="dzb" onclick="rcBox()">✏️ ' + RC_T.ed + '</button>';
+  if (!rcOn()) return ""; rcNet(); RC_SEEN = { ana: PDF_IN.ana, reco: M.d.reco }; var all = rcAll(), rows = all.filter(function(x){ return x.on; }), S = rows.length && rcSim(rows), ed = '<button type="button" class="dzb" onclick="rcBox()">✏️ ' + RC_T.ed + '</button>';
   var pg = function(k, t, h, side, b){ return OB(k) + '<div class="page">' + head(t) + '<div class="st"><h2>' + h + '</h2>' + side + '</div>' + b + foot(1) + '</div>'; }, sub = '<small>' + RC_T.sub2 + '</small>';
   return pg("diag", RC_T.t1, '🔎 ' + RC_T.h1, '<small>' + rcF(RC_T.sub1, { n: M.d.contracts, p: curP(M.d) }) + '</small>', rcDiag())
-    + (S ? pg("reco", RC_T.t2, '💊 ' + RC_T.h2, sub, rcEff(rows, S)) + pg("reco", RC_T.t2, '🔪 ' + RC_T.h4, sub, rcSurg(S)) + rcTable(rows, (typeof zb === "function" ? 13 : 17) - (rcAgeN() ? 1 : 0)).map(function(b, i, a){ return pg("reco", RC_T.t2, '✨ ' + RC_T.h3, i ? '' : '<span class="dz2">' + rcCpB() + ed + '</span>', (i ? '' : rcAgeN()) + b + (i === a.length - 1 ? rcNx() : '')); }).join("") : all.length ? pg("reco", RC_T.t2, '✨ ' + RC_T.h3, ed, "") : "");
+    + (S ? pg("reco", RC_T.t2, '💊 ' + RC_T.h2, sub, rcEff(rows, S)) + pg("reco", RC_T.t2, '🔪 ' + RC_T.h4, sub, rcSurg(S)) + rcTable(rows, (typeof zb === "function" ? 13 : 17) - 1 - (rcAgeN() ? 1 : 0)).map(function(b, i, a){ return pg("reco", RC_T.t2, '✨ ' + rcH3(all), i ? '' : '<span class="dz2">' + rcCpB() + ed + '</span>', (i ? '' : rcMd(all) + rcAgeN()) + b + (i === a.length - 1 ? rcNx() : '')); }).join("") : all.length ? pg("reco", RC_T.t2, '✨ ' + RC_T.h3, ed, rcMd(all)) : "");
 }
 function rcSlides(P, kick, src){
-  if (!rcOn()) return; var rows = rcAll().filter(function(x){ return x.on; }), S = rows.length && rcSim(rows);
+  if (!rcOn()) return; var all = rcAll(), rows = all.filter(function(x){ return x.on; }), S = rows.length && rcSim(rows);
   var sl = function(t, h, sub, b){ P.push('<div class="slide dzs">' + kick(t) + '<h2>' + h + '</h2>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + b + src(RC_T.srcp) + '</div>'); };
   ORD_K = ["diag"]; sl(RC_T.t1, RC_T.h1, rcF(RC_T.sub1, { n: M.d.contracts, p: curP(M.d) }), rcDiag());
   if (!S) return; ORD_K = ["reco"]; sl(RC_T.t2, RC_T.h2, RC_T.sub2, rcEff(rows, S)); sl(RC_T.t2, RC_T.h4, RC_T.sub2, rcSurg(S));
-  rcTable(rows, (typeof zb === "function" ? 9 : 12) - (rcAgeN() ? 1 : 0)).forEach(function(b, i){ sl(RC_T.t2, RC_T.h3, "", (i ? "" : rcAgeN()) + b); });
+  rcTable(rows, (typeof zb === "function" ? 9 : 12) - (rcAgeN() ? 1 : 0)).forEach(function(b, i){ sl(RC_T.t2, rcH3(all), "", (i ? "" : rcAgeN()) + b); });
 }
 // 설계사가 추천 담보와 금액을 고르는 창
 function rcBox(){
@@ -3677,7 +3704,7 @@ function rcBox(){
   if (!g) { g = document.createElement("dialog"); g.id = "rcDlg"; document.body.appendChild(g); g.addEventListener("close", function(){ renderAll(); rsLater(); }); }
   st = { s: {}, a: {} }; l.forEach(function(x){ st.s[x.k] = x.on; }); st.s = Object.assign({}, M.d.reco && M.d.reco.s, st.s); st.a = Object.assign({}, M.d.reco && M.d.reco.a);
   var p = rcPrice(l), on = l.filter(function(x){ return x.on; }), s = on.length ? rcPrice(on) : { n: 0 };
-  g.innerHTML = '<h3>✏️ ' + RC_T.ed + '</h3><p>' + (l[0] && l[0].near ? rcF(l[0].net ? RC_T.mineN : RC_T.mine, { n: l[0].near }) : RC_T.mine0) + '</p>' + l.map(function(x, i){ var o = x.L.o.slice(); if (!o.some(function(v){ return String(v) === String(x.a); })) o.push(x.a);
+  g.innerHTML = '<h3>✏️ ' + RC_T.ed + '</h3><p>' + (l[0] && l[0].near ? rcF(l[0].net ? RC_T.mineN : RC_T.mine, { n: l[0].near }) : RC_T.mine0) + '</p>' + rcMd(l) + l.map(function(x, i){ var o = x.L.o.slice(); if (!o.some(function(v){ return String(v) === String(x.a); })) o.push(x.a);
       return '<label class="dzl"><input type="checkbox" data-k="' + x.k + '"' + (x.on ? " checked" : "") + '><span><b>' + rcNm(x.n) + '</b><small>' + (x.hit ? rcF(RC_T.hit, { n: x.near, a: x.hit }) + " · " : "") + (p.p[i] ? rcWon(p.p[i]) : RC_T.ask) + '</small></span><select data-k="' + x.k + '" aria-label="' + esc(typeof zt === "function" ? zt(x.n) : x.n) + '">' + o.map(function(v){ return '<option value="' + v + '"' + (String(v) === String(x.a) ? " selected" : "") + '>' + (/\//.test(v) ? x.k === "sm" ? rcAmt("sm", v) : v : won(v)) + '</option>'; }).join("") + '</select></label>'; }).join("")
     + (s.n ? '<div class="dzp"><span>' + rcF(RC_T.sum, { n: s.n, t: on.length }) + '</span><b>' + rcWon(s) + '</b><small>' + rcSrc(s) + '</small></div>' : '') + '<p>' + rcCpB() + '</p><button type="button" class="pgo">' + RC_T.go + '</button>';
   g.querySelector(".pgo").onclick = function(){ g.close(); };
@@ -4964,15 +4991,15 @@ function pdfBuild(keep){
   var chk = M.js.filter(function(x){ return x.steps.some(function(s){ return s.rows.some(function(r){ return !r.ok; }); }); }).length;
   if (chk) h += '<div class="prc bad">⚠️ Có ' + chk + ' ví dụ điều trị mang dấu “Cần xác nhận”. Số tiền bảo hiểm của tiền điều trị tổng hợp không có trong bảng chi trả của điều khoản (gói cơ bản 40 triệu · 80 triệu · 100 triệu won / Ⅱ 40 triệu · 70 triệu · 100 triệu won / tuần hoàn 20 triệu · 30 triệu · 50 triệu · 80 triệu · 100 triệu won), số tiền đó đã bị trừ khỏi tổng.</div>';
   h += '<div class="prc">Số tiền được đọc tự động từ PDF. Trước khi cho khách xem, vui lòng đối chiếu lại với bảng thiết kế một lần nữa.</div>'
-     + '<div id="pMiss"></div><div id="pPrem"></div><div id="pChk"></div>' + (PDF_IN.ana ? '<div id="pCut"></div>' : '')
+     + '<div id="pMiss"></div><div id="pPrem"></div><div id="pChk"></div>' + (PDF_IN.ana && PDF_IN.prop ? '<div id="pRcm"></div><div id="pCut"></div>' : '')
      + '<button class="pgo pAfter" onclick="pdfBox(false);setView(\'sum\');window.scrollTo(0,0)">Xem bản đề xuất</button>'
      + '<button class="pgo pAfter" style="background:var(--ink)" onclick="pdfBox(false);linkBox(true)">🔗 Tạo liên kết gửi khách hàng</button>';
-  if (rcOn()) h = '<button type="button" class="pgo rcgo rcv" data-k="레포트: 추천 레포트 열기" onclick="rcView()">✨ ' + RC_T.pv + '</button>' + h.replace(/^<div class="prc ok">.*?<\/div>/, ''); /*4개언어*/
+  if (rcOn()) h = '<button type="button" class="pgo rcgo rcv" data-k="레포트: 추천 레포트 열기" onclick="rcView()">✨ ' + RC_T.pv + '</button>' + h.replace(/^<div class="prc ok">.*?<\/div>/, '').replace(/<button class="pgo pAfter".*?<\/button>/g, ''); /*4개언어*/
   rcStat();
   document.getElementById("pResult").innerHTML = h;
   chkDraw(); if (rcOn() && keep !== true) document.querySelector("#pResult .rcv").scrollIntoView({ block: "center" });
   missSend();
-  if (PDF_IN.ana) cutStep();
+  if (PDF_IN.ana && PDF_IN.prop) { rcCmpDraw(); cutStep(); }
   cutGate();
   rcSend();
 }
@@ -5158,7 +5185,7 @@ function chkDo(o, act, row){
 }
 // ---------- 정리하는 보험 (해지·담보 삭제) ----------
 // 체크를 푼 계약 = 해지 줄. 줄어드는 월 보험료는 설계사가 직접 적는다(PDF 금액은 참고). 담보만 지우는 경우는 [+ 담보 삭제 추가].
-function cutNeed(){ return !!(DATA.fromPdf && !DATA.cutOk); }
+function cutNeed(){ return !!(DATA.fromPdf && !DATA.cutOk && !DATA.noProp); } // 새 제안이 없는 레포트에는 해지를 묻지 않는다
 function cutGate(){
   var lock = cutNeed() || chkNeed();
   [].forEach.call(document.querySelectorAll("#pResult .pAfter"), function(b){ b.disabled = lock; });
@@ -5176,8 +5203,11 @@ function nxtDraw(){
   var v = document.getElementById("vSum"), n = document.getElementById("nxt"); if (CUST || !v) return;
   if (!n) { n = document.createElement("div"); n.id = "nxt"; n.setAttribute("role", "status"); v.before(n); }
   var k = chkNeed() ? 1 : cutNeed() ? 2 : 3, o = boxRead().filter(function(x){ return x.bid === BOX_ID; })[0];
-  n.hidden = !DATA.fromPdf || PRAC.on || (k === 3 && !!(o && o.links.length)); if (n.hidden) return;
-  n.innerHTML = "<span><small>" + NXT_T.st + " " + k + "/3</small><b>" + esc(k === 1 ? NXT_T.chk.replace("$1", chkOpen().length) : k === 2 ? NXT_T.cut : NXT_T.go) + '</b></span><button type="button">' + esc(k === 3 ? NXT_T.bg : NXT_T.bc) + "</button>";
+  n.hidden = !DATA.fromPdf || PRAC.on || (k === 3 && !DATA.noProp && !!(o && o.links.length)); if (n.hidden) return;
+  var rp = !!DATA.noProp && !DATA.noAna;
+  if (rp && k === 3) { n.innerHTML = "<span><small>" + NXT_T.st + " 2/2</small><b>" + RC_T.rpG + '</b></span><span class="nx2"><button type="button" data-k="레포트: 인쇄">' + RC_T.rpP + '</button><button type="button" class="s" data-k="레포트: 가입제안서 넣기">' + RC_T.rpN + "</button></span>"; /*4개언어*/
+    var bs = n.querySelectorAll("button"); bs[0].onclick = function(){ document.getElementById("bPrint").click(); }; bs[1].onclick = rcNext; return; }
+  n.innerHTML = "<span><small>" + NXT_T.st + " " + k + (rp ? "/2" : "/3") + "</small><b>" + esc(k === 1 ? NXT_T.chk.replace("$1", chkOpen().length) : k === 2 ? NXT_T.cut : NXT_T.go) + '</b></span><button type="button">' + esc(k === 3 ? NXT_T.bg : NXT_T.bc) + "</button>";
   n.querySelector("button").onclick = function(){
     if (k === 3) { linkBox(true); return; }
     pdfBox(true); var c = document.getElementById(k === 1 ? "pChk" : "pCut"); if (c) c.scrollIntoView({ block: "center" });
@@ -5872,7 +5902,7 @@ function rsRestore(){
   if (s.pdf) { PDF_IN = s.pdf; if (!PDF_IN.props) PDF_IN.props = []; }
   if (s.f) { document.getElementById("pName").value = s.f.name || ""; document.getElementById("pAge").value = s.f.age || ""; if (s.f.sex) document.getElementById("pSex").value = s.f.sex; }
   try { pdfStatus(); } catch (e) {}
-  if (s.data.fromPdf && (!s.data.cutOk || chkOpen().length) && s.pdf && (PDF_IN.ana || PDF_IN.prop)) {
+  if (s.data.fromPdf && (!s.data.cutOk && !s.data.noProp || chkOpen().length) && s.pdf && (PDF_IN.ana || PDF_IN.prop)) {
     // '정리하는 보험' 확인 전이면 그 단계 화면을 다시 띄우고, 고친 숫자는 저장된 값으로 되돌린다
     pdfBuild(false); DATA = s.data; renderAll(); buildForm(); cutGate(); pdfBox(true);
   } else {
