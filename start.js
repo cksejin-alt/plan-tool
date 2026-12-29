@@ -5,18 +5,22 @@
   if (CUST) return;
   var T = {
     ko: { doc: "서류 넣기", who: "고객 정보", ana: "고객이 지금 든 보험", prop: "새로 권할 보험", prac: "🎓 연습해 보기",
+      how: ["보장분석 PDF는 어디서 받나요?", "영업포탈에서 '보장분석 MeAI'를 눌러 고객을 여세요", "왼쪽 메뉴 아래의 빨간 '출력하기'를 누르세요", "선택출력 창에서 '출력'을 누르세요", "'저장'을 누르세요. 이름에 'M보장분석'이 들어간 PDF예요"],
       need: "서류를 하나 넣으면 만들 수 있어요", name: "이제 고객 이름을 적어 주세요", age: "이제 고객 나이를 적어 주세요",
       h: "보장분석 PDF 하나면<br><b>이렇게 나와요</b>", p: "가입제안서가 없어도 돼요. 부족한 보장과 추천 담보를 바로 보여 드려요.", ex: "예시 · 43세 남성 가상 고객", now: "지금", aft: "추천 후", none: "없어요", u: "$만원", r: ["다빈치 로봇 암수술", "면역항암제 치료", "뇌혈관 혈전제거술", "심근경색 스텐트", "무릎 인공관절 수술"], c: ["🔎 보장 진단", "💊 치료별 받는 돈", "🔪 남녀 맞춤 수술비", "✨ 추천 담보와 예상 보험료"], n: "추천 담보를 모두 넣었을 때의 예시예요. 실제 금액은 약관과 가입설계서를 따라요.", dz: "보장분석 PDF 넣기", dzP: "여기로 끌어다 놓거나 눌러서 고르세요", dzM: "눌러서 고르세요", safe: "🔒 PDF는 이 기기에서만 읽어요", go: "가입제안서·캡처 사진 넣기",
       try: "서류 없이 연습해 보기" },
     zh: { doc: "放入文件", who: "客户信息", ana: "客户现有的保险", prop: "准备推荐的保险", prac: "🎓 练习一下",
+      how: ["保障分析PDF在哪里下载？", "在营业门户（영업포탈）点击“보장분석 MeAI”，打开客户", "点击左侧菜单下方红色的“출력하기”（打印）", "在“선택출력”窗口点击“출력”（打印）", "点击“저장”（保存）。文件名里有“M보장분석”"],
       need: "放入一份文件即可生成", name: "请填写客户姓名", age: "请填写客户年龄",
       h: "只要一份保障分析PDF<br><b>就能得到这样的报告</b>", p: "没有投保设计书也可以。马上显示保障缺口和推荐保障。", ex: "示例 · 43岁男性虚拟客户", now: "现在", aft: "推荐后", none: "没有", u: "$万韩元", r: ["达芬奇机器人癌症手术", "免疫抗癌药治疗", "脑血管取栓术", "心肌梗死支架", "膝关节置换手术"], c: ["🔎 保障诊断", "💊 各项治疗可得金额", "🔪 按性别显示手术费", "✨ 推荐保障和预计保费"], n: "这是加入全部推荐保障时的示例。实际金额以条款和投保设计书为准。", dz: "放入保障分析PDF", dzP: "拖到这里或点击选择", dzM: "点击选择", safe: "🔒 PDF只在本设备上读取", go: "放入投保设计书或截图",
       try: "没有文件，先练习" },
     vi: { doc: "Đưa tài liệu vào", who: "Thông tin khách hàng", ana: "Bảo hiểm khách đang có", prop: "Bảo hiểm sẽ đề xuất", prac: "🎓 Luyện tập",
+      how: ["Lấy PDF phân tích quyền lợi ở đâu?", "Trong cổng kinh doanh (영업포탈), bấm “보장분석 MeAI” rồi mở khách hàng", "Bấm nút đỏ “출력하기” (in) ở cuối menu bên trái", "Trong cửa sổ “선택출력”, bấm “출력” (in)", "Bấm “저장” (lưu). Tên tệp có chữ “M보장분석”"],
       need: "Chỉ cần đưa vào một tài liệu là làm được", name: "Hãy nhập tên khách hàng", age: "Hãy nhập tuổi khách hàng",
       h: "Chỉ cần một PDF phân tích quyền lợi<br><b>là có báo cáo như thế này</b>", p: "Không cần bảng thiết kế. Xem ngay phần còn thiếu và quyền lợi đề xuất.", ex: "Ví dụ · Khách hàng giả định, nam 43 tuổi", now: "Hiện tại", aft: "Sau đề xuất", none: "Không có", u: "$ man won", r: ["Phẫu thuật ung thư bằng robot da Vinci", "Điều trị thuốc miễn dịch ung thư", "Lấy huyết khối mạch máu não", "Đặt stent nhồi máu cơ tim", "Thay khớp gối"], c: ["🔎 Chẩn đoán quyền lợi", "💊 Số tiền theo điều trị", "🔪 Phẫu thuật theo giới tính", "✨ Quyền lợi đề xuất và phí dự kiến"], n: "Ví dụ khi thêm tất cả quyền lợi đề xuất. Số tiền thực tế theo điều khoản và bảng thiết kế.", dz: "Thêm PDF phân tích quyền lợi", dzP: "Kéo thả vào đây hoặc bấm để chọn", dzM: "Bấm để chọn", safe: "🔒 PDF chỉ được đọc trên thiết bị này", go: "Thêm bảng thiết kế hoặc ảnh chụp",
       try: "Luyện tập không cần tài liệu" },
     ru: { doc: "Добавьте документы", who: "Данные клиента", ana: "Что уже есть у клиента", prop: "Что вы предлагаете", prac: "🎓 Тренировка",
+      how: ["Где взять PDF анализа покрытия?", "На портале продаж (영업포탈) нажмите «보장분석 MeAI» и откройте клиента", "Внизу левого меню нажмите красную кнопку «출력하기» (печать)", "В окне «선택출력» нажмите «출력» (печать)", "Нажмите «저장» (сохранить). В имени файла есть «M보장분석»"],
       need: "Достаточно добавить один документ", name: "Теперь укажите имя клиента", age: "Теперь укажите возраст клиента",
       h: "Достаточно одного PDF с анализом покрытия<br><b>и отчёт готов</b>", p: "Расчёт не обязателен. Сразу покажем, чего не хватает и что рекомендуем.", ex: "Пример · вымышленный клиент, мужчина, 43 года", now: "Сейчас", aft: "После", none: "Нет", u: "$ ман вон", r: ["Операция при раке роботом da Vinci", "Иммунотерапия рака", "Удаление тромба в сосудах мозга", "Стент при инфаркте", "Замена коленного сустава"], c: ["🔎 Разбор покрытия", "💊 Выплаты по лечению", "🔪 Операции с учётом пола", "✨ Рекомендации и примерный взнос"], n: "Пример со всеми рекомендованными покрытиями. Фактические суммы зависят от условий и расчёта.", dz: "Добавить PDF с анализом покрытия", dzP: "Перетащите сюда или нажмите, чтобы выбрать", dzM: "Нажмите, чтобы выбрать", safe: "🔒 PDF читается только на этом устройстве", go: "Добавить расчёт или снимок экрана",
       try: "Попробовать без документов" }
@@ -25,9 +29,16 @@
 
   /* 1) 순서: 연습·보관함(한 줄) → 서류 → 고객 정보 → 만들기 → 개인정보 안내 */
   function make(tag, cls, text){ var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+  /* 보장분석 PDF 받는 순서(사용자가 준 영업포탈 화면, 2026-12-30). 접어 두고 누르면 펼친다 */
+  function howTo(){
+    var d = make("details", "plHow", ""), ol = document.createElement("ol");
+    d.appendChild(make("summary", "", T.how[0])); T.how.slice(1).forEach(function(t){ ol.appendChild(make("li", "", t)); }); d.appendChild(ol);
+    return d;
+  }
   function arrange(){
     var win = $("#pdfBox .pwin"), docs = $("#pdfBox .pd2"), who = $("#pdfBox .pf3"), safe = $("#pdfBox .psafe"), prac = $("#pPrac"), box = $("#pBox"), row = make("div", "plRow", "");
     docs.insertAdjacentElement("beforebegin", make("h3", "plH", T.doc));
+    docs.insertAdjacentElement("beforebegin", howTo());
     $("#shotCatL").insertAdjacentElement("beforebegin", who); who.insertAdjacentElement("beforebegin", make("h3", "plH", T.who));
     $("#pdfBox .plH").insertAdjacentElement("beforebegin", row);
     if (prac) { row.appendChild(prac); prac.querySelector("button").textContent = T.prac; }
@@ -59,6 +70,7 @@
     dz.ondragover = function(e){ e.preventDefault(); dz.classList.add("on"); }; dz.ondragleave = function(){ dz.classList.remove("on"); };
     dz.ondrop = function(e){ e.preventDefault(); dz.classList.remove("on"); give(e.dataTransfer.files); };
     q(".plGo").onclick = function(){ pdfBox(true); }; q(".plTry").onclick = pracStart;
+    q(".plS").insertAdjacentElement("beforebegin", howTo());
     $("#vAsk").insertAdjacentElement("afterend", c);
   }
 
@@ -66,6 +78,7 @@
   css.textContent = "#pdfBox .pwin{display:flex;flex-direction:column}#pdfBox .pwin>*{order:3;flex:none}#pdfBox .pwin>.phd{order:0}#pdfBox .pwin>.phd~:has(#vpko){order:1}#pdfBox .pwin>#pResume{order:2}"
     + "#pdfBox .plRow{display:flex;gap:8px;margin:0 0 14px}#pdfBox .plRow>*{flex:1 1 0;min-width:0;margin:0}#pdfBox .plRow #pPrac small{display:none}#pdfBox .plRow button{width:100%;height:100%;min-height:44px;margin:0;padding:8px 10px;border:1px solid #D1D5DB;border-radius:12px;background:#fff;color:#1A1A1A;font:700 14px Pretendard,sans-serif}"
     + "#pdfBox .plH{margin:4px 0 8px;font:800 16px Pretendard,sans-serif;color:var(--ink)}#pdfBox .plW{display:block;margin:0 0 2px;font:700 13px Pretendard,sans-serif;color:var(--red)}#pdfBox .pd2 .pdz{border-color:#9CA3AF}#pdfBox .psafe{margin:14px 0 0}"
+    + ".plHow{margin:0 0 10px;text-align:left;border-radius:12px;background:#F3F4F6;color:#374151;font:500 14px/1.6 Pretendard,sans-serif;word-break:keep-all}.plHow summary{padding:11px 14px;min-height:44px;font-weight:700;cursor:pointer}.plHow ol{margin:0;padding:0 16px 12px 34px}.plHow li{margin:4px 0}"
     + "#plHint{margin:8px 0 0;text-align:center;font:600 14px Pretendard,sans-serif;color:#4B5563}#plHint:empty{display:none}"
     + "#plStart{display:none;max-width:1000px;margin:clamp(16px,4vh,44px) auto 110px;padding:0 20px;word-break:keep-all;color:var(--ink)}html.plEmpty:not(.ordOn) #plStart{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}html.plEmpty:not(.ordOn) :is(#vSum,#vPt,#sumJ),#vAsk.on~#plStart{display:none!important}"
     + "#plStart h2{margin:0 0 10px;font:800 32px/1.3 Pretendard,sans-serif}#plStart h2 b{color:var(--red);font-weight:900}#plStart p{margin:0 0 16px;font:500 16px/1.55 Pretendard,sans-serif;color:#4B5563}#plStart small{display:block;margin-top:9px;font:500 12.5px/1.5 Pretendard,sans-serif;color:#4B5563}"
@@ -74,7 +87,7 @@
     + "#plStart ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}#plStart li{padding:6px 11px;border-radius:999px;background:#F3F4F6;font:700 12.5px Pretendard,sans-serif}"
     + "#plStart .plB{text-align:center}#plStart .plD{position:relative;overflow:hidden;display:block;width:100%;padding:34px 16px;border:0;border-radius:22px;background:var(--red);color:#fff;box-shadow:0 12px 30px rgba(179,18,46,.32);cursor:pointer;font-family:Pretendard,sans-serif}#plStart .plD i{display:block;margin-bottom:8px;font:400 44px/1 sans-serif}#plStart .plD b{display:block;font-size:23px;font-weight:800;line-height:1.3}#plStart .plD span{margin-top:6px;font-size:14.5px;font-weight:600}#plStart .plD.on{outline:4px dashed #FACC15;outline-offset:4px}#plStart .plD:focus-visible{outline:4px solid #FACC15;outline-offset:3px}"
     + "#plStart .plD::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:vbS 2.6s ease-in-out infinite;pointer-events:none}@media(prefers-reduced-motion:reduce){#plStart .plD::after{display:none}}"
-    + "#plStart .plS{margin:12px 0 16px;font-size:14px}#plStart :is(.plGo,.plTry){display:block;width:100%;min-height:48px;margin:0 0 9px;border:1px solid #D1D5DB;border-radius:999px;background:#fff;color:#1A1A1A;font:700 15px Pretendard,sans-serif;cursor:pointer}"
+    + "#plStart .plHow li{padding:0;border-radius:0;background:none;font:500 14px/1.6 Pretendard,sans-serif}#plStart .plHow{margin:12px 0 0;background:#fff;border:1px solid #E5E7EB}#plStart .plS{margin:12px 0 16px;font-size:14px}#plStart :is(.plGo,.plTry){display:block;width:100%;min-height:48px;margin:0 0 9px;border:1px solid #D1D5DB;border-radius:999px;background:#fff;color:#1A1A1A;font:700 15px Pretendard,sans-serif;cursor:pointer}"
     + "@media(max-width:760px){html.plEmpty:not(.ordOn) #plStart{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 14px}#plStart h2{font-size:25px;margin-bottom:6px}#plStart p{font-size:14.5px;margin-bottom:10px}#plStart .plX{padding:12px 14px}#plStart table{font-size:14px;margin:4px 0 8px}#plStart td{padding:5px 0}#plStart td:nth-child(3){font-size:17px;padding-left:8px}#plStart li{padding:5px 9px;font-size:12px}#plStart .plD{padding:18px 14px}#plStart .plD i{display:none}#plStart .plD b{font-size:21px}}"
     + "@media(max-width:760px){body:has(#pdfBox.open) #syNav{display:none!important}}@media print{#plStart{display:none!important}}";
   document.head.appendChild(css);
