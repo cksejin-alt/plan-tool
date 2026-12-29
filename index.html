@@ -182,7 +182,8 @@
   .cmh span{word-break:keep-all} .page table.cpt{font-size:11.5px} .page table.cpt small{font-size:10.5px} .page table.cpt tr.why i{font-size:10.5px} .page table.cpt th{font-size:11px} .page .cmh b{font-size:24px} .page .cmh span{font-size:11.5px} .page table.cpt .ctag{font-size:10.5px}
   /* ==담보찾기 시작== */
   .ck3 table.ck2 th{white-space:nowrap;padding:9px 8px}
-  .slide .ck3 .ckp{font-size:11.5px;letter-spacing:-.5px;line-height:1.25;margin-top:0} .slide .jbn b{white-space:nowrap}
+  .slide .ck3 .ckp{font-size:11.5px;letter-spacing:-.5px;line-height:1.25;margin-top:0} .slide .jbn b{white-space:nowrap} .ral{font-weight:800;color:var(--ink)}
+  .kk2{margin-top:34px} .noprop .ck2 th:nth-child(3),.noprop .ck2 td:nth-child(3),.noprop .mny th:nth-child(3),.noprop .mny td:nth-child(3),.noprop .mny th:nth-child(4),.noprop .mny td:nth-child(4),.noprop .jbn>span,.noprop .slide .sgt>small,.noprop .page .sgt>small{display:none}
   .ckp{font-size:12px;line-height:1.4;color:#B3122E;font-weight:700;margin-top:2px}
   .cfn{font-size:12px;line-height:1.4;color:#1D4ED8;font-weight:700;margin-top:2px}
   table.cfT{width:100%;border-collapse:collapse;font-size:16px;margin-top:14px;background:#fff}
@@ -1972,6 +1973,9 @@ function conExplain(n, sig, kind){
   if (/암/.test(s) && /수술/.test(s)) return "암으로 수술받으면 가입금액";
   if (/암/.test(s) && /입원/.test(s)) return "암으로 입원하면 하루 가입금액";
   if (/암/.test(s)) return "암 치료를 받으면 약관에서 정한 금액";
+  if (/진단/.test(n) && /뇌졸중\s*제외/.test(n)) return "뇌졸중을 뺀 뇌혈관질환으로 진단받으면 가입금액 (터지지 않은 뇌동맥류 등)";
+  if (/진단/.test(n) && /뇌졸중\s*\(\s*뇌출혈\s*제외/.test(n)) return "뇌출혈을 뺀 뇌졸중(뇌경색 등)으로 진단받으면 가입금액";
+  if (/진단/.test(n) && /허혈\S*\(\s*급성\s*심근경색증?\s*제외/.test(n)) return "급성심근경색을 뺀 허혈성심장질환(협심증 등)으로 진단받으면 가입금액";
   if (/뇌졸중/.test(s) && (/뇌졸중/.test(n) || /뇌출혈/.test(n) === /뇌경색/.test(n))) return "뇌출혈·뇌경색(뇌졸중)으로 진단받으면 가입금액";
   if (/뇌출혈/.test(s)) return "뇌출혈로 진단받으면 가입금액 (뇌졸중보다 좁아요)";
   if (/뇌혈관/.test(s) && /수술/.test(s)) return "뇌혈관질환으로 수술받으면 가입금액";
@@ -1985,6 +1989,7 @@ function conExplain(n, sig, kind){
   if (/이식/.test(s)) return "장기·조혈모세포 이식수술을 받으면 가입금액";
   if (/간병/.test(s)) return "입원해 간병인을 쓰거나 지원받을 때 하루 금액";
   if (/진단/.test(s)) return "약관에서 정한 병으로 진단받으면 가입금액";
+  if (/수술/.test(s) && /폴립/.test(n)) return "급여 폴립·양성종양 수술을 받으면 그 종의 가입금액 (종마다 1년에 1번)";
   if (/수술/.test(s)) return who + "약관에서 정한 수술을 받으면 1회당 가입금액";
   if (/입원/.test(s)) return who + "입원하면 하루 가입금액";
   if (/통원/.test(s)) return who + "통원 치료를 받으면 정해진 금액";
@@ -2374,7 +2379,7 @@ function polsWhy(D, cc){
 }
 // 같은 계산을 해지 전 보험으로 한 번 더 해서 '현재' 쪽만 바꿔 끼운다
 function compute(){
-  compute0(); var bf = DATA.before; if (!bf) return;
+  compute0(); document.body.classList.toggle("noprop", !!DATA.noProp); var bf = DATA.before; if (!bf) return;
   var keep = DATA, real = M, b;
   try { DATA = Object.assign({}, keep, { groups: bf.groups, conList: bf.conList, dayNow: bf.dayNow, before: null, noProp: true }); compute0(); b = M; b.cov = covAxesData(); b.surg = surgRows(); b.hx = hxData(); }
   finally { DATA = keep; M = real; }
@@ -2588,7 +2593,7 @@ function ordPt(P){
 }
 // 이미 그린 PT형은 다시 그리지 않고 장의 자리만 옮긴다(다시 그리면 한 번에 2~3초). 뺀 장은 ORD_OUT에 두었다가 도로 넣는다. 못 옮기면 false
 function ordShift(){
-  var st = document.getElementById("stage"), by = {}, k = "", els = [], on = ordOn("pt"), n; if (!PTQ) return false;
+  var st = document.getElementById("stage"), by = {}, k = "", els = [], on = ordOn("pt"), n; if (!PTQ || st.querySelector(".pk")) return false;
   [].forEach.call(st.querySelectorAll(".slide"), function(el){ k = el.dataset.ok || k; (by[k] = by[k] || []).push(el); });
   Object.keys(ORD_OUT).forEach(function(x){ by[x] = by[x] || ORD_OUT[x]; });
   if (on.some(function(x){ return !by[x]; })) return false;
@@ -3179,7 +3184,7 @@ function surgRows0(){
       if (r.kind === "실손" || !/수술/.test(nm) || ANA_MAP[sg] && !r.sx || !(+r.amt > 0)) return; var was = out.length; /*4개언어*/
       var dis = /질병/.test(nm), inj = /상해|재해/.test(nm);
       if (e.k === "질병" ? inj && !dis : dis && !inj) return;
-      if (e.jong && !/암|이식|로봇|특정|\d+대|비뇨|부인|여성|남성|치아|골절|화상|뇌|심장|허혈|순환/.test(nm)) {
+      if (e.jong && (!/폴립|양성종양/.test(nm) || /polyp/.test(e.id || "")) && !/암|이식|로봇|특정|\d+대|비뇨|부인|여성|남성|치아|골절|화상|뇌|심장|허혈|순환/.test(nm)) {
         if ((m = nm.match(/(\d)[-~～](\d)종/))) { if (e.jong >= +m[1] && e.jong <= +m[2]) out.push(["다른 보험 " + m[1] + "~" + m[2] + "종 수술비※ (가입 " + won(+r.amt) + " · 종별 금액 증권 확인)", 0, 0, 0, "chk"]); } // 캡틴 2026-11-23: 보장분석엔 금액이 하나뿐이라 종별 금액을 몰라 합계에서 뺀다(작은 수술이 크게 잡히던 문제)
         else if ((m = nm.match(/(\d)종/)) && +m[1] === e.jong) out.push(["다른 보험 " + m[1] + "종 수술비", +r.amt, +r.amt]);
       }
@@ -3295,7 +3300,7 @@ function renderSum(){
      + '<div class="hi"><span>아플 때 최대로 늘어나는 돈</span><b>' + (maxUp ? '+' + won(maxUp.aft - maxUp.now) : '-') + '</b></div></div>';
   h += OB("money");
   h += '<div class="st"><h2>💰 아프면 받는 돈</h2><small>담보를 모두 더한 금액 · 가입 1년 이후 예시</small></div>'
-     + (M.b ? '<table class="n jn"><tr><th>이런 치료를 받으면</th><th>기존</th><th>해지로 빠짐</th><th>이번에 추가</th><th>총 받는 돈</th><th>기존보다</th></tr>' : '<table class="n"><tr><th>이런 치료를 받으면</th><th>현재 보험</th><th>제안 후</th><th>늘어나는 돈</th><th>🏥 상급종합병원 치료 시</th></tr>');
+     + (M.b ? '<table class="n jn"><tr><th>이런 치료를 받으면</th><th>기존</th><th>해지로 빠짐</th><th>이번에 추가</th><th>총 받는 돈</th><th>기존보다</th></tr>' : '<table class="n mny"><tr><th>이런 치료를 받으면</th><th>현재 보험</th><th>제안 후</th><th>늘어나는 돈</th><th>🏥 상급종합병원 치료 시</th></tr>');
   M.js.forEach(function(x){
     h += '<tr><td><b>' + x.j.icon + ' ' + esc(x.j.title) + '</b><br><small style="color:#6B7280">' + esc(x.j.case) + '</small></td>'
        + (M.b ? jsRowSum(x) : '<td>' + curW(x.now) + '</td><td class="big">' + won(x.aft) + '</td><td class="plus">' + (difW(x) || '-') + '</td><td class="hp">' + (x.hp ? '+' + won(x.hp) : '-') + '</td></tr>');
@@ -3370,6 +3375,11 @@ function renderSum(){
 
 // ---------- ② PT형 ----------
 var SL = [], cur = 0;
+// 범위 그림: 이름은 달라도 그 병을 보장하는 통합2대질환진단비 (제외하는 병이 이름에 적혀 있어 담보 이름을 그대로 보여 준다)
+function ringAl(n){
+  var re = { "뇌혈관질환 진단비": /뇌혈관질환/, "뇌졸중 진단비": /\[뇌졸중/, "허혈성심장질환 진단비": /허혈성심장질환/, "급성심근경색 진단비": /\[급성심근경색/ }[n]; /*4개언어*/
+  return re ? M.all.filter(function(it){ var s = String(it.n).replace(/\s/g, ""); return /^통합2대질환진단비/.test(s) && re.test(s) && wv(it) + aftV(it) > 0; }) : []; /*4개언어*/
+}
 function renderPt(){
   var d = M.d, P = []; ordTag(P);
   var kick = function(t){ return '<span class="kick">' + t + '</span>'; };
@@ -3457,8 +3467,8 @@ function renderPt(){
   var rg = '';
   RANGES.rings.forEach(function(g){
     var inner = '';
-    for (var k = g.rows.length - 1; k >= 0; k--) { var r = g.rows[k], c1 = M.has(r.n, false), a1 = M.has(r.n, true);
-      inner = '<div class="ring ' + (a1 ? 'new' : c1 ? 'cur' : 'non') + ' lv' + k + '"><div class="rh"><b>' + esc(r.n) + (M.hpOnly({ by: [r.n] }, true) ? ' 🏥' : '') + '</b><span>' + esc(r.c) + (cfV(r.n, 'now') ? ' · 현재 ' + won(cfV(r.n, 'now')) : '') + (cfV(r.n, 'add') ? ' · 제안 +' + won(cfV(r.n, 'add')) : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + inner + '</div>'; }
+    for (var k = g.rows.length - 1; k >= 0; k--) { var r = g.rows[k], c1 = M.has(r.n, false), a1 = M.has(r.n, true), al;
+      al = c1 || a1 ? [] : ringAl(r.n); inner = '<div class="ring ' + (a1 || al.some(aftV) ? 'new' : c1 || al.length ? 'cur' : 'non') + ' lv' + k + '"><div class="rh"><b>' + esc(r.n) + (M.hpOnly({ by: [r.n] }, true) ? ' 🏥' : '') + '</b><span>' + esc(r.c) + (cfV(r.n, 'now') ? ' · 현재 ' + won(cfV(r.n, 'now')) : '') + (cfV(r.n, 'add') ? ' · 제안 +' + won(cfV(r.n, 'add')) : '') + '</span></div><div class="rx">' + esc(r.ex) + '</div>' + al.map(function(it){ return '<div class="rx ral">✔ ' + esc(cleanRider(it.n)) + ' ' + won(aftV(it) || wv(it)) + '</div>'; }).join('') + inner + '</div>'; }
     rg += '<div><div class="rgt">' + g.title + '</div>' + inner + '</div>';
   });
   var rows = RANGES.checks.map(function(c, ci){ var a = c.by.some(function(n){ return M.has(n, false); }), b = c.by.some(function(n){ return M.has(n, true); });
@@ -3744,6 +3754,15 @@ function fillGapsRun(part){
         if (t.rows.length === 1 && ts.length > 1) t.remove();
       }
     }
+  });
+  // PT 치료 예시가 홀수라 마지막 장에 하나만 남으면, 첫 예시를 앞의 '서류에 있는 담보' 장으로 올려 한 장을 줄인다 (캡틴 2026-12-29)
+  if (doP && !M.b) ["cancer", "brain"].forEach(function(k){
+    var g = [].slice.call(document.querySelectorAll('#stage .slide[data-ok="' + k + '"]')), U = function(e){ return e.querySelectorAll(':scope > .jbr'); }; if (g.length < 2 || U(g[g.length - 1]).length !== 1) return;
+    var a = g[0].previousElementSibling, b = U(g[0])[0], sr = a && a.querySelector('.src'), kk = g[0].querySelector('.kick').cloneNode(true); if (!sr || a.dataset.ok !== "found") return;
+    kk.classList.add('kk2'); a.insertBefore(kk, sr); a.insertBefore(b, sr); if (contentH0(a) > roomP()) { g[0].querySelector('.kick').after(b); kk.remove(); return; }
+    var s2 = document.createElement('span'); s2.innerHTML = ' · ' + g[0].querySelector('.src').innerHTML; sr.appendChild(s2); a.classList.add('pk');
+    g.forEach(function(e, i){ if (i) { var q = U(g[i - 1]); q[q.length - 1].after(U(e)[0]); } }); g.pop().remove();
+    kk.textContent = kk.textContent.replace(/ \(\d+\/\d+\)$/, ''); g.forEach(function(e, i){ var q = e.querySelector('.kick'); q.textContent = q.textContent.replace(/ \(\d+\/\d+\)$/, g.length > 1 ? ' (' + (i + 1) + '/' + g.length + ')' : ''); });
   });
   // PT 수술비·상해 장: 다른 보험 담보가 많아 넘치면 아래 줄부터 '이어서' 장으로 넘긴다
   if (doP) (function splitSurg(){
@@ -4329,8 +4348,25 @@ function sxSites(c, n, sig){
   Object.keys(SX_K).forEach(function(k){ if (/^(spinei|cruciate|headi)$/.test(k) !== inj) return; var y = k === "afib" ? x.replace(/허혈성?\s?심장/g, "") : x; if (/^(stomach|colon|liver|breast)$/.test(k)) y = String(n); if (SX_K[k].test(y.replace(/\s/g, ""))) o[k] = 1; }); /*4개언어*/
   if (/비관혈[^·]*50%|(그 밖의|나머지) 수술은? 50%/.test(x)) o.half = 1; return o; /*4개언어*/
 }
+// 뇌·심장 예시의 수술: 수술 예시(SURG_EX·SURG_MORE)와 같은 종·130대 분류. 혈전제거술은 종을 정하지 않는다 (캡틴 2026-12-29: 같은 스텐트인데 장마다 수술비가 달랐다)
+var SX_J = { stroke: [0, "뇌혈관질환"], heart: [3, "심장질환"], angina: [3, "심장질환"], afib: [3, "심장질환"], ich: [5, "뇌혈관질환"], aneurysm: [3, "뇌혈관질환"], aorta: [5, "특정31대"] }; /*4개언어*/
+function sxFull(j, steps){
+  var c = SX_J[j.id], now = 0, add = 0; if (!c) return steps;
+  DATA.groups.forEach(function(g){ g.items.forEach(function(it){
+    if (it.n === "130대 질병수술비 (11가지)") { if ((+it.now || 0) + (+it.add || 0) > 0) add = (DATA.surg130 || SURG130)[c[1]] || 0; return; } /*4개언어*/
+    var m = String(it.n).replace(/\s/g, "").match(/\d+대질병수술비[(\[](.+?)[)\]]/); /*4개언어*/
+    if (m && +it.now > 0 && !(it.sx && it.sx[SX_EX[j.id] || j.id]) && (c[1] === "특정31대" ? /^특정\d+대질병$/.test(m[1]) : m[1] === c[1])) now += +it.now; /*4개언어*/
+  }); });
+  return steps.map(function(s){
+    var h = function(n){ return s.pays.some(function(p){ return p.i === n; }); }, a = []; if (!h("상급종합병원 질병수술비")) return s; /*4개언어*/
+    if (!h("질병 수술비")) a.push({ i: "질병 수술비" }); /*4개언어*/
+    if (c[0] && !h("질병 " + c[0] + "종 수술비")) a.push({ i: "질병 " + c[0] + "종 수술비" }); /*4개언어*/
+    if (now + add) { var n = "130대 질병수술비(" + c[1] + ")"; a.push({ i: n, it: { n: n, now: now, add: add } }); }
+    return Object.assign({}, s, { pays: s.pays.concat(a) });
+  });
+}
 function sxAug(j, steps){ // 예시에서 질병 수술비가 나오는 단계에, 그 병 수술에 나오는 지금 담보를 더한다
-  var k = SX_EX[j.id] || j.id, add = [], jg = {}; DATA.groups.forEach(function(g){ g.items.forEach(function(it){ if (it.jong && +it.now) (jg[it.jong] = jg[it.jong] || []).push({ i: it.n, it: it, v: +it.now, s: 1 }); }); });
+  steps = sxFull(j, steps); var k = SX_EX[j.id] || j.id, add = [], jg = {}; DATA.groups.forEach(function(g){ g.items.forEach(function(it){ if (it.jong && +it.now) (jg[it.jong] = jg[it.jong] || []).push({ i: it.n, it: it, v: +it.now, s: 1 }); }); });
   steps = steps.map(function(s){ var a = []; s.pays.forEach(function(p){ var m = String(p.i || "").match(/^질병 (\d)종 수술비$/); if (m && jg[m[1]]) a = a.concat(jg[m[1]]); }); return a.length ? Object.assign({}, s, { pays: s.pays.concat(a) }) : s; }); /*4개언어*/
   if (!SX_K[k]) return steps;
   DATA.groups.forEach(function(g){ g.items.forEach(function(it){ if (it.sx && it.sx[k]) add.push({ i: it.n, it: it, v: (+it.now || 0) * (it.sx.half && SX_SMALL.test(j.id) ? 0.5 : 1), s: 1 }); }); });
@@ -4463,7 +4499,7 @@ function buildFromPdf(ana, prop, who){
     it.own = jgOf(x.co) ? 3 : 1; if (it.own !== 3 && (!paidIn({ name: "그 밖의 현재 보장" }, it) || it.sx)) it.sx = Object.assign(it.sx || {}, sxSites((ana.list || [])[x.ci] || {}, x.co, x.sig)); /*4개언어*/
   });
   ana.extra.forEach(function(x, i){ // 병 종수술비는 그 종으로 정해진 치료 예시에 더한다
-    var s = String(x.co).replace(/\s/g, ""), g = jgOf(s); if (!(+g > 0 && g < 6) || skip[x.ci] || del[i] || !/질병/.test(s) || /상해|재해|암|이식|로봇|특정|\d+대|비뇨|부인|여성|남성|치아|골절|화상|뇌|심장|허혈|순환/.test(s)) return; /*4개언어*/
+    var s = String(x.co).replace(/\s/g, ""), g = jgOf(s); if (!(+g > 0 && g < 6) || skip[x.ci] || del[i] || !/질병/.test(s) || /상해|재해|폴립|양성종양|암|이식|로봇|특정|\d+대|비뇨|부인|여성|남성|치아|골절|화상|뇌|심장|허혈|순환/.test(s)) return; /*4개언어*/
     var it = oi.filter(function(o){ return o.n === x.co; })[0]; if (it) it.jong = g;
   });
   ana.extra.forEach(function(x, i){
