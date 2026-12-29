@@ -39,7 +39,7 @@
   /* 2) 만들기 단추 아래 남은 일 한 줄. 사진을 확인하는 중이면 그쪽 안내를 따르게 비운다 */
   function hint(){
     var h = $("#plHint"), has = PDF_IN.ana || PDF_IN.prop, shot = !has && $("#pShotR").textContent.trim();
-    h.textContent = !$("#pGo").disabled || shot ? "" : !has ? T.need : !$("#pName").value.trim() ? T.name : T.age;
+    h.textContent = !$("#pGo").disabled || shot ? "" : !has ? T.need : !$("#pName").value.trim() ? T.name : +$("#pAge").value > 0 ? "" : T.age; // 성별 안내는 본문(#pGoN)이 한다
   }
 
   /* 3) 창을 닫았을 때: 아무것도 넣지 않은 처음 상태면 시작 안내를 보인다. 숫자를 직접 고치는 중이면 제안서를 그대로 둔다 */
