@@ -1036,7 +1036,8 @@
   body #syNav .sep{display:block!important} body #syNav .t{display:inline!important} body #syNav button{width:auto!important;height:auto!important;min-height:44px;padding:10px 16px!important;background:none!important;box-shadow:none!important}
   body:not(:has(#vSum.on)) #syNav{margin-bottom:84px}
   html:not([lang^="ko"]) body .page .kpi b{font-size:18px;overflow-wrap:normal} html:not([lang^="ko"]) body :is(.page,.slide) table.jn td:not(.big){font-size:11.5px}
-  html:not([lang^="ko"]) body :is(.page,.slide) .rtb :is(td,th){white-space:normal;overflow-wrap:anywhere} html:not([lang^="ko"]) body :is(.page,.slide) .hxt :is(td,th){white-space:normal;font-size:11.5px} html:not([lang^="ko"]) body :is(.page,.slide) table.sco td:last-child *{white-space:normal}
+  html:not([lang^="ko"]) body :is(.page,.slide),html:not([lang^="ko"]) body :is(.page,.slide) :is(table.cfT,table.cpt) td{overflow-wrap:break-word} html:not([lang^="ko"]) body .page table.mny td:is(.big,.plus){font-size:13px} html[lang^="ru"] body .slide .c3 .big{font-size:24px} html[lang^="ru"] body :is(.page,.slide) :is(table.cpt,.hall),html[lang^="vi"] body :is(.page,.slide) .hall{hyphens:auto} html:not([lang^="ko"]) body :is(.page,.slide) .hall .hh{letter-spacing:-.4px} html:not([lang^="ko"]) body :is(.page,.slide) :is(.hxt th:first-child,table.ck2 :is(th,td)){overflow-wrap:anywhere} html[lang^="ru"] body :is(.page,.slide) .hxt:has(td[colspan="3"]),html[lang^="ru"] body :is(.page,.slide) .hxt:has(td[colspan="3"]) tbody{display:block} html[lang^="ru"] body :is(.page,.slide) .hxt:has(td[colspan="3"]) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))} html[lang^="ru"] body :is(.page,.slide) .hxt:has(td[colspan="3"]) tr>*{display:block} html[lang^="ru"] body :is(.page,.slide) .hxt:has(td[colspan="3"]) tr>:is(:first-child,[colspan]){grid-column:1/-1} html:not([lang^="ko"]) body :is(.page,.slide) table.cpt :is(th,td){padding-left:4px;padding-right:4px} html:not([lang^="ko"]) body :is(.page,.slide) table.cpt th:nth-child(-n+2){width:30%!important} html[lang^="ru"] body :is(.page,.slide) table.cpt :is(th,td b){font-size:11px;letter-spacing:-.3px} /* 외국어: 금액과 낱말을 가운데서 끊지 않는다 */
+  html:not([lang^="ko"]) body :is(.page,.slide) .rtb :is(td,th){white-space:normal;overflow-wrap:break-word} html:not([lang^="ko"]) body :is(.page,.slide) .hxt :is(td,th){white-space:normal;font-size:11.5px} html:not([lang^="ko"]) body :is(.page,.slide) table.sco td:last-child *{white-space:normal}
 </style>
 </head>
 <body>
@@ -1110,7 +1111,7 @@ var PLANY_SVG = '<svg viewBox="11 -142 498.6 199" fill="currentColor" aria-hidde
 </div></div>
 <aside class="panel" id="panel"><div class="hd"><b>숫자 고치기</b><button onclick="panel(false)" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div><div class="bd" id="form"></div></aside>
 
-<script>/*cpol*/ if (!/^#c=/.test(location.hash) && !(/[?&]s=[A-Za-z0-9]{5,12}/.test(location.search) && location.hash.length > 1)) (function(){ window.CPOL_WAIT = []; var s = document.createElement("script"), go = function(){ var w = window.CPOL_WAIT; window.CPOL_WAIT = null; w.forEach(function(f){ f(); }); }; s.src = "cpol.js?v=606a0517"; s.onload = go; s.onerror = function(){ alert("약관 자료를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요."); go(); }; addEventListener("DOMContentLoaded", function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.head.appendChild(s); }, 0); }); }); })();</script>
+<script>/*cpol*/ if (!/^#c=/.test(location.hash) && !(/[?&]s=[A-Za-z0-9]{5,12}/.test(location.search) && location.hash.length > 1)) (function(){ window.CPOL_WAIT = []; var s = document.createElement("script"), go = function(){ var w = window.CPOL_WAIT; window.CPOL_WAIT = null; w.forEach(function(f){ f(); }); }; s.src = "cpol.js?v=a969f5fb"; s.onload = go; s.onerror = function(){ alert("약관 자료를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요."); go(); }; addEventListener("DOMContentLoaded", function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.head.appendChild(s); }, 0); }); }); })();</script>
 <script>
 // 고객이 받은 링크(#c=...)로 열면 고객 화면만 보여 준다
 // 짧은 링크 서버 (결재 #067). 비어 있으면 긴 링크(#c=)만 만든다.
@@ -1913,7 +1914,9 @@ function hxBox(pt){
     + '<div class="on"><span>입원치료비 ' + won(amt) + (ex ? '에 가입하면' : '') + ' · 1박 2일</span><b>최대 ' + won(amt) + '</b></div></div>' + hxNoOp(amt);
   h += '<table class="hxt"><tr><th>입원치료비</th><th>지금</th>' + (np ? '' : '<th>제안 후</th>') + '</tr>'
     + [["질병", x.d], ["상해", x.a]].map(function(r){ return '<tr><th>' + r[0] + ' 입원치료비</th><td>' + cell(r[1].now, 1) + '</td>' + (np ? '' : '<td><b>' + cell(r[1].aft) + '</b></td>') + '</tr>'; }).join('') + '</table>';
-  var msg = na ? '' : x.has ? '✔ 입원치료비가 이미 있어요. 짧게 입원해도 목돈이 나와요.'
+  var msg = na ? '' : x.has && !x.top ? "⚠️ <b>해지하면 입원치료비가 없어져요.</b> 해지하기 전에 꼭 확인해 주세요."
+    : x.top && !x.has && !x.day ? "💡 지금은 입원치료비가 없지만 <b>이번 제안으로 생겨요.</b> 1박 2일만 입원해도 최대 {a}까지 나와요.".replace('{a}', won(amt))
+    : x.has ? '✔ 입원치료비가 이미 있어요. 짧게 입원해도 목돈이 나와요.'
     : x.day ? '💡 입원일당은 입원한 날만큼 쌓여서 1박 2일이면 ' + won(x.day * 2) + '이에요. <b>입원치료비로 바꾸면</b> 같은 1박 2일에 최대 ' + won(amt) + '까지 받을 수 있어요. (지금 보험을 정리할 때는 보장이 비는 기간과 보험료 변화를 함께 확인해요)'
     : '💡 <b>질병·상해 입원치료비가 없어요.</b> 입원 보장이 비어 있어요. 입원치료비는 1박 2일만 입원해도 최대 ' + won(amt) + '까지 나와요.';
   if (msg) h += '<div class="hxm">' + msg + (x.o && !x.has ? '<br>' + "암·교통사고처럼 정해진 경우만 나오는 입원일당은 여기에 넣지 않았어요." : '') + '</div>';
@@ -4156,7 +4159,23 @@ function fillGapsRun(part){
       cw.remove(); cw = null;
     }
     if (cw && cw.children.length === 1) cw.style.columnCount = 1; // 표가 하나만 남으면 오른쪽 칸이 비지 않게 전체 폭으로
-    if (!ncw.children.length) { ncw.previousElementSibling.remove(); ncw.remove(); } // 표는 다 들어가고 아래 안내만 넘어온 쪽
+    if (!ncw.children.length) { ncw.previousElementSibling.remove(); ncw.remove(); // 표는 다 들어가고 아래 안내만 넘어온 쪽
+      // 표가 짧으면 빈 종이가 남으므로 넘긴 내용을 들어가는 만큼 되가져온다. 제목만 남기지 않고, 그래프는 한 칸씩 (캡틴 2026-12-31)
+      var pf0 = pg.querySelector('.pf'), hold = null, b0, g0, moved0, tt;
+      while (cw && (b0 = np.querySelector('.ph').nextElementSibling) && !b0.classList.contains('pf')) {
+        if (b0.classList.contains('st')) { hold = b0; pg.insertBefore(b0, pf0); continue; }
+        if (b0.classList.contains('rgrid')) {
+          g0 = b0.cloneNode(false); pg.insertBefore(g0, pf0); moved0 = 0;
+          while (b0.firstElementChild) { g0.appendChild(b0.firstElementChild); if (contentH0(pg) > roomS()) { b0.insertBefore(g0.lastElementChild, b0.firstChild); break; } moved0++; }
+          if (!b0.children.length) { b0.remove(); hold = null; continue; }
+          if (moved0) { hold = null; b0.insertAdjacentHTML('beforebegin', '<div class="st"><h2>🛡️ 담보군별 보장 (이어서)</h2></div>'); tt = b0.previousElementSibling; if (b0.dataset.ok) tt.dataset.ok = b0.dataset.ok; } else g0.remove();
+          break;
+        }
+        pg.insertBefore(b0, pf0); if (contentH0(pg) > roomS()) { np.querySelector('.ph').after(b0); break; } hold = null;
+      }
+      if (hold) np.querySelector('.ph').after(hold);
+      if (np.querySelector('.ph').nextElementSibling.classList.contains('pf')) np.remove();
+    }
   })(pg);
   // 요약형 수술비 표: 넘치면 아래 줄부터 다음 쪽으로(다른 보험 수술비가 많을 때)
   if (doS) [].slice.call(document.querySelectorAll('#vSum .page')).forEach(function(pg){
@@ -7094,6 +7113,6 @@ async function shotAdd(files){
   function f(){ r.setProperty('--vvx',v.offsetLeft+'px'); r.setProperty('--vvy',v.offsetTop+'px'); r.setProperty('--vvw',v.width+'px'); r.setProperty('--vvh',v.height+'px'); }
   f(); v.addEventListener('resize',f); v.addEventListener('scroll',f); window.addEventListener('scroll',f,{passive:true}); })();
 </script>
-<script src="start.js?v=7"></script>
+<script src="start.js?v=8"></script>
 </body>
 </html>
