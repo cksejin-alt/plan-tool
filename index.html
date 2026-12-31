@@ -310,10 +310,10 @@
   table.sco td{padding:6px 10px;border-bottom:1px solid var(--line)} table.sco td.v{text-align:right;white-space:nowrap} table.sco td:last-child{text-align:right;width:1%}
   table.sco tr.grp td{background:#F8F9FB;font-weight:900;font-size:14px;padding:6px 10px;text-align:left}
   table.sco tr.n td{background:#FFF5F6} table.sco tr.n td:first-child{font-weight:800;color:var(--red)} table.sco tr.n td.a{color:var(--red);font-weight:900}
-  table.sco tr.u td.a{color:#C2410C;font-weight:900} table.sco tr.s td{color:#9CA3AF} table.sco tr.s td.a{color:#6B7280;font-weight:700}
-  table.sco .no{color:#9CA3AF;font-weight:700}
+  table.sco tr.u td.a{color:#C2410C;font-weight:900} table.sco tr.s td{color:#6B7280} table.sco tr.s td.a{color:#4B5563;font-weight:700}
+  table.sco .no{color:#6B7280;font-weight:700}
   .sct{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;white-space:nowrap}
-  .sct.n{background:var(--red);color:#fff} .sct.u{background:#FFEDD5;color:#C2410C} .sct.s{background:#F3F4F6;color:#9CA3AF}
+  .sct.n{background:var(--red);color:#fff} .sct.u{background:#FFEDD5;color:#C2410C} .sct.s{background:#F3F4F6;color:#4B5563}
   .page .scs b{font-size:28px} .page .scs span{font-size:12.5px} .page .scs>div{padding:9px 12px} .page table.sco{font-size:12.5px} .page table.sco td{padding:4px 8px} .page table.sco th{font-size:11.5px;padding:6px 8px} .page table.sco tr.grp td{font-size:12px;padding:4px 8px}
   .cmp{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin-top:20px}
   .cmp .bx{border-radius:22px;padding:28px;background:var(--bg);font-size:20px;line-height:2}
@@ -467,7 +467,7 @@
   /* 휴대폰: 페이지(A4 794px)가 화면보다 넓어도 창은 지금 보이는 화면에 맞춤 */
   .pbox{right:auto;bottom:auto;left:var(--vvx,0px);top:var(--vvy,0px);width:var(--vvw,100vw);height:var(--vvh,100vh)}
   .pwin{background:#fff;border-radius:18px;padding:20px 22px;width:640px;max-width:100%;font-size:14px;line-height:1.5}
-  .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer}
+  .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer} .phd>button:last-child,.panel .hd button{flex:none;min-width:44px;min-height:44px;margin:-8px -8px -8px 0}
   .tMb{display:none} @media (hover:none) and (pointer:coarse){ .tPc{display:none} .tMb{display:inline} }
   .psafe{background:#ECFDF3;color:#14532D;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
   .pf3{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;margin-bottom:12px} .pf3 label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px} .pf3 input,.pf3 select{width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:9px;font:500 14px Pretendard,sans-serif}
@@ -506,7 +506,7 @@
   .pcut .cx{border:0;background:none;cursor:pointer;color:var(--sub);font-size:14px} .pcut .cadd{margin-top:6px;border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;padding:7px 12px;font:600 13px Pretendard,sans-serif;cursor:pointer}
   .pcut .cnone{color:var(--sub);font-size:12px;padding:4px 0} .pcut .cmsg{display:none;margin-top:8px;color:#9A3412;background:#FFF7ED;border-radius:8px;padding:7px 10px}
   .bar button.lock{opacity:.45}
-  @media print{ html.needcut body>*{display:none!important} html.needcut body:after{content:"정리하는 보험을 먼저 확인해 주세요 ([📄 PDF로 만들기] 아래 '정리하는 보험이 있나요?')";display:block;padding:40px;font:700 18px sans-serif} }
+  @media print{ html.needcut body>*{display:none!important} html.needcut body:after{content:attr(data-lk);display:block;padding:40px;font:700 18px sans-serif} }
   .pgo{width:100%;border:0;border-radius:999px;padding:11px;background:var(--red);color:#fff;font:700 15px Pretendard,sans-serif;cursor:pointer} .pgo:disabled{opacity:.4;cursor:default}
   .prc{margin-top:8px;border-radius:9px;padding:8px 11px;background:var(--bg);font-size:13px} .prc.ok{background:#ECFDF3;color:#14532D} .prc.bad{background:#FFF7ED;color:#9A3412} #pResult .pgo{margin-top:10px}
   .pdz.shot{grid-column:1/-1} .pd2>*{min-width:0} .pdz .pst{white-space:normal;overflow-wrap:anywhere} .ppf .pfn{display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
@@ -993,7 +993,7 @@
   body .nav{left:0;right:0;bottom:0;transform:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -1px 0 var(--line)} body .nav button{flex:1;min-height:46px;padding:0 8px} body .nav #next{flex:2;background:var(--red)} body #stage{touch-action:pan-y pinch-zoom}
   body .page~.page .ph{border-bottom-width:1px;padding-bottom:8px} body .page~.page .ph :is(h1,.meta,.ag){display:none} /* 제목은 첫 쪽에 한 번 */
   body .page .ph{display:block} body .page .ph .ag{text-align:left;margin-top:6px}
-  body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
+  body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .page .pf>:last-child{display:none} /* 쪽 번호는 인쇄할 때만 맞다 */ body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
   body .page .ph .ag{flex:none} body .page .st{flex-wrap:wrap;gap:2px 8px} body .page .st small{margin-left:0}
   body .slide h2{font-size:25px;letter-spacing:-.8px} body .slide .lead,body .slide .sub{font-size:15px;margin-bottom:14px}
   body .slide .cvb{margin:-18px -12px 18px;padding:26px 16px 20px} body .slide .cvt{font-size:30px;line-height:1.25}
@@ -1021,7 +1021,7 @@
   body :is(.page,.slide) td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;line-height:1.3;font-weight:600;color:#6B7280;text-decoration:none}
   body .slide :is(table.n,table.pol,table.sco,table.cfT) td{font-size:14.5px} body .page :is(table.n,table.jn) td.big{font-size:15px}
   body :is(.page,.slide) .jt tr{display:grid;grid-template-columns:minmax(0,1fr) auto} body :is(.page,.slide) .jt :is(th,td){white-space:normal;padding:6px 10px} body :is(.page,.slide) .jt td:nth-child(2){grid-column:1/-1;order:3} body :is(.page,.slide) .jt td:nth-child(2):empty{display:none}
-  body :is(.page,.slide) table.care{font-size:11px} body :is(.page,.slide) table.care :is(th,td){padding:5px 3px;white-space:normal}
+  body :is(.page,.slide) table.care{font-size:11px;table-layout:fixed;overflow-wrap:anywhere} body :is(.page,.slide) table.care :is(th,td){padding:5px 3px;white-space:normal}
   body :is(.page,.slide) table.jn td{font-size:13px} body .page table.jn td.big{font-size:14px} body .slide :is(table.sco,table.cfT) td{font-size:13.5px}
   body :is(.page,.slide) .hxt :is(td,th){padding:6px 4px} body :is(.page,.slide) .hxt td:not([colspan]){white-space:nowrap;font-size:13px} body :is(.page,.slide) .hxt tr:first-child th{font-size:12px}
   body :is(.page,.slide) .colwrap{display:block;columns:1}
@@ -3363,7 +3363,7 @@ function renderSum(){
   var d = M.d, h = '', maxUp = M.top.length ? M.top[0] : null;
   var head = function(sub){ return '<div class="ph"><div><span class="tag">보장 제안 요약' + (sub ? ' · ' + sub : '') + '</span><h1><em>' + esc(d.customer) + '</em> 님 보장 제안</h1>'
     + '<div class="meta">' + (d.age ? d.age + '세 · ' + esc(d.sex) + ' · ' : '') + esc(d.date) + ' · 금액 단위 원(가입금액은 만원)</div></div>'
-    + '<div class="ag"><b>' + esc(d.agent) + ' 컨설턴트</b>' + esc(d.branch) + '</div></div>'; };
+    + '<div class="ag">' + (d.agent ? '<b>' + esc(d.agent) + ' 컨설턴트</b>' : '') + esc(d.branch) + '</div></div>'; };
   var foot = function(n){ return '<div class="pf"><span>예시 금액이며 실제 지급은 약관·심사 기준을 따릅니다. 계약 내용은 약관과 가입설계서를 확인하세요.</span><span>' + n + ' / 3</span></div>'; };
 
   h += rcPages(head, foot);
@@ -3850,7 +3850,7 @@ function renderPt(){
   var top3 = topPick(); // 제안이 없으면 지금 보험으로 많이 받는 순
   ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">보장 제안</div><div class="cvt">' + esc(d.customer) + ' 님을 위한<br>보장 이야기</div>'
-    + '<div class="cvw">' + esc(d.agent) + ' 컨설턴트 · ' + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
+    + '<div class="cvw">' + (d.agent ? esc(d.agent) + ' 컨설턴트 · ' : '') + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
     + (d.noProp ? '<h3 class="h3">💰 지금 보험으로 <em>이만큼</em> 받아요</h3>' : '<h3 class="h3">💰 아프면 받는 돈이 <em>이렇게</em> 달라져요</h3>') + '<p class="sub">진단비·치료비·수술비를 한 번에 모두 더한 금액 · 가입 1년 이후 예시</p><div class="cards3">'
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">현재 ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 상급종합병원이면 ' + won(x.hp) + ' 포함</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>현재 월 보험료</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>가입 계약</span><b>' + d.contracts + '건</b></div><div class="ar">·</div><div class="hi"><span>지금 보장 담보</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '가지</b></div></div>' : '<div class="pm"><div><span>현재 월 보험료</span><b>' + (M.b ? wonFull(premBA(d).b) : curP(d)) + '</b></div><div class="ar">' + (M.b ? '→' : '+') + '</div><div><span>' + (M.b ? '제안 후 월 보험료' : '이번 제안') + '</span><b>' + wonFull(M.b ? premBA(d).a : d.premiumAdd) + '</b></div><div class="ar">' + (M.b ? '·' : '→') + '</div><div class="hi">' + upDnKpi() + '</div></div>' + downLine() + outNote())
@@ -4073,7 +4073,7 @@ function fillers(pt){
     '<div class="fb' + k + '"><h4>🏷️ 지급 방식 읽는 법</h4><div class="g4"><div><span class="pt p1">최초 1회</span>처음 한 번 목돈</div><div><span class="pt py">매년 1회</span>치료받는 해마다 다시</div><div><span class="pt pc">회당</span>수술할 때마다</div><div><span class="pt pd">1일당</span>입원한 날만큼</div></div></div>',
     '<div class="fb' + k + '"><h4>🩺 진단비와 치료비, 무엇이 다를까요?</h4><div class="g2"><div><b>진단비</b><span>병이 확정되면 처음 한 번 목돈 — 치료 기간 생활비·소득 공백에</span></div><div><b>치료비</b><span>검사·수술·항암·재활 등 치료받을 때마다 — 길어지는 치료에</span></div></div></div>',
     '<div class="fb' + k + '"><h4>📐 보장 범위 한 줄 요약 (질병코드 수)</h4><div class="g3"><div><b>6 → 10</b><span>뇌졸중 진단비 → 뇌혈관질환 진단비</span></div><div><b>3 → 6</b><span>급성심근경색 진단비 → 허혈성심장질환 진단비</span></div><div><b>52</b><span>특정순환계질환 통합치료비 (뇌·심장·혈관)</span></div></div></div>',
-    '<div class="fb' + k + '"><h4>✅ 다음 단계</h4><div class="g4 st4"><div><b>1</b>궁금한 점 질문</div><div><b>2</b>건강 상태 알릴 사항 확인</div><div><b>3</b>가입금액·보험료 최종 조정</div><div><b>4</b>청약 · 보장 시작</div></div><p style="margin-top:8px">' + esc(d.agent) + ' 컨설턴트 · ' + esc(d.branch) + '</p></div>'
+    '<div class="fb' + k + '"><h4>✅ 다음 단계</h4><div class="g4 st4"><div><b>1</b>궁금한 점 질문</div><div><b>2</b>건강 상태 알릴 사항 확인</div><div><b>3</b>가입금액·보험료 최종 조정</div><div><b>4</b>청약 · 보장 시작</div></div><p style="margin-top:8px">' + (d.agent ? esc(d.agent) + ' 컨설턴트 · ' : '') + esc(d.branch) + '</p></div>'
   ].map(function(x){ return x.replace(/ · (?=<\/p><\/div>$)/, ""); }); // 지점이 비면 끝에 점만 남지 않게
 }
 // 장 높이를 잴 때 그 장만 펼쳐 두고 잰다(나머지는 잠깐 접어 둠). 2026-12-04 멈춤 현상 고침
@@ -4082,7 +4082,7 @@ function measOn(el){ if (MEAS_EL === el) return; if (MEAS_EL) MEAS_EL.classList.
 function mbOff(on){ var s = document.getElementById("mbCss"); if (s) s.disabled = on; } // 장 높이는 늘 A4 모양으로 잰다(휴대폰에서도 인쇄물이 같게)
 function fillGaps(part){
   var keep = [].slice.call(document.querySelectorAll('.pbox,.pwin,#jsList,.panel')).map(function(e){ return [e, e.scrollTop]; }), sx = window.scrollX, sy = window.scrollY, de = document.documentElement;
-  mbOff(true); de.classList.add('meas'); FG_END = performance.now() + 8000; // 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
+  mbOff(true); de.classList.add('meas'); FG_END = performance.now() + (PHONE.matches ? 40000 : 8000); // 느린 휴대폰은 끝까지 기다린다. 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
   try { fillGapsRun(part); } finally {
     de.classList.remove('meas'); mbOff(false); if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = null;
     keep.forEach(function(k){ if (k[0].scrollTop !== k[1]) k[0].scrollTop = k[1]; });
@@ -4293,7 +4293,7 @@ function fillGapsRun(part){
     '💡 🏥 표시는 상급종합병원(암은 암중점치료기관 포함)에서 치료할 때 더 나오는 보장이에요.',
     '💡 통합치료비는 치료받는 해마다 다시 나와요. 한 해에는 가입금액까지 나와요.',
     '💡 진단비는 처음 한 번 목돈, 치료비·수술비는 치료할 때마다 나와요.',
-    '💡 궁금한 점은 ' + esc(M.d.agent) + ' 컨설턴트에게 언제든 물어봐 주세요.'
+    '💡 궁금한 점은 ' + esc(M.d.agent || '담당') + ' 컨설턴트에게 언제든 물어봐 주세요.'
   ];
   var ti = 0;
   function tipFill(els, room, before){
@@ -4352,7 +4352,11 @@ function mbLab(){ // 휴대폰에서 표를 카드로 보일 때 쓸 칸 이름�
   [].forEach.call(document.querySelectorAll('#vSum table:is(.n,.pol,.sco,.cfT),#stage table:is(.n,.pol,.sco,.cfT)'), function(t){ var h = [].map.call(t.rows[0] ? t.rows[0].cells : [], function(c){ return c.textContent; });
     [].forEach.call(t.rows, function(r){ var k = 0; [].forEach.call(r.cells, function(c){ if (k && c.tagName === "TD" && c.colSpan === 1 && h[k]) c.setAttribute("data-l", h[k]); k += c.colSpan; }); }); });
 }
-function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); if (v === "sum") rcOnly(); mbLab(); if (v === "sum") setTimeout(sumBig, 0); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
+// 휴대폰 요약형은 A4 쪽 맞추기를 인쇄할 때로 미룬다. 만들 때마다 재면 느린 휴대폰에서 5초가 더 걸린다 (캡틴 2026-12-31). 순서를 바꾼 때는 쪽을 새로 짜야 해서 바로 맞춘다
+var FITP = false, PHONE = matchMedia("(max-width:760px)");
+function sumFit(){ if (!FITP || VIEW !== "sum") return; FITP = false; document.getElementById("vSum").classList.remove("rcon"); fillGaps("sum"); rcOnly(); mbLab(); ordDraw(); }
+PHONE.addEventListener("change", function(){ if (!PHONE.matches && FITP) { STALE.sum = true; if (VIEW === "sum") drawView("sum"); } }); // 눕혀서 A4로 보일 때
+function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); if (v === "sum" && PHONE.matches && ordSame("sum")) { FITP = true; mbOff(false); } else { if (v === "sum") FITP = false; fillGaps(v); } if (v === "sum") rcOnly(); mbLab(); if (v === "sum") setTimeout(sumBig, 0); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); fontMore(); }
 // 글씨체 조각은 글자가 보일 때 받으므로, 새 글자가 있으면 미리 받고 높이를 한 번 더 잰다
 function fontMore(){
@@ -5289,9 +5293,9 @@ function chkDo(o, act, row){
 // 체크를 푼 계약 = 해지 줄. 줄어드는 월 보험료는 설계사가 직접 적는다(PDF 금액은 참고). 담보만 지우는 경우는 [+ 담보 삭제 추가].
 function cutNeed(){ return !!(DATA.fromPdf && !DATA.cutOk && !DATA.noProp); } // 새 제안이 없는 레포트에는 해지를 묻지 않는다
 function cutGate(){
-  var lock = cutNeed() || chkNeed();
+  var lock = cutNeed() || chkNeed(), lk = lock ? document.getElementById("bPdf").textContent + " › " + (chkNeed() ? CHK_T.al : CUT_T.h + " " + CUT_T.al) : ""; document.body.dataset.lk = lk; // 막힌 채 인쇄하면 이 글이 나온다
   [].forEach.call(document.querySelectorAll("#pResult .pAfter"), function(b){ b.disabled = lock; });
-  ["bPrint", "bLink"].forEach(function(id){ var b = document.getElementById(id); b.classList.toggle("lock", lock); b.title = lock ? "정리하는 보험을 먼저 확인해 주세요" : ""; });
+  ["bPrint", "bLink"].forEach(function(id){ var b = document.getElementById(id); b.classList.toggle("lock", lock); b.title = lk; });
   document.documentElement.classList.toggle("needcut", lock); nxtDraw();
 }
 // 제안서를 만든 뒤 다음 할 일 한 줄 (캡틴 2026-12-26): 확인 → 링크 만들기. 링크를 만든 고객이면 사라진다
@@ -5473,7 +5477,8 @@ document.getElementById("bAsk").onclick = function(){ setView("ask"); };
 document.getElementById("bList").addEventListener("click", function(){ SHOW_LIST = !SHOW_LIST; try { localStorage.setItem("planShowList", SHOW_LIST ? "1" : "0"); } catch (e) {} listBtn(); try { renderAll(); } catch (e) { console.error(e); } });
 listBtn();
 document.getElementById("bEdit").onclick = function(){ panel(!document.getElementById("panel").classList.contains("open")); };
-document.getElementById("bPrint").onclick = function(){ if (cutBlocked()) return; window.print(); };
+document.getElementById("bPrint").onclick = function(){ if (cutBlocked()) return; if (!FITP) { window.print(); return; }
+  var b = this; b.disabled = true; b.insertAdjacentText("afterbegin", "⏳ "); setTimeout(function(){ try { sumFit(); } catch (e) { console.error(e); } b.disabled = false; b.firstChild.remove(); window.print(); }, 60); }; // 휴대폰은 쪽을 맞추는 몇 초 동안 ⏳를 보인다
 function ptGo(d){ showSlide(cur + d); var s = document.getElementById("vPt"); if (document.fullscreenElement) s.scrollTop = 0; else if (s.getBoundingClientRect().top < 0) s.scrollIntoView(); } // 넘기면 그 장의 맨 위부터
 document.getElementById("prev").onclick = function(){ ptGo(-1); };
 document.getElementById("next").onclick = function(){ ptGo(1); };
@@ -5491,7 +5496,7 @@ document.addEventListener("keydown", function(e){ if (VIEW !== "pt" || document.
   if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { showSlide(cur + 1); e.preventDefault(); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { showSlide(cur - 1); e.preventDefault(); } });
 window.addEventListener("resize", fit);
-function ptPrint(){ if (VIEW === "pt" && PTQ) ptUpto(PTQ.els.length - 1); [].forEach.call(document.querySelectorAll('#stage .slide'), function(el){ el.style.display = ''; }); }
+function ptPrint(){ sumFit(); if (VIEW === "pt" && PTQ) ptUpto(PTQ.els.length - 1); [].forEach.call(document.querySelectorAll('#stage .slide'), function(el){ el.style.display = ''; }); }
 window.addEventListener("beforeprint", ptPrint);
 window.addEventListener("afterprint", function(){ qrOff(); showSlide(cur); });
 
@@ -5766,13 +5771,13 @@ function renderCust(){
   // 전화 유도
   // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
   h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>보험이 필요한 이유</span><h2>살면서 생길 수 있는 큰일, 보험이 이렇게 도와줘요</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">아깝게 느껴지는 보험료는 <b>우리 가족 재산을 지키는 울타리</b>예요</div></div></div></section>';
-  var bw = '<span>보장 제안</span><span>10분 상담</span><span>' + esc(d.agent || '') + ' 컨설턴트</span><span>궁금하면 전화 주세요</span>';
+  var bw = '<span>보장 제안</span><span>10분 상담</span>' + (d.agent ? '<span>' + esc(d.agent) + ' 컨설턴트</span>' : '') + '<span>궁금하면 전화 주세요</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>상담</span><h2>궁금한 건<br><span class="mut">통화 10분이면</span> 돼요</h2>'
      + '<p class="desc">보험료가 부담되거나 빼고 싶은 담보가 있으면 말씀해 주세요. 거기에 맞춰 다시 짜 드릴게요.</p></div><div class="btns" data-r style="--i:1">'
      + (tel ? '<a class="pill red mag" href="tel:' + tel + '"><span><span class="n">' + esc(ph) + '</span> 전화하기</span><span class="ic">' + SV_CALL + '</span></a><a class="pill ghost mag" href="sms:' + tel + '">문자 보내기<span class="ic">' + SV_MSG + '</span></a>' : '')
      + (kk ? '<a class="pill kko mag" href="' + esc(kk) + '" target="_blank" rel="noopener">카톡하기<span class="ic">' + SV_KKO + '</span></a>' : '')
      + '<a class="pill ghost mag" href="#cvJs">제안 다시 보기<span class="ic">' + SV_RIGHT + '</span></a></div></div></section>';
-  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ' 컨설턴트</b> · ' + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
+  h += '<footer><div class="w"><p>' + (d.agent ? '<b style="color:var(--ci)">' + esc(d.agent) + ' 컨설턴트</b> · ' : '') + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
      + '<p class="d">금액은 예시이며 실제 지급은 약관과 심사 기준을 따릅니다. 가입 전 가입설계서, 상품설명서, 약관을 꼭 확인하세요.</p></div></footer>';
   if (tel || kk) h += '<div class="dock" id="cvDock"><span>궁금한 건 바로 물어보세요</span><span class="dbt">' + (kk ? '<a class="pill kko sm" href="' + esc(kk) + '" target="_blank" rel="noopener">카톡<span class="ic">' + SV_KKO + '</span></a>' : '') + (tel ? '<a class="pill red sm" href="tel:' + tel + '">전화하기<span class="ic">' + SV_CALL + '</span></a>' : '') + '</span></div>';
   h += '</div>';
@@ -6728,7 +6733,9 @@ if (CUST) (async function openCust(){
     }
     document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>제안서를 열지 못했어요</h2><p>' + (e && e.message === "gone" ? '링크 보관 기간(90일)이 지났어요. 담당 컨설턴트에게 새 링크를 요청해 주세요.' : '링크가 중간에 잘렸거나 휴대폰 브라우저가 오래됐을 수 있어요. 받은 링크 전체를 다시 눌러 보시거나, 담당 컨설턴트에게 연락해 주세요.') + '</p></div></div>'; }
 })();
-renderAll(); buildForm(); pdfBox(true);
+compute(); buildForm(); pdfBox(true);
+// 그리기는 start.js까지 읽은 뒤에: 첫 화면(제안서 없음)과 고객 화면에서는 보이지 않는 0원 제안서를 그리지 않는다 (캡틴 2026-12-31)
+if (!CUST) addEventListener("DOMContentLoaded", function(){ renderAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); }); }); // 글꼴을 다 불러온 뒤 높이를 다시 재서 빈 곳 채우기
 // 뒤로 가기: 나중에 연 창부터 하나씩 닫고, PT형·담보 풀이는 요약형으로. 닫을 것이 없을 때만 밖으로 나간다 (캡틴 2026-12-27)
 // 방문 기록을 창마다 하나씩 쌓는다. ✕로 닫아 남은 기록은 그때 한 번 더 뒤로 가서 두 번 누르지 않게 한다
 if (!CUST) (function(){
@@ -6748,7 +6755,6 @@ if (!CUST) (function(){
   });
   ["click", "touchend", "keyup"].forEach(function(k){ document.addEventListener(k, sync, true); }); sync();
 })();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); }); // 글꼴을 다 불러온 뒤 높이를 다시 재서 빈 곳 채우기
 </script>
 <script>
 // ---------- 📷 보장분석 캡처 사진 읽기 (브라우저 안 OCR · Tesseract.js) ----------
@@ -7113,6 +7119,6 @@ async function shotAdd(files){
   function f(){ r.setProperty('--vvx',v.offsetLeft+'px'); r.setProperty('--vvy',v.offsetTop+'px'); r.setProperty('--vvw',v.width+'px'); r.setProperty('--vvh',v.height+'px'); }
   f(); v.addEventListener('resize',f); v.addEventListener('scroll',f); window.addEventListener('scroll',f,{passive:true}); })();
 </script>
-<script src="start.js?v=8"></script>
+<script src="start.js?v=9"></script>
 </body>
 </html>

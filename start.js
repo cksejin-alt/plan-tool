@@ -62,7 +62,8 @@
 
   /* 3) 창을 닫았을 때: 아무것도 넣지 않은 처음 상태면 시작 안내를 보인다. 숫자를 직접 고치는 중이면 제안서를 그대로 둔다 */
   var blank = JSON.stringify(DATA);
-  function empty(){ root.classList.toggle("plUsed", !!RS_PENDING || boxRead().length > 0); root.classList.toggle("plEmpty", !DATA.fromPdf && !PRAC.on && !$("#panel").classList.contains("open") && JSON.stringify(DATA) === blank); }
+  function isEmpty(){ return !DATA.fromPdf && !PRAC.on && !$("#panel").classList.contains("open") && JSON.stringify(DATA) === blank; }
+  function empty(){ root.classList.toggle("plUsed", !!RS_PENDING || boxRead().length > 0); if (!root.classList.toggle("plEmpty", isEmpty()) && VIEW !== "ask") drawView(VIEW); }
   /* 예시 금액은 연습용 가상 고객(43세 남)에게 추천 담보를 모두 넣은 값. 추천 담보의 기본 금액을 바꾸면 함께 바꾼다(첫화면시험.js가 견준다) */
   var EX = [[30, 4150], [0, 9610], [30, 2250], [30, 2350], [30, 210]];
   function startCard(){
@@ -171,7 +172,9 @@
   arrange(); quickCard(); startCard(); resume();
   var h = make("p", "", ""); h.id = "plHint"; h.setAttribute("role", "status"); $("#pGo").insertAdjacentElement("afterend", h);
   pdfStatus = (function(f){ return function(){ var r = f.apply(this, arguments); hint(); return r; }; })(pdfStatus);
-  renderAll = (function(f){ return function(){ root.classList.remove("plEmpty"); var r = f.apply(this, arguments); empty(); return r; }; })(renderAll); // 숨긴 채 그리면 쪽 높이가 0이라 채움 카드가 1쪽에 몰린다
+  // 제안서가 없으면 그리지 않는다. 숨긴 채 그리면 느리고, 쪽 높이가 0이라 채움 카드가 1쪽에 몰린다. 앞 고객의 제안서도 지운다
+  drawView = (function(f){ return function(v){ if (v === "ask" || !root.classList.contains("plEmpty")) return f.apply(this, arguments); $("#vSum").innerHTML = $("#stage").innerHTML = ""; PTQ = null; }; })(drawView);
+  renderAll = (function(f){ return function(){ root.classList.toggle("plEmpty", isEmpty()); var r = f.apply(this, arguments); empty(); return r; }; })(renderAll);
   ["#pName", "#pAge"].forEach(function(s){ $(s).addEventListener("input", hint); });
   new MutationObserver(empty).observe($("#panel"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(hint).observe($("#pShotR"), { childList: true });

@@ -310,10 +310,10 @@
   table.sco td{padding:6px 10px;border-bottom:1px solid var(--line)} table.sco td.v{text-align:right;white-space:nowrap} table.sco td:last-child{text-align:right;width:1%}
   table.sco tr.grp td{background:#F8F9FB;font-weight:900;font-size:14px;padding:6px 10px;text-align:left}
   table.sco tr.n td{background:#FFF5F6} table.sco tr.n td:first-child{font-weight:800;color:var(--red)} table.sco tr.n td.a{color:var(--red);font-weight:900}
-  table.sco tr.u td.a{color:#C2410C;font-weight:900} table.sco tr.s td{color:#9CA3AF} table.sco tr.s td.a{color:#6B7280;font-weight:700}
-  table.sco .no{color:#9CA3AF;font-weight:700}
+  table.sco tr.u td.a{color:#C2410C;font-weight:900} table.sco tr.s td{color:#6B7280} table.sco tr.s td.a{color:#4B5563;font-weight:700}
+  table.sco .no{color:#6B7280;font-weight:700}
   .sct{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;white-space:nowrap}
-  .sct.n{background:var(--red);color:#fff} .sct.u{background:#FFEDD5;color:#C2410C} .sct.s{background:#F3F4F6;color:#9CA3AF}
+  .sct.n{background:var(--red);color:#fff} .sct.u{background:#FFEDD5;color:#C2410C} .sct.s{background:#F3F4F6;color:#4B5563}
   .page .scs b{font-size:28px} .page .scs span{font-size:12.5px} .page .scs>div{padding:9px 12px} .page table.sco{font-size:12.5px} .page table.sco td{padding:4px 8px} .page table.sco th{font-size:11.5px;padding:6px 8px} .page table.sco tr.grp td{font-size:12px;padding:4px 8px}
   table.cpt td{word-break:normal} table.cpt small.ko,table.sco small.ko{display:block;font-size:11px;color:#9CA3AF;font-weight:500;margin:0} .cmh span,.scs span{word-break:normal!important;overflow-wrap:break-word}
   .cmp{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin-top:20px}
@@ -469,7 +469,7 @@
   /* 휴대폰: 페이지(A4 794px)가 화면보다 넓어도 창은 지금 보이는 화면에 맞춤 */
   .pbox{right:auto;bottom:auto;left:var(--vvx,0px);top:var(--vvy,0px);width:var(--vvw,100vw);height:var(--vvh,100vh)}
   .pwin{background:#fff;border-radius:18px;padding:20px 22px;width:640px;max-width:100%;font-size:14px;line-height:1.5}
-  .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer}
+  .phd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px} .phd button{border:0;background:none;font-size:20px;cursor:pointer} .phd>button:last-child,.panel .hd button{flex:none;min-width:44px;min-height:44px;margin:-8px -8px -8px 0}
   .tMb{display:none} @media (hover:none) and (pointer:coarse){ .tPc{display:none} .tMb{display:inline} }
   .psafe{background:#ECFDF3;color:#14532D;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
   .pf3{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;margin-bottom:12px} .pf3 label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px} .pf3 input,.pf3 select{width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:9px;font:500 14px Pretendard,"Segoe UI",Roboto,"Noto Sans",sans-serif}
@@ -512,7 +512,7 @@
   .ko{font-size:.78em;color:#9CA3AF;font-weight:500;margin-left:4px}
   .rcn .ko{display:block;margin:1px 0 0;font-size:12px}
   .page{line-height:1.22} /* 중국어 글꼴 줄 간격이 커서 요약형이 넘침 → 한국어판과 비슷하게 */
-  @media print{ html.needcut body>*{display:none!important} html.needcut body:after{content:"Сначала отметьте страховки, которые расторгаются ([📄 Создать из PDF / фото] → «Есть страховки на расторжение?»)";display:block;padding:40px;font:700 18px sans-serif} }
+  @media print{ html.needcut body>*{display:none!important} html.needcut body:after{content:attr(data-lk);display:block;padding:40px;font:700 18px sans-serif} }
   .pgo{width:100%;border:0;border-radius:999px;padding:11px;background:var(--red);color:#fff;font:700 15px Pretendard,"Segoe UI",Roboto,"Noto Sans",sans-serif;cursor:pointer} .pgo:disabled{opacity:.4;cursor:default}
   .prc{margin-top:8px;border-radius:9px;padding:8px 11px;background:var(--bg);font-size:13px} .prc.ok{background:#ECFDF3;color:#14532D} .prc.bad{background:#FFF7ED;color:#9A3412} #pResult .pgo{margin-top:10px}
   .pdz.shot{grid-column:1/-1} .pd2>*{min-width:0} .pdz .pst{white-space:normal;overflow-wrap:anywhere} .ppf .pfn{display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
@@ -993,7 +993,7 @@
   body .nav{left:0;right:0;bottom:0;transform:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -1px 0 var(--line)} body .nav button{flex:1;min-height:46px;padding:0 8px} body .nav #next{flex:2;background:var(--red)} body #stage{touch-action:pan-y pinch-zoom}
   body .page~.page .ph{border-bottom-width:1px;padding-bottom:8px} body .page~.page .ph :is(h1,.meta,.ag){display:none} /* 제목은 첫 쪽에 한 번 */
   body .page .ph{display:block} body .page .ph .ag{text-align:left;margin-top:6px}
-  body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
+  body .page .pf{position:static;flex-wrap:wrap;gap:4px 10px;margin-top:14px} body .page .pf>:last-child{display:none} /* 쪽 번호는 인쇄할 때만 맞다 */ body .slide .src{position:static;margin-top:16px} body .slide .pg{bottom:auto;top:4px;right:12px} body .slide:has(.cvb) .pg{color:#fff}
   body .page .ph .ag{flex:none} body .page .st{flex-wrap:wrap;gap:2px 8px} body .page .st small{margin-left:0}
   body .slide h2{font-size:25px;letter-spacing:-.8px} body .slide .lead,body .slide .sub{font-size:15px;margin-bottom:14px}
   body .slide .cvb{margin:-18px -12px 18px;padding:26px 16px 20px} body .slide .cvt{font-size:30px;line-height:1.25}
@@ -1021,7 +1021,7 @@
   body :is(.page,.slide) td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;line-height:1.3;font-weight:600;color:#6B7280;text-decoration:none}
   body .slide :is(table.n,table.pol,table.sco,table.cfT) td{font-size:14.5px} body .page :is(table.n,table.jn) td.big{font-size:15px}
   body :is(.page,.slide) .jt tr{display:grid;grid-template-columns:minmax(0,1fr) auto} body :is(.page,.slide) .jt :is(th,td){white-space:normal;padding:6px 10px} body :is(.page,.slide) .jt td:nth-child(2){grid-column:1/-1;order:3} body :is(.page,.slide) .jt td:nth-child(2):empty{display:none}
-  body :is(.page,.slide) table.care{font-size:11px} body :is(.page,.slide) table.care :is(th,td){padding:5px 3px;white-space:normal}
+  body :is(.page,.slide) table.care{font-size:11px;table-layout:fixed;overflow-wrap:anywhere} body :is(.page,.slide) table.care :is(th,td){padding:5px 3px;white-space:normal}
   body :is(.page,.slide) table.jn td{font-size:13px} body .page table.jn td.big{font-size:14px} body .slide :is(table.sco,table.cfT) td{font-size:13.5px}
   body :is(.page,.slide) .hxt :is(td,th){padding:6px 4px} body :is(.page,.slide) .hxt td:not([colspan]){white-space:nowrap;font-size:13px} body :is(.page,.slide) .hxt tr:first-child th{font-size:12px}
   body :is(.page,.slide) .colwrap{display:block;columns:1}
@@ -3326,7 +3326,7 @@ function renderSum(){
   var d = M.d, h = '', maxUp = M.top.length ? M.top[0] : null;
   var head = function(sub){ return '<div class="ph"><div><span class="tag">Кратко о предложении' + (sub ? ' · ' + sub : '') + '</span><h1>Предложение для <em>' + esc(d.customer) + '</em></h1>'
     + '<div class="meta">' + (d.age ? yrs(d.age) + ' · ' + esc(zsex(d.sex)) + ' · ' : '') + esc(d.date) + ' · суммы в корейских вонах</div></div>'
-    + '<div class="ag"><b>' + esc(d.agent) + ', консультант</b>' + esc(d.branch) + '</div></div>'; };
+    + '<div class="ag">' + (d.agent ? '<b>' + esc(d.agent) + ', консультант</b>' : '') + esc(d.branch) + '</div></div>'; };
   var foot = function(n){ return '<div class="pf"><span>Суммы — примерные, реальная выплата — по договору и правилам проверки. Содержание договора смотрите в правилах и коммерческом предложении.</span><span>' + n + ' / 3</span></div>'; };
 
   h += rcPages(head, foot);
@@ -3814,7 +3814,7 @@ function renderPt(){
   var top3 = topPick(); // 제안이 없으면 지금 보험으로 많이 받는 순
   ORD_K = ["cover"];
   P.push('<div class="slide"><div class="cvb"><div class="cvk">Страховое предложение</div><div class="cvt">План защиты<br>для ' + esc(d.customer) + '</div>'
-    + '<div class="cvw">' + esc(d.agent) + ', консультант · ' + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
+    + '<div class="cvw">' + (d.agent ? esc(d.agent) + ', консультант · ' : '') + (d.branch ? esc(d.branch) + ' · ' : '') + esc(d.date) + '</div></div>' + modeNote()
     + (d.noProp ? '<h3 class="h3">💰 Сколько дают <em>текущие страховки</em></h3>' : '<h3 class="h3">💰 Как <em>изменятся</em> выплаты при болезни</h3>') + '<p class="sub">Сумма выплат при диагнозе, на лечение и за операции · пример после 1-го года · суммы в вонах</p><div class="cards3">'
     + top3.map(function(x){ return '<div class="c3"><div class="ic">' + x.j.icon + '</div><div><div class="t">' + esc(x.j.short || x.j.title) + '</div>' + (d.noProp ? '' : '<div class="was">сейчас ' + curW(x.now) + '</div>') + (x.hp ? '<div class="hp">🏥 в т. ч. за больницу высшей категории ' + won(x.hp) + '</div>' : '') + '</div><div style="text-align:right"><div class="big">' + won(x.aft) + '</div>' + (x.aft > x.now ? '<span class="pl">+' + won(x.aft - x.now) + '</span>' : '') + '</div></div>'; }).join('')
     + '</div>' + (d.noProp ? '<div class="pm"><div><span>Взнос сейчас в месяц</span><b>' + curP(d) + '</b></div><div class="ar">·</div><div><span>Договоров</span><b>' + d.contracts + '</b></div><div class="ar">·</div><div class="hi"><span>Покрытий сейчас</span><b>' + M.all.filter(function(it){ return +it.now > 0; }).length + '</b></div></div>' : '<div class="pm"><div><span>Взнос сейчас в месяц</span><b>' + (M.b ? wonFull(premBA(d).b) : curP(d)) + '</b></div><div class="ar">' + (M.b ? '→' : '+') + '</div><div><span>' + (M.b ? 'Взнос после, в месяц' : 'Предложение') + '</span><b>' + wonFull(M.b ? premBA(d).a : d.premiumAdd) + '</b></div><div class="ar">' + (M.b ? '·' : '→') + '</div><div class="hi">' + upDnKpi() + '</div></div>' + downLine() + outNote())
@@ -4036,7 +4036,7 @@ function fillers(pt){
     '<div class="fb' + k + '"><h4>🏷️ Как читать порядок выплаты</h4><div class="g4"><div><span class="pt p1">однократно</span>одна сумма в первый раз</div><div><span class="pt py">раз в год</span>снова в каждый год лечения</div><div><span class="pt pc">за раз</span>за каждую операцию</div><div><span class="pt pd">в день</span>по дням в больнице</div></div></div>',
     '<div class="fb' + k + '"><h4>🩺 Чем выплата при диагнозе отличается от выплаты на лечение?</h4><div class="g2"><div><b>При диагнозе</b><span>Одна сумма при первом диагнозе — на жизнь и потерю дохода во время лечения</span></div><div><b>На лечение</b><span>За каждое обследование, операцию, химиотерапию, реабилитацию — для долгого лечения</span></div></div></div>',
     '<div class="fb' + k + '"><h4>📐 Широта покрытия в одной строке (число кодов болезней)</h4><div class="g3"><div><b>6 → 10</b><span>инсульт → цереброваскулярные болезни</span></div><div><b>3 → 6</b><span>острый инфаркт → ишемическая болезнь сердца</span></div><div><b>52</b><span>комплексная выплата по кровообращению (мозг, сердце, сосуды)</span></div></div></div>',
-    '<div class="fb' + k + '"><h4>✅ Следующие шаги</h4><div class="g4 st4"><div><b>1</b>Задайте вопросы</div><div><b>2</b>Проверка сведений о здоровье</div><div><b>3</b>Финальная настройка сумм и взноса</div><div><b>4</b>Оформление · начало покрытия</div></div><p style="margin-top:8px">' + esc(d.agent) + ', консультант · ' + esc(d.branch) + '</p></div>'
+    '<div class="fb' + k + '"><h4>✅ Следующие шаги</h4><div class="g4 st4"><div><b>1</b>Задайте вопросы</div><div><b>2</b>Проверка сведений о здоровье</div><div><b>3</b>Финальная настройка сумм и взноса</div><div><b>4</b>Оформление · начало покрытия</div></div><p style="margin-top:8px">' + (d.agent ? esc(d.agent) + ', консультант · ' : '') + esc(d.branch) + '</p></div>'
   ].map(function(x){ return x.replace(/ · (?=<\/p><\/div>$)/, ""); }); // 지점이 비면 끝에 점만 남지 않게
 }
 // 장 높이를 잴 때 그 장만 펼쳐 두고 잰다(나머지는 잠깐 접어 둠). 2026-12-04 멈춤 현상 고침
@@ -4045,7 +4045,7 @@ function measOn(el){ if (MEAS_EL === el) return; if (MEAS_EL) MEAS_EL.classList.
 function mbOff(on){ var s = document.getElementById("mbCss"); if (s) s.disabled = on; } // 장 높이는 늘 A4 모양으로 잰다(휴대폰에서도 인쇄물이 같게)
 function fillGaps(part){
   var keep = [].slice.call(document.querySelectorAll('.pbox,.pwin,#jsList,.panel')).map(function(e){ return [e, e.scrollTop]; }), sx = window.scrollX, sy = window.scrollY, de = document.documentElement;
-  mbOff(true); de.classList.add('meas'); FG_END = performance.now() + 8000; // 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
+  mbOff(true); de.classList.add('meas'); FG_END = performance.now() + (PHONE.matches ? 40000 : 8000); // 느린 휴대폰은 끝까지 기다린다. 8초 넘게 걸리면 멈추지 않고 오류로 알린다 (2026-12-07)
   try { fillGapsRun(part); } finally {
     de.classList.remove('meas'); mbOff(false); if (MEAS_EL) MEAS_EL.classList.remove('solo'); MEAS_EL = null;
     keep.forEach(function(k){ if (k[0].scrollTop !== k[1]) k[0].scrollTop = k[1]; });
@@ -4131,7 +4131,7 @@ function fillGapsRun(part){
           g0 = b0.cloneNode(false); pg.insertBefore(g0, pf0); moved0 = 0;
           while (b0.firstElementChild) { g0.appendChild(b0.firstElementChild); if (contentH0(pg) > roomS()) { b0.insertBefore(g0.lastElementChild, b0.firstChild); break; } moved0++; }
           if (!b0.children.length) { b0.remove(); hold = null; continue; }
-          if (moved0) { hold = null; b0.insertAdjacentHTML('beforebegin', '<div class="st"><h2>🛡️ 담보군별 보장 (이어서)</h2></div>'); tt = b0.previousElementSibling; if (b0.dataset.ok) tt.dataset.ok = b0.dataset.ok; } else g0.remove();
+          if (moved0) { hold = null; b0.insertAdjacentHTML('beforebegin', '<div class="st"><h2>🛡️ Покрытия по группам (продолжение)</h2></div>'); tt = b0.previousElementSibling; if (b0.dataset.ok) tt.dataset.ok = b0.dataset.ok; } else g0.remove();
           break;
         }
         pg.insertBefore(b0, pf0); if (contentH0(pg) > roomS()) { np.querySelector('.ph').after(b0); break; } hold = null;
@@ -4316,7 +4316,11 @@ function mbLab(){ // 휴대폰에서 표를 카드로 보일 때 쓸 칸 이름�
   [].forEach.call(document.querySelectorAll('#vSum table:is(.n,.pol,.sco,.cfT),#stage table:is(.n,.pol,.sco,.cfT)'), function(t){ var h = [].map.call(t.rows[0] ? t.rows[0].cells : [], function(c){ return c.textContent; });
     [].forEach.call(t.rows, function(r){ var k = 0; [].forEach.call(r.cells, function(c){ if (k && c.tagName === "TD" && c.colSpan === 1 && h[k]) c.setAttribute("data-l", h[k]); k += c.colSpan; }); }); });
 }
-function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); fillGaps(v); if (v === "sum") rcOnly(); mbLab(); if (v === "sum") setTimeout(sumBig, 0); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
+// 휴대폰 요약형은 A4 쪽 맞추기를 인쇄할 때로 미룬다. 만들 때마다 재면 느린 휴대폰에서 5초가 더 걸린다 (캡틴 2026-12-31). 순서를 바꾼 때는 쪽을 새로 짜야 해서 바로 맞춘다
+var FITP = false, PHONE = matchMedia("(max-width:760px)");
+function sumFit(){ if (!FITP || VIEW !== "sum") return; FITP = false; document.getElementById("vSum").classList.remove("rcon"); fillGaps("sum"); rcOnly(); mbLab(); ordDraw(); }
+PHONE.addEventListener("change", function(){ if (!PHONE.matches && FITP) { STALE.sum = true; if (VIEW === "sum") drawView("sum"); } }); // 눕혀서 A4로 보일 때
+function drawView(v){ if (v === "ask") { askDraw(); return; } if (!STALE[v] || !M) return; mbOff(true); if (v === "pt") { PTQ = null; renderPt(); } else renderSum(); if (v === "sum" && PHONE.matches && ordSame("sum")) { FITP = true; mbOff(false); } else { if (v === "sum") FITP = false; fillGaps(v); } if (v === "sum") rcOnly(); mbLab(); if (v === "sum") setTimeout(sumBig, 0); STALE[v] = false; ordDraw(); if (v === "pt") ptIdle(); }
 function renderAll(){ compute(); STALE.sum = STALE.pt = true; drawView(VIEW); fontMore(); }
 // 글씨체 조각은 글자가 보일 때 받으므로, 새 글자가 있으면 미리 받고 높이를 한 번 더 잰다
 function fontMore(){
@@ -5252,9 +5256,9 @@ function chkDo(o, act, row){
 // 체크를 푼 계약 = 해지 줄. 줄어드는 월 보험료는 설계사가 직접 적는다(PDF 금액은 참고). 담보만 지우는 경우는 [+ 담보 삭제 추가].
 function cutNeed(){ return !!(DATA.fromPdf && !DATA.cutOk && !DATA.noProp); } // 새 제안이 없는 레포트에는 해지를 묻지 않는다
 function cutGate(){
-  var lock = cutNeed() || chkNeed();
+  var lock = cutNeed() || chkNeed(), lk = lock ? document.getElementById("bPdf").textContent + " › " + (chkNeed() ? CHK_T.al : CUT_T.h + " " + CUT_T.al) : ""; document.body.dataset.lk = lk; // 막힌 채 인쇄하면 이 글이 나온다
   [].forEach.call(document.querySelectorAll("#pResult .pAfter"), function(b){ b.disabled = lock; });
-  ["bPrint", "bLink"].forEach(function(id){ var b = document.getElementById(id); b.classList.toggle("lock", lock); b.title = lock ? "Сначала отметьте страховки на расторжение" : ""; });
+  ["bPrint", "bLink"].forEach(function(id){ var b = document.getElementById(id); b.classList.toggle("lock", lock); b.title = lk; });
   document.documentElement.classList.toggle("needcut", lock); nxtDraw();
 }
 // 제안서를 만든 뒤 다음 할 일 한 줄 (캡틴 2026-12-26): 확인 → 링크 만들기. 링크를 만든 고객이면 사라진다
@@ -5437,7 +5441,8 @@ document.getElementById("bAsk").onclick = function(){ setView("ask"); };
 document.getElementById("bList").addEventListener("click", function(){ SHOW_LIST = !SHOW_LIST; try { localStorage.setItem("planShowList", SHOW_LIST ? "1" : "0"); } catch (e) {} listBtn(); try { renderAll(); } catch (e) { console.error(e); } });
 listBtn();
 document.getElementById("bEdit").onclick = function(){ panel(!document.getElementById("panel").classList.contains("open")); };
-document.getElementById("bPrint").onclick = function(){ if (cutBlocked()) return; window.print(); };
+document.getElementById("bPrint").onclick = function(){ if (cutBlocked()) return; if (!FITP) { window.print(); return; }
+  var b = this; b.disabled = true; b.insertAdjacentText("afterbegin", "⏳ "); setTimeout(function(){ try { sumFit(); } catch (e) { console.error(e); } b.disabled = false; b.firstChild.remove(); window.print(); }, 60); }; // 휴대폰은 쪽을 맞추는 몇 초 동안 ⏳를 보인다
 function ptGo(d){ showSlide(cur + d); var s = document.getElementById("vPt"); if (document.fullscreenElement) s.scrollTop = 0; else if (s.getBoundingClientRect().top < 0) s.scrollIntoView(); } // 넘기면 그 장의 맨 위부터
 document.getElementById("prev").onclick = function(){ ptGo(-1); };
 document.getElementById("next").onclick = function(){ ptGo(1); };
@@ -5455,7 +5460,7 @@ document.addEventListener("keydown", function(e){ if (VIEW !== "pt" || document.
   if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { showSlide(cur + 1); e.preventDefault(); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { showSlide(cur - 1); e.preventDefault(); } });
 window.addEventListener("resize", fit);
-function ptPrint(){ if (VIEW === "pt" && PTQ) ptUpto(PTQ.els.length - 1); [].forEach.call(document.querySelectorAll('#stage .slide'), function(el){ el.style.display = ''; }); }
+function ptPrint(){ sumFit(); if (VIEW === "pt" && PTQ) ptUpto(PTQ.els.length - 1); [].forEach.call(document.querySelectorAll('#stage .slide'), function(el){ el.style.display = ''; }); }
 window.addEventListener("beforeprint", ptPrint);
 window.addEventListener("afterprint", function(){ qrOff(); showSlide(cur); });
 
@@ -5557,7 +5562,7 @@ function renderCust(){
   var words = function(html){ var k = 0; return html.split('<br>').map(function(line){ return line.split(/(<[^>]+>[^<]*<\/[^>]+>|\s+)/).filter(function(s){ return s && !/^\s+$/.test(s); }).map(function(s){ var m = s.match(/^<(\w+) class="(\w+)">(.*)<\/\w+>$/); return m ? '<span class="wd ' + m[2] + '" style="--d:' + (k++) + '">' + m[3] + '</span>' : '<span class="wd" style="--d:' + (k++) + '">' + s + '</span>'; }).join(' '); }).join('<br>'); };
   var h = '<div class="cv"><div class="grain"></div><div class="prog"></div><div class="cvc1"></div><div class="cvc2"></div>'
      + '<div class="intro" aria-hidden="true"><div class="ib"><span class="av">' + esc((d.agent || 'К').slice(0, 1)) + '</span><span>' + 'Предложение для: ' + who + '</span></div><div class="bar2"><i></i></div></div>';
-  h += '<header class="cnav"><div class="who"><span class="av">' + esc((d.agent || 'К').slice(0, 1)) + '</span><b>' + esc(d.agent || 'Ваш') + ', консультант</b><span>' + esc(d.branch || '') + '</span></div>'
+  h += '<header class="cnav"><div class="who"><span class="av">' + esc((d.agent || 'К').slice(0, 1)) + '</span><b>' + (d.agent ? esc(d.agent) + ', консультант' : 'Ваш консультант') + '</b><span>' + esc(d.branch || '') + '</span></div>'
      + (tel ? '<a class="pill dark sm mag" href="tel:' + tel + '">Позвонить<span class="ic">' + SV_CALL + '</span></a>' : '') + '</header>';
   // 첫 화면
   var head = np ? 'Ваши текущие страховки<br><i class="mut">на одной странице</i>'
@@ -5729,13 +5734,13 @@ function renderCust(){
   // 전화 유도
   // 보험이 필요한 이유 (캡틴 2026-12-14: 맨 뒤)
   h += '<section class="sec" id="cvLife"><div class="w"><div data-r><span class="eyebrow"><i></i>Зачем нужна страховка</span><h2>Серьёзные события в жизни — как поможет страховка</h2></div><div data-r>' + lifeStory(d) + '<div class="bmsg">Взносы, которых бывает жалко, — это <b>ограда, защищающая имущество семьи</b></div></div></div></section>';
-  var bw = '<span>Страховое предложение</span><span>10 минут консультации</span><span>' + esc(d.agent || '') + ', консультант</span><span>Звоните с вопросами</span>';
+  var bw = '<span>Страховое предложение</span><span>10 минут консультации</span>' + (d.agent ? '<span>' + esc(d.agent) + ', консультант</span>' : '') + '<span>Звоните с вопросами</span>';
   h += '<section class="cta" id="cvCall"><div class="glow"></div><div class="bigmq" aria-hidden="true"><div>' + bw + bw + '</div></div><div class="w"><div data-r><span class="eyebrow"><i></i>Консультация</span><h2>Есть вопросы?<br>Хватит <span class="mut">10 минут</span> разговора</h2>'
      + '<p class="desc">Если взнос кажется большим или хотите убрать какое-то покрытие — скажите мне. Я пересчитаю под вашу ситуацию.</p></div><div class="btns" data-r style="--i:1">'
      + (tel ? '<a class="pill red mag" href="tel:' + tel + '"><span><span class="n">' + esc(ph) + '</span> Позвонить</span><span class="ic">' + SV_CALL + '</span></a><a class="pill ghost mag" href="sms:' + tel + '">SMS<span class="ic">' + SV_MSG + '</span></a>' : '')
      + (kk ? '<a class="pill kko mag" href="' + esc(kk) + '" target="_blank" rel="noopener">Написать в KakaoTalk<span class="ic">' + SV_KKO + '</span></a>' : '')
      + '<a class="pill ghost mag" href="#cvJs">Посмотреть снова<span class="ic">' + SV_RIGHT + '</span></a></div></div></section>';
-  h += '<footer><div class="w"><p><b style="color:var(--ci)">' + esc(d.agent || '') + ', консультант</b> · ' + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
+  h += '<footer><div class="w"><p>' + (d.agent ? '<b style="color:var(--ci)">' + esc(d.agent) + ', консультант</b> · ' : '') + (d.branch ? esc(d.branch) + ' · ' : '') + (ph ? '<span class="n">' + esc(ph) + '</span>' : '') + '</p>'
      + '<p class="d">Суммы — примеры, реальная выплата — по договору и правилам проверки. Перед оформлением обязательно прочитайте коммерческое предложение, описание продукта и правила страхования.</p></div></footer>';
   if (tel || kk) h += '<div class="dock" id="cvDock"><span>Вопросы — пишите мне напрямую</span><span class="dbt">' + (kk ? '<a class="pill kko sm" href="' + esc(kk) + '" target="_blank" rel="noopener">KakaoTalk<span class="ic">' + SV_KKO + '</span></a>' : '') + (tel ? '<a class="pill red sm" href="tel:' + tel + '">Позвонить<span class="ic">' + SV_CALL + '</span></a>' : '') + '</span></div>';
   h += '</div>';
@@ -6669,7 +6674,9 @@ if (CUST) (async function openCust(){
     }
     document.getElementById("vCust").innerHTML = '<div class="cv"><div class="err"><h2>Не удаётся открыть предложение</h2><p>' + (e && e.message === "gone" ? 'Срок хранения ссылки (90 дней) истёк. Попросите у консультанта новую ссылку.' : 'Возможно, ссылка обрезалась или браузер телефона устарел. Нажмите полную ссылку ещё раз или свяжитесь с консультантом.') + '</p></div></div>'; }
 })();
-renderAll(); buildForm(); pdfBox(true);
+compute(); buildForm(); pdfBox(true);
+// 그리기는 start.js까지 읽은 뒤에: 첫 화면(제안서 없음)과 고객 화면에서는 보이지 않는 0원 제안서를 그리지 않는다 (캡틴 2026-12-31)
+if (!CUST) addEventListener("DOMContentLoaded", function(){ renderAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); }); }); // 글꼴을 다 불러온 뒤 높이를 다시 재서 빈 곳 채우기
 // 뒤로 가기: 나중에 연 창부터 하나씩 닫고, PT형·담보 풀이는 요약형으로. 닫을 것이 없을 때만 밖으로 나간다 (캡틴 2026-12-27)
 // 방문 기록을 창마다 하나씩 쌓는다. ✕로 닫아 남은 기록은 그때 한 번 더 뒤로 가서 두 번 누르지 않게 한다
 if (!CUST) (function(){
@@ -6689,7 +6696,6 @@ if (!CUST) (function(){
   });
   ["click", "touchend", "keyup"].forEach(function(k){ document.addEventListener(k, sync, true); }); sync();
 })();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); }); // 글꼴을 다 불러온 뒤 높이를 다시 재서 빈 곳 채우기
 </script>
 <script>
 // ---------- 📷 보장분석 캡처 사진 읽기 (브라우저 안 OCR · Tesseract.js) ----------
@@ -7054,6 +7060,6 @@ async function shotAdd(files){
   function f(){ r.setProperty('--vvx',v.offsetLeft+'px'); r.setProperty('--vvy',v.offsetTop+'px'); r.setProperty('--vvw',v.width+'px'); r.setProperty('--vvh',v.height+'px'); }
   f(); v.addEventListener('resize',f); v.addEventListener('scroll',f); window.addEventListener('scroll',f,{passive:true}); })();
 </script>
-<script src="../start.js?v=8"></script>
+<script src="../start.js?v=9"></script>
 </body>
 </html>
