@@ -4635,6 +4635,7 @@ function cellsOf(t){ return t.split("|").map(function(c){ return c.replace(/\s/g
 function parseAnalysis(pages){
   var r = { cov: {}, order: [], extra: [], list: [], skip: {}, premium: 0, contracts: 0, odd: 0 }, pend = null, glued = [], recent = [];
   pages.forEach(function(lines){
+    if (lines.slice(0, 3).some(function(l){ return /컨설팅후/.test(l.t.replace(/[\s|]/g, "")); })) return; // '컨설팅 후' 표에는 이번 제안이 이미 더해져 있어 지금 가입한 보험으로 읽으면 안 된다 (캡틴 2026-12-31) /*4개언어*/
     lines.forEach(function(l){
       var t = l.t.replace(/[\s|]/g, ""), m, re, got = [];
       if (!r.premium && (m = t.match(/^월보험료([\d,]+)원$/))) r.premium = +m[1].replace(/,/g, "");
@@ -4674,6 +4675,9 @@ function parseAnalysis(pages){
   var keys = Object.keys(sigs).sort(function(a, b){ return b.length - a.length; });
   glued.slice().reverse().forEach(function(g){
     var sg = ""; for (var i = 0; i < keys.length; i++) if (g.raw.length > keys[i].length && g.raw.slice(-keys[i].length) === keys[i]) { sg = keys[i]; break; }
+    // 이름이 두 줄이면 신정원담보명이 이름 가운데에 끼어 읽힌다 → 현황표 금액에 그만큼 남아 있을 때만 떼어 낸다 (2026-12-31)
+    var mid = sg ? "" : r.order.filter(function(k){ return g.raw.indexOf(k) > 0 && r.cov[k].now - r.extra.reduce(function(s, x){ return s + (x.sig === k ? x.amt : 0); }, 0) >= g.amt; })[0];
+    if (mid) { r.extra.splice(g.at, 0, { co: g.raw.replace(mid, ""), sig: mid, amt: g.amt, kind: g.kind, ci: g.ci }); return; }
     r.extra.splice(g.at, 0, { co: sg ? g.raw.slice(0, -sg.length) : g.raw, sig: sg || "기타", amt: g.amt, kind: g.kind, ci: g.ci });
   });
   r.list.forEach(function(x){ x.paid = paidUp(x, new Date()); });
